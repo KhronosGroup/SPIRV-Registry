@@ -38,8 +38,8 @@ Version
 
 [width="40%",cols="25,25"]
 |========================================
-| Last Modified Date | 2025-08-20
-| Revision           | 25
+| Last Modified Date | 2026-11-27
+| Revision           | 26
 |========================================
 
 Dependencies
@@ -621,6 +621,7 @@ This instruction is a _shader call instruction_ which may invoke shaders with th
  +
 Ignores the current potential intersection, terminating the invocation that executes it, and
 continues the ray traversal.
+Writes to the ray payload made by the invocation before executing this instruction are preserved.
 
 This instruction must be the last instruction in a block.
 
@@ -637,6 +638,7 @@ This instruction is allowed only in *AnyHitKHR* execution model.
  +
 Terminates the invocation that executes it, stops the ray traversal, accepts the current hit,
 and invokes the *ClosestHitKHR* execution model (if active).
+Writes to the ray payload made by the invocation before executing this instruction are preserved.
 
 This instruction must be the last instruction in a block.
 
@@ -772,6 +774,8 @@ Revision History
 |22|2021-05-13 |Eric Werness          | Fix ray payload allowed execution models to exclude any hit.
 |23|2022-05-27 |Daniel Koch           | disallow more combinations of ray flags (vk-gl-cts#3647)
 |24|2022-08-17 |Daniel Koch           | OpExecuteCallableKHR `SBT Index` must be 32-bit unsigned integer (#156)
-|24|2025-08-20 |Alan Baker            | Modify logical pointer validation rules (spir-v#878)
+|25|2025-08-20 |Alan Baker            | Modify logical pointer validation rules (spir-v#878)
+|26|2026-11-27 |Daniel Koch           | Ray payload writes made before OpIgnoreIntersectionKHR or
+                                        OpTerminateRayKHR are preserved (vulkan#5036).
 |========================================
 
