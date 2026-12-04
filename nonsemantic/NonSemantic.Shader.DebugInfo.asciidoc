@@ -68,8 +68,8 @@ Version
 
 [width="40%",cols="25,25"]
 |========================================
-| Last Modified Date | 2026-08-28
-| Revision           | 102 Rev 1
+| Last Modified Date | 2026-12-04
+| Revision           | 102 Rev 2
 |========================================
 
 Versioning
@@ -1739,8 +1739,9 @@ Define point of declaration of a <<LocalVariable,local variable>>. +
  +
 'Local Variable' must be an '<id>' of <<DebugLocalVariable,*DebugLocalVariable*>>. +
  +
-'Variable' must be the '<id>' of an *OpVariable* instruction that defines the local
- variable. +
+'Variable' must be the '<id>' of an *OpVariable*,
+https://github.khronos.org/SPIRV-Registry/extensions/KHR/SPV_KHR_untyped_pointers.html#OpUntypedVariableKHR[*OpUntypedVariableKHR*], or
+*OpFunctionParameter* instruction that defines the local variable. +
  +
 'Expression' must be an '<id>' of a <<DebugExpression,*DebugExpression*>>
  instruction. +
@@ -2015,5 +2016,8 @@ Revision History
 |102 Rev 1  |2026-08-28|Diego Novillo      |*Version 102 extension:* Add optional +
                                             'Current Working Directory' operand to +
                                             *DebugEntryPoint* (issue #951).
+|102 Rev 2  |2026-12-04|Manuel Carrasco    |Allow *OpUntypedVariableKHR* and *OpFunctionParameter* +
+                                            as the 'Variable' operand of *DebugDeclare* +
+                                            (issue #480).
 |========================================================
 
