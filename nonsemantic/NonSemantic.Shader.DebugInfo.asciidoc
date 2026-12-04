@@ -68,8 +68,8 @@ Version
 
 [width="40%",cols="25,25"]
 |========================================
-| Last Modified Date | 2026-08-28
-| Revision           | 102 Rev 1
+| Last Modified Date | 2026-12-04
+| Revision           | 102 Rev 2
 |========================================
 
 Versioning
@@ -190,7 +190,8 @@ This is a non-normative list of changes to the OpenCL.DebugInfo.100 specificatio
 * *OpExtInst* instructions can no longer appear in any place in function bodies, but only
   within the valid locations inside a block (i.e. after OpPhi, before merge/branch
   instructions).
-* Forward references in any instruction are disallowed.
+* Forward references in any instruction are disallowed, except as operands in
+  link:https://github.khronos.org/SPIRV-Registry/extensions/KHR/SPV_KHR_relaxed_extended_instruction.html[*OpExtInstWithForwardRefsKHR*].
 * As the result of the above:
   - <<DebugTypeMember,*DebugTypeMember*>> no longer has a parent `Parent <id>`, this is
     implicit from which <<DebugTypeComposite,*DebugTypeComposite*>> lists it as a member.
@@ -287,7 +288,8 @@ All '<id>' referred to must be defined (dangling references are not allowed).
 Forward references
 ~~~~~~~~~~~~~~~~~~
 
-Forward references are not allowed, to be compliant with *SPV_KHR_non_semantic_info*.
+Forward references are not allowed, except when the instruction allows it,
+and when the instruction is used with link:https://github.khronos.org/SPIRV-Registry/extensions/KHR/SPV_KHR_relaxed_extended_instruction.html[*OpExtInstWithForwardRefsKHR*].
 
 Line and Columns index
 ~~~~~~~~~~~~~~~~~~
@@ -2014,5 +2016,7 @@ Revision History
 |102 Rev 1  |2026-08-28|Diego Novillo      |*Version 102 extension:* Add optional +
                                             'Current Working Directory' operand to +
                                             *DebugEntryPoint* (issue #951).
+|102 Rev 2  |2026-12-04|Manuel Carrasco    |Update stale forward-reference wording to match
+                                            *SPV_KHR_relaxed_extended_instruction*.
 |========================================================
 
