@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.26">
+<title>SPV_INTEL_fp_conversions</title>
+<style>
+@import "https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700";
+@import "https://cdn.jsdelivr.net/gh/asciidoctor/asciidoctor@2.0/data/stylesheets/asciidoctor-default.css";
+
+p {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: normal;
+}
+em, b, strong {
+    color: darkblue;
+}
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body class="article toc2 toc-left">
+<div id="header">
+<h1>SPV_INTEL_fp_conversions</h1>
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#_name_strings">Name Strings</a></li>
+<li><a href="#_contact">Contact</a></li>
+<li><a href="#_contributors">Contributors</a></li>
+<li><a href="#_notice">Notice</a></li>
+<li><a href="#_status">Status</a></li>
+<li><a href="#_version">Version</a></li>
+<li><a href="#_dependencies">Dependencies</a></li>
+<li><a href="#_overview">Overview</a></li>
+<li><a href="#_modifications_to_the_spir_v_specification_version_1_6">Modifications to the SPIR-V Specification, Version 1.6</a></li>
+<li><a href="#_client_api_environment">Client API Environment</a></li>
+<li><a href="#_issues">Issues</a></li>
+<li><a href="#_revision_history">Revision History</a></li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div class="sect1">
+<h2 id="_name_strings"><a class="anchor" href="#_name_strings"></a>Name Strings</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>SPV_INTEL_fp_conversions</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_contact"><a class="anchor" href="#_contact"></a>Contact</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To report problems with this extension, please open a new issue at:</p>
+</div>
+<div class="paragraph">
+<p><a href="https://github.com/KhronosGroup/SPIRV-Registry" class="bare">https://github.com/KhronosGroup/SPIRV-Registry</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_contributors"><a class="anchor" href="#_contributors"></a>Contributors</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Ben Ashbaugh, Intel</p>
+</li>
+<li>
+<p>Dmitry Sidorov, Intel</p>
+</li>
+<li>
+<p>Dounia Khaldi, Intel</p>
+</li>
+<li>
+<p>Eyal Radiano, Intel</p>
+</li>
+<li>
+<p>Greg Lueck, Intel</p>
+</li>
+<li>
+<p>Joe Garvey, Intel</p>
+</li>
+<li>
+<p>John Lu, Intel</p>
+</li>
+<li>
+<p>Mateusz Garbowski, Intel</p>
+</li>
+<li>
+<p>Pawel Jurek, Intel</p>
+</li>
+<li>
+<p>Victor Mustya, Intel</p>
+</li>
+<li>
+<p>Viktoria Maksimova, Intel</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_notice"><a class="anchor" href="#_notice"></a>Notice</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Copyright (c) 2026 Intel Corporation. All rights reserved.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_status"><a class="anchor" href="#_status"></a>Status</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Complete</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_version"><a class="anchor" href="#_version"></a>Version</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stripes-even" style="width: 40%;">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Last Modified Date</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-10-28</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Revision</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_dependencies"><a class="anchor" href="#_dependencies"></a>Dependencies</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension is written against the SPIR-V Specification,
+Version 1.6 Revision 8.</p>
+</div>
+<div class="paragraph">
+<p>This extension requires SPIR-V 1.0.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_overview"><a class="anchor" href="#_overview"></a>Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension adds instructions to convert floating-point values with stochastic rounding, and to convert floating-point values and clamp the result to the nearest representable integer value.
+Stochastic rounding replaces deterministic rounding behavior with a stochastic (probabilistic) rounding behavior.
+Stochastic rounding is important for certain numerical algorithms, particularly those relying on small floating-point types.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_modifications_to_the_spir_v_specification_version_1_6"><a class="anchor" href="#_modifications_to_the_spir_v_specification_version_1_6"></a>Modifications to the SPIR-V Specification, Version 1.6</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_capabilities"><a class="anchor" href="#_capabilities"></a>Capabilities</h3>
+<div class="paragraph">
+<p>Modify Section 3.2.30, Capability, adding rows to the Capability table:</p>
+</div>
+<div class="openblock">
+<div class="content">
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 6.0606%;">
+<col style="width: 48.4848%;">
+<col style="width: 45.4546%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-middle" colspan="2">Capability</th>
+<th class="tableblock halign-left valign-top">Implicitly Declares</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">6215</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>FloatConversionsFToFINTEL</strong><br>
+Uses <strong>OpStochasticRoundFToFINTEL</strong> instructions.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">6216</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>FloatConversionsFToSINTEL</strong><br>
+Uses <strong>OpClampStochasticRoundFToSINTEL</strong> or <strong>OpClampConvertFToSINTEL</strong> instructions.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_instructions"><a class="anchor" href="#_instructions"></a>Instructions</h3>
+<div class="sect3">
+<h4 id="_3_3_11_conversion_instructions"><a class="anchor" href="#_3_3_11_conversion_instructions"></a>3.3.11. Conversion Instructions</h4>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2858%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="6"><div class="content"><div class="paragraph">
+<p><a id="OpStochasticRoundFToFINTEL"></a><strong>OpStochasticRoundFToFINTEL</strong></p>
+</div>
+<div class="paragraph">
+<p>Convert an input value numerically from one floating point width to another
+using stochastic rounding.</p>
+</div>
+<div class="paragraph">
+<p>For finite input values, stochastic rounding is performed by adding a
+pseudo-random bias value to the mantissa of the input value.
+If this causes the mantissa to overflow, then the exponent of the input
+value is increased by one and the mantissa bits are shifted right.
+The value is then converted to the <em>Result Type</em>, rounding towards zero.</p>
+</div>
+<div class="paragraph">
+<p>If the input value is infinity, or if the exponent overflows when converting to
+<em>Result Type</em>, the result is determined as follows:
+if the result is decorated with <strong>SaturatedToLargestFloat8NormalConversionEXT</strong> or
+<em>Result Type</em> has no representation for both NaN and infinity, the result is the
+nearest representable value of <em>Result Type</em>;
+otherwise, if <em>Result Type</em> has a representation for infinity, the result is
+infinity with a matching sign;
+otherwise, the result is NaN.</p>
+</div>
+<div class="paragraph">
+<p>If either the input value or the result is NaN, and <em>Result Type</em> has no
+representation for NaN, then the result is an unspecified stable value.</p>
+</div>
+<div class="paragraph">
+<p>The pseudo-random bias values are generated with an implementation-defined
+algorithm using <em>Seed</em> as a starting point.
+The algorithm is guaranteed to produce repeatable bias values when the same
+value is passed for <em>Seed</em>.</p>
+</div>
+<div class="paragraph">
+<p>The instruction may optionally return a new seed value in <em>Next Seed</em>.
+When multiple stochastic rounding conversions will be performed by the same
+invocation, the value returned in <em>Next Seed</em> should be passed as <em>Seed</em> for the
+next stochastic rounding to generate good quality bias values.</p>
+</div>
+<div class="paragraph">
+<p><em>Result Type</em> is the type of the converted value and must be a scalar or
+vector of <em>floating-point type</em>.</p>
+</div>
+<div class="paragraph">
+<p><em>Value</em> must be a scalar or vector of <em>floating-point type</em>.
+It must have a wider range than the <em>Result Type</em> and it must have the same number of components as <em>Result Type</em>.</p>
+</div>
+<div class="paragraph">
+<p><em>Seed</em> must be a 32-bit scalar <em>integer type</em>.</p>
+</div>
+<div class="paragraph">
+<p><em>Next Seed</em> must be a pointer to a 32-bit scalar <em>integer type</em> in the <strong>Function</strong> storage class.</p>
+</div>
+<div class="paragraph">
+<p>Results are computed per component.</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>FloatConversionsFToFINTEL</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>5+</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">6217</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Result &lt;id&gt;</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>Value</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>Seed</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optional <em>&lt;id&gt;</em><br>
+<em>Next Seed</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 5.8823%;">
+<col style="width: 5.8823%;">
+<col style="width: 17.647%;">
+<col style="width: 17.647%;">
+<col style="width: 17.647%;">
+<col style="width: 17.647%;">
+<col style="width: 17.6474%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="6"><div class="content"><div class="paragraph">
+<p><a id="OpClampStochasticRoundFToSINTEL"></a><strong>OpClampStochasticRoundFToSINTEL</strong></p>
+</div>
+<div class="paragraph">
+<p>Converts an input value numerically from floating point to signed integer using stochastic rounding.</p>
+</div>
+<div class="paragraph">
+<p>Has the same semantics as <strong>OpStochasticRoundFToFINTEL</strong>.
+If the input value is infinity or overflows, the result is saturated to the
+nearest representable value of <em>Result Type</em>.</p>
+</div>
+<div class="paragraph">
+<p>If the input value is NaN, the result is an unspecified stable value.</p>
+</div>
+<div class="paragraph">
+<p><em>Result Type</em> is the type of the converted value and must be a scalar or
+vector of <em>integer type</em>.</p>
+</div>
+<div class="paragraph">
+<p><em>Value</em> must be a scalar or vector of <em>floating-point type</em>.
+It must have a wider range than the <em>Result Type</em> and it must have the same number of components as <em>Result Type</em>.</p>
+</div>
+<div class="paragraph">
+<p><em>Seed</em> must be a 32-bit scalar <em>integer type</em>.</p>
+</div>
+<div class="paragraph">
+<p><em>Next Seed</em> must be a pointer to a 32-bit scalar <em>integer type</em> in the <strong>Function</strong> storage class.</p>
+</div>
+<div class="paragraph">
+<p>Results are computed per component.</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>FloatConversionsFToSINTEL</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>5+</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">6219</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Result &lt;id&gt;</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>Value</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>Seed</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optional <em>&lt;id&gt;</em><br>
+<em>Next Seed</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 9.0909%;">
+<col style="width: 9.0909%;">
+<col style="width: 27.2727%;">
+<col style="width: 27.2727%;">
+<col style="width: 27.2728%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><div class="content"><div class="paragraph">
+<p><a id="OpClampConvertFToSINTEL"></a><strong>OpClampConvertFToSINTEL</strong></p>
+</div>
+<div class="paragraph">
+<p>Converts an input value numerically from floating point to signed integer by rounding to the nearest even.
+If the input value is infinity or overflows, the result is saturated to the
+nearest representable value of <em>Result Type</em>.</p>
+</div>
+<div class="paragraph">
+<p>If the input value is NaN, the result is an unspecified stable value.</p>
+</div>
+<div class="paragraph">
+<p><em>Result Type</em> must be a scalar or vector of <em>integer type</em>.</p>
+</div>
+<div class="paragraph">
+<p><em>Value</em> must be a scalar or vector of <em>floating-point type</em>.
+It must have the same number of components as <em>Result Type</em>.</p>
+</div>
+<div class="paragraph">
+<p>Results are computed per component.</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>FloatConversionsFToSINTEL</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>4</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">6424</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Result &lt;id&gt;</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>Value</em></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_validation_rules"><a class="anchor" href="#_validation_rules"></a>Validation Rules</h3>
+<div class="paragraph">
+<p>Add the following bullets to section 2.16.11, Universal Validation Rules:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>It is valid to use the <strong>SaturatedToLargestFloat8NormalConversionEXT</strong> decoration with <strong>OpStochasticRoundFToFINTEL</strong> when the <em>Result Type</em> is <strong>Float8E4M3EXT</strong> or <strong>Float8E5M2EXT</strong>.</p>
+</li>
+<li>
+<p>It is not valid to apply the <strong>FPRoundingMode</strong> decoration to the <strong>OpStochasticRoundFToFINTEL</strong>, <strong>OpClampStochasticRoundFToSINTEL</strong>, or <strong>OpClampConvertFToSINTEL</strong> instructions.</p>
+</li>
+<li>
+<p>It is not valid to apply the <strong>SaturatedConversion</strong> decoration to the <strong>OpClampStochasticRoundFToSINTEL</strong> or <strong>OpClampConvertFToSINTEL</strong> instructions.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_client_api_environment"><a class="anchor" href="#_client_api_environment"></a>Client API Environment</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This section describes supported conversions for types and instructions added by
+the <strong>SPV_INTEL_fp_conversions</strong>, <strong>SPV_EXT_float8</strong>, <strong>SPV_INTEL_int4</strong>, and
+<strong>SPV_EXT_ocp_microscaling_types</strong> extensions when supported by Intel Level-Zero
+and OpenCL platforms.</p>
+</div>
+<div class="paragraph">
+<p>The following conversions are supported for <strong>OpFConvert</strong>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>For conversions to the fp8 types <strong>Float8E4M3EXT</strong> and <strong>Float8E5M2EXT</strong>, the <strong>SaturatedToLargestFloat8NormalConversionEXT</strong> decoration is supported and controls whether the conversion is saturated.</p>
+</li>
+<li>
+<p>For conversions to the fp4 type <strong>Float4E2M1EXT</strong>, the conversion is always saturated to the nearest representable value, with NaN converting to an unspecified stable value.</p>
+</li>
+<li>
+<p>For conversions to the <strong>BFloat16KHR</strong> type, the <strong>RTE</strong> (round to nearest even) rounding mode is supported and is the default rounding mode.</p>
+</li>
+<li>
+<p>For conversions to the fp8 types <strong>Float8E4M3EXT</strong> and <strong>Float8E5M2EXT</strong>, the <strong>RTE</strong> (round to nearest even) rounding mode is supported and is the default rounding mode.</p>
+</li>
+<li>
+<p>For conversions to the fp4 type <strong>Float4E2M1EXT</strong>, the <strong>RTE</strong> (round to nearest even) rounding mode is supported and is the default rounding mode.</p>
+</li>
+</ul>
+</div>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1112%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-middle" colspan="2" rowspan="2"><p class="tableblock"><strong>OpFConvert</strong>:</p></td>
+<td class="tableblock halign-center valign-middle" colspan="7"><p class="tableblock">To:</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">64-bit <strong>IEEE754</strong></p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">32-bit <strong>IEEE754</strong></p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">16-bit <strong>IEEE754</strong></p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock"><strong>BFloat16KHR</strong></p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock"><strong>Float8E4M3EXT</strong></p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock"><strong>Float8E5M2EXT</strong></p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock"><strong>Float4E2M1EXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle" rowspan="7"><p class="tableblock">From:</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">64-bit <strong>IEEE754</strong></p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">-</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">32-bit <strong>IEEE754</strong></p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">-</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">16-bit <strong>IEEE754</strong></p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">-</p></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock"><strong>BFloat16KHR</strong></p></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">-</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock"><strong>Float8E4M3EXT</strong></p></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">-</p></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock"><strong>Float8E5M2EXT</strong></p></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">-</p></td>
+<td class="tableblock halign-center valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock"><strong>Float4E2M1EXT</strong></p></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">-</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The following conversions are supported for <strong>OpStochasticRoundFToFINTEL</strong>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>For conversions to the fp8 types <strong>Float8E4M3EXT</strong> and <strong>Float8E5M2EXT</strong>, the <strong>SaturatedToLargestFloat8NormalConversionEXT</strong> decoration is supported and controls whether the conversion is saturated.</p>
+</li>
+</ul>
+</div>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1112%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-middle" colspan="2" rowspan="2"><p class="tableblock"><strong>OpStochasticRoundFToFINTEL</strong>:</p></td>
+<td class="tableblock halign-center valign-middle" colspan="7"><p class="tableblock">To:</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">64-bit <strong>IEEE754</strong></p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">32-bit <strong>IEEE754</strong></p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">16-bit <strong>IEEE754</strong></p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock"><strong>BFloat16KHR</strong></p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock"><strong>Float8E4M3EXT</strong></p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock"><strong>Float8E5M2EXT</strong></p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock"><strong>Float4E2M1EXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle" rowspan="7"><p class="tableblock">From:</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">64-bit <strong>IEEE754</strong></p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">-</p></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">32-bit <strong>IEEE754</strong></p></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">-</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">16-bit <strong>IEEE754</strong></p></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">-</p></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock"><strong>BFloat16KHR</strong></p></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">-</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock"><strong>Float8E4M3EXT</strong></p></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">-</p></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock"><strong>Float8E5M2EXT</strong></p></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">-</p></td>
+<td class="tableblock halign-center valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock"><strong>Float4E2M1EXT</strong></p></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">-</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The following conversions are supported for <strong>OpConvertFToS</strong>, <strong>OpClampStochasticRoundFToSINTEL</strong>, and <strong>OpClampConvertFToSINTEL</strong>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>For <strong>OpConvertFToS</strong> conversions to a 4-bit <strong>Integer</strong> type, the <strong>RTE</strong> (round to nearest even) rounding mode is supported.</p>
+</li>
+</ul>
+</div>
+<table class="tableblock frame-all grid-all stripes-even" style="width: 20%;">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-middle" colspan="2" rowspan="2"><p class="tableblock"><strong>OpConvertFToS</strong>,<br>
+<strong>OpClampStochasticRoundFToSINTEL</strong>, and<br>
+<strong>OpClampConvertFToSINTEL</strong>:</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">To:</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">4-bit <strong>Integer</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle" rowspan="7"><p class="tableblock">From:</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">64-bit <strong>IEEE754</strong></p></td>
+<td class="tableblock halign-center valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">32-bit <strong>IEEE754</strong></p></td>
+<td class="tableblock halign-center valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">16-bit <strong>IEEE754</strong></p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock"><strong>BFloat16KHR</strong></p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock"><strong>Float8E4M3EXT</strong></p></td>
+<td class="tableblock halign-center valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock"><strong>Float8E5M2EXT</strong></p></td>
+<td class="tableblock halign-center valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock"><strong>Float4E2M1EXT</strong></p></td>
+<td class="tableblock halign-center valign-middle"></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The following conversions are supported for <strong>OpConvertSToF</strong>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>For <strong>OpConvertSToF</strong> conversions from a 4-bit <strong>Integer</strong> type, the default rounding mode is supported.
+Because all of the supported conversions are exact, there is no rounding.</p>
+</li>
+</ul>
+</div>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1112%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-middle" colspan="2" rowspan="2"><p class="tableblock"><strong>OpConvertSToF</strong>:</p></td>
+<td class="tableblock halign-center valign-middle" colspan="7"><p class="tableblock">To:</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">64-bit <strong>IEEE754</strong></p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">32-bit <strong>IEEE754</strong></p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">16-bit <strong>IEEE754</strong></p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock"><strong>BFloat16KHR</strong></p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock"><strong>Float8E4M3EXT</strong></p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock"><strong>Float8E5M2EXT</strong></p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock"><strong>Float4E2M1EXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">From:</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">4-bit <strong>Integer</strong></p></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-center valign-middle"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_issues"><a class="anchor" href="#_issues"></a>Issues</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Why do we need <strong>OpClampConvertFToSINTEL</strong>? Can we just reuse <strong>OpConvertFToS</strong> with the <strong>SaturatedConversion</strong> decoration?</p>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>RESOLVED: Although it would be nice to reuse <strong>OpConvertFToS</strong>, <strong>OpClampConvertFToSINTEL</strong> has two key differences that warrant an additional instruction instead:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The only supported rounding mode for <strong>OpClampConvertFToSINTEL</strong> is implicitly <strong>RTE</strong> (round to nearest even).
+This is different than the default rounding mode for other float-to-int conversions, which is <strong>RTZ</strong> (round toward zero).</p>
+</li>
+<li>
+<p>For NaN inputs, <strong>OpClampConvertFToSINTEL</strong> produces an unspecified stable value rather than converting to zero.
+Note that the current implementation produces either the smallest or largest representable value depending on the most significant bit of the (NaN) input.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>Should it be valid to include the <strong>SaturatedConversion</strong> decoration on <strong>OpClampStochasticRoundFToSINTEL</strong> or <strong>OpClampConvertFToSINTEL</strong>?</p>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>RESOLVED: Due to the differing NaN behavior, it would be confusing to allow the <strong>SaturatedConversion</strong> decoration on <strong>OpClampStochasticRoundFToSINTEL</strong> or <strong>OpClampConvertFToSINTEL</strong>, therefore this is not valid.</p>
+</div>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_revision_history"><a class="anchor" href="#_revision_history"></a>Revision History</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-rows stripes-even stretch">
+<colgroup>
+<col style="width: 4.7619%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Rev</th>
+<th class="tableblock halign-left valign-top">Date</th>
+<th class="tableblock halign-left valign-top">Author</th>
+<th class="tableblock halign-left valign-top">Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-10-28</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ben Ashbaugh</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Initial revision for publication</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</body>
+</html>

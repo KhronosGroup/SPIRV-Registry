@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.26">
+<title>SPV_QCOM_tile_shading</title>
+<style>
+@import "https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700";
+@import "https://cdn.jsdelivr.net/gh/asciidoctor/asciidoctor@2.0/data/stylesheets/asciidoctor-default.css";
+
+p {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: normal;
+}
+em, b, strong {
+    color: darkblue;
+}
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body class="article toc2 toc-left">
+<div id="header">
+<h1>SPV_QCOM_tile_shading</h1>
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#_name_strings">Name Strings</a></li>
+<li><a href="#_contact">Contact</a></li>
+<li><a href="#_contributors">Contributors</a></li>
+<li><a href="#_notice">Notice</a></li>
+<li><a href="#_status">Status</a></li>
+<li><a href="#_version">Version</a></li>
+<li><a href="#_dependencies">Dependencies</a></li>
+<li><a href="#_overview">Overview</a></li>
+<li><a href="#_extension_name">Extension Name</a></li>
+<li><a href="#_new_capabilities">New Capabilities</a></li>
+<li><a href="#_new_storage_classes">New Storage Classes</a></li>
+<li><a href="#_new_builtins">New BuiltIns</a></li>
+<li><a href="#_new_execution_mode">New Execution Mode</a></li>
+<li><a href="#_modifications_to_the_spir_v_specification_version_1_6">Modifications to the SPIR-V Specification, Version 1.6</a></li>
+<li><a href="#_validation_rules">Validation Rules</a></li>
+<li><a href="#_issues">Issues</a></li>
+<li><a href="#_revision_history">Revision History</a></li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div class="sect1">
+<h2 id="_name_strings"><a class="anchor" href="#_name_strings"></a>Name Strings</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>SPV_QCOM_tile_shading</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_contact"><a class="anchor" href="#_contact"></a>Contact</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To report problems with this extension, please open a new issue at:</p>
+</div>
+<div class="paragraph">
+<p><a href="https://github.com/KhronosGroup/SPIRV-Headers" class="bare">https://github.com/KhronosGroup/SPIRV-Headers</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_contributors"><a class="anchor" href="#_contributors"></a>Contributors</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Jeff Leger, Qualcomm</p>
+</li>
+<li>
+<p>Ruihao Zhang, Qualcomm</p>
+</li>
+<li>
+<p>Wooyoung Kim, Qualcomm</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_notice"><a class="anchor" href="#_notice"></a>Notice</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Copyright (c) 2025 The Khronos Group Inc. Copyright terms at
+<a href="http://www.khronos.org/registry/speccopyright.html" class="bare">http://www.khronos.org/registry/speccopyright.html</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_status"><a class="anchor" href="#_status"></a>Status</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Final</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_version"><a class="anchor" href="#_version"></a>Version</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stripes-even" style="width: 40%;">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Last Modified Date</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2025-04-15</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Revision</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_dependencies"><a class="anchor" href="#_dependencies"></a>Dependencies</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension is written against the Unified SPIR-V Specification,
+Version 1.6 Revision 2.</p>
+</div>
+<div class="paragraph">
+<p>This extension requires SPIR-V 1.0.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_overview"><a class="anchor" href="#_overview"></a>Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension adds a new storage class and two new execution modes
+along with a new capability to support the Vulkan tile shading extension
+described in VK_QCOM_tile_shading.  It also adds
+three new built-in variables to facilitate use of the tile shading
+extension.</p>
+</div>
+<div class="paragraph">
+<p>With the new storage class, operations on 2D image/sampled image variables
+(i.e. tile image attachment variables) may execute per-tile while the
+framebuffer content is still cached in high-bandwidth on-die tile memory.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_extension_name"><a class="anchor" href="#_extension_name"></a>Extension Name</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To use this extension within a SPIR-V module, the following <strong>OpExtension</strong> must
+be present in the module:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>OpExtension "SPV_QCOM_tile_shading"</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_new_capabilities"><a class="anchor" href="#_new_capabilities"></a>New Capabilities</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension introduces a new capability:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>TileShadingQCOM</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_new_storage_classes"><a class="anchor" href="#_new_storage_classes"></a>New Storage Classes</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Storage class added under the <strong>TileShadingQCOM</strong> capability:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>TileAttachmentQCOM</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_new_builtins"><a class="anchor" href="#_new_builtins"></a>New BuiltIns</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>BuiltIn variables added under the <strong>TileShadingQCOM</strong> capability:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>TileOffsetQCOM
+TileDimensionQCOM
+TileApronSizeQCOM</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_new_execution_mode"><a class="anchor" href="#_new_execution_mode"></a>New Execution Mode</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Execution mode added under the <strong>TileShadingQCOM</strong> capability:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>NonCoherentTileAttachmentReadQCOM
+TileShadingRateQCOM</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_modifications_to_the_spir_v_specification_version_1_6"><a class="anchor" href="#_modifications_to_the_spir_v_specification_version_1_6"></a>Modifications to the SPIR-V Specification, Version 1.6</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_execution_mode"><a class="anchor" href="#_execution_mode"></a>Execution Mode</h3>
+<div class="paragraph">
+<p>Modify Section 3.6, "Execution Mode", adding the following row before EarlyAndLateFragmentTestsAMD</p>
+</div>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 4.1666%;">
+<col style="width: 62.5%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3335%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-middle" colspan="2">Execution Mode</th>
+<th class="tableblock halign-left valign-top" colspan="3">Extra Operands</th>
+<th class="tableblock halign-left valign-top"><a href="#Capability">Enabling Capabilities</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4489</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>NonCoherentTileAttachmentReadQCOM</strong><br>
+When enabled, the mode indicates that load operations on tile image
+attachment variables of the TileAttachmentQCOM storage class are not guaranteed
+to be in rasterization order. Only valid with the <strong>Fragment</strong>
+<a href="#Execution_Model">Execution Model</a>.</p></td>
+<td class="tableblock halign-left valign-top" colspan="3"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>TileShadingQCOM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4490</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>TileShadingRateQCOM</strong><br>
+Indicates the shading rate in the <em>x</em>,<em>y</em>, and <em>z</em> dimensions for
+QCOM tile shading. <em>x rate</em>, <em>y rate</em> and <em>z rate</em> are unsigned 32-bit
+integers. <em>x rate</em> and <em>y rate</em> are a power of 2.  Only valid with the <strong>GLCompute</strong>
+<a href="#Execution_Model">Execution Model</a>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#Literal">Literal</a> <em>x rate</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#Literal">Literal</a> <em>y rate</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#Literal">Literal</a> <em>z rate</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>TileShadingQCOM</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_storage_class"><a class="anchor" href="#_storage_class"></a>Storage Class</h3>
+<div class="paragraph">
+<p>Modify Section 3.7, "Storage Class", adding the following row before CallableDataNV:</p>
+</div>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 5%;">
+<col style="width: 75%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-middle" colspan="2">Storage Class</th>
+<th class="tableblock halign-left valign-top"><a href="#Capability">Enabling Capabilities</a></th>
+<th class="tableblock halign-left valign-top">Enabled by Extension</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4491</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>TileAttachmentQCOM</strong><br>
+Used to specify tile image attachment variables compatible with the <strong>TileShadingQCOM</strong> capability</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>TileShadingQCOM</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SPV_QCOM_tile_shading</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_builtin"><a class="anchor" href="#_builtin"></a>Builtin</h3>
+<div class="paragraph">
+<p>Modify Section 3.21, "BuiltIn", adding the following rows to the Builtin table before BaryCoordNoPerspAMD:</p>
+</div>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 14.2857%;">
+<col style="width: 42.8571%;">
+<col style="width: 42.8572%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-top" colspan="2">BuiltIn</th>
+<th class="tableblock halign-center valign-top">Enabling Capabilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4492</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>TileOffsetQCOM</strong><br>
+Framebuffer coordinates (x,y) of the top-left texel of the active tile.
+Available only in fragment and compute shaders.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>TileShadingQCOM</strong><br>
+Also see extension: SPV_QCOM_tile_shading</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4493</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>TileDimensionQCOM</strong><br>
+Reports the tile dimension (width, height, z).
+(width, height) represents the tile size in pixels for the active tile
+and z is the number of tile layers.
+Available only in fragment and compute shaders.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>TileShadingQCOM</strong><br>
+Also see extension: SPV_QCOM_tile_shading</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4494</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>TileApronSizeQCOM</strong><br>
+Size (horizontal, vertical) of the apron for the active tile.
+Available only in fragment and compute shaders.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>TileShadingQCOM</strong><br>
+Also see extension: SPV_QCOM_tile_shading</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_capabilities"><a class="anchor" href="#_capabilities"></a>Capabilities</h3>
+<div class="paragraph">
+<p>Modify Section 3.31, "Capability", adding the following rows to the Capability table after RayTracingKHR:</p>
+</div>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 14.2857%;">
+<col style="width: 71.4285%;">
+<col style="width: 14.2858%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-top" colspan="2">Capability</th>
+<th class="tableblock halign-center valign-top">Implicitly Declares</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4495</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>TileShadingQCOM</strong><br>
+To read from tile image variables, to write to tile image variables and
+to sample tile image variables at the specified coordinates.
+Makes the <strong>TileAttachmentQCOM</strong> storage
+class, the <strong>TileOffsetQCOM</strong>/<strong>TileDimensionQCOM</strong>/<strong>TileApronSizeQCOM</strong> built-in variables,
+and the <strong>NonCoherentTileAttachmentReadQCOM</strong> and <strong>TileShadingRateQCOM</strong> execution modes
+available to the shader.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Shader</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_validation_rules"><a class="anchor" href="#_validation_rules"></a>Validation Rules</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>An OpExtension must be added to the SPIR-V for validation layers
+to check legal use of this extension:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>OpExtension "SPV_QCOM_tile_shading"</pre>
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The <em>x</em> and <em>y</em> rate values of the TileShadingRateQCOM execution mode must be powers of 2.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_issues"><a class="anchor" href="#_issues"></a>Issues</h2>
+<div class="sectionbody">
+
+</div>
+</div>
+<div class="sect1">
+<h2 id="_revision_history"><a class="anchor" href="#_revision_history"></a>Revision History</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-rows stripes-even stretch">
+<colgroup>
+<col style="width: 4.7619%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Rev</th>
+<th class="tableblock halign-left valign-top">Date</th>
+<th class="tableblock halign-left valign-top">Author</th>
+<th class="tableblock halign-left valign-top">Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2025-04-15</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wooyoung Kim</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Initial version</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</body>
+</html>

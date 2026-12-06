@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.26">
+<title>SPV_INTEL_int4</title>
+<style>
+@import "https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700";
+@import "https://cdn.jsdelivr.net/gh/asciidoctor/asciidoctor@2.0/data/stylesheets/asciidoctor-default.css";
+
+p {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: normal;
+}
+em, b, strong {
+    color: darkblue;
+}
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body class="article toc2 toc-left">
+<div id="header">
+<h1>SPV_INTEL_int4</h1>
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#_name_strings">Name Strings</a></li>
+<li><a href="#_contact">Contact</a></li>
+<li><a href="#_contributors">Contributors</a></li>
+<li><a href="#_notice">Notice</a></li>
+<li><a href="#_status">Status</a></li>
+<li><a href="#_version">Version</a></li>
+<li><a href="#_dependencies">Dependencies</a></li>
+<li><a href="#_overview">Overview</a></li>
+<li><a href="#_extension_name">Extension Name</a></li>
+<li><a href="#_modifications_to_the_spir_v_specification_version_1_6">Modifications to the SPIR-V Specification, Version 1.6</a></li>
+<li><a href="#_revision_history">Revision History</a></li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div class="sect1">
+<h2 id="_name_strings"><a class="anchor" href="#_name_strings"></a>Name Strings</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>SPV_INTEL_int4</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_contact"><a class="anchor" href="#_contact"></a>Contact</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To report problems with this extension, please open a new issue at:</p>
+</div>
+<div class="paragraph">
+<p><a href="https://github.com/KhronosGroup/SPIRV-Registry" class="bare">https://github.com/KhronosGroup/SPIRV-Registry</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_contributors"><a class="anchor" href="#_contributors"></a>Contributors</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Ben Ashbaugh, Intel</p>
+</li>
+<li>
+<p>Tobias Hector, AMD</p>
+</li>
+<li>
+<p>Stu Smith, AMD</p>
+</li>
+<li>
+<p>Alan Baker, Google</p>
+</li>
+<li>
+<p>Graeme Leese, Broadcom</p>
+</li>
+<li>
+<p>Kévin Petit, Arm</p>
+</li>
+<li>
+<p>Jeff Bolz, Nvidia</p>
+</li>
+<li>
+<p>Ruihao Zhang, Qualcomm</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_notice"><a class="anchor" href="#_notice"></a>Notice</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Copyright (c) 2023-2025 The Khronos Group Inc. Copyright terms at
+<a href="http://www.khronos.org/registry/speccopyright.html" class="bare">http://www.khronos.org/registry/speccopyright.html</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_status"><a class="anchor" href="#_status"></a>Status</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Approved by the SPIR-V Working Group: 2025-03-12</p>
+</li>
+<li>
+<p>Approved by the Khronos Board of Promoters: 2025-04-25</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_version"><a class="anchor" href="#_version"></a>Version</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stripes-even" style="width: 40%;">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Last Modified Date</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2025-05-01</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Revision</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_dependencies"><a class="anchor" href="#_dependencies"></a>Dependencies</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension is written against the SPIR-V Specification,
+Version 1.6 Revision 3.</p>
+</div>
+<div class="paragraph">
+<p>This extension requires SPIR-V 1.0.</p>
+</div>
+<div class="paragraph">
+<p>This extension interacts with SPV_KHR_cooperative_matrix.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_overview"><a class="anchor" href="#_overview"></a>Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Implementations may support small types that are not naturally aligned to the granularity of the implementation&#8217;s memory addressing.
+These types can sometimes still be supported for some operations, but require conversion or packing into larger types to load or store data in memory.
+This extension adds a new capability to declare a 4-bit integer type, and capabilities to allow this type to be used in cooperative matrices.
+4-bit integer types can be declared in external memory only as part of a larger type that is aligned to a supported size.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_extension_name"><a class="anchor" href="#_extension_name"></a>Extension Name</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To use this extension within a SPIR-V module, the following
+<strong>OpExtension</strong> must be present in the module:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>OpExtension "SPV_INTEL_int4"</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_modifications_to_the_spir_v_specification_version_1_6"><a class="anchor" href="#_modifications_to_the_spir_v_specification_version_1_6"></a>Modifications to the SPIR-V Specification, Version 1.6</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_capabilities"><a class="anchor" href="#_capabilities"></a>Capabilities</h3>
+<div class="paragraph">
+<p>Modify Section 3.31, Capability, adding this row to the table:</p>
+</div>
+<div class="openblock">
+<div class="content">
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 6.0606%;">
+<col style="width: 48.4848%;">
+<col style="width: 45.4546%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-middle" colspan="2">Capability</th>
+<th class="tableblock halign-left valign-top">Implicitly Declares</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">5112</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Int4TypeINTEL</strong><br>
+Uses <strong>OpTypeInt</strong> to specify integer types with a 'Width' of 4 and the use of conversion functions for those types.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">5114</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Int4CooperativeMatrixINTEL</strong><br>
+Uses cooperative matrices with a <strong>Component Type</strong> of <strong>OpTypeInt</strong> with a 'Width' of 4.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Int4TypeINTEL</strong>, <strong>CooperativeMatrixKHR</strong><br>
+<br>
+Also see extension: <a href="https://github.com/KhronosGroup/SPIRV-Registry/blob/main/extensions/KHR/SPV_KHR_cooperative_matrix.asciidoc">SPV_KHR_cooperative_matrix</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_memory_layout"><a class="anchor" href="#_memory_layout"></a>Memory Layout</h3>
+<div class="paragraph">
+<p>Add to Section 2.18.1. Memory Layout, Int 4 layout:</p>
+</div>
+<div class="paragraph">
+<p>Scalar integer variables with a <code>Width</code> of 4 can only be declared in the <code>Private</code> or <code>Function</code> storage classes.
+In other storage classes, they must be included in an <code>OpTypeVector</code> with an even <code>Component Count</code>, where the first component in every pair is in bits 0-3 of the corresponding byte, and the second component is in bits 4-7.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_validation_rules"><a class="anchor" href="#_validation_rules"></a>Validation Rules</h3>
+<div class="paragraph">
+<p>Add the following bullets to section 2.16.1, Universal Validation Rules:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>If <strong>Int4TypeINTEL</strong> is declared then the 'Width' operand of <strong>OpTypeInt</strong> may be 4.</p>
+</li>
+<li>
+<p>If <strong>Int4CooperativeMatrixINTEL</strong> is declared then the 'Component Type' operand of <strong>OpTypeCooperativeMatrixKHR</strong> may be an <strong>OpTypeInt</strong> with a 'Width' of 4.</p>
+</li>
+<li>
+<p>Types that are or include an integer type with a 'Width' of 4, or <a href="#Object">objects</a> with such a type, must only be used with the following instructions:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://registry.khronos.org/SPIR-V/specs/unified1/SPIRV.html#_constant_creation_instructions">Constant Creation Instructions</a></p>
+</li>
+<li>
+<p><a href="https://registry.khronos.org/SPIR-V/specs/unified1/SPIRV.html#_memory_instructions">Memory Instructions</a></p>
+</li>
+<li>
+<p><a href="https://registry.khronos.org/SPIR-V/specs/unified1/SPIRV.html#_function_instructions">Function Instructions</a></p>
+</li>
+<li>
+<p><a href="https://registry.khronos.org/SPIR-V/specs/unified1/SPIRV.html#_conversion_instructions">Conversion Instructions</a></p>
+</li>
+<li>
+<p><a href="https://registry.khronos.org/SPIR-V/specs/unified1/SPIRV.html#_composite_instructions">Composite Instructions</a></p>
+</li>
+<li>
+<p>OpCooperativeMatrixMulAddKHR (requires <strong>Int4CooperativeMatrixINTEL</strong>)</p>
+</li>
+<li>
+<p>OpCooperativeMatrixLengthKHR (requires <strong>Int4CooperativeMatrixINTEL</strong>)</p>
+</li>
+<li>
+<p>OpSelect</p>
+</li>
+<li>
+<p>OpPhi</p>
+</li>
+<li>
+<p>OpReturnValue</p>
+</li>
+<li>
+<p>OpLifetimeStart</p>
+</li>
+<li>
+<p>OpLifetimeStop</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_revision_history"><a class="anchor" href="#_revision_history"></a>Revision History</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-rows stripes-even stretch">
+<colgroup>
+<col style="width: 4.7619%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Rev</th>
+<th class="tableblock halign-left valign-top">Date</th>
+<th class="tableblock halign-left valign-top">Author</th>
+<th class="tableblock halign-left valign-top">Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2025-05-01</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">bashbaug</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Initial revision for publication</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.26">
+<title>SPV_QCOM_image_vector_read_write</title>
+<style>
+@import "https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700";
+@import "https://cdn.jsdelivr.net/gh/asciidoctor/asciidoctor@2.0/data/stylesheets/asciidoctor-default.css";
+
+p {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: normal;
+}
+em, b, strong {
+    color: darkblue;
+}
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body class="article toc2 toc-left">
+<div id="header">
+<h1>SPV_QCOM_image_vector_read_write</h1>
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#_name_strings">Name Strings</a></li>
+<li><a href="#_contact">Contact</a></li>
+<li><a href="#_contributors">Contributors</a></li>
+<li><a href="#_notice">Notice</a></li>
+<li><a href="#_status">Status</a></li>
+<li><a href="#_version">Version</a></li>
+<li><a href="#_dependencies">Dependencies</a></li>
+<li><a href="#_overview">Overview</a></li>
+<li><a href="#_extension_name">Extension Name</a></li>
+<li><a href="#_new_capability">New Capability</a></li>
+<li><a href="#_new_image_formats">New Image Formats</a></li>
+<li><a href="#_new_instructions">New Instructions</a></li>
+<li><a href="#_modifications_to_the_spir_v_specification_version_1_6">Modifications to the SPIR-V Specification, Version 1.6</a></li>
+<li><a href="#_validation_rules">Validation Rules</a></li>
+<li><a href="#_issues">Issues</a></li>
+<li><a href="#_revision_history">Revision History</a></li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div class="sect1">
+<h2 id="_name_strings"><a class="anchor" href="#_name_strings"></a>Name Strings</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>SPV_QCOM_image_vector_read_write</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_contact"><a class="anchor" href="#_contact"></a>Contact</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To report problems with this extension, please open a new issue at:</p>
+</div>
+<div class="paragraph">
+<p><a href="https://github.com/KhronosGroup/SPIRV-Headers" class="bare">https://github.com/KhronosGroup/SPIRV-Headers</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_contributors"><a class="anchor" href="#_contributors"></a>Contributors</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Adam Brouwers-Harries, Qualcomm</p>
+</li>
+<li>
+<p>Balaji Calidas, Qualcomm</p>
+</li>
+<li>
+<p>Victor Lomuller, Qualcomm</p>
+</li>
+<li>
+<p>Wooyoung Kim, Qualcomm</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_notice"><a class="anchor" href="#_notice"></a>Notice</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Copyright (c) 2026 The Khronos Group Inc. Copyright terms at
+<a href="http://www.khronos.org/registry/speccopyright.html" class="bare">http://www.khronos.org/registry/speccopyright.html</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_status"><a class="anchor" href="#_status"></a>Status</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Final</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_version"><a class="anchor" href="#_version"></a>Version</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stripes-even" style="width: 40%;">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Last Modified Date</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-07-23</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Revision</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_dependencies"><a class="anchor" href="#_dependencies"></a>Dependencies</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension is written against the SPIR-V Specification,
+Version 1.6 Revision 6.</p>
+</div>
+<div class="paragraph">
+<p>This extension requires SPIR-V 1.4.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_overview"><a class="anchor" href="#_overview"></a>Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension introduces two vector read/write instructions on images along with new image formats.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_extension_name"><a class="anchor" href="#_extension_name"></a>Extension Name</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To use this extension within a SPIR-V module, the following
+<strong>OpExtension</strong> must be present in the module:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>OpExtension "SPV_QCOM_image_vector_read_write"</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_new_capability"><a class="anchor" href="#_new_capability"></a>New Capability</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension introduces a new capability:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>VectorImageOperationsQCOM</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_new_image_formats"><a class="anchor" href="#_new_image_formats"></a>New Image Formats</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The extension adds the following new image formats.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>NV12QCOM
+NV12YQCOM
+NV12UVQCOM
+P010QCOM
+P010YQCOM
+P010UVQCOM
+TP10QCOM
+TP10YQCOM
+TP10UVQCOM
+UNORM_MIPI10QCOM
+UNORM_MIPI12QCOM
+UNSIGNED_MIPI10QCOM
+UNSIGNED_MIPI12QCOM
+CompressedRGBAQCOM
+CompressedRGBxQCOM
+CompressedNV12QCOM
+CompressedNV12YQCOM
+CompressedNV12UVQCOM
+CompressedP010QCOM
+CompressedP010YQCOM
+CompressedP010UVQCOM
+CompressedTP10QCOM
+CompressedTP10YQCOM
+CompressedTP10UVQCOM
+CompressedNV124RQCOM
+CompressedNV124RYQCOM
+CompressedNV124RUVQCOM</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_new_instructions"><a class="anchor" href="#_new_instructions"></a>New Instructions</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Instructions added under the <strong>VectorImageOperationsQCOM</strong> capability:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>OpImageVectorReadQCOM
+OpImageVectorWriteQCOM</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_modifications_to_the_spir_v_specification_version_1_6"><a class="anchor" href="#_modifications_to_the_spir_v_specification_version_1_6"></a>Modifications to the SPIR-V Specification, Version 1.6</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="ImageFormat"><a class="anchor" href="#ImageFormat"></a>Image Format</h3>
+<div class="paragraph">
+<p>Modify Section 3.2.10, "Image Format", adding the following rows to the Image Format table:</p>
+</div>
+<div class="openblock">
+<div class="content">
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-top" colspan="2">Image Format</th>
+<th class="tableblock halign-center valign-top">Enabling Capabilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4510</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>NV12QCOM</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4511</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>NV12YQCOM</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4512</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>NV12UVQCOM</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4513</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>P010QCOM</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4514</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>P010YQCOM</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4515</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>P010UVQCOM</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4516</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>TP10QCOM</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4517</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>TP10YQCOM</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4518</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>TP10UVQCOM</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4519</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>UNORM_MIPI10QCOM</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4520</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>UNORM_MIPI12QCOM</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4521</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>UNSIGNED_MIPI10QCOM</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4522</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>UNSIGNED_MIPI12QCOM</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4523</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CompressedRGBAQCOM</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4524</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CompressedRGBxQCOM</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4525</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CompressedNV12QCOM</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4526</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CompressedNV12YQCOM</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4527</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CompressedNV12UVQCOM</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4528</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CompressedP010QCOM</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4529</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CompressedP010YQCOM</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4530</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CompressedP010UVQCOM</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4531</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CompressedTP10QCOM</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4532</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CompressedTP10YQCOM</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4533</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CompressedTP10UVQCOM</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4534</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CompressedNV124RQCOM</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4535</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CompressedNV124RYQCOM</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4536</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CompressedNV124RUVQCOM</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="Capability"><a class="anchor" href="#Capability"></a>Capability</h3>
+<div class="paragraph">
+<p>Modify Section 3.2.30, "Capability", adding one row to the Capability table:</p>
+</div>
+<div class="openblock">
+<div class="content">
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-top" colspan="2">Capability</th>
+<th class="tableblock halign-center valign-top">Implicitly declares</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4509</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VectorImageOperationsQCOM</strong><br>
+Add QCOM-defined vector image instructions.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="AccessShape"><a class="anchor" href="#AccessShape"></a>Read/Write Access Shape</h3>
+<div class="paragraph">
+<p>A new section in 3. "Binary Form".</p>
+</div>
+<div class="openblock">
+<div class="content">
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 9.0909%;">
+<col style="width: 54.5454%;">
+<col style="width: 36.3637%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-top" colspan="2">Access Shape</th>
+<th class="tableblock halign-center valign-top">Enabling Capabilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0x0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">AccessShape2x1QCOM<br>
+2 elements in the form of a 2x1 vector (column-major).
+The two elements are ordered from left to right
+starting from element[0].
+<br>
+<code>+-------+</code><br>
+<code>| 0 | 1 |</code><br>
+<code>+-------+</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0x1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">AccessShape3x1QCOM<br>
+3 elements in the form of a 3x1 vector (column-major).
+The three elements are ordered from left to right
+starting from element[0].
+<br>
+<code>+-----------+</code><br>
+<code>| 0 | 1 | 2 |</code><br>
+<code>+-----------+</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0x2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">AccessShape4x1QCOM<br>
+<br>
+4 elements in the form of a 4x1 vector (column-major).
+The four elements are ordered from left to right
+starting from element[0].
+<br>
+<code>+---------------+</code><br>
+<code>| 0 | 1 | 2 | 3 |</code><br>
+<code>+---------------+</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0x3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">AccessShape2x2QCOM<br>
+<br>
+4 elements in the form of a 2x2 vector.
+<br>
+For read operation,
+element[0] is the lower left element. The four elements are ordered
+in counter clock wise starting from element[0].
+<br>
+<code>+-------+</code><br>
+<code>| 3 | 2 |</code><br>
+<code>+-------+</code><br>
+<code>| 0 | 1 |</code><br>
+<code>+-------+</code>
+<br>
+For write operation,
+element[0] is the upper left element. The four elements are
+written out in the order illustrated in the following 2x2 quad.
+<br>
+<code>+-------+</code><br>
+<code>| 0 | 1 |</code><br>
+<code>+-------+</code><br>
+<code>| 2 | 3 |</code><br>
+<code>+-------+</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_instructions"><a class="anchor" href="#_instructions"></a>Instructions</h3>
+<div class="paragraph">
+<p>Modify Section 3.3.10, "Image Instructions", adding before OpImageSampleFootprintNV:</p>
+</div>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 5%;">
+<col style="width: 5%;">
+<col style="width: 15%;">
+<col style="width: 15%;">
+<col style="width: 15%;">
+<col style="width: 15%;">
+<col style="width: 15%;">
+<col style="width: 15%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="6"><p class="tableblock"><strong>OpImageVectorReadQCOM</strong><br>
+<br>
+Loads the specified component of each of the four adjacent texels
+according to the specified access shape and
+returns them as a vector of four components.</p>
+<p class="tableblock"><em>Result Type</em> is a vector type with four components. The element type is one of 32-bit <strong>floating-point</strong> type,
+16-bit <strong>floating-point</strong> type, and 32-bit signed/unsigned <strong>integer</strong> type.</p>
+<p class="tableblock"><em>Texture Sampled Image</em> must be an object whose type is OpTypeSampledImage. The MS operand of the
+underlying OpTypeImage must be 0.  The Sampled operand of the OpTypeImage is defined by the execution environment.</p>
+<p class="tableblock"><em>Coordinate</em> must be a vector of <strong>floating-point</strong> type, whose vector size is 2.</p>
+<p class="tableblock"><em>Component Id</em> must be a 32-bit <strong>integer</strong> type scalar and be one of 0, 1, 2, and 3 which correspond to
+<em>R</em>, <em>G</em>, <em>B</em>, and <em>A</em>, respectively, of the <em>RGBA</em> channel order.</p>
+<p class="tableblock"><em>Shape</em> is the read access shape and is either AccessShape4x1QCOM or AccessShape2x2QCOM. See <a href="#AccessShape"><strong>Access Shape</strong></a>.</p>
+<p class="tableblock">For AccessShape2x2QCOM, the base point specified by <em>Coordinate</em> is the upper
+left corner of the 2x2 vector. Value 0 read is the value at the lower left corner.</p>
+<p class="tableblock">For AccessShape4x1QCOM, value 0 read is the value located at the base point <em>Coordinate</em>.</p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a href="#Capability">Capability</a>:<br>
+<strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4537</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt;<br>
+ <em>Texture Sampled Image</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt;<br>
+<em>Coordinate</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt;<br>
+<em>Component Id</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#AccessShape"><strong>Access Shape</strong></a><br>
+ <em>Shape</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 4.3478%;">
+<col style="width: 4.3478%;">
+<col style="width: 13.0434%;">
+<col style="width: 13.0434%;">
+<col style="width: 13.0434%;">
+<col style="width: 13.0434%;">
+<col style="width: 13.0434%;">
+<col style="width: 13.0434%;">
+<col style="width: 13.044%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="7"><div class="content"><div class="paragraph">
+<p><strong>OpImageVectorWriteQCOM</strong><br>
+<br>
+Write multiple values into the specified image at the adjacent locations
+according to the specified access shape.</p>
+</div>
+<div class="paragraph">
+<p><em>Image</em> must be an object whose type is OpTypeImage.  The type must not have the Unknown image format.
+The behavior is undefined if the type has the image format that is not supported.
+The Sampled operand of the OpTypeImage is defined by the execution environment.</p>
+</div>
+<div class="paragraph">
+<p><em>Coordinate</em> must be a vector of integer type whose vector size is 2.</p>
+</div>
+<div class="paragraph">
+<p><em>Shape</em> is the write access shape. See <a href="#AccessShape"><em>Access Shape</em></a>.
+AccessShape2x1QCOM requires no additional operand.
+AccessShape3x1QCOM requires one additional operand; a total of three values are written.
+AccessShape4x1QCOM and AccessShape2x2QCOM require two additional operands; a total of four values are written.</p>
+</div>
+<div class="paragraph">
+<p>Value 0 is the value located at the base point <em>Coordinate</em>.</p>
+</div>
+<div class="paragraph">
+<p><em>Format</em> is the image format associated with <em>Image</em>. See <a href="#ImageFormat"><em>Image Format</em></a>.</p>
+</div>
+<div class="paragraph">
+<p><em>Values</em> depend on the <a href="#ImageFormat">image format</a> associated with <em>Image</em>.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>32-bit / 16-bit floating point values for NV12YQCOM, P010YQCOM, TP10YQCOM, CompressedNV12YQCOM, CompressedP010YQCOM, and
+CompressedTP01YQCOM</p>
+</li>
+<li>
+<p>vectors of 32-bit / 16-bit floating point values whose lengths are 2 for NV12UVQCOM, P010UVQCOM, TP10UVQCOM, CompressedNV12UVQCOM, CompressedP010UVQCOM, and CompressedTP10UVQCOM</p>
+</li>
+<li>
+<p>32-bit floating point scalar values for UNORM_MIPI10QCOM and UNORM_MIPI12QCOM</p>
+</li>
+<li>
+<p>32-bit integer scalar values for UNSIGNED_MIPI10QCOM and UNSIGNED_MIPI12QCOM</p>
+</li>
+</ul>
+</div></div></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a href="#Capability">Capability</a>:<br>
+<strong>VectorImageOperationsQCOM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7 + variable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4538</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt;<br>
+<em>Image</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt;<br>
+<em>Coordinate</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#AccessShape"><strong>Access Shape</strong></a><br>
+<em>Shape</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#ImageFormat"><strong>Image Format</strong></a><br>
+<em>Format</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt;<br>
+<em>Value 0</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt;<br>
+<em>Value 1</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optional<br>
+&lt;id&gt;,&lt;id&gt;<br>
+ <em>Value 2</em>, <em>Value 3</em></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_validation_rules"><a class="anchor" href="#_validation_rules"></a>Validation Rules</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>An OpExtension must be added to the SPIR-V for validation layers to check
+legal use of this extension:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>OpExtension "SPV_QCOM_image_vector_read_write"</pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>OpImageVectorWriteQCOM</strong> accepts only the image formats defined in the
+SPV_QCOM_image_vector_read_write extension. The behavior is undefined if NV12QCOM,
+P010QCOM, or TP10QCOM is passed as <em>Format</em> to <strong>OpImageVectorWriteQCOM</strong>.</p>
+</div>
+<div class="paragraph">
+<p>The number of the <em>Values</em> operands and their types passed to <strong>OpImageVectorWriteQCOM</strong>
+must be consistent to the <a href="#ImageFormat">image format</a> specified with the <em>Format</em> operand.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_issues"><a class="anchor" href="#_issues"></a>Issues</h2>
+<div class="sectionbody">
+
+</div>
+</div>
+<div class="sect1">
+<h2 id="_revision_history"><a class="anchor" href="#_revision_history"></a>Revision History</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-rows stripes-even stretch">
+<colgroup>
+<col style="width: 4.7619%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Rev</th>
+<th class="tableblock halign-left valign-top">Date</th>
+<th class="tableblock halign-left valign-top">Author</th>
+<th class="tableblock halign-left valign-top">Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-07-23</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wooyoung Kim</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Initial version</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</body>
+</html>

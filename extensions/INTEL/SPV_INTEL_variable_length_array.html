@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.26">
+<title>SPV_INTEL_variable_length_array</title>
+<style>
+@import "https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700";
+@import "https://cdn.jsdelivr.net/gh/asciidoctor/asciidoctor@2.0/data/stylesheets/asciidoctor-default.css";
+
+p {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: normal;
+}
+em, b, strong {
+    color: darkblue;
+}
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body class="article toc2 toc-left">
+<div id="header">
+<h1>SPV_INTEL_variable_length_array</h1>
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#_name_strings">Name Strings</a></li>
+<li><a href="#_contact">Contact</a></li>
+<li><a href="#_contributors">Contributors</a></li>
+<li><a href="#_notice">Notice</a></li>
+<li><a href="#_status">Status</a></li>
+<li><a href="#_version">Version</a></li>
+<li><a href="#_dependencies">Dependencies</a></li>
+<li><a href="#_overview">Overview</a></li>
+<li><a href="#_extension_name">Extension Name</a></li>
+<li><a href="#_modifications_to_the_spir_v_specification_version_1_6">Modifications to the SPIR-V Specification, Version 1.6</a></li>
+<li><a href="#_validation_rules">Validation Rules</a></li>
+<li><a href="#_issues">Issues</a></li>
+<li><a href="#_revision_history">Revision History</a></li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div class="sect1">
+<h2 id="_name_strings"><a class="anchor" href="#_name_strings"></a>Name Strings</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>SPV_INTEL_variable_length_array</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_contact"><a class="anchor" href="#_contact"></a>Contact</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To report problems with this extension, please open a new issue at:</p>
+</div>
+<div class="paragraph">
+<p><a href="https://github.com/KhronosGroup/SPIRV-Headers" class="bare">https://github.com/KhronosGroup/SPIRV-Headers</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_contributors"><a class="anchor" href="#_contributors"></a>Contributors</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Alexey Sotkin, Intel<br></p>
+</li>
+<li>
+<p>Ben Ashbaugh, Intel<br></p>
+</li>
+<li>
+<p>Vyacheslav Zakharin, Intel<br></p>
+</li>
+<li>
+<p>Michael Kinsner, Intel<br></p>
+</li>
+<li>
+<p>Dmitry Sidorov, Intel<br></p>
+</li>
+<li>
+<p>Viktoria Maksimova, Intel<br></p>
+</li>
+<li>
+<p>Victor Lomuller, Codeplay<br></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_notice"><a class="anchor" href="#_notice"></a>Notice</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Copyright (c) 2025 Intel Corporation.  All rights reserved.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_status"><a class="anchor" href="#_status"></a>Status</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Complete</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_version"><a class="anchor" href="#_version"></a>Version</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stripes-even" style="width: 40%;">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Last Modified Date</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2025-03-14</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Revision</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_dependencies"><a class="anchor" href="#_dependencies"></a>Dependencies</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension is written against the SPIR-V Specification,
+Version 1.6 Revision 5.</p>
+</div>
+<div class="paragraph">
+<p>This extension interacts with <a href="https://github.com/KhronosGroup/SPIRV-Registry/blob/main/extensions/KHR/SPV_KHR_untyped_pointers.asciidoc"><strong>SPV_KHR_untyped_pointers</strong></a> extension.</p>
+</div>
+<div class="paragraph">
+<p>This extension requires SPIR-V 1.0.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_overview"><a class="anchor" href="#_overview"></a>Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension allows to allocate local arrays whose number of elements is
+unknown at compile time. This is useful for implementing high-level language
+features like C99 variable length arrays.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_extension_name"><a class="anchor" href="#_extension_name"></a>Extension Name</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To use this extension within a SPIR-V module, the appropriate <strong>OpExtension</strong> must
+be present in the module:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>OpExtension "SPV_INTEL_variable_length_array"</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_modifications_to_the_spir_v_specification_version_1_6"><a class="anchor" href="#_modifications_to_the_spir_v_specification_version_1_6"></a>Modifications to the SPIR-V Specification, Version 1.6</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_capabilities"><a class="anchor" href="#_capabilities"></a>Capabilities</h3>
+<div class="paragraph">
+<p>Modify Section 3.31, Capability, adding rows to the Capability table:</p>
+</div>
+<div class="openblock">
+<div class="content">
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 6.0606%;">
+<col style="width: 48.4848%;">
+<col style="width: 45.4546%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-middle" colspan="2">Capability</th>
+<th class="tableblock halign-center valign-top">Implicitly Declares</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">5817</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VariableLengthArrayINTEL</strong><br>
+Uses <strong>OpVariableLengthArrayINTEL</strong>, <strong>OpSaveMemoryINTEL</strong> and <strong>OpRestoreMemoryINTEL</strong> instructions.<br></p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">6243</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>UntypedVariableLengthArrayINTEL</strong><br>
+Uses <strong>UntypedOpVariableLengthArrayINTEL</strong> instruction.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>VariableLengthArrayINTEL</strong>, <strong>UntypedPointersKHR</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_instructions"><a class="anchor" href="#_instructions"></a>Instructions</h3>
+<div class="paragraph">
+<p>Modify Section 3.56.8. Memory Instructions, adding to the end of the list of
+instructions:</p>
+</div>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 9.0909%;">
+<col style="width: 9.0909%;">
+<col style="width: 27.2727%;">
+<col style="width: 27.2727%;">
+<col style="width: 27.2728%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="OpVariableLengthArrayINTEL"></a><strong>OpVariableLengthArrayINTEL</strong><br>
+<br>
+Allocate a runtime-sized array in memory, resulting in a pointer to it, which
+can be used with <strong>OpLoad</strong> and <strong>OpStore</strong>. The memory is allocated in Function
+storage class and is uninitialized. Loading from uninitialized memory will
+return indeterminate values. Size of memory to be allocated is computed as the
+size of <em>Type</em> operand of the <em>Result Type</em> multiplied by the <em>Length</em>.<br></p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypePointer</strong> with <strong>Function</strong> storage class.
+Its <em>Type</em> operand is the type of array elements. The type of array elements
+must be a <em>Concrete Type</em>.<br></p>
+<p class="tableblock"><em>Length</em> is the number of elements in the array. It must have a scalar integer
+type. <em>Length</em> is treated as unsigned. If value of <em>Length</em> is 0, no memory will be
+allocated and accessing such array is undefined behavior.<br>
+<br>
+The current invocation’s memory is deallocated when it executes any function
+termination instruction of the dynamic instance of the function it was
+allocated by.<br>
+<br>
+If there is insufficient memory space for the allocation the behavior
+is undefined.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>VariableLengthArrayINTEL</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5818</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Length</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 7.1428%;">
+<col style="width: 7.1428%;">
+<col style="width: 21.4285%;">
+<col style="width: 21.4285%;">
+<col style="width: 21.4285%;">
+<col style="width: 21.4289%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="5"><p class="tableblock"><a id="OpUntypedVariableLengthArrayINTEL"></a><strong>OpUntypedVariableLengthArrayINTEL</strong><br>
+<br>
+Allocate a runtime-sized array in memory, resulting in a pointer to it, which
+can be used with <strong>OpLoad</strong> and <strong>OpStore</strong>. The memory is allocated in Function
+storage class and is uninitialized. Loading from uninitialized memory will
+return indeterminate values. Size of memory to be allocated is computed as the
+size of <em>ElementType</em> operand multiplied by the <em>Length</em>.<br></p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeUntypedPointerKHR</strong> with <strong>Function</strong> storage class.<br></p>
+<p class="tableblock"><em>ElementType</em> must be a <em>Concrete Type</em>. It&#8217;s the type of array elements.<br></p>
+<p class="tableblock"><em>Length</em> is the number of elements in the array. It must have a scalar integer
+type. <em>Length</em> is treated as unsigned. If value of <em>Length</em> is 0, no memory will be
+allocated and accessing such array is undefined behavior.<br>
+<br>
+The current invocation’s memory is deallocated when it executes any function
+termination instruction of the dynamic instance of the function it was
+allocated by.<br>
+<br>
+If there is insufficient memory space for the allocation the behavior
+is undefined.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>UntypedVariableLengthArrayINTEL</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">6244</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Element Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Length</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 37.5%;">
+<col style="width: 37.5%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><a id="OpSaveMemoryINTEL"></a><strong>OpSaveMemoryINTEL</strong><br>
+<br>
+Save the current state of the <strong>Function</strong> storage class memory. Returns a
+pointer that should be passed to <strong>OpRestoreMemoryINTEL</strong>. When <strong>OpRestoreMemoryINTEL</strong>
+is called it restores the saved state of the <strong>Function</strong> storage class memory by
+deallocating memory allocated by every <strong>OpVariableLengthArrayINTEL</strong> or <strong>OpUntypedVariableLengthArrayINTEL</strong>
+instructions executed after this <strong>OpSaveMemoryINTEL</strong>.<br></p>
+<p class="tableblock"><em>Result Type</em> must be a <em>pointer type</em> with <strong>Function</strong> storage class.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>VariableLengthArrayINTEL</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5819</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 37.5%;">
+<col style="width: 25%;">
+<col style="width: 37.5%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><div class="content"><div class="paragraph">
+<p><a id="OpRestoreMemoryINTEL"></a><strong>OpRestoreMemoryINTEL</strong><br>
+<br>
+Restore the <strong>Function</strong> storage class memory to the state it was in when the
+<strong>OpSaveMemoryINTEL</strong> was executed.<br></p>
+</div>
+<div class="paragraph">
+<p><em>Ptr</em> is a pointer value returned by <strong>OpSaveMemoryINTEL</strong>.
+It must be a <em>pointer type</em> with <strong>Function</strong> storage class.<br>
+<br>
+The behavior is undefined if 2 or more dynamic instances of this instruction use the result of the same dynamic instance as <em>Ptr</em> operand.<br>
+<br>
+If in the control flow graph there are multiple <strong>OpRestoreMemoryINTEL</strong> instructions postdominating multiple
+<strong>OpSaveMemoryINTEL</strong> instructions, then <strong>OpRestoreMemoryINTEL</strong> instructions should be executed in the reversed order
+of <strong>OpSaveMemoryINTEL</strong> instructions, otherwise the behavior is undefined. E.g. the following example is UB:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code>%state1 = OpSaveMemoryINTEL
+%vla1 = OpVariableLengthArrayINTEL
+%state2 = OpSaveMemoryINTEL
+%vla2 = OpVariableLengthArrayINTEL
+/* ... */
+OpRestoreMemoryINTEL %state1
+OpRestoreMemoryINTEL %state2 &lt;--- causes double deallocation</code></pre>
+</div>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>VariableLengthArrayINTEL</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5820</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ptr</em></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_validation_rules"><a class="anchor" href="#_validation_rules"></a>Validation Rules</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>In control flow graph every <strong>OpVariableLengthArrayINTEL</strong> and <strong>OpUntypedVariableLengthArrayINTEL</strong>
+must be dominated by at least one <strong>OpSaveMemoryINTEL</strong>.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_issues"><a class="anchor" href="#_issues"></a>Issues</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Can <strong>OpVariableLengthArrayINTEL</strong> be used without <strong>OpSaveMemoryINTEL</strong> and <strong>OpRestoreMemoryINTEL</strong>?</p>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>RESOLVED</strong>: It will result in undefined behavior.</p>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>Should we mention that the memory should be automatically deallocated when
+the control flow reaches the end of the (Function?) scope?</p>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>RESOLVED</strong>: reuse <strong>OpVariable</strong> definition.</p>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>Should we restrict usage of the instructions declared in this extension to
+uniform(convergent) control flow only?</p>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>RESOLVED</strong>: no, as each invocation owns its own <strong>Function</strong> memory.</p>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>Should zero-length VLA allocation return nullptr?</p>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>RESOLVED</strong>: No. Yet accessing such allocation is undefined behavior.</p>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>Should we clarify order of <strong>OpRestoreMemoryINTEL</strong> instructions when they are
+postdominating several <strong>OpSaveMemoryINTEL</strong> instructions?</p>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>RESOLVED</strong>: If the order of deallocations is not reversed to the order of <strong>OpSaveMemoryINTEL</strong> instructions, then the behavior is undefined.</p>
+</div>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_revision_history"><a class="anchor" href="#_revision_history"></a>Revision History</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 4.7619%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Rev</th>
+<th class="tableblock halign-left valign-top">Date</th>
+<th class="tableblock halign-left valign-top">Author</th>
+<th class="tableblock halign-left valign-top">Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2020-08-31</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Alexey Sotkin</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Initial revision</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2025-01-28</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dmitry Sidorov</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Add untyped capability</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2025-03-14</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dmitry Sidorov</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Add notes about UB in case of multiple deallocations</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</body>
+</html>

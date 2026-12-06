@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.26">
+<title>SPV_EXT_cooperative_matrix_maintenance1</title>
+<style>
+@import "https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700";
+@import "https://cdn.jsdelivr.net/gh/asciidoctor/asciidoctor@2.0/data/stylesheets/asciidoctor-default.css";
+
+p {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: normal;
+}
+em, b, strong {
+    color: darkblue;
+}
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body class="article toc2 toc-left">
+<div id="header">
+<h1>SPV_EXT_cooperative_matrix_maintenance1</h1>
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#_name_strings">Name Strings</a></li>
+<li><a href="#_contact">Contact</a></li>
+<li><a href="#_contributors">Contributors</a></li>
+<li><a href="#_notice">Notice</a></li>
+<li><a href="#_status">Status</a></li>
+<li><a href="#_version">Version</a></li>
+<li><a href="#_dependencies">Dependencies</a></li>
+<li><a href="#_overview">Overview</a></li>
+<li><a href="#_extension_name">Extension Name</a></li>
+<li><a href="#_modifications_to_the_spir_v_specification_version_1_6">Modifications to the SPIR-V Specification, Version 1.6</a></li>
+<li><a href="#_issues">Issues</a></li>
+<li><a href="#_revision_history">Revision History</a></li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div class="sect1">
+<h2 id="_name_strings"><a class="anchor" href="#_name_strings"></a>Name Strings</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>SPV_EXT_cooperative_matrix_maintenance1</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_contact"><a class="anchor" href="#_contact"></a>Contact</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To report problems with this extension, please open a new issue at:</p>
+</div>
+<div class="paragraph">
+<p><a href="https://github.com/KhronosGroup/SPIRV-Headers" class="bare">https://github.com/KhronosGroup/SPIRV-Headers</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_contributors"><a class="anchor" href="#_contributors"></a>Contributors</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Jeff Bolz, NVIDIA</p>
+</li>
+<li>
+<p>Karthik Vaidyanathan, NVIDIA</p>
+</li>
+<li>
+<p>Kevin Petit, Arm Ltd.</p>
+</li>
+<li>
+<p>Stuart Brady, Arm Ltd.</p>
+</li>
+<li>
+<p>Hans-Kristian Arntzen, Valve</p>
+</li>
+<li>
+<p>Georg Lehmann, Valve</p>
+</li>
+<li>
+<p>Vikram Tarikere, Imagination Technologies</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_notice"><a class="anchor" href="#_notice"></a>Notice</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Copyright (c) 2025-2026 The Khronos Group Inc. Copyright terms at
+<a href="http://www.khronos.org/registry/speccopyright.html" class="bare">http://www.khronos.org/registry/speccopyright.html</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_status"><a class="anchor" href="#_status"></a>Status</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Approved by the SPIR-V Working Group: 2026-06-17</p>
+</li>
+<li>
+<p>Approved by the Khronos Board of Promoters: 2026-07-31</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_version"><a class="anchor" href="#_version"></a>Version</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stripes-even" style="width: 40%;">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Last Modified Date</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-05-11</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Revision</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_dependencies"><a class="anchor" href="#_dependencies"></a>Dependencies</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension is written against the SPIR-V Specification,
+Version 1.6, Revision 3, Unified.</p>
+</div>
+<div class="paragraph">
+<p>This extension requires SPIR-V 1.3.</p>
+</div>
+<div class="paragraph">
+<p>This extension requires SPV_KHR_cooperative_matrix.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_overview"><a class="anchor" href="#_overview"></a>Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension adds several new features building on the cooperative matrix
+types added in SPV_KHR_cooperative_matrix. The goal is to add and accelerate
+features beyond just simple GEMM kernels, including adding support for type/use
+conversions, reductions, per-element operations, and conversion of an element
+index to a matrix coordinate.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_extension_name"><a class="anchor" href="#_extension_name"></a>Extension Name</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To use this extension within a SPIR-V module, the following
+<strong>OpExtension</strong> must be present in the module:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>OpExtension "SPV_EXT_cooperative_matrix_maintenance1"</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_modifications_to_the_spir_v_specification_version_1_6"><a class="anchor" href="#_modifications_to_the_spir_v_specification_version_1_6"></a>Modifications to the SPIR-V Specification, Version 1.6</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_2_2_terms"><a class="anchor" href="#_2_2_terms"></a>2.2 Terms</h3>
+<div class="paragraph">
+<p>Add to the list of Tangled Instructions in section 2.2.5 Control Flow:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>OpCooperativeMatrixReduceEXT</strong>, <strong>OpCooperativeMatrixConvertUseEXT</strong>,
+and <strong>OpCooperativeMatrixPerElementOpEXT</strong>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_3_2_19_decoration"><a class="anchor" href="#_3_2_19_decoration"></a>3.2.19 Decoration</h3>
+<div class="paragraph">
+<p>Modify Section 3.2.19, "Decoration", adding these rows to the Decoration table:</p>
+</div>
+<div class="openblock">
+<div class="content">
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-top" colspan="2">Decoration</th>
+<th class="tableblock halign-left valign-top">Extra Operands</th>
+<th class="tableblock halign-left valign-top">Enabling Capabilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5440</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CooperativeMatrixTransposeEXT</strong><br>
+Modifies a conversion instruction to also transpose the matrix.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CooperativeMatrixConversionsEXT</strong><br></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_3_31_capabilities"><a class="anchor" href="#_3_31_capabilities"></a>3.31 Capabilities</h3>
+<div class="paragraph">
+<p>Modify Section 3.31, "Capability", adding these rows to the Capability table:</p>
+</div>
+<div class="openblock">
+<div class="content">
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-top" colspan="2">Capability</th>
+<th class="tableblock halign-center valign-top">Enabling Capabilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5430</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CooperativeMatrixReductionsEXT</strong><br>
+Enables cooperative matrix reduction instructions.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5429</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CooperativeMatrixConversionsEXT</strong><br>
+Enables cooperative matrix conversion/transpose instructions.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5432</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CooperativeMatrixPerElementOperationsEXT</strong><br>
+Enables cooperative matrix per-element operations.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5438</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CooperativeMatrixGetCoordinateEXT</strong><br>
+Enables cooperative matrix index to coordinate conversion.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_3_x_cooperative_matrix_reduce_mode"><a class="anchor" href="#_3_x_cooperative_matrix_reduce_mode"></a>3.X Cooperative Matrix Reduce Mode</h3>
+<div class="paragraph">
+<p>New section in 3 "Binary Form".</p>
+</div>
+<div class="openblock">
+<div class="content">
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-top" colspan="2">Cooperative Matrix Reduce Mode</th>
+<th class="tableblock halign-left valign-top">Enabling Capabilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0x1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Row</strong><br>
+Elements within each row of a matrix are reduced.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0x2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Column</strong><br>
+Elements within each column of a matrix are reduced.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0x4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>2x2</strong><br>
+Elements within an aligned 2x2 neighborhood are reduced.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="paragraph">
+<p>It is invalid to combine <strong>2x2</strong> with <strong>Row</strong> or <strong>Column</strong>.
+<strong>Row</strong> and <strong>Column</strong> can be used together.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_3_49_1_miscellaneous_instructions"><a class="anchor" href="#_3_49_1_miscellaneous_instructions"></a>3.49.1 Miscellaneous Instructions</h3>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 7.1428%;">
+<col style="width: 7.1428%;">
+<col style="width: 21.4285%;">
+<col style="width: 21.4285%;">
+<col style="width: 21.4285%;">
+<col style="width: 21.4289%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="5"><p class="tableblock"><a id="OpCooperativeMatrixGetCoordinateEXT"></a><strong>OpCooperativeMatrixGetCoordinateEXT</strong><br>
+<br>
+Converts an index in range [0, <strong>OpCooperativeMatrixLengthKHR</strong> - 1] to a (row,column) coordinate.
+The element of the matrix at that index (when
+treated as a composite) is the element located at (row,column) in the matrix. If
+<em>Index</em> is out of bounds, the resulting value is undefined.<br>
+<br>
+<em>Result Type</em> must be a vector type with two 32-bit integer components.<br>
+<br>
+<em>Matrix</em> must have an <strong>OpTypeCooperativeMatrixKHR</strong> type.<br>
+<br>
+<em>Index</em> must have a 32-bit integer type.<br>
+<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>CooperativeMatrixGetCoordinateEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5363</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Result &lt;id&gt;</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>Matrix</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>Index</em></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_3_49_11_conversion_instructions"><a class="anchor" href="#_3_49_11_conversion_instructions"></a>3.49.11 Conversion Instructions</h3>
+<div class="paragraph">
+<p>Relax the restrictions on <strong>Op{F,S,U,etc.}Convert</strong> from SPV_KHR_cooperative_matrix
+if <strong>CooperativeMatrixConversionsEXT</strong> is enabled to allow <em>Use</em> to mismatch,
+where either the <em>Use</em> of the operand can be <strong>MatrixAccumulatorKHR</strong> and the <em>Use</em>
+of the result type can be <strong>MatrixAKHR</strong> or <strong>MatrixBKHR</strong>, or the <em>Use</em> of the result
+type can be <strong>MatrixAccumulatorKHR</strong> and the <em>Use</em> of the operand can be
+<strong>MatrixAKHR</strong> or <strong>MatrixBKHR</strong>. Also allow the instructions to be decorated with
+<strong>CooperativeMatrixTransposeEXT</strong>. The restriction on <strong>OpBitcast</strong> is not relaxed.</p>
+</div>
+<div class="paragraph">
+<p>If the conversion instruction is decorated with <strong>CooperativeMatrixTransposeEXT</strong>,
+the operand must have the same <em>Rows</em> as <em>Result Type</em> has <em>Columns</em>, and vice versa,
+and the <em>Use</em> of <em>Result Type</em> must be <strong>MatrixAKHR</strong> or <strong>MatrixBKHR</strong> and the <em>Use</em> of the operand must
+be <strong>MatrixAccumulatorKHR</strong>. The elements of the matrix are transposed as part of
+the conversion, i.e. element (r,c) of the source is converted and stored in result
+element (c,r).</p>
+</div>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 9.0909%;">
+<col style="width: 9.0909%;">
+<col style="width: 27.2727%;">
+<col style="width: 27.2727%;">
+<col style="width: 27.2728%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="OpCooperativeMatrixConvertUseEXT"></a><strong>OpCooperativeMatrixConvertUseEXT</strong><br>
+<br>
+Converts a cooperative matrix to another cooperative matrix with different
+<em>Use</em>.<br>
+<br>
+<em>Result Type</em> must be an <strong>OpTypeCooperativeMatrixKHR</strong>.<br>
+<br>
+The type of <em>Matrix</em> must be an <strong>OpTypeCooperativeMatrixKHR</strong> with the same
+<em>Scope</em> as <em>Result Type</em>. The <em>Component Type</em> of <em>Matrix</em> and <em>Result Type</em>
+must either be the same or be scalar integer types that differ only in
+<em>Signedness</em>.</p>
+<p class="tableblock">If the instruction is not decorated with <strong>CooperativeMatrixTransposeEXT</strong>,
+<em>Matrix</em> must have the same <em>Rows</em> and <em>Columns</em> as <em>Result Type</em>.</p>
+<p class="tableblock">If the instruction is decorated with <strong>CooperativeMatrixTransposeEXT</strong>,
+<em>Matrix</em> must have the same <em>Rows</em> as <em>Result Type</em> has <em>Columns</em>,
+and vice versa.</p>
+<p class="tableblock">If the <em>Use</em> of <em>Matrix</em> is <strong>MatrixAccumulatorKHR</strong>, then the <em>Use</em> of <em>Result Type</em>
+must be <strong>MatrixAKHR</strong> or <strong>MatrixBKHR</strong>.</p>
+<p class="tableblock">If the <em>Use</em> of <em>Matrix</em> is <strong>MatrixAKHR</strong> or <strong>MatrixBKHR</strong>, then the <em>Use</em> of
+<em>Result Type</em> must be <strong>MatrixAccumulatorKHR</strong>.</p>
+<p class="tableblock">For conversions that change both <em>Component Type</em> and <em>Use</em>, use <strong>Op{F,S,U,etc.}Convert</strong> instead.<br>
+<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>CooperativeMatrixConversionsEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5293</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Result &lt;id&gt;</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>Matrix</em></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_3_49_9_function_instructions"><a class="anchor" href="#_3_49_9_function_instructions"></a>3.49.9 Function Instructions</h3>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 5.8823%;">
+<col style="width: 5.8823%;">
+<col style="width: 17.647%;">
+<col style="width: 17.647%;">
+<col style="width: 17.647%;">
+<col style="width: 17.647%;">
+<col style="width: 17.6474%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="6"><p class="tableblock"><a id="OpCooperativeMatrixPerElementOpEXT"></a><strong>OpCooperativeMatrixPerElementOpEXT</strong><br>
+<br>
+Applies an operation to each element of a cooperative matrix.<br>
+<br>
+The type of <em>Matrix</em> must be an <strong>OpTypeCooperativeMatrixKHR</strong>.<br>
+<br>
+<em>Result Type</em> must match the type of <em>Matrix</em>.<br>
+<br>
+<em>Func</em> must be an <strong>OpFunction</strong> whose return type matches the component type
+of <em>Matrix</em>, whose first two parameters must be 32-bit integer types, whose
+third parameter type must match the component type of <em>Matrix</em>, and which may
+have additional parameters. The function is called for each element of the
+matrix where the element is passed as the third parameter to the function,
+the row and column number of the matrix are passed as the first and second
+parameters, and any optional operands are passed in order as the remaining
+parameters.</p>
+<p class="tableblock">The number of optional operands must match the number of additional parameters
+of <em>Func</em>. The type of each optional operand that does not have a cooperative
+matrix type must match the type of the corresponding parameter of <em>Func</em>.</p>
+<p class="tableblock">For each optional operand with a cooperative matrix type, the corresponding
+matrix element is passed to the function. The matrix type must match the type
+of <em>Matrix</em>, and the component type of the matrix must match the type of the
+corresponding parameter of <em>Func</em>.</p>
+<p class="tableblock">The return value of <em>Func</em> is the corresponding element of <em>Result</em>.</p>
+<p class="tableblock">The calls are considered unordered against each other, and calls may occur more
+than once.</p>
+<p class="tableblock">Within <em>Func</em> and any functions called directly or indirectly by <em>Func</em>,
+<a href="#TangledInstruction">tangled instructions</a> are not allowed.
+<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>CooperativeMatrixPerElementOperationsEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5+variable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5369</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Result &lt;id&gt;</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>Matrix</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>Func</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optional<br>
+<em>&lt;id&gt;</em>, <em>&lt;id&gt;</em>, &#8230;&#8203;</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 5.8823%;">
+<col style="width: 5.8823%;">
+<col style="width: 17.647%;">
+<col style="width: 17.647%;">
+<col style="width: 17.647%;">
+<col style="width: 17.647%;">
+<col style="width: 17.6474%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="6"><p class="tableblock"><a id="OpCooperativeMatrixReduceEXT"></a><strong>OpCooperativeMatrixReduceEXT</strong><br>
+<br>
+Computes a matrix where each element of the result matrix is computed from a
+row, column, or neighborhood of the source matrix.<br>
+<br>
+<em>Result Type</em> must be an <strong>OpTypeCooperativeMatrixKHR</strong> type.<br>
+<br>
+The type of <em>Matrix</em> must be an <strong>OpTypeCooperativeMatrixKHR</strong> with the same
+<em>Component Type</em> as <em>Result Type</em>.<br>
+<br>
+The type of <em>Matrix</em> and <em>Result Type</em> must each have <em>Use</em> of <strong>MatrixAccumulatorKHR</strong>
+and must have matching <em>Scope</em>.<br>
+<br>
+<em>Reduce</em> must be <strong>Row</strong>, <strong>Column</strong>, <strong>2x2</strong>, or the combination of <strong>Row</strong> and
+<strong>Column</strong>.<br>
+<br>
+If <em>Reduce</em> includes <strong>2x2</strong>, the dimensions of <em>Result Type</em> must be half of
+the dimensions of <em>Matrix</em>. Each element (r,c) of the result matrix is calculated
+by combining elements (2*r, 2*c), (2*r+1, 2*c), (2*r, 2*c+1), and (2*r+1, 2*c+1)
+of <em>Matrix</em>.<br>
+<br>
+If <em>Reduce</em> equals <strong>Row</strong>, then <em>Result Type</em> must have the same number of rows as <em>Matrix</em>
+but can have any supported number of columns. All elements of a row in the result matrix
+have the same value, which is computed by combining all elements of the corresponding
+row of <em>Matrix</em>.<br>
+<br>
+If <em>Reduce</em> equals <strong>Column</strong>, then <em>Result Type</em> must have the same number of columns as
+<em>Matrix</em> but can have any supported number of rows. All elements of a column in the result
+matrix have the same value, which is computed by combining all elements of the corresponding
+column of <em>Matrix</em>.<br>
+<br>
+If <em>Reduce</em> includes <strong>Row</strong> and <strong>Column</strong>, <em>Result Type</em> can have any number of rows and
+columns. All elements of the result matrix have the same value, which is computed by
+combining all elements of <em>Matrix</em>.<br>
+<br>
+<em>CombineFunc</em> must be an <strong>OpFunction</strong> with two parameters whose types and result
+type all match the component type of <em>Matrix</em>. This function is called to combine
+pairs of elements (or intermediate results) when computing the reduction. This
+function should be mathematically commutative and associative (though in practice, with floating
+point numbers, may not be exactly commutative/associative).<br></p>
+<p class="tableblock">Within <em>CombineFunc</em> and any functions called directly or indirectly by
+<em>CombineFunc</em>, <a href="#TangledInstruction">tangled instructions</a> are not allowed.
+<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>CooperativeMatrixReductionsEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">6</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5366</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Result &lt;id&gt;</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>Matrix</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Literal<br>
+<em>Reduce</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>CombineFunc</em></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_issues"><a class="anchor" href="#_issues"></a>Issues</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>How are matrix type conversions with <em>Use</em> change handled?</p>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>Discussion: RESOLVED. We need to support conversions that change both
+<em>Component Type</em> and <em>Use</em> at the same time, because there is often not a
+supported intermediate type that matches one but not the other. For example,
+if converting from f32 <strong>MatrixAccumulatorKHR</strong> to u8 <strong>MatrixAKHR</strong>, there may
+not be support for u8 <strong>MatrixAccumulatorKHR</strong> or f32 <strong>MatrixAKHR</strong>. Conversions
+that change the <em>Component Type</em> should use <strong>Op{F,S,U,etc.}Convert</strong> even if the
+<em>Use</em> changes.</p>
+</div>
+<div class="paragraph">
+<p>We also need to support conversions that only change the <em>Use</em>, for example
+converting from f16 <strong>MatrixAccumulatorKHR</strong> to f16 <strong>MatrixAKHR</strong>. For this,
+<strong>OpFConvert</strong> could be confusing/misleading so we add a new
+<strong>OpCooperativeMatrixConvertUseEXT</strong> instruction for this case.</p>
+</div>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_revision_history"><a class="anchor" href="#_revision_history"></a>Revision History</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-rows stripes-even stretch">
+<colgroup>
+<col style="width: 4.7619%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Rev</th>
+<th class="tableblock halign-left valign-top">Date</th>
+<th class="tableblock halign-left valign-top">Author</th>
+<th class="tableblock halign-left valign-top">Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-05-11</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Jeff Bolz</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Initial revision of SPV_EXT_cooperative_matrix_maintenance1</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.26">
+<title>SPV_KHR_poison_freeze</title>
+<style>
+@import "https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700";
+@import "https://cdn.jsdelivr.net/gh/asciidoctor/asciidoctor@2.0/data/stylesheets/asciidoctor-default.css";
+
+p {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: normal;
+}
+em, b, strong {
+    color: darkblue;
+}
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body class="article toc2 toc-left">
+<div id="header">
+<h1>SPV_KHR_poison_freeze</h1>
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#_name_strings">Name Strings</a></li>
+<li><a href="#_contact">Contact</a></li>
+<li><a href="#_contributors">Contributors</a></li>
+<li><a href="#_notice">Notice</a></li>
+<li><a href="#_status">Status</a></li>
+<li><a href="#_version">Version</a></li>
+<li><a href="#_dependencies">Dependencies</a></li>
+<li><a href="#_overview">Overview</a></li>
+<li><a href="#_problem_statement">Problem Statement</a></li>
+<li><a href="#_solution_space">Solution Space</a></li>
+<li><a href="#_extension_name">Extension Name</a></li>
+<li><a href="#_modifications_to_the_spir_v_specification_version_1_6">Modifications to the SPIR-V Specification, Version 1.6</a></li>
+<li><a href="#_issues">Issues</a></li>
+<li><a href="#_revision_history">Revision History</a></li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div class="sect1">
+<h2 id="_name_strings"><a class="anchor" href="#_name_strings"></a>Name Strings</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>SPV_KHR_poison_freeze</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_contact"><a class="anchor" href="#_contact"></a>Contact</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To report problems with this extension, please open a new issue at:</p>
+</div>
+<div class="paragraph">
+<p><a href="https://github.com/KhronosGroup/SPIRV-Registry" class="bare">https://github.com/KhronosGroup/SPIRV-Registry</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_contributors"><a class="anchor" href="#_contributors"></a>Contributors</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Tobias Hector, AMD</p>
+</li>
+<li>
+<p>Jakub Kuderski, AMD</p>
+</li>
+<li>
+<p>Alyssa Rosensweig, Valve</p>
+</li>
+<li>
+<p>Alan Baker, Google</p>
+</li>
+<li>
+<p>Jeff Bolz, Nvidia</p>
+</li>
+<li>
+<p>Ben Ashbaugh, Intel</p>
+</li>
+<li>
+<p>Victor Lomuller, Codeplay</p>
+</li>
+<li>
+<p>Nicolai Hähnle, AMD</p>
+</li>
+<li>
+<p>Graeme Leese, Broadcom</p>
+</li>
+<li>
+<p>David Neto, Google</p>
+</li>
+<li>
+<p>Raph Levien, Google</p>
+</li>
+<li>
+<p>John Kessenich, Google</p>
+</li>
+<li>
+<p>Dmitry Sidorov, AMD</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_notice"><a class="anchor" href="#_notice"></a>Notice</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Copyright (c) 2025-2026 The Khronos Group Inc.
+Copyright terms at <a href="http://www.khronos.org/registry/speccopyright.html" class="bare">http://www.khronos.org/registry/speccopyright.html</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_status"><a class="anchor" href="#_status"></a>Status</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Experimental</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Approved by the SPIR-V Working Group: 2026-01-07</p>
+</li>
+<li>
+<p>Approved by the Khronos Board of Promoters: 2026-02-20</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_version"><a class="anchor" href="#_version"></a>Version</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stripes-even" style="width: 40%;">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Last Modified Date</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-05-24</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Revision</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_dependencies"><a class="anchor" href="#_dependencies"></a>Dependencies</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension is written against the SPIR-V Specification,
+Version 1.6 Revision 7.</p>
+</div>
+<div class="paragraph">
+<p>This extension requires SPIR-V 1.0.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_overview"><a class="anchor" href="#_overview"></a>Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension adds the <strong>OpFreezeKHR</strong> instructions that enables compilers
+targeting SPIR-V to force a poison value to take an unspecified but stable
+value, while leaving existing stable values alone.
+In addition, a new execution mode is added that modifies several existing
+operations to now produce poison rather than directly resulting in undefined
+behavior.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_problem_statement"><a class="anchor" href="#_problem_statement"></a>Problem Statement</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>There has been a long standing clarity issue around the handling of undefined
+values in SPIR-V; some developers have assumed "undefined values" to imply
+that a single stable value is returned, while others took the meaning of
+OpUndef and assumed this applied.
+In practice, the edges of this have never been tested in any client APIs, so
+the details remained fuzzy until the core specification was updated to
+define the concept of
+<a href="https://registry.khronos.org/SPIR-V/specs/unified1/SPIRV.html#Poison">poison</a>,
+bringing it in line with LLVM&#8217;s solution to this problem.</p>
+</div>
+<div class="paragraph">
+<p>However, just defining poison acknowledges that a suite of things that people
+have expected to work actually don&#8217;t work - and there is no clear fallback.
+This makes generating sound SPIR-V that avoids undefined
+behavior challenging, which is a particular problem for languages like WGSL
+where avoiding undefined behavior is critically important.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_solution_space"><a class="anchor" href="#_solution_space"></a>Solution Space</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>One solution to this problem could have been to just start testing if
+implementations are returning stable values or undefined values already.
+Unfortunately, without testing the likelihood is that many existing
+implementations would retroactively be considered buggy.
+Any implementations that updated to the newer definition would also likely
+have a negative performance impact on execution existing code, even if that
+code did not need such strong guarantees.
+It also means that client APIs and implementations would expend a lot of
+effort testing and fixing compilers to do something that we don&#8217;t necessarily
+want for the long term anyway, which brings us to the other option.</p>
+</div>
+<div class="paragraph">
+<p>Looking to LLVM, they solved this issue by introducing the
+<a href="https://llvm.org/docs/UndefinedBehavior.html#the-freeze-instruction">"freeze"
+instruction</a>.
+This instruction can be used to turn a poison or undef value into a static
+valid value, with the expectation that higher level language compilers can
+use this instruction to make tighter guarantees about handling of undefined
+values.
+SPIR-V defining a similar instruction with a 1:1 meaning would also give a
+clean and straightforward translation between LLVM IR and SPIR-V, which is
+important in an ecosystem where translation both ways is relied upon by a
+huge number of tools and implementations.</p>
+</div>
+<div class="paragraph">
+<p>This document thus proposes introducing a freeze instruction, as well as
+changing some instances of undefined behavior into generating poison.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_extension_name"><a class="anchor" href="#_extension_name"></a>Extension Name</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To use this extension within a SPIR-V module, the following <strong>OpExtension</strong> must
+be present in the module:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>OpExtension "SPV_KHR_poison_freeze"</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_modifications_to_the_spir_v_specification_version_1_6"><a class="anchor" href="#_modifications_to_the_spir_v_specification_version_1_6"></a>Modifications to the SPIR-V Specification, Version 1.6</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_logical_layout"><a class="anchor" href="#_logical_layout"></a>Logical Layout</h3>
+<div class="paragraph">
+<p>Modify Section 2.4, "Logical Layout of a Module", paragraph 9, adding <strong>OpPoisonKHR</strong> alongside <strong>OpUndef</strong>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_capabilities"><a class="anchor" href="#_capabilities"></a>Capabilities</h3>
+<div class="paragraph">
+<p>Modify Section 3.2.30, "Capability", adding rows to the Capability table:</p>
+</div>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 6.6666%;">
+<col style="width: 66.6666%;">
+<col style="width: 26.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-top" colspan="2">Capability</th>
+<th class="tableblock halign-center valign-top">Implicitly Declares</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5156</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="PoisonFreezeKHR"></a><strong>PoisonFreezeKHR</strong><br>
+Uses the <strong>OpFreezeKHR</strong> instruction or the <strong>ArithmeticPoisonKHR</strong> execution mode.
+If declared, all entry points must use the <strong>ArithmeticPoisonKHR</strong> execution mode.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_execution_modes"><a class="anchor" href="#_execution_modes"></a>Execution Modes</h3>
+<div class="paragraph">
+<p>Modify Section 3.2.5, "Execution Mode", adding rows to the Capability table:</p>
+</div>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 5.2631%;">
+<col style="width: 31.5789%;">
+<col style="width: 31.5789%;">
+<col style="width: 31.5791%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-top" colspan="2">Execution Mode</th>
+<th class="tableblock halign-center valign-top">Extra Operands</th>
+<th class="tableblock halign-left valign-top">Enabling Capabilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5157</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="ArithmeticPoisonKHR"></a><strong>ArithmeticPoisonKHR</strong>
+Instructions with return values must return a well-defined value for all
+possible valid inputs unless they explicitly state conditions under which
+they either return <em>poison</em> or have <em>undefined behavior</em>.
+Poison is preferred to <em>undefined behavior</em> wherever possible.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>PoisonFreezeKHR</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_decoration"><a class="anchor" href="#_decoration"></a>Decoration</h3>
+<div class="paragraph">
+<p>Modify section 3.2.19, "Decoration", modifying entries in the table as follows:</p>
+</div>
+<div class="paragraph">
+<p>Change the last sentence in the descriptions of <strong>NoSignedWrap</strong> and <strong>NoUnsignedWrap</strong> from:</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>If an instruction decorated with <strong>NoSignedWrap</strong>/<strong>NoUnsignedWrap</strong> does overflow or underflow, behavior is undefined.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>to:</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>If an instruction decorated with <strong>NoSignedWrap</strong>/<strong>NoUnsignedWrap</strong> does overflow or underflow, its result is <em>poison</em> if <strong>ArithmeticPoisonKHR</strong> is declared, otherwise behavior is undefined.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_instructions"><a class="anchor" href="#_instructions"></a>Instructions</h3>
+<div class="paragraph">
+<p>Modify section 3.3.1, "Miscellaneous Instructions":</p>
+</div>
+<div class="paragraph">
+<p>Add the following text to the start of <strong>OpUndef</strong>:</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>Deprecated (use <strong>OpPoisonKHR</strong> and <strong>OpFreezeKHR</strong> instead)</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The same behavior can be guaranteed by using <strong>OpPoisonKHR</strong> and freezing it via <strong>OpFreezeKHR</strong> from the perspective of a SPIR-V producer.
+For a SPIR-V consumer this is more conservative than <strong>OpUndef</strong>, but any impact on compilation output is expected to be negligible.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Add the following instructions immediately after <strong>OpUndef</strong>:</p>
+</div>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a id="OpPoisonKHR"></a><strong>OpPoisonKHR</strong></p>
+<p class="tableblock">This instruction generates a <em>poison</em> value.</p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Capability:
+<strong>PoisonFreezeKHR</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5158</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em>
+<em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Result &lt;id&gt;</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><div class="content"><div class="paragraph">
+<p><a id="OpFreezeKHR"></a><strong>OpFreezeKHR</strong></p>
+</div>
+<div class="paragraph">
+<p>This instruction generates a <em>stable value</em> of the result type.
+The value of <em>Result</em> depends on <em>Value</em>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>If <em>Value</em> is <em>poison</em>, <em>Result</em> is any non-poison value for <em>Result Type</em>.</p>
+</li>
+<li>
+<p>If <em>Value</em> is an <em>undefined value</em>, <em>Result</em> is one possible evaluated value.</p>
+</li>
+<li>
+<p>If <em>Value</em> is neither <em>poison</em> nor an <em>undefined value</em>, <em>Result</em> is equal to <em>Value</em>.</p>
+</li>
+<li>
+<p>The <em>Type</em> of <em>Value</em> must be the same as <em>Result Type</em>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><em>Result</em> is always a <em>stable value</em>.</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Capability:
+<strong>PoisonFreezeKHR</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5159</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em>
+<em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Result &lt;id&gt;</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Value</em></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Modify section 3.3.7, "Constant-Creation Instructions", modifying the following instructions:</p>
+</div>
+<div class="paragraph">
+<p>Change the last sentence in the description of <strong>OpConstantComposite</strong> from:</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>The <em>Constituents</em> must all be <em>&lt;id&gt;</em> s of non-specialization constant-instruction declarations or an <strong>OpUndef</strong>.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>to:</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>The <em>Constituents</em> must all be <em>&lt;id&gt;</em> s of non-specialization constant-instruction declarations, an <strong>OpUndef</strong>, or an <strong>OpPoisonKHR</strong>.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Change the last sentence in the description of <strong>OpSpecConstantComposite</strong> from:</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>The <em>Constituents</em> must be the <em>&lt;id&gt;</em> of other specialization constants, constant declarations, or an <strong>OpUndef</strong>.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>to:</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>The <em>Constituents</em> must be the <em>&lt;id&gt;</em> of other specialization constants, constant declarations, an <strong>OpUndef</strong>, or an <strong>OpPoisonKHR</strong>.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Modify section 3.3.11, "Conversion Instructions", modifying the following instructions:</p>
+</div>
+<div class="paragraph">
+<p>Change the following sentence in the descriptions of <strong>OpConvertFToU</strong> and <strong>OpConvertFToS</strong> from:</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>Behavior is undefined if Result Type is not wide enough to hold the converted value.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>to:</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>If <em>Result Type</em> is not wide enough to hold the converted value <em>Result</em> is <em>poison</em> if <strong>ArithmeticPoisonKHR</strong> is declared; otherwise behavior is undefined.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Change the following sentence in the description of <strong>OpConvertUToPtr</strong> from:</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>Behavior is undefined if the storage class of <em>Result Type</em> does not match the one used by the operation that produced the value of Integer Value.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>to:</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>If the storage class of <em>Result Type</em> does not match the one used by the operation that produced the value of <em>Integer Value</em>, <em>Result</em> is <em>poison</em> if <strong>ArithmeticPoisonKHR</strong> is declared; otherwise behavior is undefined.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Change the following sentence in the description of <strong>OpBitcast</strong> from:</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>Behavior is undefined if the storage class of <em>Result Type</em> does not match the one used by the operation that produced the value of Integer Value.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>to:</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>If the storage class of <em>Result Type</em> does not match the one used by the operation that produced the value of <em>Operand</em>, <em>Result</em> is <em>poison</em> if <strong>ArithmeticPoisonKHR</strong> is declared; otherwise behavior is undefined.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Modify section 3.3.11, "Conversion Instructions", modifying the following instructions:</p>
+</div>
+<div class="paragraph">
+<p>Change the following sentence in the description of <strong>OpUDiv</strong>, <strong>OpSDiv</strong>, <strong>OpUMod</strong>, <strong>OpSRem</strong>, and <strong>OpSMod</strong> from:</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>Behavior is undefined if <em>Operand 2</em> is 0.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>to:</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>If <em>Operand 2</em> is 0, <em>Result</em> is <em>poison</em> if <strong>ArithmeticPoisonKHR</strong> is declared; otherwise behavior is undefined.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Change the following sentence in the description of <strong>OpSDiv</strong>, <strong>OpSRem</strong>, and <strong>OpSMod</strong> from:</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>Behavior is undefined if <em>Operand 2</em> is -1 and <em>Operand 1</em> is the minimum representable value for the operands' type, causing signed overflow.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>to:</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>If <em>Operand 2</em> is -1 and <em>Operand 1</em> is the minimum representable value for the operands' type, causing signed overflow, <em>Result</em> is <em>poison</em> if <strong>ArithmeticPoisonKHR</strong> is declared; otherwise behavior is undefined.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_issues"><a class="anchor" href="#_issues"></a>Issues</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_should_future_extensions_adding_data_transforms_result_in_poison_instead"><a class="anchor" href="#_should_future_extensions_adding_data_transforms_result_in_poison_instead"></a>.1. Should future extensions adding data transforms result in poison instead?</h3>
+<div class="paragraph">
+<p>Yes. Unless explicitly called out why poison is not returned, it should be considered a spec bug to not, even when this functionality is not present.</p>
+</div>
+<div class="paragraph">
+<p>We should work to ensure that UB can never be the direct result of a data transformation.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_what_about_extensions_not_listed_here_that_already_exist"><a class="anchor" href="#_what_about_extensions_not_listed_here_that_already_exist"></a>.2. What about extensions not listed here that already exist?</h3>
+<div class="paragraph">
+<p>This should also be considered a bug - missing interactions should be added.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_revision_history"><a class="anchor" href="#_revision_history"></a>Revision History</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-rows stripes-even stretch">
+<colgroup>
+<col style="width: 4.7619%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Rev</th>
+<th class="tableblock halign-left valign-top">Date</th>
+<th class="tableblock halign-left valign-top">Author</th>
+<th class="tableblock halign-left valign-top">Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-03-12</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tobias Hector</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Initial KHR extension.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-05-24</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dmitry Sidorov</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Clarify <strong>OpPoisonKHR</strong> position in the layout and allow <strong>OpPoisonKHR</strong> for composites init.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</body>
+</html>

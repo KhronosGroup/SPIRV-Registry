@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.26">
+<title>SPV_EXT_shader_invocation_reorder</title>
+<style>
+@import "https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700";
+@import "https://cdn.jsdelivr.net/gh/asciidoctor/asciidoctor@2.0/data/stylesheets/asciidoctor-default.css";
+
+p {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: normal;
+}
+em, b, strong {
+    color: darkblue;
+}
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body class="article toc2 toc-left">
+<div id="header">
+<h1>SPV_EXT_shader_invocation_reorder</h1>
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#_name_strings">Name Strings</a></li>
+<li><a href="#_contact">Contact</a></li>
+<li><a href="#_contributors">Contributors</a></li>
+<li><a href="#_status">Status</a></li>
+<li><a href="#_version">Version</a></li>
+<li><a href="#_dependencies">Dependencies</a></li>
+<li><a href="#_overview">Overview</a></li>
+<li><a href="#_extension_name">Extension Name</a></li>
+<li><a href="#_new_capabilities">New Capabilities</a></li>
+<li><a href="#_new_storage_classes">New Storage Classes</a></li>
+<li><a href="#_new_decorations">New Decorations</a></li>
+<li><a href="#_new_instructions">New Instructions</a></li>
+<li><a href="#_modifications_to_the_spir_v_specification">Modifications to the SPIR-V Specification</a></li>
+<li><a href="#_validation_rules">Validation Rules</a></li>
+<li><a href="#_interactions_with_spv_nv_ray_tracing_motion_blur">Interactions with SPV_NV_ray_tracing_motion_blur</a></li>
+<li><a href="#_interactions_with_spv_khr_ray_tracing_position_fetch">Interactions with SPV_KHR_ray_tracing_position_fetch</a></li>
+<li><a href="#_interactions_with_spv_khr_ray_query">Interactions with SPV_KHR_ray_query</a></li>
+<li><a href="#_issues">Issues</a></li>
+<li><a href="#_revision_history">Revision History</a></li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div class="sect1">
+<h2 id="_name_strings"><a class="anchor" href="#_name_strings"></a>Name Strings</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>SPV_EXT_shader_invocation_reorder</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_contact"><a class="anchor" href="#_contact"></a>Contact</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>See <strong>Issues</strong> list in the Khronos SPIRV-Registry repository:
+<a href="https://github.com/KhronosGroup/SPIRV-Registry" class="bare">https://github.com/KhronosGroup/SPIRV-Registry</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_contributors"><a class="anchor" href="#_contributors"></a>Contributors</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Ashwin Lele, NVIDIA</p>
+</li>
+<li>
+<p>Eric Werness, NVIDIA</p>
+</li>
+<li>
+<p>Daniel Koch, NVIDIA</p>
+</li>
+<li>
+<p>Pankaj Mistry, NVIDIA</p>
+</li>
+<li>
+<p>Aaron Hagan, AMD</p>
+</li>
+<li>
+<p>Stu Smith, AMD</p>
+</li>
+<li>
+<p>Sebastian Neubauer, AMD</p>
+</li>
+<li>
+<p>Alan Baker, Google</p>
+</li>
+<li>
+<p>Sven Woop, Intel</p>
+</li>
+<li>
+<p>Ben Ashbaugh, Intel</p>
+</li>
+<li>
+<p>Baldur Karlsson, Valve</p>
+</li>
+<li>
+<p>Matthew Moulton, Samsung</p>
+</li>
+<li>
+<p>Tim Kong, Samsung</p>
+</li>
+<li>
+<p>Members of Vulkan Ray Tracing TSG</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_status"><a class="anchor" href="#_status"></a>Status</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Approved by the SPIR-V Working Group: 2025-09-03</p>
+</li>
+<li>
+<p>Ratified by the Khronos Board: 2025-10-17</p>
+</li>
+<li>
+<p>Re-ratified by the Khronos Board: 2026-06-26</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_version"><a class="anchor" href="#_version"></a>Version</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stripes-even" style="width: 40%;">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Last Modified Date</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-10-28</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Revision</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">6</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_dependencies"><a class="anchor" href="#_dependencies"></a>Dependencies</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension is written against the Unified SPIR-V Specification,
+Version 1.6, Revision 1.</p>
+</div>
+<div class="paragraph">
+<p>This extension requires SPIR-V 1.4.</p>
+</div>
+<div class="paragraph">
+<p>This extension requires SPV_KHR_ray_tracing.</p>
+</div>
+<div class="paragraph">
+<p>This extension requires SPV_EXT_physical_storage_buffer, SPV_KHR_physical_storage_buffer
+or SPIR-V 1.5.</p>
+</div>
+<div class="paragraph">
+<p>This extension interacts with SPV_NV_ray_tracing_motion_blur.</p>
+</div>
+<div class="paragraph">
+<p>This extension interacts with SPV_KHR_ray_tracing_position_fetch.</p>
+</div>
+<div class="paragraph">
+<p>This extension interacts with SPV_KHR_ray_query.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_overview"><a class="anchor" href="#_overview"></a>Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension adds hit objects and reordering builtins to provide finer
+grain control over traversal during ray tracing.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_extension_name"><a class="anchor" href="#_extension_name"></a>Extension Name</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To use this extension within a SPIR-V module, the following
+<strong>OpExtension</strong> must be present in the module:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>OpExtension "SPV_EXT_shader_invocation_reorder"</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_new_capabilities"><a class="anchor" href="#_new_capabilities"></a>New Capabilities</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension introduces new capabilities:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>ShaderInvocationReorderEXT</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_new_storage_classes"><a class="anchor" href="#_new_storage_classes"></a>New Storage Classes</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Storage classes added under the <strong>ShaderInvocationReorderEXT</strong> capability</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>HitObjectAttributeEXT</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_new_decorations"><a class="anchor" href="#_new_decorations"></a>New Decorations</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension introduces new decorations:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>HitObjectShaderRecordBufferEXT</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_new_instructions"><a class="anchor" href="#_new_instructions"></a>New Instructions</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Instructions added under the <strong>ShaderInvocationReorderEXT</strong> capability</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>OpTypeHitObjectEXT
+OpReorderThreadWithHintEXT
+OpReorderThreadWithHitObjectEXT
+OpHitObjectIsMissEXT
+OpHitObjectIsHitEXT
+OpHitObjectIsEmptyEXT
+OpHitObjectGetRayTMinEXT
+OpHitObjectGetRayTMaxEXT
+OpHitObjectGetRayFlagsEXT
+OpHitObjectGetObjectRayOriginEXT
+OpHitObjectGetObjectRayDirectionEXT
+OpHitObjectGetWorldRayOriginEXT
+OpHitObjectGetWorldRayDirectionEXT
+OpHitObjectGetObjectToWorldEXT
+OpHitObjectGetWorldToObjectEXT
+OpHitObjectGetIntersectionTriangleVertexPositionsEXT
+OpHitObjectGetInstanceCustomIndexEXT
+OpHitObjectGetInstanceIdEXT
+OpHitObjectGetGeometryIndexEXT
+OpHitObjectGetPrimitiveIndexEXT
+OpHitObjectGetHitKindEXT
+OpHitObjectGetAttributesEXT
+OpHitObjectGetCurrentTimeEXT
+OpHitObjectGetShaderBindingTableRecordIndexEXT
+OpHitObjectSetShaderBindingTableRecordIndexEXT
+OpHitObjectGetShaderRecordBufferHandleEXT
+OpHitObjectExecuteShaderEXT
+OpHitObjectRecordFromQueryEXT
+OpHitObjectRecordMissEXT
+OpHitObjectRecordMissMotionEXT
+OpHitObjectRecordEmptyEXT
+OpHitObjectTraceRayEXT
+OpHitObjectTraceRayMotionEXT
+OpHitObjectReorderExecuteShaderEXT
+OpHitObjectTraceReorderExecuteEXT
+OpHitObjectTraceMotionReorderExecuteEXT</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_modifications_to_the_spir_v_specification"><a class="anchor" href="#_modifications_to_the_spir_v_specification"></a>Modifications to the SPIR-V Specification</h2>
+<div class="sectionbody">
+<div class="dlist">
+<dl>
+<dt class="hdlist1">(Modify Section 2.2.1, Instructions ) </dt>
+<dd>
+<div class="paragraph">
+<p>Add <a href="#OpTraceRayWithHitObjectEXT"><strong>OpTraceRayWithHitObjectEXT</strong></a>,
+<a href="#OpHitObjectExecuteShaderEXT"><strong>OpHitObjectExecuteShaderEXT</strong></a>,
+<a href="#OpHitObjectReorderExecuteShaderEXT">*OpHitObjectReorderExecuteShaderEXT</a>,
+<a href="#OpHitObjectTraceReorderExecuteEXT">*OpHitObjectTraceReorderExecuteEXT</a> to the list
+of shader call instructions.</p>
+</div>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>Add <a href="#OpReorderThreadWithHintEXT"><strong>OpReorderThreadWithHintEXT</strong></a>,
+<a href="#OpReorderThreadWithHitObjectEXT"><strong>OpReorderThreadWithHitObjectEXT</strong></a>,
+<a href="#OpHitObjectTraceRayEXT"><strong>OpHitObjectTraceRayEXT</strong></a>,
+<a href="#OpHitObjectReorderExecuteShaderEXT"><strong>OpHitObjectReorderExecuteShaderEXT</strong></a>,
+<a href="#OpHitObjectTraceReorderExecuteEXT"><strong>OpHitObjectTraceReorderExecuteEXT</strong></a>,
+<a href="#OpHitObjectTraceRayMotionEXT"><strong>OpHitObjectTraceRayMotionEXT</strong></a>,
+<a href="#OpHitObjectTraceMotionReorderExecuteEXT"><strong>OpHitObjectTraceMotionReorderExecuteEXT</strong></a> to the list of invocation repack instructions.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">(Add the following terminology to section 2.2.2, Types) </dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p><em>Hit object type</em>: The type returned by <strong>OpTypeHitObjectEXT</strong>.</p>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1">(Add to the list of opaque types in section 2.2.2, Types) </dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p><strong>OpTypeHitObjectEXT</strong></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1">(Modify Section 3.2, Decorations, adding a row to the Decoration table) </dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 2.439%;">
+<col style="width: 60.9756%;">
+<col style="width: 36.5854%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-middle" colspan="2">Decoration</th>
+<th class="tableblock halign-left valign-top">Requires</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">5389</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>HitObjectShaderRecordBufferEXT</strong><br>
+Apply to a variable to indicate that it represents a shader record buffer address obtained from a hit object.
+This decoration marks variables that store physical storage buffer pointers returned by <strong>OpHitObjectGetShaderRecordBufferHandleEXT</strong>.<br>
+Valid targets: <strong>OpVariable</strong><br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>ShaderInvocationReorderEXT</strong><br></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</dd>
+<dt class="hdlist1">(Modify Section 3.7, Storage Class, adding rows to the Storage Class table) </dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 5%;">
+<col style="width: 75%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-middle" colspan="2">Storage Class</th>
+<th class="tableblock halign-left valign-top"><a href="#Capability">Enabling Capabilities</a></th>
+<th class="tableblock halign-left valign-top">Enabled by Extension</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5411</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>HitObjectAttributeEXT</strong><br>
+Used for storing attributes of geometry intersected by a ray to be passed on to
+hit object instructions. Visible across all functions in the current invocation.
+Not shared externally. Variables declared with this storage class can be both read and written to, but cannot have initializers.
+Only allowed in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong>, and <strong>MissKHR</strong> execution models.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>ShaderInvocationReorderEXT</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SPV_EXT_shader_invocation_reorder</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</dd>
+<dt class="hdlist1">(Modify Section 3.31, Capability, adding a row to the Capability table) </dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 2.439%;">
+<col style="width: 60.9756%;">
+<col style="width: 36.5854%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-middle" colspan="2">Capability</th>
+<th class="tableblock halign-left valign-top">Implicitly Declares</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5388</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>ShaderInvocationReorderEXT</strong><br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>RayTracingKHR</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</dd>
+<dt class="hdlist1">(Add the following line to the description of OpTypePointer, in Section 3.32.6, Type-Declaration Instructions) </dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>If <em>Type</em> is <strong>OpTypeHitObjectEXT</strong>, <em>Storage Class</em> must be <em>Private</em> or <em>Function</em>.</p>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1">(Add the following line to the description of OpStore and OpLoad, in Section 3.32.8, Memory Instructions) </dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>The <em>Type</em> operand to the <strong>OpTypePointer</strong> used for <em>Pointer</em> must not be <strong>OpTypeHitObjectEXT</strong>.</p>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1">(Add the following line to the description of OpCopyMemory and OpCopyMemorySized, in Section 3.32.8, Memory Instructions) </dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>The <em>Type</em> operand to the <strong>OpTypePointer</strong> used for <em>Target</em> or <em>Source</em> must not be <strong>OpTypeHitObjectEXT</strong>.</p>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1">(Modify Section 2.16.1, Universal Validation Rules) </dt>
+<dd>
+<div class="paragraph">
+<p>Add the following instructions to the list of instructions that may have a pointer as an operand:</p>
+</div>
+<div class="openblock">
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p><strong>OpReorderThreadWithHitObjectEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectTraceRayEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectTraceRayMotionEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectRecordFromQueryEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectRecordMissEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectRecordMissMotionEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectRecordEmptyEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectExecuteShaderEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectGetCurrentTimeEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectGetAttributesEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectGetHitKindEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectGetPrimitiveIndexEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectGetGeometryIndexEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectGetInstanceIdEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectGetInstanceCustomIndexEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectGetObjectRayOriginEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectGetObjectRayDirectionEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectGetWorldRayDirectionEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectGetWorldRayOriginEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectGetObjectToWorldEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectGetWorldToObjectEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectGetIntersectionTriangleVertexPositionsEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectGetRayTMaxEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectGetRayTMinEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectGetRayFlagsEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectGetShaderBindingTableRecordIndexEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectSetShaderBindingTableRecordIndexEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectGetShaderRecordBufferHandleEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectIsEmptyEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectIsHitEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectIsMissEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectReorderExecuteShaderEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectTraceReorderExecuteEXT</strong></p>
+</li>
+<li>
+<p><strong>OpHitObjectTraceMotionReorderExecuteEXT</strong></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1">(Add a new sub section 3.36.Reorder Instructions) </dt>
+<dd>
+<div class="paragraph">
+<p>For reorder instructions providing a hint, the hint value used for reordering
+is the specified number of bits from the LSBs of the hint value interpreted as
+an unsigned integer. The higher bits of that hint value are higher priority than the
+lower bits. If both the hint and the hit object are provided, the implementation
+should prioritize the hint bits lower in the reorder priority than the shader
+referenced by the hit object but higher than any other information in the hit
+object.</p>
+</div>
+</dd>
+</dl>
+</div>
+<div class="openblock">
+<div class="content">
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><a id="OpReorderThreadWithHintEXT"></a><strong>OpReorderThreadWithHintEXT</strong><br>
+<br>
+ Reorder threads based on user provided hint. Similar <em>Hint</em> values indicate similarity of subsequent work done after this call. Behavior is described above.<br>
+<br>
+ <em>Hint</em> must be a 32-bit <em>integer-type</em> scalar.<br>
+<br>
+ <em>Bits</em> must be a 32-bit <em>integer-type</em> scalar.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong> execution models.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5314</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hint</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Bits</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="OpReorderThreadWithHitObjectEXT"></a><strong>OpReorderThreadWithHitObjectEXT</strong><br>
+<br>
+ Reorder threads based on hit object supplemented by <em>Hint</em> and <em>Bits</em> if they are optionally provided values. Behavior is described above.<br>
+<br>
+ <em>Hit Object</em> must be a pointer to hit object used to reorder threads.<br>
+<br>
+ <em>Hint</em> must be a 32-bit <em>integer-type</em> scalar.<br>
+<br>
+ <em>Bits</em> must be a 32-bit <em>integer-type</em> scalar.<br>
+<br>
+ <em>Hint</em> and <em>Bits</em> are optional together i.e Either both <em>Hint</em> and <em>Bits</em>
+ should be provided or neither.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong> execution models.<br>
+<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2 + variable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5315</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optional <em>&lt;id&gt;</em> <em>Hint</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optional <em>&lt;id&gt;</em> <em>Bits</em></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">(Add a new sub section 3.36.Hit Object Instructions) </dt>
+<dd>
+<div class="paragraph">
+<p>The semantics of the arguments of <strong>OpHitObjectTraceRayEXT</strong> and <strong>OpHitObjectTraceRayMotionEXT</strong>
+are same as those with the same names of <a href="#OpTraceRayKHR"><strong>OpTraceRayKHR</strong></a> and
+<a href="#OpTraceRayMotioNV"><strong>OpTraceRayMotionNV</strong></a> as defined in the <em>SPV_KHR_ray_tracing</em> and
+<em>SPV_NV_ray_tracing_motion_blur</em> extensions, respectively. The sequence
+<strong>OpHitObjectTraceRayEXT</strong>, <strong>OpReorderThreadWithHitObjectEXT</strong>, <strong>OpHitObjectExecuteShaderEXT</strong>
+is equivalent to <strong>OpTraceRayKHR</strong> instruction.</p>
+</div>
+</dd>
+</dl>
+</div>
+<div class="openblock">
+<div class="content">
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 7.1428%;">
+<col style="width: 7.1428%;">
+<col style="width: 7.1428%;">
+<col style="width: 7.1428%;">
+<col style="width: 7.1428%;">
+<col style="width: 7.1428%;">
+<col style="width: 7.1428%;">
+<col style="width: 7.1428%;">
+<col style="width: 7.1428%;">
+<col style="width: 7.1428%;">
+<col style="width: 7.1428%;">
+<col style="width: 7.1428%;">
+<col style="width: 7.1428%;">
+<col style="width: 7.1436%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="13"><p class="tableblock"><a id="OpHitObjectTraceRayEXT"></a><strong>OpHitObjectTraceRayEXT</strong><br>
+<br>
+ Traces a ray and triggers execution on any-hit or intersection shaders and populates resulting hit or miss information in the hit object.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ <em>Acceleration Structure</em> is the descriptor for the acceleration structure to trace into.<br>
+<br>
+ <em>Ray Flags</em> contains one or more of the ray flag values. Refer to the client API specification for details.
+<br>
+ <em>Cull Mask</em> is the mask to test against the instance mask.<br>
+<br>
+ <em>SBT Offset</em> and <em>SBT Stride</em> control indexing into the SBT for hit shaders called from this trace.
+ <em>SBT</em> stands for Shader Binding Table. Refer to the client API specification for details.<br>
+<br>
+ <em>Miss Index</em> is the index of the miss shader to be called from this trace call.<br>
+<br>
+ <em>Ray Origin</em>, <em>Ray Tmin</em>, <em>Ray Direction</em>, and <em>Ray Tmax</em> control the basic parameters of the ray to be traced.<br>
+<br>
+ <em>Payload</em> is a pointer to the ray payload structure to use for this trace. <em>Payload</em> must be the result of an <strong>OpVariable</strong> with a storage class of <strong>RayPayloadKHR</strong> or <strong>IncomingRayPayloadKHR</strong>.<br>
+<br>
+ <em>Ray Flags</em>, <em>Cull Mask</em>, <em>SBT Offset</em>, <em>SBT Stride</em>, and <em>Miss Index</em> must be a 32-bit <em>integer type</em> scalar.<br>
+<br>
+ Only the 8 least-significant bits of <em>Cull Mask</em> are used by this instruction - other bits are ignored.
+<br>
+ Only the 4 least-significant bits of <em>SBT Offset</em> and <em>SBT Stride</em> are used by this instruction - other bits are ignored.
+<br>
+ Only the 16 least-significant bits of <em>Miss Index</em> are used by this instruction - other bits are ignored.
+<br>
+ <em>Ray Origin</em> and <em>Ray Direction</em> must be a 32-bit <em>float type</em> 3-component vector.<br>
+<br>
+ <em>Ray Tmin</em> and <em>Ray Tmax</em> must be a 32-bit <em>float type</em> scalar.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br>
+<br>
+ This instruction is a <em>shader call instruction</em> which may invoke shaders with the <strong>IntersectionKHR</strong> and <strong>AnyHitKHR</strong> execution models.<br>
+<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">13</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5316</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Acceleration Structure</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Flags</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Cull Mask</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>SBT Offset</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>SBT Stride</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Miss Index</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Origin</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Tmin</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Direction</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Tmax</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Payload</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 6.6666%;">
+<col style="width: 6.6666%;">
+<col style="width: 6.6666%;">
+<col style="width: 6.6666%;">
+<col style="width: 6.6666%;">
+<col style="width: 6.6666%;">
+<col style="width: 6.6666%;">
+<col style="width: 6.6666%;">
+<col style="width: 6.6666%;">
+<col style="width: 6.6666%;">
+<col style="width: 6.6666%;">
+<col style="width: 6.6666%;">
+<col style="width: 6.6666%;">
+<col style="width: 6.6666%;">
+<col style="width: 6.6676%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="14"><p class="tableblock"><a id="OpHitObjectTraceRayMotionEXT"></a><strong>OpHitObjectTraceRayMotionEXT</strong><br>
+<br>
+ Traces a ray and triggers execution of any-hit or intersection shaders and populates resulting hit or miss information in the hit object.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ <em>Acceleration Structure</em> is the descriptor for the acceleration structure to trace into.<br>
+<br>
+ <em>Ray Flags</em> contains one or more of the ray flag values. Refer to the client API specification for details.
+<br>
+ <em>Cull Mask</em> is the mask to test against the instance mask.<br>
+<br>
+ <em>SBT Offset</em> and <em>SBT Stride</em> control indexing into the SBT for hit shaders called from this trace.
+ <em>SBT</em> stands for Shader Binding Table. Refer to the client API specification for details.<br>
+<br>
+ <em>Miss Index</em> is the index of the miss shader to be called from this trace call.<br>
+<br>
+ <em>Ray Origin</em>, <em>Ray Tmin</em>, <em>Ray Direction</em>, and <em>Ray Tmax</em> control the basic parameters of the ray to be traced.<br>
+<br>
+ <em>Payload</em> is a pointer to the ray payload structure to use for this trace. <em>Payload</em> must be the result of an <strong>OpVariable</strong> with a storage class of <strong>RayPayloadKHR</strong> or <strong>IncomingRayPayloadKHR</strong>.<br>
+<br>
+ <em>Ray Flags</em>, <em>Cull Mask</em>, <em>SBT Offset</em>, <em>SBT Stride</em>, and <em>Miss Index</em> must be a 32-bit <em>integer type</em> scalar.<br>
+<br>
+ Only the 8 least-significant bits of <em>Cull Mask</em> are used by this instruction - other bits are ignored.
+<br>
+ Only the 4 least-significant bits of <em>SBT Offset</em> and <em>SBT Stride</em> are used by this instruction - other bits are ignored.
+<br>
+ Only the 16 least-significant bits of <em>Miss Index</em> are used by this instruction - other bits are ignored.
+<br>
+ <em>Ray Origin</em> and <em>Ray Direction</em> must be a 32-bit <em>float type</em> 3-component vector.<br>
+<br>
+ <em>Ray Tmin</em> and <em>Ray Tmax</em> must be a 32-bit <em>float type</em> scalar.<br>
+<br>
+ <em>Current Time</em> must be a 32-bit float type scalar.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br>
+<br>
+ The <strong>RayTracingMotionBlurNV</strong> capability must also be declared.<br>
+<br>
+ This instruction is a <em>shader call instruction</em> which may invoke shaders with the <strong>IntersectionKHR</strong> and <strong>AnyHitKHR</strong> execution models.<br>
+<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">14</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5317</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Acceleration Structure</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Flags</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Cull Mask</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>SBT Offset</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>SBT Stride</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Miss Index</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Origin</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Tmin</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Direction</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Tmax</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Current Time</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Payload</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2858%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="6"><p class="tableblock"><a id="OpHitObjectRecordFromQueryEXT"></a><strong>OpHitObjectRecordFromQueryEXT</strong><br>
+<br>
+ Populates the hit object to represent a hit without tracing a ray.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ <em>Ray Query</em> is a pointer to the ray query pull hit information from.<br>
+<br>
+ <em>SBT Record Index</em> controls indexing into the SBT to determine the closest-hit shader to be encoded in the hit object.
+ <em>SBT</em> stands for Shader Binding Table. Refer to the client API specification for details.<br>
+<br>
+ <em>SBT Record Index</em>  must be a 32 bit <em>integer type</em> scalar.<br>
+<br>
+ <em>Hit Object Attributes</em> contains the attributes of the hit which are to be encoded in <em>Hit Object</em>. This must be an OpVariable in the <strong>HitObjectAttributeEXT</strong> storage class. If the committed intersection in <em>Ray Query</em> is <strong>RayQueryCommittedIntersectionTriangleKHR</strong>, the value of <em>Hit Object Attributes</em> is ignored, and the hit object attributes are taken from the committed triangle intersection encoded in <em>Ray Query</em>. If the committed intersection in <em>Ray Query</em> is <strong>RayQueryCommittedIntersectionAABBKHR</strong>, the value of <em>Hit Object Attributes</em> is used as the source of the hit object attributes to be encoded in <em>Hit Object</em>.<br>
+<br>
+ <em>Hit Kind</em> is optional. If present, it is the integer hit kind to be encoded in <em>Hit Object</em>. It must be a 32-bit <em>unsigned integer type</em> scalar. If the committed intersection in <em>Ray Query</em> is <strong>RayQueryCommittedIntersectionAABBKHR</strong>, <em>Hit Kind</em> must be present. If the committed intersection in <em>Ray Query</em> is <strong>RayQueryCommittedIntersectionTriangleKHR</strong>, the value of <em>Hit Kind</em> is ignored, and the hit kind is taken from the committed triangle intersection encoded in <em>Ray Query</em>.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br>
+<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5 + variable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5304</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Query</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>SBT Record Index</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object Attributes</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optional <em>&lt;id&gt;</em> <em>Hit Kind</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1112%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="8"><p class="tableblock"><a id="OpHitObjectRecordMissEXT"></a><strong>OpHitObjectRecordMissEXT</strong><br>
+<br>
+ Encodes the hit object to represent a miss without tracing a ray.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ <em>Ray Flags</em> contains one or more of the ray flag values. Refer to the client API specification for details.
+<br>
+ <em>Miss Index</em> is the index of the miss shader to be encoded in the hit object.<br>
+<br>
+ <em>Miss Index</em> must be a 32-bit <em>unsigned integer type</em> scalar.
+<br>
+ <em>Ray Origin</em>, <em>Ray Tmin</em>, <em>Ray Direction</em>, and <em>Ray Tmax</em> control the basic parameters of the ray.<br>
+<br>
+ <em>Ray Origin</em> and <em>Ray Direction</em> must be a 32-bit <em>float type</em> 3-component vector.<br>
+<br>
+ <em>Ray Tmin</em> and <em>Ray Tmax</em> must be a 32-bit <em>float type</em> scalar.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br>
+<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5305</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Flags</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Miss Index</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Origin</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray TMin</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Direction</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray TMax</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><a id="OpHitObjectRecordMissMotionEXT"></a><strong>OpHitObjectRecordMissMotionEXT</strong><br>
+<br>
+ Encodes the hit object to represent a miss without tracing a ray.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ <em>Ray Flags</em> contains one or more of the ray flag values. Refer to the client API specification for details.
+<br>
+ <em>Miss Index</em> is the index of the miss shader to be encoded in the hit object.<br>
+<br>
+ <em>Miss Index</em> must be a 32-bit <em>unsigned integer type</em> scalar.
+<br>
+ <em>Ray Origin</em>, <em>Ray Tmin</em>, <em>Ray Direction</em>, and <em>Ray Tmax</em> control the basic parameters of the ray.<br>
+<br>
+ <em>Ray Origin</em> and <em>Ray Direction</em> must be a 32-bit <em>float type</em> 3-component vector.<br>
+<br>
+ <em>Ray Tmin</em> and <em>Ray Tmax</em> must be a 32-bit <em>float type</em> scalar.<br>
+<br>
+ <em>Current Time</em> must be a 32-bit float type scalar.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br>
+<br>
+ The <strong>RayTracingMotionBlurNV</strong> capability must also be declared.<br>
+<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5306</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Flags</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Miss Index</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Origin</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray TMin</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Direction</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray TMax</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Current Time</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a id="OpHitObjectRecordEmptyEXT"></a><strong>OpHitObjectRecordEmptyEXT</strong><br>
+<br>
+ Encodes the hit object to represent an empty hit object which is neither a hit nor a miss.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5318</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><a id="OpHitObjectExecuteShaderEXT"></a><strong>OpHitObjectExecuteShaderEXT</strong><br>
+<br>
+ Executes the closest-hit or miss shader as encoded in the hit object.<br>
+ If the hit object encodes an empty hit object or was created from a ray query with no shader index set, no function is called.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ <em>Payload</em> is a pointer to the ray payload structure to use for this trace. <em>Payload</em> must be the result of an <strong>OpVariable</strong> with a storage class of <strong>RayPayloadKHR</strong> or <strong>IncomingRayPayloadKHR</strong>.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br>
+<br>
+ This instruction is a <em>shader call instruction</em> which may invoke shaders with the
+<strong>ClosestHitKHR</strong>, and <strong>MissKHR</strong> execution models.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5319</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Payload</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="OpHitObjectGetCurrentTimeEXT"></a><strong>OpHitObjectGetCurrentTimeEXT</strong><br>
+<br>
+ Returns the current time value encoded in the hit object.<br>
+<br>
+ <em>Result</em> is the current time value as encoded in the hit object.<br>
+<br>
+ <em>Result Type</em> must be a 32-bit <em>floating-point type</em> scalar.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br>
+<br>
+ The <strong>RayTracingMotionBlurNV</strong> capability must also be declared.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5320</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><a id="OpHitObjectGetAttributesEXT"></a><strong>OpHitObjectGetAttributesEXT</strong><br>
+<br>
+ Returns the attributes as encoded in the hit object.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ <em>Hit Object Attributes</em> contains the attributes of the hit which are to be encoded in <em>Hit Object</em>. This must be an OpVariable in <strong>HitObjectAttributeEXT</strong> storage class.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5321</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object Attributes</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="OpHitObjectGetHitKindEXT"></a><strong>OpHitObjectGetHitKindEXT</strong><br>
+<br>
+ Returns a unsigned integer value of the hit as encoded in the hit object with front
+ face or back face of a primitive.<br>
+<br>
+ <em>Result</em> is 0xFE if hit encoded in the hit object is with front facing primitive else
+ is 0xFF if it is back facing primitive.<br>
+<br>
+ <em>Result Type</em> must be a <em>32bit integer type</em> scalar.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5322</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="OpHitObjectGetPrimitiveIndexEXT"></a><strong>OpHitObjectGetPrimitiveIndexEXT</strong><br>
+<br>
+ Returns the primitive index as encoded in the hit object.<br>
+<br>
+ <em>Result</em> is the primitive index as encoded in the hit object.<br>
+<br>
+ <em>Result Type</em> must be a 32-bit <em>integer type</em> scalar.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5323</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="OpHitObjectGetGeometryIndexEXT"></a><strong>OpHitObjectGetGeometryIndexEXT</strong><br>
+<br>
+ Returns the geometry index as encoded in the hit object.<br>
+<br>
+ <em>Result</em> is the geometry index as encoded in the hit object.<br>
+<br>
+ <em>Result Type</em> must be a 32-bit <em>integer type</em> scalar.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5324</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="OpHitObjectGetInstanceIdEXT"></a><strong>OpHitObjectGetInstanceIdEXT</strong><br>
+<br>
+ Returns the index of the instance in the top-level acceleration structure, as encoded in the hit object. This is the same value as the <a href="https://registry.khronos.org/SPIR-V/specs/unified1/SPIRV.html#BuiltIn"><strong>InstanceId</strong> <strong>BuiltIn</strong></a>.<br>
+<br>
+ <em>Result</em> is the index of the instance as encoded in the hit object.<br>
+<br>
+ <em>Result Type</em> must be a 32-bit <em>integer type</em> scalar.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5325</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="OpHitObjectGetInstanceCustomIndexEXT"></a><strong>OpHitObjectGetInstanceCustomIndexEXT</strong><br>
+<br>
+ Returns the application specified custom index value as encoded in the hit object. This is the same value as the <a href="https://registry.khronos.org/SPIR-V/specs/unified1/SPIRV.html#BuiltIn"><strong>InstanceCustomIndexKHR</strong> <strong>BuiltIn</strong></a>.<br>
+<br>
+ <em>Result</em> is the application specified custom index value as encoded in the hit object.<br>
+<br>
+ <em>Result Type</em> must be a 32-bit <em>integer type</em> scalar.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5326</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="OpHitObjectGetObjectRayOriginEXT"></a><strong>OpHitObjectGetObjectRayOriginEXT</strong><br>
+<br>
+ Returns the object-space ray origin as encoded in the hit object.<br>
+<br>
+ <em>Result</em> is the ray object-space ray origin as encoded in the hit object.<br>
+<br>
+ <em>Result Type</em> must be a 32-bit <em>floating-point type</em> 3-component vector.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5327</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="OpHitObjectGetObjectRayDirectionEXT"></a><strong>OpHitObjectGetObjectRayDirectionEXT</strong><br>
+<br>
+ Returns the object-space ray direction as encoded in the hit object.<br>
+<br>
+ <em>Result</em> is the ray object-space ray direction as encoded in the hit object.<br>
+<br>
+ <em>Result Type</em> must be a 32-bit <em>floating-point type</em> 3-component vector.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5328</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="OpHitObjectGetWorldRayDirectionEXT"></a><strong>OpHitObjectGetWorldRayDirectionEXT</strong><br>
+<br>
+ Returns the world-space ray direction as encoded in the hit object.<br>
+<br>
+ <em>Result</em> is the ray world-space ray direction as encoded in the hit object.<br>
+<br>
+ <em>Result Type</em> must be a 32-bit <em>floating-point type</em> 3-component vector.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5329</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="OpHitObjectGetWorldRayOriginEXT"></a><strong>OpHitObjectGetWorldRayOriginEXT</strong><br>
+<br>
+ Returns the world-space ray origin as encoded in the hit object.<br>
+<br>
+ <em>Result</em> is the ray world-space ray origin as encoded in the hit object.<br>
+<br>
+ <em>Result Type</em> must be a 32-bit <em>floating-point type</em> 3-component vector.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5330</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="OpHitObjectGetObjectToWorldEXT"></a><strong>OpHitObjectGetObjectToWorldEXT</strong><br>
+<br>
+ Returns a matrix that transforms values from object-space to world-space as encoded in the hit object.<br>
+<br>
+ <em>Result</em> is the matrix.<br>
+<br>
+ <em>Result Type</em>  must be a matrix with a <em>Column Count</em> of 4, and a <em>Column Type</em> that is a vector type with a <em>Component Type</em> that is a 32-bit <em>floating-point type</em> and a <em>Component Count</em> of 3.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5331</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="OpHitObjectGetWorldToObjectEXT"></a><strong>OpHitObjectGetWorldToObjectEXT</strong><br>
+<br>
+ Returns a matrix that transforms values from world-space to object-space as encoded in the hit object.<br>
+<br>
+ <em>Result</em> is the matrix.<br>
+<br>
+ <em>Result Type</em>  must be a matrix with a <em>Column Count</em> of 4, and a <em>Column Type</em> that is a vector type with a <em>Component Type</em> that is a 32-bit <em>floating-point type</em> and a <em>Component Count</em> of 3.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5332</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="OpHitObjectGetIntersectionTriangleVertexPositionsEXT"></a><strong>OpHitObjectGetIntersectionTriangleVertexPositionsEXT</strong><br>
+<br>
+ Gets the vertex positions for the triangle encoded in the hit object.<br>
+<br>
+ <em>Result</em> is the returned vertex positions.<br>
+<br>
+ <em>Result Type</em> must be an array with a <em>Length</em> of 3, and an <em>Element Type</em> that is a vector type with a <em>Component Type</em> that is a 32-bit <em>floating-point type</em> and a <em>Component Count</em> of 3.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br>
+<br>
+ The <strong>RayTracingPositionFetchKHR</strong> capability must also be declared.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5307</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="OpHitObjectGetRayTMaxEXT"></a><strong>OpHitObjectGetRayTMaxEXT</strong><br>
+<br>
+ Returns the <em>Ray Tmax</em> value encoded in the hit object.<br>
+ Semantics are similar to RayTMaxKHR builtin as defined in SPV_KHR_ray_tracing.
+<br>
+ <em>Result</em> is the Ray Tmax value as encoded in the hit object.<br>
+<br>
+ <em>Result Type</em> must be a 32-bit <em>floating-point type</em> scalar.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5333</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="OpHitObjectGetRayTMinEXT"></a><strong>OpHitObjectGetRayTMinEXT</strong><br>
+<br>
+ Returns the <em>Ray Tmin</em> value encoded in the hit object.<br>
+ Semantics are similar to RayTMinKHR builtin as defined in SPV_KHR_ray_tracing.
+<br>
+ <em>Result</em> is the Ray Tmin value as encoded in the hit object.<br>
+<br>
+ <em>Result Type</em> must be a 32-bit <em>floating-point type</em> scalar.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5347</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="OpHitObjectGetRayFlagsEXT"></a><strong>OpHitObjectGetRayFlagsEXT</strong><br>
+<br>
+ Returns the <em>Ray Flags</em> value encoded in the hit object.<br>
+ Semantics are similar to RayFlagsKHR builtin as defined in SPV_KHR_ray_tracing.
+<br>
+ <em>Result</em> is the Ray Flags value as encoded in the hit object.<br>
+<br>
+ <em>Result Type</em> must be a 32-bit <em>integer type</em> scalar.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5308</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="OpHitObjectGetShaderBindingTableRecordIndexEXT"></a><strong>OpHitObjectGetShaderBindingTableRecordIndexEXT</strong><br>
+<br>
+ Returns the index for the record in shader binding table as encoded in hit object.<br>
+<br>
+ <em>Result</em> is the current SBT index value as encoded in the hit object.<br>
+<br>
+ <em>Result Type</em> must be a 32-bit <em>integer type</em> scalar.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5348</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><a id="OpHitObjectSetShaderBindingTableRecordIndexEXT"></a><strong>OpHitObjectSetShaderBindingTableRecordIndexEXT</strong><br>
+<br>
+ Sets the index for the record in shader binding table as encoded in hit object.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ <em>SBT Record Index</em> is the new SBT index value to be encoded in the hit object.<br>
+<br>
+ <em>SBT Record Index</em> must be a 32-bit <em>integer type</em> scalar.<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5309</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>SBT Record Index</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="OpHitObjectGetShaderRecordBufferHandleEXT"></a><strong>OpHitObjectGetShaderRecordBufferHandleEXT</strong><br>
+<br>
+ Returns the address of shader record buffer for the hit or miss record encoded in hit object.<br>
+<br>
+ <em>Result</em> is the address of data in shader record as encoded in the hit object.<br>
+<br>
+ <em>Result Type</em> must be a 32-bit <em>integer type</em> 2-component vector.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5349</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="OpHitObjectIsEmptyEXT"></a><strong>OpHitObjectIsEmptyEXT</strong><br>
+<br>
+ Returns a boolean indicating whether the hit object is an empty hit object.<br>
+<br>
+ <em>Result</em> is true if hit object encodes a NOP, false otherwise.<br>
+<br>
+ <em>Result Type</em> must be a <em>boolean type</em> scalar.<br>
+<br>
+ <em>Hit Object</em> must be a pointer to hit object.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5350</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="OpHitObjectIsHitEXT"></a><strong>OpHitObjectIsHitEXT</strong><br>
+<br>
+ Returns a boolean indicating whether the hit object has encoded a hit.<br>
+<br>
+ <em>Result</em> is true if hit object encodes a hit, false otherwise.<br>
+<br>
+ <em>Result Type</em> must be a <em>boolean type</em> scalar.<br>
+<br>
+ <em>Hit Object</em> must be a pointer to hit object.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5351</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="OpHitObjectIsMissEXT"></a><strong>OpHitObjectIsMissEXT</strong><br>
+<br>
+ Returns a boolean indicating whether the hit object has encoded a miss.<br>
+<br>
+ <em>Result</em> is true if hit object encodes a miss, false otherwise.<br>
+<br>
+ <em>Result Type</em> must be a <em>boolean type</em> scalar.<br>
+<br>
+ <em>Hit Object</em> must be a pointer to hit object.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5352</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">(Add a new sub section 3.36.Fused Hit Object Instructions) </dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.667%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="5"><p class="tableblock"><a id="OpHitObjectReorderExecuteShaderEXT"></a><strong>OpHitObjectReorderExecuteShaderEXT</strong><br>
+<br>
+ Reorder threads based on hit object supplemented by <em>Hint</em> and <em>Bits</em> if they are optionally provided values followed by executing the shader. Behavior is as described in Reorder Instructions above.<br>
+<br>
+ <em>Hit Object</em> must be a pointer to hit object used to reorder threads.<br>
+<br>
+ <em>Payload</em> is a pointer to the ray payload structure to use for this trace. <em>Payload</em> must be the result of an <strong>OpVariable</strong> with a storage class of <strong>RayPayloadKHR</strong> or <strong>IncomingRayPayloadKHR</strong>.<br>
+<br>
+ <em>Hint</em> must be a 32-bit <em>integer-type</em> scalar.<br>
+<br>
+ <em>Bits</em> must be a 32-bit <em>integer-type</em> scalar.<br>
+<br>
+ <em>Hint</em> and <em>Bits</em> are optional together i.e Either both <em>Hint</em> and <em>Bits</em>
+ should be provided or neither.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong> execution models.<br>
+<br>
+ This instruction is a <em>shader call instruction</em> which may invoke shaders with the
+<strong>ClosestHitKHR</strong>, and <strong>MissKHR</strong> execution models.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2 + variable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5310</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em>  Hit Object</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em>  Payload</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optional <em>&lt;id&gt;</em> <em>Hint</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optional <em>&lt;id&gt;</em> <em>Bits</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 6.25%;">
+<col style="width: 6.25%;">
+<col style="width: 6.25%;">
+<col style="width: 6.25%;">
+<col style="width: 6.25%;">
+<col style="width: 6.25%;">
+<col style="width: 6.25%;">
+<col style="width: 6.25%;">
+<col style="width: 6.25%;">
+<col style="width: 6.25%;">
+<col style="width: 6.25%;">
+<col style="width: 6.25%;">
+<col style="width: 6.25%;">
+<col style="width: 6.25%;">
+<col style="width: 6.25%;">
+<col style="width: 6.25%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="15"><p class="tableblock"><a id="OpHitObjectTraceReorderExecuteEXT"></a><strong>OpHitObjectTraceReorderExecuteEXT</strong><br>
+<br>
+ Traces a ray and triggers execution on any-hit or intersection shaders and populates resulting hit or miss information in the hit object.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ <em>Acceleration Structure</em> is the descriptor for the acceleration structure to trace into.<br>
+<br>
+ <em>Ray Flags</em> contains one or more of the ray flag values. Refer to the client API specification for details.
+<br>
+ <em>Cull Mask</em> is the mask to test against the instance mask.<br>
+<br>
+ <em>SBT Offset</em> and <em>SBT Stride</em> control indexing into the SBT for hit shaders called from this trace.
+ <em>SBT</em> stands for Shader Binding Table. Refer to the client API specification for details.<br>
+<br>
+ <em>Miss Index</em> is the index of the miss shader to be called from this trace call.<br>
+<br>
+ <em>Ray Origin</em>, <em>Ray Tmin</em>, <em>Ray Direction</em>, and <em>Ray Tmax</em> control the basic parameters of the ray to be traced.<br>
+<br>
+ <em>Payload</em> is a pointer to the ray payload structure to use for this trace. <em>Payload</em> must be the result of an <strong>OpVariable</strong> with a storage class of <strong>RayPayloadKHR</strong> or <strong>IncomingRayPayloadKHR</strong>.<br>
+<br>
+ <em>Ray Flags</em>, <em>Cull Mask</em>, <em>SBT Offset</em>, <em>SBT Stride</em>, and <em>Miss Index</em> must be a 32-bit <em>integer type</em> scalar.<br>
+<br>
+ Only the 8 least-significant bits of <em>Cull Mask</em> are used by this instruction - other bits are ignored.
+<br>
+ Only the 4 least-significant bits of <em>SBT Offset</em> and <em>SBT Stride</em> are used by this instruction - other bits are ignored.
+<br>
+ Only the 16 least-significant bits of <em>Miss Index</em> are used by this instruction - other bits are ignored.
+<br>
+ <em>Ray Origin</em> and <em>Ray Direction</em> must be a 32-bit <em>float type</em> 3-component vector.<br>
+<br>
+ <em>Ray Tmin</em> and <em>Ray Tmax</em> must be a 32-bit <em>float type</em> scalar.<br>
+<br>
+ <em>Hint</em> must be a 32-bit <em>integer-type</em> scalar.<br>
+<br>
+ <em>Bits</em> must be a 32-bit <em>integer-type</em> scalar.<br>
+<br>
+ <em>Hint</em> and <em>Bits</em> are optional together i.e Either both <em>Hint</em> and <em>Bits</em>
+ should be provided or neither.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong> execution models.<br>
+<br>
+ This instruction is a <em>shader call instruction</em> which may invoke shaders with the <strong>IntersectionKHR</strong>, <strong>AnyHitKHR</strong>, <strong>ClosestHitKHR</strong>, and <strong>MissKHR</strong> execution models.<br>
+<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">13 + variable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5311</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Acceleration Structure</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Flags</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Cull Mask</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>SBT Offset</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>SBT Stride</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Miss Index</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Origin</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Tmin</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Direction</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Tmax</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Payload</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optional <em>&lt;id&gt;</em> <em>Hint</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optional <em>&lt;id&gt;</em> <em>Bits</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 5.8823%;">
+<col style="width: 5.8823%;">
+<col style="width: 5.8823%;">
+<col style="width: 5.8823%;">
+<col style="width: 5.8823%;">
+<col style="width: 5.8823%;">
+<col style="width: 5.8823%;">
+<col style="width: 5.8823%;">
+<col style="width: 5.8823%;">
+<col style="width: 5.8823%;">
+<col style="width: 5.8823%;">
+<col style="width: 5.8823%;">
+<col style="width: 5.8823%;">
+<col style="width: 5.8823%;">
+<col style="width: 5.8823%;">
+<col style="width: 5.8823%;">
+<col style="width: 5.8832%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="16"><p class="tableblock"><a id="OpHitObjectTraceMotionReorderExecuteEXT"></a><strong>OpHitObjectTraceMotionReorderExecuteEXT</strong><br>
+<br>
+ Traces a ray and triggers execution of any-hit or intersection shaders and populates resulting hit or miss information in the hit object.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ <em>Acceleration Structure</em> is the descriptor for the acceleration structure to trace into.<br>
+<br>
+ <em>Ray Flags</em> contains one or more of the ray flag values. Refer to the client API specification for details.
+<br>
+ <em>Cull Mask</em> is the mask to test against the instance mask.<br>
+<br>
+ <em>SBT Offset</em> and <em>SBT Stride</em> control indexing into the SBT for hit shaders called from this trace.
+ <em>SBT</em> stands for Shader Binding Table. Refer to the client API specification for details.<br>
+<br>
+ <em>Miss Index</em> is the index of the miss shader to be called from this trace call.<br>
+<br>
+ <em>Ray Origin</em>, <em>Ray Tmin</em>, <em>Ray Direction</em>, and <em>Ray Tmax</em> control the basic parameters of the ray to be traced.<br>
+<br>
+ <em>Payload</em> is a pointer to the ray payload structure to use for this trace. <em>Payload</em> must be the result of an <strong>OpVariable</strong> with a storage class of <strong>RayPayloadKHR</strong> or <strong>IncomingRayPayloadKHR</strong>.<br>
+<br>
+ <em>Ray Flags</em>, <em>Cull Mask</em>, <em>SBT Offset</em>, <em>SBT Stride</em>, and <em>Miss Index</em> must be a 32-bit <em>integer type</em> scalar.<br>
+<br>
+ Only the 8 least-significant bits of <em>Cull Mask</em> are used by this instruction - other bits are ignored.
+<br>
+ Only the 4 least-significant bits of <em>SBT Offset</em> and <em>SBT Stride</em> are used by this instruction - other bits are ignored.
+<br>
+ Only the 16 least-significant bits of <em>Miss Index</em> are used by this instruction - other bits are ignored.
+<br>
+ <em>Ray Origin</em> and <em>Ray Direction</em> must be a 32-bit <em>float type</em> 3-component vector.<br>
+<br>
+ <em>Ray Tmin</em> and <em>Ray Tmax</em> must be a 32-bit <em>float type</em> scalar.<br>
+<br>
+ <em>Current Time</em> must be a 32-bit float type scalar.<br>
+<br>
+ <em>Hint</em> must be a 32-bit <em>integer-type</em> scalar.<br>
+<br>
+ <em>Bits</em> must be a 32-bit <em>integer-type</em> scalar.<br>
+<br>
+ <em>Hint</em> and <em>Bits</em> are optional together i.e Either both <em>Hint</em> and <em>Bits</em>
+ should be provided or neither.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong> execution models.<br>
+<br>
+ The <strong>RayTracingMotionBlurNV</strong> capability must also be declared.<br>
+<br>
+ This instruction is a <em>shader call instruction</em> which may invoke shaders with the <strong>IntersectionKHR</strong>, <strong>AnyHitKHR</strong>, <strong>ClosestHitKHR</strong>, and <strong>MissKHR</strong> execution models.<br>
+<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">14 + variable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5312</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Acceleration Structure</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Flags</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Cull Mask</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>SBT Offset</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>SBT Stride</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Miss Index</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Origin</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Tmin</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Direction</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Tmax</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Current Time</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Payload</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optional <em>&lt;id&gt;</em> <em>Hint</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optional <em>&lt;id&gt;</em> <em>Bits</em></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</dd>
+<dt class="hdlist1">(Modify Section 3.36.6, Type-Declaration Instructions, adding a new table) </dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 55.5555%;">
+<col style="width: 11.1111%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a id="OpTypeHitObjectEXT"></a><strong>OpTypeHitObjectEXT</strong><br>
+<br>
+Declares a hit object type which is an opaque object representing state during
+ray tracing traversal.</p>
+<p class="tableblock">This type is opaque: values of this type have no defined physical size or
+bit pattern.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>ShaderInvocationReorderEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5313</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_validation_rules"><a class="anchor" href="#_validation_rules"></a>Validation Rules</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>An OpExtension must be added to the SPIR-V for validation layers to check
+legal use of this extension:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>OpExtension "SPV_EXT_shader_invocation_reorder"</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_interactions_with_spv_nv_ray_tracing_motion_blur"><a class="anchor" href="#_interactions_with_spv_nv_ray_tracing_motion_blur"></a>Interactions with SPV_NV_ray_tracing_motion_blur</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>If the <em>SPV_NV_ray_tracing_motion_blur</em> extension is not supported, the
+<strong>OpHitObjectTraceRayMotionEXT</strong>, <strong>OpHitObjectRecordMissMotionEXT</strong>,
+<strong>OpHitObjectTraceMotionReorderExecuteEXT</strong>, and <strong>OpHitObjectGetCurrentTimeEXT</strong>
+instructions are not supported.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_interactions_with_spv_khr_ray_tracing_position_fetch"><a class="anchor" href="#_interactions_with_spv_khr_ray_tracing_position_fetch"></a>Interactions with SPV_KHR_ray_tracing_position_fetch</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>If the <em>SPV_KHR_ray_tracing_position_fetch</em> extension is not supported
+the <strong>OpHitObjectGetIntersectionTriangleVertexPositionsEXT</strong> instruction
+is not supported.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_interactions_with_spv_khr_ray_query"><a class="anchor" href="#_interactions_with_spv_khr_ray_query"></a>Interactions with SPV_KHR_ray_query</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>If the <em>SPV_KHR_ray_query</em> extension is not supported the
+<strong>OpHitObjectRecordFromQueryEXT</strong> instruction is not supported.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_issues"><a class="anchor" href="#_issues"></a>Issues</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>1) Must <em>Hit Kind</em> be provided for AABB intersections in <strong>OpHitObjectRecordFromQueryEXT</strong>?</p>
+</div>
+<div class="paragraph">
+<p>+</p>
+</div>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>RESOLVED</strong>: Yes. Revision 2 and earlier of this specification erroneously did
+not provide a hit kind for AABB intersections. For compatibility with SPIR-V
+generated against those revisions, implementations in practice should accept
+<strong>OpHitObjectRecordFromQueryEXT</strong> for AABB intersections even when <em>Hit Kind</em> is
+not provided.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_revision_history"><a class="anchor" href="#_revision_history"></a>Revision History</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-rows stripes-even stretch">
+<colgroup>
+<col style="width: 4.7619%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Rev</th>
+<th class="tableblock halign-left valign-top">Date</th>
+<th class="tableblock halign-left valign-top">Author</th>
+<th class="tableblock halign-left valign-top">Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2024-05-08</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Eric Werness</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Port to EXT</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2025-01-27</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ashwin Lele</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Renumber enums</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-03-13</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Eric Werness</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Added Hit Kind to OpHitObjectRecordFromQueryEXT and clarified AABB hit-kind requirements</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-07-08</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Daniel Koch</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Recorded Khronos Board re-ratification</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-10-09</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Marijn Suijten</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Clarified that OpHitObjectGetInstanceIdEXT returns the instance index and linked the matching BuiltIns</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">6</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-10-28</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Daniel Koch</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fix interactions with SPV_NV_ray_tracing_motion_blur and SPV_KHR_ray_tracing_position_fetch (GitHub issue #462)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</body>
+</html>

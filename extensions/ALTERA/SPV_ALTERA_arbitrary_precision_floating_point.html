@@ -1,0 +1,2289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.26">
+<title>SPV_ALTERA_arbitrary_precision_floating_point</title>
+<style>
+@import "https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700";
+@import "https://cdn.jsdelivr.net/gh/asciidoctor/asciidoctor@2.0/data/stylesheets/asciidoctor-default.css";
+
+p {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: normal;
+}
+em, b, strong {
+    color: darkblue;
+}
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body class="article toc2 toc-left">
+<div id="header">
+<h1>SPV_ALTERA_arbitrary_precision_floating_point</h1>
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#_name_strings">Name Strings</a></li>
+<li><a href="#_contact">Contact</a></li>
+<li><a href="#_contributors">Contributors</a></li>
+<li><a href="#_notice">Notice</a></li>
+<li><a href="#_status">Status</a></li>
+<li><a href="#_version">Version</a></li>
+<li><a href="#_dependencies">Dependencies</a></li>
+<li><a href="#_overview">Overview</a></li>
+<li><a href="#_extension_name">Extension Name</a></li>
+<li><a href="#_new_capabilities">New Capabilities</a></li>
+<li><a href="#_new_instructions">New Instructions</a></li>
+<li><a href="#_token_number_assignments">Token Number Assignments</a></li>
+<li><a href="#_modifications_to_the_spir_v_specification_version_1_6">Modifications to the SPIR-V Specification Version 1.6</a></li>
+<li><a href="#_issues">Issues</a></li>
+<li><a href="#_revision_history">Revision History</a></li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div class="sect1">
+<h2 id="_name_strings"><a class="anchor" href="#_name_strings"></a>Name Strings</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>SPV_ALTERA_arbitrary_precision_floating_point</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_contact"><a class="anchor" href="#_contact"></a>Contact</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To report problems with this extension, please open a new issue at:</p>
+</div>
+<div class="paragraph">
+<p><a href="https://github.com/KhronosGroup/SPIRV-Headers" class="bare">https://github.com/KhronosGroup/SPIRV-Headers</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_contributors"><a class="anchor" href="#_contributors"></a>Contributors</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Ajaykumar Kannan, Intel</p>
+</li>
+<li>
+<p>Shuo Niu, Intel</p>
+</li>
+<li>
+<p>Daniel Zhang, Intel</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_notice"><a class="anchor" href="#_notice"></a>Notice</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Copyright (c) 2023,2025 Intel Corporation</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_status"><a class="anchor" href="#_status"></a>Status</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Supported</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_version"><a class="anchor" href="#_version"></a>Version</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stripes-even" style="width: 40%;">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Last Modified Date</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2025-03-05</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Revision</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_dependencies"><a class="anchor" href="#_dependencies"></a>Dependencies</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension is written against the SPIR-V Specification Version 1.6, Revision 2.</p>
+</div>
+<div class="paragraph">
+<p>While this extension does not require SPV_ALTERA_arbitrary_precision_integers, the new operators it adds are significantly more useful when that extension is supported as the combination of the two extensions allows for more freedom in the width of arbitrary precision floating point data types that can be represented.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_overview"><a class="anchor" href="#_overview"></a>Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension adds instructions for performing arbitrary precision floating point computations. Each arbitrary-precision floating point value is represented as an <strong>OpTypeInt</strong> as described below.
+This datatype and its corresponding operations can be useful on targets that can take advantage of narrower representation such as FPGAs.</p>
+</div>
+<div class="paragraph">
+<p>The datatype can be characterized by two parameters:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><em>E</em>: the number of exponent bits</p>
+</li>
+<li>
+<p><em>M</em>: the number of mantissa bits</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The total width of the <strong>OpTypeInt</strong> container is <code>E+M+1</code> where the extra bit is used to represent the sign.
+Note that the signedness capabilities of <strong>OpTypeInt</strong> are not used for any of the operations.
+The data layout is shown below:</p>
+</div>
+<div class="paragraph">
+<p><code>[ S (sign bit) ][ E (Exponent) ][ M (Mantissa) ]
+^--MSB                                    LSB--^</code></p>
+</div>
+<div class="paragraph">
+<p>The width of the data <code>(E+M+1)</code> is encoded with the width of the <strong>OpTypeInt</strong>.
+The other parameters regarding the type (namely <code>E</code> and <code>M</code>) are encoded in the arguments of the operations.</p>
+</div>
+<div class="sect2">
+<h3 id="_operation_controls"><a class="anchor" href="#_operation_controls"></a>Operation Controls</h3>
+<div class="paragraph">
+<p>Each of the operations will also provide some control over the <em>Rounding Mode</em> and the <em>Subnormal support</em>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_extension_name"><a class="anchor" href="#_extension_name"></a>Extension Name</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To use this extension within a SPIR-V module, the following <strong>OpExtension</strong> must be present in the module:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>OpExtension "SPV_ALTERA_arbitrary_precision_floating_point"</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_new_capabilities"><a class="anchor" href="#_new_capabilities"></a>New Capabilities</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension introduces a new capability:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>ArbitraryPrecisionFloatingPointALTERA</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_new_instructions"><a class="anchor" href="#_new_instructions"></a>New Instructions</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Instructions added under the <strong>ArbitraryPrecisionFloatingPointALTERA</strong> capability:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>OpArbitraryFloatAddALTERA
+OpArbitraryFloatSubALTERA
+OpArbitraryFloatMulALTERA
+OpArbitraryFloatDivALTERA
+OpArbitraryFloatGTALTERA
+OpArbitraryFloatGEALTERA
+OpArbitraryFloatLTALTERA
+OpArbitraryFloatLEALTERA
+OpArbitraryFloatEQALTERA
+OpArbitraryFloatRecipALTERA
+OpArbitraryFloatRSqrtALTERA
+OpArbitraryFloatCbrtALTERA
+OpArbitraryFloatHypotALTERA
+OpArbitraryFloatSqrtALTERA
+OpArbitraryFloatLogALTERA
+OpArbitraryFloatLog2ALTERA
+OpArbitraryFloatLog10ALTERA
+OpArbitraryFloatLog1pALTERA
+OpArbitraryFloatExpALTERA
+OpArbitraryFloatExp2ALTERA
+OpArbitraryFloatExp10ALTERA
+OpArbitraryFloatExpm1ALTERA
+OpArbitraryFloatSinALTERA
+OpArbitraryFloatCosALTERA
+OpArbitraryFloatSinCosALTERA
+OpArbitraryFloatSinPiALTERA
+OpArbitraryFloatCosPiALTERA
+OpArbitraryFloatSinCosPiALTERA
+OpArbitraryFloatASinALTERA
+OpArbitraryFloatASinPiALTERA
+OpArbitraryFloatACosALTERA
+OpArbitraryFloatACosPiALTERA
+OpArbitraryFloatATanALTERA
+OpArbitraryFloatATanPiALTERA
+OpArbitraryFloatATan2ALTERA
+OpArbitraryFloatPowALTERA
+OpArbitraryFloatPowRALTERA
+OpArbitraryFloatPowNALTERA
+OpArbitraryFloatCastALTERA
+OpArbitraryFloatCastFromIntALTERA
+OpArbitraryFloatCastToIntALTERA</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_token_number_assignments"><a class="anchor" href="#_token_number_assignments"></a>Token Number Assignments</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-rows stripes-even" style="width: 40%;">
+<colgroup>
+<col style="width: 70%;">
+<col style="width: 30%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ArbitraryPrecisionFloatingPointALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5845</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatAddALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5846</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatSubALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5847</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatMulALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5848</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatDivALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5849</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatGTALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5850</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatGEALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5851</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatLTALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5852</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatLEALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5853</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatEQALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5854</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatRecipALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5855</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatRSqrtALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5856</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatCbrtALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5857</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatHypotALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5858</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatSqrtALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5859</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatLogALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5860</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatLog2ALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5861</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatLog10ALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5862</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatLog1pALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5863</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatExpALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5864</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatExp2ALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5865</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatExp10ALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5866</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatExpm1ALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5867</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatSinALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5868</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatCosALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5869</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatSinCosALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5870</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatSinPiALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5871</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatCosPiALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5872</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatSinCosPiALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5840</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatASinALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5873</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatASinPiALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5874</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatACosALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5875</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatACosPiALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5876</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatATanALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5877</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatATanPiALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5878</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatATan2ALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5879</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatPowALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5880</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatPowRALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5881</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatPowNALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5882</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatCastALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5841</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatCastFromIntALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5842</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpArbitraryFloatCastToIntALTERA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5843</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_modifications_to_the_spir_v_specification_version_1_6"><a class="anchor" href="#_modifications_to_the_spir_v_specification_version_1_6"></a>Modifications to the SPIR-V Specification Version 1.6</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>After Section 3.16, add a new section "3.16a Subnormal Support" as follows:</p>
+</div>
+<div class="sect2">
+<h3 id="_subnormal_support"><a class="anchor" href="#_subnormal_support"></a>Subnormal Support</h3>
+<div class="paragraph">
+<p>Control whether subnormal support is enabled or not.</p>
+</div>
+<table class="tableblock frame-all grid-all stripes-even" style="width: 60%;">
+<colgroup>
+<col style="width: 15%;">
+<col style="width: 85%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Value</th>
+<th class="tableblock halign-center valign-top">Subnormal Support</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Flush subnormal numbers to zero on inputs and outputs</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Enable support for operating on subnormal numbers</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>After Section 3.16, add a new section "3.16d Rounding Accuracy" as follows:</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_rounding_accuracy"><a class="anchor" href="#_rounding_accuracy"></a>Rounding Accuracy</h3>
+<div class="paragraph">
+<p>Controls whether rounding operations can be relaxed to trade correctness for improved resource utilization.</p>
+</div>
+<table class="tableblock frame-all grid-all stripes-even" style="width: 80%;">
+<colgroup>
+<col style="width: 15%;">
+<col style="width: 20%;">
+<col style="width: 65%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Value</th>
+<th class="tableblock halign-center valign-top">Mode</th>
+<th class="tableblock halign-center valign-top">Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CORRECT_ALTERA</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Conform to the rounding mode specified by the instruction&#8217;s rounding mode operand.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FAITHFUL_ALTERA</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Allow some tolerance for error (within 1ULP of the infinitely precise result) for rounding.<br>
+The returned result is one of the two floating point values closest to the mathematical result.</p>
+<p class="tableblock">This mode is useful for devices that can trade CORRECT_ALTERA rounding for improved resource utilization.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_capability"><a class="anchor" href="#_capability"></a>Capability</h3>
+<div class="paragraph">
+<p>Modify Section 3.31, <strong>Capability</strong>, adding a row to the Capability table:</p>
+</div>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-top" colspan="2">Capability</th>
+<th class="tableblock halign-center valign-top">Implicitly Declares</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5845</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>ArbitraryPrecisionFloatingPointALTERA</strong><br></p>
+<p class="tableblock">Allows the use of various operations for arbitrary precision floating-point math</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_instructions"><a class="anchor" href="#_instructions"></a>Instructions</h3>
+<div class="paragraph">
+<p>In Section 3.32.13, <strong>Arithmetic Instructions</strong>, add the following instructions:</p>
+</div>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3337%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="11"><p class="tableblock"><strong>OpArbitraryFloatAddALTERA</strong><br></p>
+<p class="tableblock">Two <strong>OpTypeInt</strong> values representing two arbitrary precision floating point numbers are passed in as <em>A</em> and <em>B</em> and the result of <code>A+B</code> is returned in <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em>, <em>Ma</em> and <em>Mb</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em>, <em>A</em> and <em>B</em> respectively.
+Note that the exponent values (Ea, Eb, Eresult) are inferred from the width of the <strong>OpTypeInt</strong> values used to represent their corresponding arguments (<em>A</em>, <em>B</em>, <em>Result</em>)</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">11</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5846</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">B &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mb</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3337%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="11"><p class="tableblock"><strong>OpArbitraryFloatSubALTERA</strong><br></p>
+<p class="tableblock">Two <strong>OpTypeInt</strong> values representing two arbitrary precision floating point numbers are passed in as <em>A</em> and <em>B</em> and the result of <code>A-B</code> is returned in <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em>, <em>Ma</em> and <em>Mb</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em>, <em>A</em> and <em>B</em> respectively.
+Note that the exponent values (Ea, Eb, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">11</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5847</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">B &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mb</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3337%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="11"><p class="tableblock"><strong>OpArbitraryFloatMulALTERA</strong><br></p>
+<p class="tableblock">Two <strong>OpTypeInt</strong> values representing two arbitrary precision floating point numbers are passed in as <em>A</em> and <em>B</em> and the result of <code>A*B</code> is returned in <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em>, <em>Ma</em> and <em>Mb</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em>, <em>A</em> and <em>B</em> respectively.
+Note that the exponent values (Ea, Eb, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">11</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5848</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">B &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mb</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3337%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="11"><p class="tableblock"><strong>OpArbitraryFloatDivALTERA</strong><br></p>
+<p class="tableblock">Two <strong>OpTypeInt</strong> values representing two arbitrary precision floating point numbers are passed in as <em>A</em> and <em>B</em> and the result of <code>A/B</code> is returned in <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em>, <em>Ma</em> and <em>Mb</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em>, <em>A</em> and <em>B</em> respectively.
+Note that the exponent values (Ea, Eb, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">11</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5849</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">B &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mb</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="7"><p class="tableblock"><strong>OpArbitraryFloatGTALTERA</strong><br></p>
+<p class="tableblock">Two <strong>OpTypeInt</strong> values representing two arbitrary precision floating point numbers are passed in as <em>A</em> and <em>B</em>.
+The two numbers are compared and a value of <code>true</code> is returned in <em>Result</em> if <code>A &gt; B</code>.
+Otherwise, a value of <code>false</code> is returned.</p>
+<p class="tableblock"><em>Result Type</em> must be a Boolean type.</p>
+<p class="tableblock"><em>Result</em> is of type <strong>OpTypeBool</strong>.</p>
+<p class="tableblock"><em>Ma</em> and <em>Mb</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>A</em> and <em>B</em> respectively.
+Note that the exponent values (Ea, Eb) are inferred from the width of the <strong>OpTypeInt</strong>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5850</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">B &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mb</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="7"><p class="tableblock"><strong>OpArbitraryFloatGEALTERA</strong><br></p>
+<p class="tableblock">Two <strong>OpTypeInt</strong> values representing two arbitrary precision floating point numbers are passed in as <em>A</em> and <em>B</em>.
+The two numbers are compared and a value of <code>true</code> is returned in <em>Result</em> if <code>A &gt;= B</code>.
+Otherwise, a value of <code>false</code> is returned.</p>
+<p class="tableblock"><em>Result Type</em> must be a Boolean type.</p>
+<p class="tableblock"><em>Result</em> is of type <strong>OpTypeBool</strong>.</p>
+<p class="tableblock"><em>Ma</em> and <em>Mb</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>A</em> and <em>B</em> respectively.
+Note that the exponent values (Ea, Eb) are inferred from the width of the <strong>OpTypeInt</strong>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5851</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">B &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mb</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="7"><p class="tableblock"><strong>OpArbitraryFloatLTALTERA</strong><br></p>
+<p class="tableblock">Two <strong>OpTypeInt</strong> values representing two arbitrary precision floating point numbers are passed in as <em>A</em> and <em>B</em>.
+The two numbers are compared and a value of <code>true</code> is returned in <em>Result</em> if <code>A &lt; B</code>.
+Otherwise, a value of <code>false</code> is returned.</p>
+<p class="tableblock"><em>Result Type</em> must be a Boolean type.</p>
+<p class="tableblock"><em>Result</em> is of type <strong>OpTypeBool</strong>.</p>
+<p class="tableblock"><em>Ma</em> and <em>Mb</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>A</em> and <em>B</em> respectively.
+Note that the exponent values (Ea, Eb) are inferred from the width of the <strong>OpTypeInt</strong>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5852</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">B &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mb</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="7"><p class="tableblock"><strong>OpArbitraryFloatLEALTERA</strong><br></p>
+<p class="tableblock">Two <strong>OpTypeInt</strong> values representing two arbitrary precision floating point numbers are passed in as <em>A</em> and <em>B</em>.
+The two numbers are compared and a value of <code>true</code> is returned in <em>Result</em> if <code>A &lt;= B</code>.
+Otherwise, a value of <code>false</code> is returned.</p>
+<p class="tableblock"><em>Result Type</em> must be a Boolean type.</p>
+<p class="tableblock"><em>Result</em> is of type <strong>OpTypeBool</strong>.</p>
+<p class="tableblock"><em>Ma</em> and <em>Mb</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>A</em> and <em>B</em> respectively.
+Note that the exponent values (Ea, Eb) are inferred from the width of the <strong>OpTypeInt</strong>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5853</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">B &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mb</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="7"><p class="tableblock"><strong>OpArbitraryFloatEQALTERA</strong><br></p>
+<p class="tableblock">Two <strong>OpTypeInt</strong> values representing two arbitrary precision floating point numbers are passed in as <em>A</em> and <em>B</em>.
+The two numbers are compared and a value of <code>true</code> is returned in <em>Result</em> if <code>A == B</code>.
+Otherwise, a value of <code>false</code> is returned.</p>
+<p class="tableblock"><em>Result Type</em> must be a Boolean type.</p>
+<p class="tableblock"><em>Result</em> is of type <strong>OpTypeBool</strong>.</p>
+<p class="tableblock"><em>Ma</em> and <em>Mb</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>A</em> and <em>B</em> respectively.
+Note that the exponent values (Ea, Eb) are inferred from the width of the <strong>OpTypeInt</strong>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5854</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">B &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mb</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><strong>OpArbitraryFloatRecipALTERA</strong><br></p>
+<p class="tableblock">An <strong>OpTypeInt</strong> representing an arbitrary precision floating point number is passed in as <em>A</em> and the reciprocal of the value is returned in <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em> and <em>Ma</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em> and <em>A</em> respectively.
+Note that the exponent values (Ea, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5855</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><strong>OpArbitraryFloatRSqrtALTERA</strong><br></p>
+<p class="tableblock">An <strong>OpTypeInt</strong> representing an arbitrary precision floating point number is passed in as <em>A</em> and the reciprocal of the square root of the value is returned in <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em> and <em>Ma</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em> and <em>A</em> respectively.
+Note that the exponent values (Ea, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5856</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><strong>OpArbitraryFloatCbrtALTERA</strong><br></p>
+<p class="tableblock">An <strong>OpTypeInt</strong> representing an arbitrary precision floating point number is passed in as <em>A</em> and the cube root of the value is returned in <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em> and <em>Ma</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em> and <em>A</em> respectively.
+Note that the exponent values (Ea, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5857</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3337%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="11"><p class="tableblock"><strong>OpArbitraryFloatHypotALTERA</strong><br></p>
+<p class="tableblock">Two <strong>OpTypeInt</strong> values representing two arbitrary precision floating point numbers are passed in as <em>A</em> and <em>B</em> and the hypotenuse, sqrt(<em>A</em>^2 + <em>B</em>^2), is returned in <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em>, <em>Ma</em> and <em>Mb</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em>, <em>A</em> and <em>B</em> respectively.
+Note that the exponent values (Ea, Eb, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">11</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5858</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">B &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mb</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><strong>OpArbitraryFloatSqrtALTERA</strong><br></p>
+<p class="tableblock">An <strong>OpTypeInt</strong> representing an arbitrary precision floating point number is passed in as <em>A</em> and the square root of the value is returned in <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em> and <em>Ma</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em> and <em>A</em> respectively.
+Note that the exponent values (Ea, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5859</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><strong>OpArbitraryFloatLogALTERA</strong><br></p>
+<p class="tableblock">An <strong>OpTypeInt</strong> representing an arbitrary precision floating point number is passed in as <em>A</em> and the <code>ln(A)</code> of the value is returned in <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em> and <em>Ma</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em> and <em>A</em> respectively.
+Note that the exponent values (Ea, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5860</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><strong>OpArbitraryFloatLog2ALTERA</strong><br></p>
+<p class="tableblock">An <strong>OpTypeInt</strong> representing an arbitrary precision floating point number is passed in as <em>A</em> the <code>log2(A)</code> of the value is returned in <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em> and <em>Ma</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em> and <em>A</em> respectively.
+Note that the exponent values (Ea, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5861</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><strong>OpArbitraryFloatLog10ALTERA</strong><br></p>
+<p class="tableblock">An <strong>OpTypeInt</strong> representing an arbitrary precision floating point number is passed in as <em>A</em> and the <code>log10(A)</code> of the value is returned in <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em> and <em>Ma</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em> and <em>A</em> respectively.
+Note that the exponent values (Ea, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5862</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><strong>OpArbitraryFloatLog1pALTERA</strong><br></p>
+<p class="tableblock">An <strong>OpTypeInt</strong> representing an arbitrary precision floating point number is passed in as <em>A</em> and the <code>ln(1+A)</code> of the value is returned in <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em> and <em>Ma</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em> and <em>A</em> respectively.
+Note that the exponent values (Ea, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5863</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><strong>OpArbitraryFloatExpALTERA</strong><br></p>
+<p class="tableblock">An <strong>OpTypeInt</strong> representing an arbitrary precision floating point number is passed in as <em>A</em> and the <code>e^(A)</code> of the value is returned in <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em> and <em>Ma</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em> and <em>A</em> respectively.
+Note that the exponent values (Ea, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5864</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><strong>OpArbitraryFloatExp2ALTERA</strong><br></p>
+<p class="tableblock">An <strong>OpTypeInt</strong> representing an arbitrary precision floating point number is passed in as <em>A</em> and the <code>2^(A)</code> of the value is returned in <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em> and <em>Ma</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em> and <em>A</em> respectively.
+Note that the exponent values (Ea, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5865</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><strong>OpArbitraryFloatExp10ALTERA</strong><br></p>
+<p class="tableblock">An <strong>OpTypeInt</strong> representing an arbitrary precision floating point number is passed in as <em>A</em> and the <code>10^(A)</code> of the value is returned in <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em> and <em>Ma</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em> and <em>A</em> respectively.
+Note that the exponent values (Ea, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5866</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><strong>OpArbitraryFloatExpm1ALTERA</strong><br></p>
+<p class="tableblock">An <strong>OpTypeInt</strong> representing an arbitrary precision floating point number is passed in as <em>A</em> and the <code>(e^A)-1</code> of the value is returned in <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em> and <em>Ma</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em> and <em>A</em> respectively.
+Note that the exponent values (Ea, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5867</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><strong>OpArbitraryFloatSinALTERA</strong><br></p>
+<p class="tableblock">An <strong>OpTypeInt</strong> representing an arbitrary precision floating point number is passed in as <em>A</em> and the sine of the value is returned in <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em> and <em>Ma</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em> and <em>A</em> respectively.
+Note that the exponent values (Ea, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5868</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><strong>OpArbitraryFloatCosALTERA</strong><br></p>
+<p class="tableblock">An <strong>OpTypeInt</strong> representing an arbitrary precision floating point number is passed in as <em>A</em> and the cosine of the value is returned in <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em> and <em>Ma</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em> and <em>A</em> respectively.
+Note that the exponent values (Ea, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5869</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><strong>OpArbitraryFloatSinCosALTERA</strong><br></p>
+<p class="tableblock">An <strong>OpTypeInt</strong> representing an arbitrary precision floating point number is passed in as <em>A</em> and the sine and cosine of the value is returned in <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be a two-component vector of <strong>OpTypeInt</strong>. The first component of the <em>Result</em> contains the sine of <em>A</em> and is an arbitrary precision floating point number. The second component of the <em>Result</em> contains the cosine of <em>A</em> and is also an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em> and <em>Ma</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em> and <em>A</em> respectively.
+Note that the exponent values (Ea, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5870</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><strong>OpArbitraryFloatSinPiALTERA</strong><br></p>
+<p class="tableblock">An <strong>OpTypeInt</strong> representing an arbitrary precision floating point number is passed in as <em>A</em> and the <code>sin(A*pi)</code> is returned in <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em> and <em>Ma</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em> and <em>A</em> respectively.
+Note that the exponent values (Ea, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5871</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><strong>OpArbitraryFloatCosPiALTERA</strong><br></p>
+<p class="tableblock">An <strong>OpTypeInt</strong> representing an arbitrary precision floating point number is passed in as <em>A</em> and the <code>cos(A*pi)</code> is returned in <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em> and <em>Ma</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em> and <em>A</em> respectively.
+Note that the exponent values (Ea, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5872</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><strong>OpArbitraryFloatSinCosPiALTERA</strong><br></p>
+<p class="tableblock">An <strong>OpTypeInt</strong> representing an arbitrary precision floating point number is passed in as <em>A</em> and the sine and cosine of <code>A*pi</code> is returned in <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be a two-component vector of <strong>OpTypeInt</strong>. The first component of the <em>Result</em> contains the sine of <em>A</em> and is an arbitrary precision floating point number. The second component of the <em>Result</em> contains the cosine of <em>A</em> and is also an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em> and <em>Ma</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em> and <em>A</em> respectively.
+Note that the exponent values (Ea, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5840</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><strong>OpArbitraryFloatASinALTERA</strong><br></p>
+<p class="tableblock">An <strong>OpTypeInt</strong> representing an arbitrary precision floating point number is passed in as <em>A</em> and the <code>arcsin(A)</code> is returned in <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em> and <em>Ma</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em> and <em>A</em> respectively.
+Note that the exponent values (Ea, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5873</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><strong>OpArbitraryFloatASinPiALTERA</strong><br></p>
+<p class="tableblock">An <strong>OpTypeInt</strong> representing an arbitrary precision floating point number is passed in as <em>A</em> and the <code>arcsin(A)/pi</code> is returned in <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em> and <em>Ma</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em> and <em>A</em> respectively.
+Note that the exponent values (Ea, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5874</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><strong>OpArbitraryFloatACosALTERA</strong><br></p>
+<p class="tableblock">An <strong>OpTypeInt</strong> representing an arbitrary precision floating point number is passed in as <em>A</em> and the <code>arccos(A)</code> is returned in <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em> and <em>Ma</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em> and <em>A</em> respectively.
+Note that the exponent values (Ea, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5875</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><strong>OpArbitraryFloatACosPiALTERA</strong><br></p>
+<p class="tableblock">An <strong>OpTypeInt</strong> representing an arbitrary precision floating point number is passed in as <em>A</em> and the <code>arccos(A)/pi</code> is returned in <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em> and <em>Ma</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em> and <em>A</em> respectively.
+Note that the exponent values (Ea, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5876</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><strong>OpArbitraryFloatATanALTERA</strong><br></p>
+<p class="tableblock">An <strong>OpTypeInt</strong> representing an arbitrary precision floating point number is passed in as <em>A</em> and the <code>arctan(A)</code> is returned in <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em> and <em>Ma</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em> and <em>A</em> respectively.
+Note that the exponent values (Ea, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5877</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><strong>OpArbitraryFloatATanPiALTERA</strong><br></p>
+<p class="tableblock">An <strong>OpTypeInt</strong> representing an arbitrary precision floating point number is passed in as <em>A</em> and the <code>arctan(A)/pi</code> is returned in <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em> and <em>Ma</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em> and <em>A</em> respectively.
+Note that the exponent values (Ea, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5878</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3337%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="11"><p class="tableblock"><strong>OpArbitraryFloatATan2ALTERA</strong><br></p>
+<p class="tableblock">Two <strong>OpTypeInt</strong> values representing two arbitrary precision floating point numbers are passed in as <em>A</em> and <em>B</em> and the <code>arctan2(A,B) = arctan(A/B)</code> is returned in <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em>, <em>Ma</em> and <em>Mb</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em>, <em>A</em> and <em>B</em> respectively.
+Note that the exponent values (Ea, Eb, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">11</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5879</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">B &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mb</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3337%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="11"><p class="tableblock"><strong>OpArbitraryFloatPowALTERA</strong><br></p>
+<p class="tableblock">Two <strong>OpTypeInt</strong> values representing two arbitrary precision floating point numbers are passed in as <em>A</em> and <em>B</em> and the value of <code>A^B</code> is returned in <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em>, <em>Ma</em> and <em>Mb</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em>, <em>A</em> and <em>B</em> respectively.
+Note that the exponent values (Ea, Eb, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">11</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5880</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">B &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mb</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3337%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="11"><p class="tableblock"><strong>OpArbitraryFloatPowRALTERA</strong><br></p>
+<p class="tableblock">Two <strong>OpTypeInt</strong> values representing two arbitrary precision floating point numbers are passed in as <em>A</em> and <em>B</em>.
+The value of <code>A^B</code> is returned in <em>Result</em>. However, <code>A &gt;= 0</code>, otherwise, the result is undefined.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em>, <em>Ma</em> and <em>Mb</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em>, <em>A</em> and <em>B</em> respectively.
+Note that the exponent values (Ea, Eb, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">11</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5881</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">B &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mb</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3333%;">
+<col style="width: 8.3337%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="11"><p class="tableblock"><strong>OpArbitraryFloatPowNALTERA</strong><br></p>
+<p class="tableblock">Two <strong>OpTypeInt</strong> values representing an arbitrary precision floating point number and an arbitrary precision integer number of signedness <em>SignOfB</em> are passed in as <em>A</em> and <em>B</em> respectively.
+The value of <code>A^B</code> is returned in <em>Result</em> where <code>B</code> is a signed or unsigned integer of arbitrary size.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em> and <em>Ma</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em> and <em>A</em> respectively.
+Note that the exponent values (Ea, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>SignOfB</em> specifies whether <em>B</em> is signed or unsigned.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result. It is ignored if the <em>Accuracy</em> operand is set to "FAITHFUL_ALTERA".</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">11</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5882</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">B &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> SignOfB</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><strong>OpArbitraryFloatCastALTERA</strong><br></p>
+<p class="tableblock">An <strong>OpTypeInt</strong> representing an arbitrary precision floating point number is passed in as <em>A</em>.
+It is type converted into an arbitrary precision floating point number with the new specification (Eresult, Mresult) and returned as <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em> and <em>Ma</em> are 32-bit unsigned integers that define the mantissa widths of the floating point types within <em>Result</em> and <em>A</em> respectively. Note that the exponent values (Ea, Eresult) are inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result.</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5841</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><strong>OpArbitraryFloatCastFromIntALTERA</strong><br></p>
+<p class="tableblock">An <strong>OpTypeInt</strong> representing an integer of signedness <em>FromSign</em> is passed in as <em>A</em>.
+It is type converted into an arbitrary precision floating point number with the specification (Eresult, Mresult) and sign <em>FromSign</em>. The result of the convert operation is returned in <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision floating point number.</p>
+<p class="tableblock"><em>Mresult</em> is a 32-bit unsigned integer that defines the mantissa width of the floating point value in <em>Result</em>. Note that the exponent value (Eresult) is inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result.</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5842</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Mresult</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> FromSign</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccurcy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><strong>OpArbitraryFloatCastToIntALTERA</strong><br></p>
+<p class="tableblock">An <strong>OpTypeInt</strong> representing an arbitrary precision floating point number is passed in as <em>A</em>.
+It is type converted into an integer with signedness <em>ToSign</em> and returned as <em>Result</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeInt</strong>, whose <em>Signedness</em> operand is <em>ToSign</em>. Behaviour is undefined if <em>Result Type</em> is not wide enough to hold the converted value.</p>
+<p class="tableblock"><em>Result</em> is the &lt;id&gt; of the operation&#8217;s result, which is an arbitrary precision integer.</p>
+<p class="tableblock"><em>Ma</em> is a 32-bit unsigned integer that defines the mantissa width of the floating point value in <em>A</em>. Note that the exponent value (Ea) is inferred from the width of the <strong>OpTypeInt</strong>.</p>
+<p class="tableblock"><em>Subnormal</em> is a SubnormalMode chosen from <em>Table 3.16a</em> that specifies whether subnormal numbers should be supported or flushed to zero before and after the operation.</p>
+<p class="tableblock"><em>Rounding</em> is a RoundingMode chosen from <em>Table 3.16</em> that controls the rounding mode for the result.</p>
+<p class="tableblock"><em>Accuracy</em> is a RoundingAccuracy chosen from <em>Table 3.16d</em> that controls the rounding accuracy of the result.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:
+<strong>ArbitraryPrecisionFloatingPointALTERA</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5843</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt; Result Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> Ma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal</em> ToSign</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>SubnormalMode</em> Subnormal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingMode</em> Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>RoundingAccuracy</em> Accuracy</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_validation_rules"><a class="anchor" href="#_validation_rules"></a>Validation Rules</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Any <code>M*</code> literal argument to any instruction added in this extension can&#8217;t exceed the width of its corresponding <strong>OpTypeInt</strong> argument minus 1</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_issues"><a class="anchor" href="#_issues"></a>Issues</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>None.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_revision_history"><a class="anchor" href="#_revision_history"></a>Revision History</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-top">Rev</th>
+<th class="tableblock halign-left valign-top">Date</th>
+<th class="tableblock halign-left valign-top">Author</th>
+<th class="tableblock halign-left valign-top">Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2025-03-05</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Jessica Davies</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fix for <a href="https://github.com/KhronosGroup/SPIRV-Registry/issues/315" class="bare">https://github.com/KhronosGroup/SPIRV-Registry/issues/315</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2023-03-29</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ajaykumar Kannan</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Initial Public Release</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</body>
+</html>

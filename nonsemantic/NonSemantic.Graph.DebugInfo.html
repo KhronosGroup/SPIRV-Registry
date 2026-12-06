@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.26">
+<title>SPIR-V Non-Semantic Graph DebugInfo Instructions</title>
+<style>
+@import "https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700";
+@import "https://cdn.jsdelivr.net/gh/asciidoctor/asciidoctor@2.0/data/stylesheets/asciidoctor-default.css";
+
+p {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: normal;
+}
+em, b, strong {
+    color: darkblue;
+}
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body class="article toc2 toc-left">
+<div id="header">
+<h1>SPIR-V Non-Semantic Graph DebugInfo Instructions</h1>
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#_contact">Contact</a></li>
+<li><a href="#_contributors">Contributors</a></li>
+<li><a href="#_notice">Notice</a></li>
+<li><a href="#_status">Status</a></li>
+<li><a href="#_version">Version</a></li>
+<li><a href="#_dependencies">Dependencies</a></li>
+<li><a href="#_1_introduction">1. Introduction</a></li>
+<li><a href="#_2_version">2. Version</a></li>
+<li><a href="#_3_binary_form">3. Binary Form</a></li>
+<li><a href="#_instructions">Instructions</a></li>
+<li><a href="#_issues">Issues</a></li>
+<li><a href="#_revision_history">Revision History</a></li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>Version 1</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_contact"><a class="anchor" href="#_contact"></a>Contact</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To report problems with this extended instruction set, please open a new issue at:</p>
+</div>
+<div class="paragraph">
+<p><a href="https://github.com/KhronosGroup/SPIRV-Headers" class="bare">https://github.com/KhronosGroup/SPIRV-Headers</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_contributors"><a class="anchor" href="#_contributors"></a>Contributors</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Kévin Petit, Arm Ltd.</p>
+</li>
+<li>
+<p>Jan-Harald Fredriksen, Arm Ltd.</p>
+</li>
+<li>
+<p>Derek Lamberti, Arm Ltd.</p>
+</li>
+<li>
+<p>Davide Grohmann, Arm Ltd.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_notice"><a class="anchor" href="#_notice"></a>Notice</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Copyright (c) 2022-2026 Arm Ltd.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_status"><a class="anchor" href="#_status"></a>Status</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Draft.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_version"><a class="anchor" href="#_version"></a>Version</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stripes-even" style="width: 40%;">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Last Modified Date</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-05-15</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Revision</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_dependencies"><a class="anchor" href="#_dependencies"></a>Dependencies</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This instruction set requires SPIR-V 1.0.</p>
+</div>
+<div class="paragraph">
+<p>This instruction set requires SPV_KHR_non_semantic_info.</p>
+</div>
+<div class="paragraph">
+<p>This instruction set requires SPV_ARM_graph.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_1_introduction"><a class="anchor" href="#_1_introduction"></a>1. Introduction</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This document specifies the <code>NonSemantic.Graph.DebugInfo</code> extended instruction
+set. This instruction set can be used to record information about the
+higher-level graph representation a SPIR-V graph was produced from.</p>
+</div>
+<div class="paragraph">
+<p>Import this extended instruction set using an <strong>OpExtInstImport</strong>
+<code>NonSemantic.Graph.DebugInfo.&lt;ver&gt;</code> instruction, where <code>&lt;ver&gt;</code> indicates the
+version.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_2_version"><a class="anchor" href="#_2_version"></a>2. Version</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extended instruction set is versioned. The version is specified via the
+import string. It must be an integer between 1 and the version specified at the
+beginning of this instruction set. Differences between the version are
+specified below.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_3_binary_form"><a class="anchor" href="#_3_binary_form"></a>3. Binary Form</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The return type for all instructions must be <strong>OpTypeVoid</strong>.</p>
+</div>
+<div class="paragraph">
+<p>None of the instructions support forward references in their operands.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_instructions"><a class="anchor" href="#_instructions"></a>Instructions</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 7.6923%;">
+<col style="width: 7.6923%;">
+<col style="width: 15.3846%;">
+<col style="width: 15.3846%;">
+<col style="width: 15.3846%;">
+<col style="width: 7.6923%;">
+<col style="width: 15.3846%;">
+<col style="width: 15.3847%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="8"><p class="tableblock"><a id="DebugGraph"></a><strong>DebugGraph</strong><br>
+<br>
+Describe a graph.<br>
+<br>
+<em>Graph</em> must be an <strong>OpGraphARM</strong>.<br>
+<br>
+<em>Name</em> must be an <strong>OpString</strong> specifying the name of the graph as it appears in the source format.<br>
+<br></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">12</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Result</em><br>
+<em>&lt;id&gt;</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>Set</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>Graph</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>Name</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 6.6666%;">
+<col style="width: 6.6666%;">
+<col style="width: 13.3333%;">
+<col style="width: 13.3333%;">
+<col style="width: 13.3333%;">
+<col style="width: 6.6666%;">
+<col style="width: 13.3333%;">
+<col style="width: 13.3333%;">
+<col style="width: 13.3337%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><a id="DebugOperation"></a><strong>DebugOperation</strong><br>
+<br>
+Describe an operation.<br>
+<br>
+<em>DebugGraph</em> must be an the <em>Result Id</em> of a <strong>DebugGraph</strong> instruction specifying the
+graph the operation is a part of.<br>
+<br>
+<em>Name</em> must be an <strong>OpString</strong> specifying the name of the operation.<br>
+<br>
+<em>Instructions</em> must be the <em>Result Id</em> of instructions within the graph described by <em>DebugGraph</em>.<br>
+<br></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8+</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">12</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Result</em><br>
+<em>&lt;id&gt;</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>Set</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>DebugGraph</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id</em>&gt;<br>
+<em>Name</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;, &lt;id&gt;, &#8230;&#8203;</em><br>
+<em>Instructions</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 6.6666%;">
+<col style="width: 6.6666%;">
+<col style="width: 13.3333%;">
+<col style="width: 13.3333%;">
+<col style="width: 13.3333%;">
+<col style="width: 6.6666%;">
+<col style="width: 13.3333%;">
+<col style="width: 13.3333%;">
+<col style="width: 13.3337%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><a id="DebugTensor"></a><strong>DebugTensor</strong><br>
+<br>
+Describe a tensor.<br>
+<br>
+<em>Tensor</em> must be an <em>&lt;id&gt;</em> of a value whose type is <strong>OpTypeTensorARM</strong> or a
+composite type whose top-level constituents all are of <strong>OpTypeTensorARM</strong> type.
+If <em>Tensor</em> is a composite, then <em>Index</em> must be present.<br>
+<br>
+<em>Name</em> must be an <strong>OpString</strong> specifying the name of the tensor.<br>
+<br>
+<em>Index</em> must be a 32-bit unsigned integer and must come from a constant
+instruction. When <em>Index</em> is present, <em>Tensor</em> must be a value of composite
+type and <em>Index</em> specifies the individual constituent being described.<br>
+<br></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7+</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">12</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Result</em><br>
+<em>&lt;id&gt;</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>Set</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>Tensor</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id</em>&gt;<br>
+<em>Name</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Optional &lt;id&gt;</em><br>
+<em>Index</em></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_issues"><a class="anchor" href="#_issues"></a>Issues</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>1) Why is this a separate instruction set and not included in
+<code>NonSemantic.Shader.DebugInfo</code>?<br>
+<br>
+<strong>RESOLVED</strong>: Graphs are still a fairly new construct and currently defined by
+a vendor extension. A separate instruction set allows for greater freedom
+of exploration and makes it easier to deprecate and/or remove functionality
+in the future with a lower impact on the users of <code>NonSemantic.Shader.DebugInfo</code>.
+<br></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_revision_history"><a class="anchor" href="#_revision_history"></a>Revision History</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-rows stripes-even stretch">
+<colgroup>
+<col style="width: 4.7619%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Rev</th>
+<th class="tableblock halign-left valign-top">Date</th>
+<th class="tableblock halign-left valign-top">Author</th>
+<th class="tableblock halign-left valign-top">Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-05-15</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kevin Petit</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Initial revision</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</body>
+</html>

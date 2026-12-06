@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.26">
+<title>SPV_EXT_ocp_microscaling_types</title>
+<style>
+@import "https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700";
+@import "https://cdn.jsdelivr.net/gh/asciidoctor/asciidoctor@2.0/data/stylesheets/asciidoctor-default.css";
+
+p {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: normal;
+}
+em, b, strong {
+    color: darkblue;
+}
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body class="article toc2 toc-left">
+<div id="header">
+<h1>SPV_EXT_ocp_microscaling_types</h1>
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#_name_strings">Name Strings</a></li>
+<li><a href="#_contact">Contact</a></li>
+<li><a href="#_contributors">Contributors</a></li>
+<li><a href="#_notice">Notice</a></li>
+<li><a href="#_status">Status</a></li>
+<li><a href="#_version">Version</a></li>
+<li><a href="#_dependencies">Dependencies</a></li>
+<li><a href="#_overview">Overview</a></li>
+<li><a href="#_extension_name">Extension Name</a></li>
+<li><a href="#_modifications_to_the_spir_v_specification_version_1_6">Modifications to the SPIR-V Specification, Version 1.6</a></li>
+<li><a href="#_issues">Issues</a></li>
+<li><a href="#_revision_history">Revision History</a></li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div class="sect1">
+<h2 id="_name_strings"><a class="anchor" href="#_name_strings"></a>Name Strings</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>SPV_EXT_ocp_microscaling_types</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_contact"><a class="anchor" href="#_contact"></a>Contact</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To report problems with this extension, please open a new issue at:</p>
+</div>
+<div class="paragraph">
+<p><a href="https://github.com/KhronosGroup/SPIRV-Headers" class="bare">https://github.com/KhronosGroup/SPIRV-Headers</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_contributors"><a class="anchor" href="#_contributors"></a>Contributors</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Kevin Petit, Arm Ltd.</p>
+</li>
+<li>
+<p>Vikram Tarikere, Imagination Technologies</p>
+</li>
+<li>
+<p>Dmitry Sidorov, AMD</p>
+</li>
+<li>
+<p>Jeff Bolz, NVIDIA</p>
+</li>
+<li>
+<p>Alan Baker, Google</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_notice"><a class="anchor" href="#_notice"></a>Notice</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Copyright (c) 2024-2026 The Khronos Group Inc.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_status"><a class="anchor" href="#_status"></a>Status</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Approved by the SPIR-V Working Group: 2026-05-13</p>
+</li>
+<li>
+<p>Approved by the Khronos Board of Promoters: 2026-06-26</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_version"><a class="anchor" href="#_version"></a>Version</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stripes-even" style="width: 40%;">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Last Modified Date</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-05-08</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Revision</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_dependencies"><a class="anchor" href="#_dependencies"></a>Dependencies</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension is written against the SPIR-V Specification,
+Version 1.6 Revision 5.</p>
+</div>
+<div class="paragraph">
+<p>This extension requires SPIR-V 1.0.</p>
+</div>
+<div class="paragraph">
+<p>This extension requires SPV_EXT_float8.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_overview"><a class="anchor" href="#_overview"></a>Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension extends the <strong>OpTypeFloat</strong> instruction to enable the use of the
+following data types described in the "OCP Microscaling Formats v1.0"
+specification:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>FP4 E2M1</p>
+</li>
+<li>
+<p>FP6 E3M2 and E2M3</p>
+</li>
+<li>
+<p>FP8 E8M0</p>
+</li>
+<li>
+<p>MXINT8</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>It also adds a new <strong>OpBitcastExtractEXT</strong> instruction to facilitate the loading
+of values whose bit width is smaller than a byte.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_extension_name"><a class="anchor" href="#_extension_name"></a>Extension Name</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To use this extension within a SPIR-V module, the following
+<strong>OpExtension</strong> must be present in the module:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>OpExtension "SPV_EXT_ocp_microscaling_types"</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_modifications_to_the_spir_v_specification_version_1_6"><a class="anchor" href="#_modifications_to_the_spir_v_specification_version_1_6"></a>Modifications to the SPIR-V Specification, Version 1.6</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_validation_rules"><a class="anchor" href="#_validation_rules"></a>Validation Rules</h3>
+<div class="paragraph">
+<p>Add the following bullets to section 2.16.11, "Universal Validation Rules":</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Objects with a type that is or includes a floating-point type with one of the following FP Encoding:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Float6E2M3EXT</strong></p>
+</li>
+<li>
+<p><strong>Float6E3M2EXT</strong></p>
+</li>
+<li>
+<p><strong>Float4E2M1EXT</strong></p>
+</li>
+<li>
+<p><strong>Float8UnsignedE8M0EXT</strong></p>
+</li>
+<li>
+<p><strong>MXInt8EXT</strong></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>must only be used with the following instructions:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Constant Creation Instructions</p>
+</li>
+<li>
+<p>Memory Instructions</p>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Float8UnsignedE8M0EXT</strong> and <strong>MXInt8EXT</strong> encodings can be used with all storage classes</p>
+</li>
+<li>
+<p><strong>Float4E2M1EXT</strong>, <strong>Float6E2M3EXT</strong>, and <strong>Float6E3M2EXT</strong> encodings can only be used with the <strong>Function</strong> and <strong>Private</strong> storage classes</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Function Instructions</p>
+</li>
+<li>
+<p>Conversion Instructions</p>
+</li>
+<li>
+<p>Composite Instructions</p>
+</li>
+<li>
+<p>Annotation Instructions</p>
+</li>
+<li>
+<p>Debug Instructions</p>
+</li>
+<li>
+<p>Miscellaneous Instructions</p>
+</li>
+<li>
+<p>Extension Instructions</p>
+</li>
+<li>
+<p>Mode-Setting Instructions</p>
+</li>
+<li>
+<p><strong>OpSelect</strong></p>
+</li>
+<li>
+<p><strong>OpPhi</strong></p>
+</li>
+<li>
+<p><strong>OpReturnValue</strong></p>
+</li>
+<li>
+<p><strong>OpLifetimeStart</strong></p>
+</li>
+<li>
+<p><strong>OpLifetimeStop</strong></p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_fp_encoding"><a class="anchor" href="#_fp_encoding"></a>FP Encoding</h3>
+<div class="paragraph">
+<p>Modify Section 3.55, adding these rows to the table of alternative floating
+point encodings:</p>
+</div>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 50%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-middle" colspan="2">FP Encoding</th>
+<th class="tableblock halign-left valign-top">Width(s)</th>
+<th class="tableblock halign-left valign-top">Enabling Capabilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4223</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Float6E2M3EXT</strong><br>
+The floating point type is encoded as an FP6 E2M3 type, as specified in the
+"OCP Microscaling Formats v1.0" specification.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">6</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Float6EXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4224</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Float6E3M2EXT</strong><br>
+The floating point type is encoded as an FP6 E3M2 type, as specified in the
+"OCP Microscaling Formats v1.0" specification.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">6</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Float6EXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4225</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Float4E2M1EXT</strong><br>
+The floating point type is encoded as an FP4 E2M1 type, as specified in the
+"OCP Microscaling Formats v1.0" specification.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Float4EXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4226</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Float8UnsignedE8M0EXT</strong><br>
+The floating point type is encoded as an unsigned FP8 E8M0 type, as specified in the
+"OCP Microscaling Formats v1.0" specification.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Float8UnsignedE8M0EXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4227</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>MXInt8EXT</strong><br>
+The floating point type is encoded as an MXINT8 type, as specified in the
+"OCP Microscaling Formats v1.0" specification.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>MXInt8EXT</strong></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The "OCP Microscaling Formats v1.0" specification can be found at
+<a href="https://www.opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf" class="bare">https://www.opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf</a></p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_capability"><a class="anchor" href="#_capability"></a>Capability</h3>
+<div class="paragraph">
+<p>Modify Section 3.31, "Capability", adding these rows to the Capability table:</p>
+</div>
+<div class="openblock">
+<div class="content">
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-top" colspan="2">Capability</th>
+<th class="tableblock halign-center valign-top">Implicitly Declares</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4228</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Float6EXT</strong><br>
+Uses <strong>OpTypeFloat</strong> to specify types with the <strong>Float6E2M3EXT</strong> or <strong>Float6E3M2EXT</strong> FP Encoding and values of this type with a few instructions.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4229</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Float4EXT</strong><br>
+Uses <strong>OpTypeFloat</strong> to specify types with the <strong>Float4E2M1EXT</strong> FP Encoding and values of this type with a few instructions.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4230</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Float8UnsignedE8M0EXT</strong><br>
+Uses <strong>OpTypeFloat</strong> to specify types with the <strong>Float8UnsignedE8M0EXT</strong> FP Encoding and values of this type with a few instructions.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4231</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>MXInt8EXT</strong><br>
+Uses <strong>OpTypeFloat</strong> to specify types with the <strong>MXInt8EXT</strong> FP Encoding and values of this type with a few instructions.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4232</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>BitcastExtractEXT</strong><br>
+Uses <strong>OpBicastExtractEXT</strong> instruction.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_instructions"><a class="anchor" href="#_instructions"></a>Instructions</h3>
+<div class="paragraph">
+<p>Modify section 3.56.11 "Conversion Instruction", adding the following instruction:</p>
+</div>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.667%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="OpBitcastExtractEXT"></a><strong>OpBitcastExtractEXT</strong><br></p>
+<p class="tableblock">Extract a bit field from an object and perform a bit pattern-preserving type
+conversion.<br>
+<br>
+The bits of <em>Base</em> numbered in
+[<em>Offset</em>, <em>Offset</em> + Bitwidth(ComponentsOf(<em>Result Type</em>)) - 1]
+(inclusive) become the bits of the result. Results are computed per component.<br>
+<br>
+<em>Result Type</em> must be a scalar or vector of numerical type with the same
+number of components as <em>Base</em>.<br>
+<br>
+<em>Base</em> must be a scalar or vector of numerical type whose components must have
+a bit width greater than that of <em>Result Type</em>.<br>
+<br>
+<em>Offset</em> must be a scalar integer type. <em>Offset</em> is the lowest-order bit of the
+bit field to extract from <em>Base</em>. It is consumed as an unsigned value.<br>
+<br>
+The resulting value is undefined if <em>Offset</em> or the sum of <em>Offset</em> and the bit
+width of <em>Result Type</em> is greater than the number of bits in <em>Base</em>.<br>
+<br></p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">Capability:<br>
+<strong>BitcastExtractEXT</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4195</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Result &lt;id&gt;</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+Base</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+Offset</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_issues"><a class="anchor" href="#_issues"></a>Issues</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>1) Should this extension add support for <strong>OpDot</strong>, likely enabled by a separate
+capability?</p>
+</div>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>RESOLVED</strong>: No. <strong>OpDot</strong> currently only supports operations for which the
+input and output data types are the same and those are not typically useful
+with types that can only represent a very small set of values. Adding
+support for mixed-precision dot product operations <em>could</em> be done but
+none of the vendors participating in the creation of this extension currently
+think they could accelerate these operations that can otherwise be expressed
+with existing dot product operations on existing floating point types and
+the conversion operations introduced in this extension.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>2) What conversions do we want to support? Some conversions between these new types
+do not seem useful. We decided to allow conversions between FP8 encodings
+in SPV_EXT_float8.</p>
+</div>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>RESOLVED</strong>: This specification does not constrain the conversions that are
+allowed but client API specifications may (and we expect Vulkan will).</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>3) Does this extension provide any mechanism to calculate scaled values?</p>
+</div>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>RESOLVED</strong>: No, not directly, but it provides the necessary support to express code
+that does it.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>4) Should this extension add support for cooperative matrix operations?</p>
+</div>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>RESOLVED</strong>: No. While there is consensus that this would be valuable
+functionality, there is also consensus that there are multiple approaches
+that could be followed, and that fully resolving these discussions would
+unduly defer the release of this extension. It was decided to defer such support
+to a future extension.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_revision_history"><a class="anchor" href="#_revision_history"></a>Revision History</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-rows stripes-even stretch">
+<colgroup>
+<col style="width: 4.7619%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Rev</th>
+<th class="tableblock halign-left valign-top">Date</th>
+<th class="tableblock halign-left valign-top">Author</th>
+<th class="tableblock halign-left valign-top">Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-05-08</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kévin Petit</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Initial revision</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</body>
+</html>

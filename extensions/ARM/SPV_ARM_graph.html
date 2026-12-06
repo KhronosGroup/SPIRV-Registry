@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.26">
+<title>SPV_ARM_graph</title>
+<style>
+@import "https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700";
+@import "https://cdn.jsdelivr.net/gh/asciidoctor/asciidoctor@2.0/data/stylesheets/asciidoctor-default.css";
+
+p {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: normal;
+}
+em, b, strong {
+    color: darkblue;
+}
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body class="article toc2 toc-left">
+<div id="header">
+<h1>SPV_ARM_graph</h1>
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#_name_strings">Name Strings</a></li>
+<li><a href="#_contact">Contact</a></li>
+<li><a href="#_contributors">Contributors</a></li>
+<li><a href="#_notice">Notice</a></li>
+<li><a href="#_status">Status</a></li>
+<li><a href="#_version">Version</a></li>
+<li><a href="#_dependencies">Dependencies</a></li>
+<li><a href="#_overview">Overview</a></li>
+<li><a href="#_extension_name">Extension Name</a></li>
+<li><a href="#_modifications_to_the_spir_v_specification_version_1_6">Modifications to the SPIR-V Specification, Version 1.6</a></li>
+<li><a href="#_issues">Issues</a></li>
+<li><a href="#_revision_history">Revision History</a></li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div class="sect1">
+<h2 id="_name_strings"><a class="anchor" href="#_name_strings"></a>Name Strings</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>SPV_ARM_graph</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_contact"><a class="anchor" href="#_contact"></a>Contact</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To report problems with this extension, please open a new issue at:</p>
+</div>
+<div class="paragraph">
+<p><a href="https://github.com/KhronosGroup/SPIRV-Headers" class="bare">https://github.com/KhronosGroup/SPIRV-Headers</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_contributors"><a class="anchor" href="#_contributors"></a>Contributors</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Kevin Petit, Arm Ltd.<br></p>
+</li>
+<li>
+<p>Alan Baker, Google<br></p>
+</li>
+<li>
+<p>Robert Hughes, Arm Ltd.<br></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_notice"><a class="anchor" href="#_notice"></a>Notice</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Copyright (c) 2022-2026 Arm Ltd.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_status"><a class="anchor" href="#_status"></a>Status</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Complete.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_version"><a class="anchor" href="#_version"></a>Version</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stripes-even" style="width: 40%;">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Last Modified Date</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-06-19</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Revision</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_dependencies"><a class="anchor" href="#_dependencies"></a>Dependencies</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension is written against the SPIR-V Specification,
+Version 1.6 Revision 2.</p>
+</div>
+<div class="paragraph">
+<p>This extension requires SPIR-V 1.0.</p>
+</div>
+<div class="paragraph">
+<p>This extension requires SPV_ARM_tensors.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_overview"><a class="anchor" href="#_overview"></a>Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension adds support for graphs to SPIR-V. Graphs provide a
+construct to express dataflow computations operating on full resources (only
+tensors are supported with this extension but graphs could also be used with
+images). This extension does not define any operations for use within graphs.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_extension_name"><a class="anchor" href="#_extension_name"></a>Extension Name</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To use this extension within a SPIR-V module, the following
+<strong>OpExtension</strong> must be present in the module:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>OpExtension "SPV_ARM_graph"</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_modifications_to_the_spir_v_specification_version_1_6"><a class="anchor" href="#_modifications_to_the_spir_v_specification_version_1_6"></a>Modifications to the SPIR-V Specification, Version 1.6</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_terms"><a class="anchor" href="#_terms"></a>Terms</h3>
+<div class="paragraph">
+<p><em>Graph</em>: A dataflow graph defined by an <strong>OpGraphARM</strong>. A graph may consume inputs
+and produces at least one output.</p>
+</div>
+<div class="paragraph">
+<p><em>Graph entry point</em>: An <strong>OpGraphARM</strong> exposed to the execution environment using
+a <strong>OpGraphEntryPointARM</strong> instruction.</p>
+</div>
+<div class="paragraph">
+<p><em>Graph Interface Type</em>: An <strong>OpTypeTensorARM</strong>, <strong>OpTypeArray</strong> of <strong>OpTypeTensorARM</strong>, or
+<strong>OpTypeRuntimeArray</strong> of <strong>OpTypeTensorARM</strong>.</p>
+</div>
+<div class="paragraph">
+<p>Modify the definition of <em>Constant Instruction</em> to add <strong>OpGraphConstantARM</strong> to
+the list of instructions.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_logical_layout_of_a_module"><a class="anchor" href="#_logical_layout_of_a_module"></a>Logical Layout of a Module</h3>
+<div class="paragraph">
+<p>This extension changes the logical layout of modules as follows:</p>
+</div>
+<div class="paragraph">
+<p>Add a new section after 11 Function definitions where graph definitions and
+entry points reside. A graph definition is as follows:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Graph definition, using <strong>OpGraphARM</strong>.</p>
+</li>
+<li>
+<p>Graph input values are defined using <strong>OpGraphInputARM</strong> instructions.</p>
+</li>
+<li>
+<p>Body instructions.</p>
+</li>
+<li>
+<p>Graph output values are set using <strong>OpGraphSetOutputARM</strong> instructions.</p>
+</li>
+<li>
+<p>Graph end, using <strong>OpGraphEndARM</strong>.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_validation_rules"><a class="anchor" href="#_validation_rules"></a>Validation Rules</h3>
+<div class="paragraph">
+<p>Modify Section 2.16.1 Universal Validation Rules:</p>
+</div>
+<div class="paragraph">
+<p>Change:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>"There is at least one OpEntryPoint instruction, unless the Linkage
+ capability is being used."</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>to:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>"There is at least one OpEntryPoint instruction, unless the *Linkage*
+ or *GraphARM* capability is declared."</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Add the following rules:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The value of the <em>GraphConstantID</em> operand of <strong>OpGraphConstantARM</strong> must be
+unique within a given module, i.e. no two graph constants are allowed to have
+the same <em>GraphConstantID</em>.</p>
+</li>
+<li>
+<p>If the <strong>GraphARM</strong> capability is declared, there must be at least one
+<strong>OpGraphEntryPointARM</strong> instruction.</p>
+</li>
+<li>
+<p>Two <strong>OpGraphInputARM</strong> instructions with the same <em>InputIndex</em>
+must not be part of the same graph definition unless <em>ElementIndex</em>
+is present in both with different values.</p>
+</li>
+<li>
+<p>Two <strong>OpGraphSetOutputARM</strong> instructions with the same <em>OutputIndex</em>
+must not be part of the same graph definition unless <em>ElementIndex</em>
+is present in both with different values.</p>
+</li>
+<li>
+<p>A graph definition must contain at least one <strong>OpGraphSetOutputARM</strong>.</p>
+</li>
+<li>
+<p>A graph definition may only contain one of the following instructions:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>OpGraphInputARM</strong></p>
+</li>
+<li>
+<p><strong>OpGraphSetOutputARM</strong></p>
+</li>
+<li>
+<p><strong>OpExtInst</strong></p>
+</li>
+<li>
+<p><strong>OpCompositeExtract</strong></p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_capabilities"><a class="anchor" href="#_capabilities"></a>Capabilities</h3>
+<div class="paragraph">
+<p>Modify Section 3.31, "Capability", adding these rows to the Capability table:</p>
+</div>
+<div class="openblock">
+<div class="content">
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-top" colspan="2">Capability</th>
+<th class="tableblock halign-center valign-top">Implicitly Declares</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4191</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>GraphARM</strong><br>
+Uses graphs.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_instructions"><a class="anchor" href="#_instructions"></a>Instructions</h3>
+<div class="paragraph">
+<p>Add the following new instructions:</p>
+</div>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><strong>OpTypeGraphARM</strong><br>
+<br>
+Declare a new graph type.<br>
+<br>
+<em>NumInputs</em> is the number of inputs to the graph.
+<em>NumInputs</em> is an unsigned 32-bit integer.<br>
+<br>
+<em>InOut N Type</em> is the type <em>&lt;id&gt;</em> for input or output <em>N</em>. Types for the
+<em>NumInputs</em> inputs must appear first, followed by types for all the outputs.
+A graph type must have at least one output. All inputs and outputs
+must all be of <em>Graph Interface Type</em>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#Capability">Capability</a>:<br>
+<strong>GraphARM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4+ variable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4190</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Result &lt;id&gt;</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Literal<br>
+<em>NumInputs</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>InOut 0 Type</em>,<br>
+<em>InOut 1 Type</em>,<br>
+&#8230;&#8203;</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><strong>OpGraphConstantARM</strong><br>
+<br>
+Declare a graph constant.<br>
+<br>
+<em>Result Type</em> must be an <strong>OpTypeTensorARM</strong>.<br>
+<br>
+<em>GraphConstantID</em> is a 32-bit integer.<br>
+<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#Capability">Capability</a>:<br>
+<strong>GraphARM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4181</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt;<br>
+<em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Result &lt;id&gt;</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Literal<br>
+<em>GraphConstantID</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><strong>OpGraphEntryPointARM</strong><br>
+<br>
+Declare a graph entry point.<br>
+<br>
+<em>Graph</em> must be an <strong>OpGraphARM</strong>.<br>
+<br>
+<em>Name</em> is the name of the graph entry point being declared. It must be a string literal.
+A module must not have two <strong>OpGraphEntryPointARM</strong> instructions with the same Name string.<br>
+<br>
+<em>Interface</em> is a list of <em>&lt;id&gt;</em> of global variables that are connected to a
+graph instantiation. All the graph inputs are listed first, then the graph
+outputs. All the IDs must come from <strong>OpVariable</strong> with <strong>UniformConstant</strong> <em>Storage Class</em>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#Capability">Capability</a>:<br>
+<strong>GraphARM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4+ variable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4182</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt;<br>
+<em>Graph</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Literal<br>
+<em>Name</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt;,&lt;id&gt;,&#8230;&#8203;<br>
+Interface</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><strong>OpGraphARM</strong><br>
+<br>
+Define a graph.<br>
+<br>
+<em>Result Type</em> must be an <strong>OpTypeGraphARM</strong>.<br>
+<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#Capability">Capability</a>:<br>
+<strong>GraphARM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4183</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt;<br>
+<em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Result &lt;id&gt;</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.667%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="5"><p class="tableblock"><strong>OpGraphInputARM</strong><br>
+<br>
+Define a graph input.<br>
+<br>
+<em>Result Type</em> must be the same as that of the corresponding input,
+selected by <em>InputIndex</em>, or element of the input, selected by <em>InputIndex</em>
+and <em>ElementIndex</em>, if <em>ElementIndex</em> is present, in the
+<strong>OpTypeGraphARM</strong> of the graph definition this instruction is part of.<br>
+<br>
+<em>InputIndex</em> is the index of the graph input being defined, among all graph
+inputs. It must be a 32-bit integer.<br>
+<br>
+<em>ElementIndex</em>, when present, is the index into a graph input of tensor array
+type. It must be a 32-bit integer. If <em>ElementIndex</em> is present, then the type
+of the graph input selected by <em>InputIndex</em> must be an <strong>OpTypeArray</strong> or
+<strong>OpTypeRuntimeArray</strong> whose <em>Element Type</em> is <strong>OpTypeTensorARM</strong>.<br>
+<br>
+This instruction must immediately follow an <strong>OpGraphARM</strong> or <strong>OpGraphInputARM</strong>
+instruction.
+<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#Capability">Capability</a>:<br>
+<strong>GraphARM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4+</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4184</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&lt;id&gt;<br>
+<em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Result &lt;id&gt;</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>InputIndex</em> <em>&lt;id&gt;</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optional <em>ElementIndex</em> <em>&lt;id&gt;</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><strong>OpGraphSetOutputARM</strong><br>
+<br>
+Assign the value of a graph output.<br>
+<br>
+<em>Value</em> is the <em>&lt;id&gt;</em> that defines the value to assign to the graph output.
+The type of <em>Value</em> must be the same as that of the corresponding output,
+selected by <em>OutputIndex</em>, or element of the output, selected by
+<em>OutputIndex</em> and <em>ElementIndex</em>, if <em>ElementIndex</em> is present, in the
+<strong>OpTypeGraphARM</strong> of the graph definition this instruction is part of.<br>
+<br>
+<em>OutputIndex</em> is the index of the graph output being assigned. It must be a
+32-bit integer.<br>
+<br>
+<em>ElementIndex</em>, when present, is the index into a graph output of tensor array
+type. It must be a 32-bit integer. If <em>ElementIndex</em> is present, then the type
+of the graph output selected by <em>OutputIndex</em> must be an <strong>OpTypeArray</strong> or
+<strong>OpTypeRuntimeArray</strong> whose <em>Element Type</em> is <strong>OpTypeTensorARM</strong>.<br>
+<br>
+This instruction must immediately precede an <strong>OpGraphEndARM</strong> or <strong>OpGraphSetOutputARM</strong>
+instruction.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#Capability">Capability</a>:<br>
+<strong>GraphARM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4+</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4185</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>Value</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>OutputIndex</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optional <em>&lt;id&gt;</em><br>
+<em>ElementIndex</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>OpGraphEndARM</strong><br>
+<br>
+Last instruction of a graph.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#Capability">Capability</a>:<br>
+<strong>GraphARM</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4186</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_issues"><a class="anchor" href="#_issues"></a>Issues</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>1) What should the type of graphs represent? Should it carry the type
+of the graph constants used by a graph?</p>
+</div>
+<div class="paragraph">
+<p><strong>RESOLVED</strong>: The type of graphs carries the number of inputs and outputs as well
+as their type. Inputs and outputs of tensor type <em>may</em> themselves encode the
+rank and shape of the tensors. The types of the graph constants used is not
+part of the type of a graph.</p>
+</div>
+<div class="paragraph">
+<p>2) What types of resources should be supported as graph inputs, outputs and
+constants?</p>
+</div>
+<div class="paragraph">
+<p><strong>RESOLVED</strong>: This extension only adds support for <strong>OpTypeTensorARM</strong> and arrays of
+<strong>OpTypeTensorARM</strong>.</p>
+</div>
+<div class="paragraph">
+<p>3) How should graph outputs be handled?</p>
+</div>
+<div class="paragraph">
+<p><strong>RESOLVED</strong>: <strong>OpGraphSetOutputARM</strong> instructions are used to assign values to
+individual graph outputs or elements of graph outputs of array type.</p>
+</div>
+<div class="paragraph">
+<p>Previous drafts have used the following mechanisms:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A single per graph <strong>OpGraphSetOutputsARM</strong> return-style instruction to set
+all outputs, e.g. <code>OpGraphSetOutputsARM %out1 %out1</code>. This did not extend
+well to outputs of array type.</p>
+</li>
+<li>
+<p><strong>OpGraphOutputARM</strong> instructions to forward-declare the ID for individual
+outputs. These were required to appear after all <strong>OpGraphInputARM</strong>
+instructions and IDs for outputs were then assigned by an intruction as part
+of the graph body. This former approach was abandonned to allow defining
+graphs that have one or more outputs directly connected to an input and
+because forward declarations are generally best avoided.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_revision_history"><a class="anchor" href="#_revision_history"></a>Revision History</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-rows stripes-even stretch">
+<colgroup>
+<col style="width: 4.7619%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Rev</th>
+<th class="tableblock halign-left valign-top">Date</th>
+<th class="tableblock halign-left valign-top">Author</th>
+<th class="tableblock halign-left valign-top">Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-06-19</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kevin Petit</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Forbid multiple <strong>OpGraphEntryPointARM</strong> with the same <em>Name</em> within a module</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2025-07-03</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kevin Petit</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Clarify that <strong>OpGraphConstantARM</strong> is a constant instruction</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2025-06-18</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kevin Petit</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Initial revision</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</body>
+</html>

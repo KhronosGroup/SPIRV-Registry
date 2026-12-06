@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.26">
+<title>SPV_KHR_constant_data</title>
+<style>
+@import "https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700";
+@import "https://cdn.jsdelivr.net/gh/asciidoctor/asciidoctor@2.0/data/stylesheets/asciidoctor-default.css";
+
+p {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: normal;
+}
+em, b, strong {
+    color: darkblue;
+}
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body class="article toc2 toc-left">
+<div id="header">
+<h1>SPV_KHR_constant_data</h1>
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#_name_strings">Name Strings</a></li>
+<li><a href="#_contact">Contact</a></li>
+<li><a href="#_contributors">Contributors</a></li>
+<li><a href="#_status">Status</a></li>
+<li><a href="#_version">Version</a></li>
+<li><a href="#_dependencies">Dependencies</a></li>
+<li><a href="#_overview">Overview</a></li>
+<li><a href="#_extension_name">Extension Name</a></li>
+<li><a href="#_new_capabilities">New Capabilities</a></li>
+<li><a href="#_modifications_to_the_spir_v_specification_version_1_6_4">Modifications to the SPIR-V Specification, Version 1.6.4</a></li>
+<li><a href="#_issues">Issues</a></li>
+<li><a href="#_revision_history">1. Revision History</a></li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div class="sect1">
+<h2 id="_name_strings"><a class="anchor" href="#_name_strings"></a>Name Strings</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>SPV_KHR_constant_data</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_contact"><a class="anchor" href="#_contact"></a>Contact</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To report problems with this extension, please open a new issue at:</p>
+</div>
+<div class="paragraph">
+<p><a href="https://github.com/KhronosGroup/SPIRV-Headers" class="bare">https://github.com/KhronosGroup/SPIRV-Headers</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_contributors"><a class="anchor" href="#_contributors"></a>Contributors</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Tobias Hector, AMD</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_status"><a class="anchor" href="#_status"></a>Status</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Approved by the SPIR-V Working Group: 2025-12-03</p>
+</li>
+<li>
+<p>Approved by the Khronos Board of Promoters: 2026-01-16</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_version"><a class="anchor" href="#_version"></a>Version</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stripes-even" style="width: 40%;">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Last Modified Date</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-03-23</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Revision</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_dependencies"><a class="anchor" href="#_dependencies"></a>Dependencies</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension is written against the SPIR-V Specification, Version 1.6 Revision 4.</p>
+</div>
+<div class="paragraph">
+<p>This extension requires SPIR-V 1.0.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_overview"><a class="anchor" href="#_overview"></a>Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension allows the specification of an array of data in a single
+instruction, rather than having to specify each scalar element and construct
+a composite from that.</p>
+</div>
+<div class="sect2">
+<h3 id="_problem_statement"><a class="anchor" href="#_problem_statement"></a>Problem Statement</h3>
+<div class="paragraph">
+<p>Specifying arrayed data via constants in SPIR-V is generally quite verbose -
+each scalar element of the composite must be specified as its own constant
+value, which are then constructed into a larger composite using
+<strong>OpConstantComposite</strong>.
+This is particularly problematic when specifying a string constant for use as
+actual data, rather than just for debugging via <strong>OpString</strong>.
+To specify a string constant, a list of individual constants for each
+character would need to be specified, followed by an <strong>OpConstantComposite</strong>
+instruction packing it into an array of integers.
+The most this could be optimised would be by packing characters into larger
+integers, but most consumers would only handle 64-bit integers at most, and
+further obscures the original intent.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_solution_space"><a class="anchor" href="#_solution_space"></a>Solution Space</h3>
+<div class="paragraph">
+<p>The following options were considered:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Extend or modify <strong>OpString</strong></p>
+</li>
+<li>
+<p>Add a new constant instruction for string data</p>
+</li>
+<li>
+<p>Add a more general constant instruction</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Option 1 would avoid adding new instructions and instead allow new (or
+existing) instructions to safely use <strong>OpString</strong>.
+However, the options to extend <strong>OpString</strong> are limited due to it already
+having a defined interface with a dynamic length.
+In addition, string types have no defined bit pattern in SPIR-V, limiting
+their use to explicit string parameters.</p>
+</div>
+<div class="paragraph">
+<p>Option 2 could function more or less identically to <strong>OpString</strong>, but would
+allow more changes to the parameters, potentially enabling other changes.
+As there is no string type in SPIR-V, an array data type could be used
+instead to allow general usage.</p>
+</div>
+<div class="paragraph">
+<p>There are use cases for composite data beyond just strings, so taking option
+2 one step further and generalising the instruction to any data type as a
+blob of memory enables more flexibility, which is option 3.
+However, this opens the extension up to a lot of additional use cases which
+may require further discussion, and move far beyond the original intended
+problem statement.</p>
+</div>
+<div class="paragraph">
+<p>This extension works along the lines of Option 2.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_extension_name"><a class="anchor" href="#_extension_name"></a>Extension Name</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To use this extension within a SPIR-V module, the following
+<strong>OpExtension</strong> must be present in the module:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>OpExtension "SPV_KHR_constant_data"</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_new_capabilities"><a class="anchor" href="#_new_capabilities"></a>New Capabilities</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension introduces the new capability:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>ConstantDataKHR</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_modifications_to_the_spir_v_specification_version_1_6_4"><a class="anchor" href="#_modifications_to_the_spir_v_specification_version_1_6_4"></a>Modifications to the SPIR-V Specification, Version 1.6.4</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Modify Section 2.12, "Specialization":</p>
+</div>
+<div class="paragraph">
+<p>Add <strong>OpSpecConstantDataKHR</strong> to the list of specialization constant
+instructions.</p>
+</div>
+<div class="paragraph">
+<p>Change the sentence immediately following the list of specialization constant
+instructions from:</p>
+</div>
+<div class="quoteblock excerpt">
+<blockquote>
+<div class="paragraph">
+<p>Similarly, the "True" and "False" parts of <strong>OpSpecConstantTrue</strong> and
+<strong>OpSpecConstantFalse</strong> provide the default Boolean specialization
+constants.</p>
+</div>
+</blockquote>
+</div>
+<div class="paragraph">
+<p>To:</p>
+</div>
+<div class="quoteblock excerpt">
+<blockquote>
+<div class="paragraph">
+<p>Similarly, the "True" and "False" parts of <strong>OpSpecConstantTrue</strong> and
+<strong>OpSpecConstantFalse</strong> provide the default Boolean specialization
+constants, and the <em>Data</em> operand of <strong>OpSpecConstantDataKHR</strong> provides
+the default bit pattern for a data specialization constant.</p>
+</div>
+</blockquote>
+</div>
+<div class="paragraph">
+<p>Add the following example specialization transform:</p>
+</div>
+<div class="quoteblock">
+<blockquote>
+<div class="paragraph">
+<p>OpSpecConstantDataKHR &#8594; OpConstantDataKHR</p>
+</div>
+</blockquote>
+</div>
+<div class="paragraph">
+<p>Modify Section 3.20, "Decoration":</p>
+</div>
+<div class="paragraph">
+<p>Change the first sentence describing <strong>SpecId</strong> from:</p>
+</div>
+<div class="quoteblock excerpt">
+<blockquote>
+<div class="paragraph">
+<p>Apply only to a scalar specialization constant.</p>
+</div>
+</blockquote>
+</div>
+<div class="paragraph">
+<p>To:</p>
+</div>
+<div class="quoteblock excerpt">
+<blockquote>
+<div class="paragraph">
+<p>Apply only to <strong>OpSpecConstantTrue</strong>, <strong>OpSpecConstantFalse</strong>,
+<strong>OpSpecConstant</strong>, or <strong>OpSpecConstantDataKHR</strong>.</p>
+</div>
+</blockquote>
+</div>
+<div class="paragraph">
+<p>Change the sentence reading:</p>
+</div>
+<div class="quoteblock excerpt">
+<blockquote>
+<div class="paragraph">
+<p>Each pair is a SpecId Decoration of a scalar specialization instruction along with its specialization constant.</p>
+</div>
+</blockquote>
+</div>
+<div class="paragraph">
+<p>To:</p>
+</div>
+<div class="quoteblock excerpt">
+<blockquote>
+<div class="paragraph">
+<p>Each pair is a SpecId Decoration of a specialization instruction along with its specialization constant.</p>
+</div>
+</blockquote>
+</div>
+<div class="paragraph">
+<p>Add this row to the Decoration table:</p>
+</div>
+<div class="openblock">
+<div class="content">
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 3.2258%;">
+<col style="width: 32.258%;">
+<col style="width: 32.258%;">
+<col style="width: 32.2582%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-top" colspan="2">Decoration</th>
+<th class="tableblock halign-center valign-top">Extra Operands</th>
+<th class="tableblock halign-center valign-top">Enabling Capabilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5145</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>UTFEncodedKHR</strong><br>
+Decorate an array type with scalar <em>integer type</em> elements to indicate that
+it should be interpreted as a UTF-8 encoded string for debugging, transpiling,
+or assembly/disassembly.
+This has no semantic impact and can be safely removed from a module.
+The <em>Width</em> of each integer element of the decorated type must be 8.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>ConstantDataKHR</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+This is added to the extension to enable strings to be clearly identified with disassembly or during debugging. Without this, replacing <strong>OpString</strong> usage with this would lose valuable debugging information.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Modify Section 3.31, "Capability", adding this row to the Capability table:</p>
+</div>
+<div class="openblock">
+<div class="content">
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 3.2258%;">
+<col style="width: 48.387%;">
+<col style="width: 48.3872%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-top" colspan="2">Capability</th>
+<th class="tableblock halign-center valign-top">Implicitly Declares</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5146</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>ConstantDataKHR</strong><br>
+Uses the <strong>OpConstantDataKHR</strong> or <strong>OpSpecConstantDataKHR</strong> instructions, or uses
+the <strong>UTFEncodedKHR</strong> decoration.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="paragraph">
+<p>Modify Section 3.52.7, "Constant-Creation Instructions", adding the following instructions:</p>
+</div>
+<div class="openblock">
+<div class="content">
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><strong>OpConstantDataKHR</strong><br>
+<br>
+Declare an array of constant data.<br>
+<br>
+<em>Result Type</em> must be an array of scalar <em>integer type</em> elements.
+<em>Result Type</em> must not be decorated with <em>ArrayStride</em>.<br>
+<br>
+<em>Data</em> is the bit pattern for the constant.
+The number of words in <em>Data</em> must be equal to number of words needed to
+specify data for all scalar elements of the array of <em>Result Type</em>, rounded
+up to the nearest word.
+<em>Data</em> is packed with no padding between elements of the specified type.
+If the size of scalar elements of <em>Result Type</em> are less than 32 bits,
+they are packed into elements of <em>Data</em> from least significant bits to most
+significant bits.
+If the size of <em>Result Type</em> is not a multiple of 32 bits, the final element
+of <em>Data</em> is padded to 32-bits, with the most significant bits of the final
+element ignored.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>ConstantDataKHR</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4+ variable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5147</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt; Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal Data</em> &#8230;&#8203;</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="openblock">
+<div class="content">
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><strong>OpSpecConstantDataKHR</strong><br>
+<br>
+Declare an array of specialization constant data.<br>
+<br>
+<em>Result Type</em> must be an array of scalar <em>integer type</em> elements.
+<em>Result Type</em> must not be decorated with <em>ArrayStride</em>.<br>
+<br>
+<em>Data</em> is the bit pattern for the constant.
+The number of words in <em>Data</em> must be equal to number of words needed to
+specify data for all scalar elements of the array of <em>Result Type</em>, rounded
+up to the nearest word.
+<em>Data</em> is packed with no padding between elements of the specified type.
+If the size of scalar elements of <em>Result Type</em> are less than 32 bits,
+they are packed into elements of <em>Data</em> from least significant bits to most
+significant bits.
+If the size of <em>Result Type</em> is not a multiple of 32 bits, the final element
+of <em>Data</em> is padded to 32-bits, with the most significant bits of the final
+element ignored.
+<br>
+This instruction can be specialized to become an <strong>OpConstantDataKHR</strong>
+instruction.<br>
+<br>
+The amount of data provided via specialization can vary from the amount of
+data originally in the shader, as long as the <em>Length</em> parameter of <em>Result
+Type</em> is specialized to the size of the specialized <em>Data</em>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>ConstantDataKHR</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4+ variable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5148</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt; Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Result &lt;id&gt;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Literal Data</em> &#8230;&#8203;</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_issues"><a class="anchor" href="#_issues"></a>Issues</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_why_is_arraystride_banned_on_constant_data"><a class="anchor" href="#_why_is_arraystride_banned_on_constant_data"></a>.1. Why is ArrayStride banned on constant data?</h3>
+<div class="paragraph">
+<p>Allowing the decoration would mean it would either have to be ignored (which is confusing), or it would imply padding must be present in the constant data (which complicates things).
+Modules can use <strong>OpCopyLogical</strong> to move the data to a strided format if they really need to.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_should_constant_data_be_packed_as_a_single_32_bit_word_per_element_rather_than_tightly_packed"><a class="anchor" href="#_should_constant_data_be_packed_as_a_single_32_bit_word_per_element_rather_than_tightly_packed"></a>.2. Should constant data be packed as a single 32-bit word per element rather than tightly packed?</h3>
+<div class="paragraph">
+<p>No, for the primary use case of character strings, this would be incredibly
+wasteful in terms of memory, with 24-bits of wasted padding per character.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_are_there_limits_on_the_amount_of_data_provided_as_a_constant"><a class="anchor" href="#_are_there_limits_on_the_amount_of_data_provided_as_a_constant"></a>.3. Are there limits on the amount of data provided as a constant?</h3>
+<div class="paragraph">
+<p>The size is limited by the maximum size of an instruction (65535); taking
+into account the size of the instruction, this limits a single data constant
+to 65532 words, or 262128 bytes.</p>
+</div>
+<div class="paragraph">
+<p>Should this ever be a limiting factor, data can always be split into multiple
+data constants and concatenated using <strong>OpConstantComposite</strong>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_revision_history"><a class="anchor" href="#_revision_history"></a>1. Revision History</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-rows stripes-even stretch">
+<colgroup>
+<col style="width: 4.7619%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Rev</th>
+<th class="tableblock halign-left valign-top">Date</th>
+<th class="tableblock halign-left valign-top">Author</th>
+<th class="tableblock halign-left valign-top">Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-03-23</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tobias Hector</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Initial revision for publication</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</body>
+</html>

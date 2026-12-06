@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.26">
+<title>SPV_NV_linear_swept_spheres</title>
+<style>
+@import "https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700";
+@import "https://cdn.jsdelivr.net/gh/asciidoctor/asciidoctor@2.0/data/stylesheets/asciidoctor-default.css";
+
+p {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: normal;
+}
+em, b, strong {
+    color: darkblue;
+}
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body class="article toc2 toc-left">
+<div id="header">
+<h1>SPV_NV_linear_swept_spheres</h1>
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#_name_strings">Name Strings</a></li>
+<li><a href="#_contact">Contact</a></li>
+<li><a href="#_contributors">Contributors</a></li>
+<li><a href="#_status">Status</a></li>
+<li><a href="#_version">Version</a></li>
+<li><a href="#_dependencies">Dependencies</a></li>
+<li><a href="#_overview">Overview</a></li>
+<li><a href="#_extension_name">Extension Name</a></li>
+<li><a href="#_new_capabilities">New Capabilities</a></li>
+<li><a href="#_new_builtins">New Builtins</a></li>
+<li><a href="#_new_instructions">New Instructions</a></li>
+<li><a href="#_modifications_to_the_spir_v_specification">Modifications to the SPIR-V Specification</a></li>
+<li><a href="#_validation_rules">Validation Rules</a></li>
+<li><a href="#_interactions_with_spv_khr_ray_tracing">Interactions with SPV_KHR_ray_tracing</a></li>
+<li><a href="#_interactions_with_spv_khr_ray_query">Interactions with SPV_KHR_ray_query</a></li>
+<li><a href="#_interactions_with_spv_nv_shader_invocation_reorder">Interactions with SPV_NV_shader_invocation_reorder</a></li>
+<li><a href="#_issues">Issues</a></li>
+<li><a href="#_revision_history">Revision History</a></li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div class="sect1">
+<h2 id="_name_strings"><a class="anchor" href="#_name_strings"></a>Name Strings</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>SPV_NV_linear_swept_spheres</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_contact"><a class="anchor" href="#_contact"></a>Contact</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>See <strong>Issues</strong> list in the Khronos SPIRV-Registry repository:
+<a href="https://github.com/KhronosGroup/SPIRV-Registry" class="bare">https://github.com/KhronosGroup/SPIRV-Registry</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_contributors"><a class="anchor" href="#_contributors"></a>Contributors</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Ashwin Lele, NVIDIA</p>
+</li>
+<li>
+<p>Eric Werness, NVIDIA</p>
+</li>
+<li>
+<p>Vikram Kushwaha, NVIDIA</p>
+</li>
+<li>
+<p>Diego Novillo, NVIDIA</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_status"><a class="anchor" href="#_status"></a>Status</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Complete</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_version"><a class="anchor" href="#_version"></a>Version</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stripes-even" style="width: 40%;">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Last Modified Date</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2025-09-02</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Revision</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_dependencies"><a class="anchor" href="#_dependencies"></a>Dependencies</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension is written against the SPIR-V Specification,
+Version 1.6 Revision 1.</p>
+</div>
+<div class="paragraph">
+<p>This extension requires SPIR-V 1.4.</p>
+</div>
+<div class="paragraph">
+<p>This extension interacts with SPV_KHR_ray_tracing.</p>
+</div>
+<div class="paragraph">
+<p>This extension interacts with SPV_KHR_ray_query.</p>
+</div>
+<div class="paragraph">
+<p>This extension interacts with SPV_NV_shader_invocation_reorder.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_overview"><a class="anchor" href="#_overview"></a>Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension adds new functionality to support the Vulkan
+VK_NV_ray_tracing_linear_swept_spheres extension in SPIR-V.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_extension_name"><a class="anchor" href="#_extension_name"></a>Extension Name</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To use this extension within a SPIR-V module, the following
+<strong>OpExtension</strong> must be present in the module:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>OpExtension "SPV_NV_linear_swept_spheres"</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_new_capabilities"><a class="anchor" href="#_new_capabilities"></a>New Capabilities</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension introduces new capabilities:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>RayTracingSpheresGeometryNV
+RayTracingLinearSweptSpheresGeometryNV</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_new_builtins"><a class="anchor" href="#_new_builtins"></a>New Builtins</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Builtins added under the <strong>RayTracingLinearSweptSpheresGeometryNV</strong> capability</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>HitIsLSSNV
+HitLSSPositionsNV
+HitLSSRadiiNV</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Builtins added under the <strong>RayTracingSpheresGeometryNV</strong> capability</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>HitIsSphereNV
+HitSpherePositionNV
+HitSphereRadiusNV</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_new_instructions"><a class="anchor" href="#_new_instructions"></a>New Instructions</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Instructions added under the <strong>RayTracingSpheresGeometryNV</strong> capability</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>OpHitObjectGetSpherePositionNV
+OpHitObjectGetSphereRadiusNV
+OpHitObjectIsSphereHitNV
+OpRayQueryGetIntersectionSpherePositionNV
+OpRayQueryGetIntersectionSphereRadiusNV
+OpRayQueryIsSphereHitNV</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Instructions added under the <strong>RayTracingLinearSweptSpheresGeometryNV</strong> capability</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>OpHitObjectGetLSSPositionsNV
+OpHitObjectGetLSSRadiiNV
+OpHitObjectIsLSSHitNV
+OpRayQueryGetIntersectionLSSPositionsNV
+OpRayQueryGetIntersectionLSSRadiiNV
+OpRayQueryGetIntersectionLSSHitValueNV
+OpRayQueryIsLSSHitNV</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_modifications_to_the_spir_v_specification"><a class="anchor" href="#_modifications_to_the_spir_v_specification"></a>Modifications to the SPIR-V Specification</h2>
+<div class="sectionbody">
+<div class="dlist">
+<dl>
+<dt class="hdlist1">(Modify Section 3.21, Builtin, adding rows to the Builtin table) </dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 5.8823%;">
+<col style="width: 58.8235%;">
+<col style="width: 35.2942%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-middle" colspan="2">Decoration</th>
+<th class="tableblock halign-left valign-top"><a href="#Capability">Enabling Capabilities</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">5359</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>HitIsSphereNV</strong><br>
+Indicates if current ray hit a sphere primitive. <strong>OpConstantTrue</strong> if hit is with a sphere primitive , <strong>OpConstantFalse</strong> otherwise.<br>
+Allowed in <strong>AnyHitKHR</strong> and <strong>ClosestHitKHR</strong> ray tracing execution models.</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong>RayTracingSpheresGeometryNV</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">5360</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>HitIsLSSNV</strong><br>
+Indicates if current ray hit a LSS primitive, <strong>OpConstantTrue</strong> if hit is with a
+LSS primitive , <strong>OpConstantFalse</strong> otherwise.<br>
+Allowed in <strong>AnyHitKHR</strong> and <strong>ClosestHitKHR</strong> ray tracing execution models.</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong>RayTracingLinearSweptSpheresGeometryNV</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">5361</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>HitSpherePositionNV</strong><br>
+The position of sphere primitive intersected by current ray.<br>
+Allowed in <strong>AnyHitKHR</strong> and <strong>ClosestHitKHR</strong> ray tracing execution models.</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong>RayTracingSpheresGeometryNV</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">5396</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>HitLSSPositionsNV</strong><br>
+The positions of two endcaps of LSS primitive intersected by current ray.<br>
+Allowed in <strong>AnyHitKHR</strong> and <strong>ClosestHitKHR</strong> ray tracing execution models.</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong>RayTracingLinearSweptSpheresGeometryNV</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">5420</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>HitSphereRadiusNV</strong><br>
+The radius of sphere primitive intersected by current ray.<br>
+Allowed in <strong>AnyHitKHR</strong> and <strong>ClosestHitKHR</strong> ray tracing execution models.</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong>RayTracingSpheresGeometryNV</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">5421</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>HitLSSRadiiNV</strong><br>
+The radii of two endcaps of LSS primitive intersected by current ray.<br>
+Allowed in <strong>AnyHitKHR</strong> and <strong>ClosestHitKHR</strong> ray tracing execution models.</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong>RayTracingLinearSweptSpheresGeometryNV</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</dd>
+<dt class="hdlist1">(Modify Section 3.31, Capability, adding a row to the Capability table) </dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 11.1111%;">
+<col style="width: 55.5555%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-middle" colspan="2">Capability</th>
+<th class="tableblock halign-left valign-top">Implicitly Declares</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">5418</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>RayTracingSpheresGeometryNV</strong><br></p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">5419</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>RayTracingLinearSweptSpheresGeometryNV</strong><br></p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</dd>
+<dt class="hdlist1">(Modify sub-section 3.RF, Ray Flags, add a new row) </dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>3.RF, Ray Flags</strong></p>
+</div>
+<table class="tableblock frame-all grid-all stripes-even" style="width: 80%;">
+<colgroup>
+<col style="width: 4.7619%;">
+<col style="width: 71.4285%;">
+<col style="width: 23.8096%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-middle" colspan="2">Ray Flags</th>
+<th class="tableblock halign-left valign-top">Enabling Capabilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock">256</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>SkipBuiltinPrimitivesNV</strong><br>
+Alias for <strong>SkipTrianglesKHR</strong>.
+See the Ray Primitive Culling section in the Vulkan API specification.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>RayTracingSpheresGeometryNV</strong> or <strong>RayTracingLinearSweptSpheresGeometryNV</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</dd>
+<dt class="hdlist1">(Add a new sub section 3.36.Hit Object Instructions) </dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="OpHitObjectGetSpherePositionNV"></a><strong>OpHitObjectGetSpherePositionNV</strong><br>
+<br>
+ Returns object space position of sphere primitive as encoded in the hit object.<br>
+<br>
+ <em>Result</em> is object space position of sphere primitive.<br>
+<br>
+ <em>Result Type</em> must be a 32-bit <em>floating-point type</em> 3-component vector.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>RayTracingSpheresGeometryNV</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5432</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="OpHitObjectGetSphereRadiusNV"></a><strong>OpHitObjectGetSphereRadiusNV</strong><br>
+<br>
+ Returns sphere radius of sphere primitive as encoded in the hit object.<br>
+<br>
+ <em>Result</em> is radius of sphere primitive.<br>
+<br>
+ <em>Result Type</em> must be a 32-bit <em>floating-point type</em> scalar.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>RayTracingSpheresGeometryNV</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5433</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="OpHitObjectGetLSSPositionsNV"></a><strong>OpHitObjectGetLSSPositionsNV</strong><br>
+<br>
+ Returns object space positions of endcaps of LSS primitive as encoded in the hit object.<br>
+<br>
+ <em>Result</em> is object space positions of LSS primitive.<br>
+<br>
+ <em>Result Type</em> must be an array with a Length of 2, and an Element Type that is a vector type with a Component Type that is a
+ <em>32-bit floating-point</em> type and a Component Count of 3.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>RayTracingLinearSweptSpheresGeometryNV</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5434</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="OpHitObjectGetLSSRadiiNV"></a><strong>OpHitObjectGetLSSRadiiNV</strong><br>
+<br>
+ Returns radii of endcaps of LSS primitive as encoded in the hit object.<br>
+<br>
+ <em>Result</em> is radii of endcaps of LSS primitive.<br>
+<br>
+ <em>Result Type</em> must be an array with a Length of 2, and an Element Type that is a <em>32-bit floating-point</em> type scalar.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>RayTracingLinearSweptSpheresGeometryNV</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5435</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="OpHitObjectIsSphereHitNV"></a><strong>OpHitObjectIsSphereHitNV</strong><br>
+<br>
+ Returns a boolean indicating if hit is with sphere primitive as encoded in the hit object.<br>
+<br>
+ <em>Result</em> is <em>true</em> if hit is with sphere primitive, <em>false</em> otherwise.<br>
+<br>
+ <em>Result Type</em> must be a <em>boolean</em> type scalar.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>RayTracingSpheresGeometryNV</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5436</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="OpHitObjectIsLSSHitNV"></a><strong>OpHitObjectIsLSSHitNV</strong><br>
+<br>
+ Returns a boolean indicating if hit is with LSS primitive as encoded in the hit object.<br>
+<br>
+ <em>Result</em> is <em>true</em> if hit is with LSS primitive, <em>false</em> otherwise.<br>
+<br>
+ <em>Result Type</em> must be a <em>boolean</em> type scalar.<br>
+<br>
+ <em>Hit Object</em> is a pointer to the hit object.<br>
+<br>
+ This instruction is allowed only in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong> and <strong>MissKHR</strong> execution models.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>RayTracingLinearSweptSpheresGeometryNV</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5437</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Hit Object</em></p></td>
+</tr>
+</tbody>
+</table>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">(Add a new sub section 3.36.RQInstructions, Ray Query Instructions) </dt>
+</dl>
+</div>
+</div>
+</div>
+</dd>
+</dl>
+</div>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.667%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="5"><p class="tableblock"><a id="OpRayQueryGetIntersectionSpherePositionNV"></a><strong>OpRayQueryGetIntersectionSpherePositionNV</strong><br>
+<br>
+ Returns the object space position of sphere primitive at the current intersection.<br>
+<br>
+ <em>Result</em> is the returned sphere position.<br>
+<br>
+ <em>Result Type</em> must be a 32-bit <em>floating-point type</em> 3-component vector.<br>
+<br>
+ <em>Intersection</em> must be the &lt;id&gt; of a <em>constant instruction</em> with a 32-bit scalar <em>integer type</em>.<br>
+<br>
+ <em>Intersection</em> identifies which intersection values should be returned for, either the current candidate or the
+ closest recorded hit so far; see <a href="https://github.com/KhronosGroup/SPIRV-Registry/blob/main/extensions/KHR/SPV_KHR_ray_query.asciidoc#ray_query_intersection">Ray Query Intersection</a>.<br>
+<br>
+ <em>Ray Query</em> is a pointer to the ray query object.<br>
+<br>
+ If <em>Intersection</em> is <strong>RayQueryCandidateIntersectionKHR</strong>, behavior is undefined if <strong>OpRayQueryProceedKHR</strong>
+ was not executed on the same ray query object, or if the last value returned by such an execution of <strong>OpRayQueryProceedKHR</strong> was not true.
+<br>
+<br>
+ If <em>Intersection</em> is <strong>RayQueryCommittedIntersectionKHR</strong>, behavior is undefined if there is no current committed
+ intersection (see <strong>OpRayQueryCommittedTypeKHR</strong>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>RayTracingSpheresGeometryNV</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5427</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Query</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Intersection</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.667%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="5"><p class="tableblock"><a id="OpRayQueryGetIntersectionSphereRadiusNV"></a><strong>OpRayQueryGetIntersectionSphereRadiusNV</strong><br>
+<br>
+ Returns the radius of the sphere primitive at the current intersection.<br>
+<br>
+ <em>Result</em> is the returned sphere radius.<br>
+<br>
+ <em>Result Type</em> must be a 32-bit <em>floating-point type</em> scalar.<br>
+<br>
+ <em>Intersection</em> must be the &lt;id&gt; of a <em>constant instruction</em> with a 32-bit scalar <em>integer type</em>.<br>
+<br>
+ <em>Intersection</em> identifies which intersection values should be returned for, either the current candidate or the
+ closest recorded hit so far; see <a href="https://github.com/KhronosGroup/SPIRV-Registry/blob/main/extensions/KHR/SPV_KHR_ray_query.asciidoc#ray_query_intersection">Ray Query Intersection</a>.<br>
+<br>
+ <em>Ray Query</em> is a pointer to the ray query object.<br>
+<br>
+ If <em>Intersection</em> is <strong>RayQueryCandidateIntersectionKHR</strong>, behavior is undefined if <strong>OpRayQueryProceedKHR</strong>
+ was not executed on the same ray query object, or if the last value returned by such an execution of <strong>OpRayQueryProceedKHR</strong> was not true.
+<br>
+<br>
+ If <em>Intersection</em> is <strong>RayQueryCommittedIntersectionKHR</strong>, behavior is undefined if there is no current committed
+ intersection (see <strong>OpRayQueryCommittedTypeKHR</strong>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>RayTracingSpheresGeometryNV</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5428</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Query</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Intersection</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.667%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="5"><p class="tableblock"><a id="OpRayQueryGetIntersectionLSSPositionsNV"></a><strong>OpRayQueryGetIntersectionLSSPositionsNV</strong><br>
+<br>
+ Returns the positions of encaps of the LSS primitive at the current intersection.<br>
+<br>
+ <em>Result</em> is the returned LSS primitive endcap positions.<br>
+<br>
+ <em>Result Type</em> must be an array with a <em>Length</em> of 2, and an <em>Element Type</em> that is a vector type with a <em>Component Type</em> that is a 32-bit <em>floating-point type</em> and a <em>Component Count</em> of 3.<br>
+<br>
+ <em>Intersection</em> must be the &lt;id&gt; of a <em>constant instruction</em> with a 32-bit scalar <em>integer type</em>.<br>
+<br>
+ <em>Intersection</em> identifies which intersection values should be returned for, either the current candidate or the
+ closest recorded hit so far; see <a href="https://github.com/KhronosGroup/SPIRV-Registry/blob/main/extensions/KHR/SPV_KHR_ray_query.asciidoc#ray_query_intersection">Ray Query Intersection</a>.<br>
+<br>
+ <em>Ray Query</em> is a pointer to the ray query object.<br>
+<br>
+ If <em>Intersection</em> is <strong>RayQueryCandidateIntersectionKHR</strong>, behavior is undefined if <strong>OpRayQueryProceedKHR</strong>
+ was not executed on the same ray query object, or if the last value returned by such an execution of <strong>OpRayQueryProceedKHR</strong> was not true.
+<br>
+<br>
+ If <em>Intersection</em> is <strong>RayQueryCommittedIntersectionKHR</strong>, behavior is undefined if there is no current committed
+ intersection (see <strong>OpRayQueryCommittedTypeKHR</strong>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>RayTracingLinearSweptSpheresGeometryNV</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5429</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Query</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Intersection</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.667%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="5"><p class="tableblock"><a id="OpRayQueryGetIntersectionLSSRadiiNV"></a><strong>OpRayQueryGetIntersectionLSSRadiiNV</strong><br>
+<br>
+ Returns the radii of endcaps of the LSS primitive at the current intersection.<br>
+<br>
+ <em>Result</em> is the returned LSS primitive endcap radii.<br>
+<br>
+ <em>Result Type</em> must be an array with a <em>Length</em> of 2, and an <em>Element Type</em> that is a 32-bit <em>floating-point type</em> scalar.<br>
+<br>
+ <em>Intersection</em> must be the &lt;id&gt; of a <em>constant instruction</em> with a 32-bit scalar <em>integer type</em>.<br>
+<br>
+ <em>Intersection</em> identifies which intersection values should be returned for, either the current candidate or the
+ closest recorded hit so far; see <a href="https://github.com/KhronosGroup/SPIRV-Registry/blob/main/extensions/KHR/SPV_KHR_ray_query.asciidoc#ray_query_intersection">Ray Query Intersection</a>.<br>
+<br>
+ <em>Ray Query</em> is a pointer to the ray query object.<br>
+<br>
+ If <em>Intersection</em> is <strong>RayQueryCandidateIntersectionKHR</strong>, behavior is undefined if <strong>OpRayQueryProceedKHR</strong>
+ was not executed on the same ray query object, or if the last value returned by such an execution of <strong>OpRayQueryProceedKHR</strong> was not true.
+<br>
+<br>
+ If <em>Intersection</em> is <strong>RayQueryCommittedIntersectionKHR</strong>, behavior is undefined if there is no current committed
+ intersection (see <strong>OpRayQueryCommittedTypeKHR</strong>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>RayTracingLinearSweptSpheresGeometryNV</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5430</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Query</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Intersection</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.667%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="5"><p class="tableblock"><a id="OpRayQueryGetIntersectionLSSHitValueNV"></a><strong>OpRayQueryGetIntersectionLSSHitValueNV</strong><br>
+<br>
+ Returns the floating point parametric value at hit for LSS primitive at the current intersection.<br>
+<br>
+ <em>Result</em> is the returned floating point value.
+<br>
+ <em>Result Type</em> must be a 32-bit <em>floating-point type</em> scalar.<br>
+<br>
+ <em>Intersection</em> must be the &lt;id&gt; of a <em>constant instruction</em> with a 32-bit scalar <em>integer type</em>.<br>
+<br>
+ <em>Intersection</em> identifies which intersection values should be returned for, either the current candidate or the
+ closest recorded hit so far; see <a href="https://github.com/KhronosGroup/SPIRV-Registry/blob/main/extensions/KHR/SPV_KHR_ray_query.asciidoc#ray_query_intersection">Ray Query Intersection</a>.<br>
+<br>
+ <em>Ray Query</em> is a pointer to the ray query object.<br>
+<br>
+ If <em>Intersection</em> is <strong>RayQueryCandidateIntersectionKHR</strong>, behavior is undefined if <strong>OpRayQueryProceedKHR</strong>
+ was not executed on the same ray query object, or if the last value returned by such an execution of <strong>OpRayQueryProceedKHR</strong> was not true.
+<br>
+<br>
+ If <em>Intersection</em> is <strong>RayQueryCommittedIntersectionKHR</strong>, behavior is undefined if there is no current committed
+ intersection (see <strong>OpRayQueryCommittedTypeKHR</strong>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>RayTracingLinearSweptSpheresGeometryNV</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5431</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Query</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Intersection</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.667%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="5"><p class="tableblock"><a id="OpRayQueryIsSphereHitNV"></a><strong>OpRayQueryIsSphereHitNV</strong><br>
+<br>
+ Returns a boolean indicating hit with a sphere primitive at the current intersection.<br>
+<br>
+ <em>Result</em> is the <em>true</em> if hit is with sphere primitive, <em>false</em> otherwise<br>
+<br>
+ <em>Result Type</em> must be a <em>boolean</em> type scalar.<br>
+<br>
+ <em>Intersection</em> must be the &lt;id&gt; of a <em>constant instruction</em> with a 32-bit scalar <em>integer type</em>.<br>
+<br>
+ <em>Intersection</em> identifies which intersection values should be returned for, either the current candidate or the
+ closest recorded hit so far; see <a href="#ray_query_intersection">Ray Query Intersection</a>.<br>
+<br>
+ <em>Ray Query</em> is a pointer to the ray query object.<br>
+<br>
+ If <em>Intersection</em> is <strong>RayQueryCandidateIntersectionKHR</strong>, behavior is undefined if <strong>OpRayQueryProceedKHR</strong>
+ was not executed on the same ray query object, or if the last value returned by such an execution of <strong>OpRayQueryProceedKHR</strong> was not true.
+<br>
+<br>
+ If <em>Intersection</em> is <strong>RayQueryCommittedIntersectionKHR</strong>, behavior is undefined if there is no current committed
+ intersection (see <strong>OpRayQueryCommittedTypeKHR</strong>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>RayTracingSpheresGeometryNV</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5438</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Query</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Intersection</em></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.667%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="5"><p class="tableblock"><a id="OpRayQueryIsLSSHitNV"></a><strong>OpRayQueryIsLSSHitNV</strong><br>
+<br>
+ Returns a boolean indicating hit with a LSS primitive at the current intersection.<br>
+<br>
+ <em>Result</em> is the <em>true</em> if hit is with LSS primitive, <em>false</em> otherwise.<br>
+<br>
+ <em>Result Type</em> must be a <em>boolean</em> type scalar.<br>
+<br>
+ <em>Intersection</em> must be the &lt;id&gt; of a <em>constant instruction</em> with a 32-bit scalar <em>integer type</em>.<br>
+<br>
+ <em>Intersection</em> identifies which intersection values should be returned for, either the current candidate or the
+ closest recorded hit so far; see <a href="https://github.com/KhronosGroup/SPIRV-Registry/blob/main/extensions/KHR/SPV_KHR_ray_query.asciidoc#ray_query_intersection">Ray Query Intersection</a>.<br>
+<br>
+ <em>Ray Query</em> is a pointer to the ray query object.<br>
+<br>
+ If <em>Intersection</em> is <strong>RayQueryCandidateIntersectionKHR</strong>, behavior is undefined if <strong>OpRayQueryProceedKHR</strong>
+ was not executed on the same ray query object, or if the last value returned by such an execution of <strong>OpRayQueryProceedKHR</strong> was not true.
+<br>
+<br>
+ If <em>Intersection</em> is <strong>RayQueryCommittedIntersectionKHR</strong>, behavior is undefined if there is no current committed
+ intersection (see <strong>OpRayQueryCommittedTypeKHR</strong>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>RayTracingLinearSweptSpheresGeometryNV</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5439</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Ray Query</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Intersection</em></p></td>
+</tr>
+</tbody>
+</table>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">(Modify Section 2.16.1, Universal Validation Rules) </dt>
+<dd>
+<div class="paragraph">
+<p>Modify the list following the statement:</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>It is invalid for a pointer to be an operand to any instruction other than:</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>to include:</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#OpHitObjectGetLSSPositionsNV"><strong>OpHitObjectGetLSSPositionsNV</strong></a></p>
+</li>
+<li>
+<p><a href="#OpHitObjectGetLSSRadiiNV"><strong>OpHitObjectGetLSSRadiiNV</strong></a></p>
+</li>
+<li>
+<p><a href="#OpHitObjectGetSpherePositionNV"><strong>OpHitObjectGetSpherePositionNV</strong></a></p>
+</li>
+<li>
+<p><a href="#OpHitObjectGetSphereRadiusNV"><strong>OpHitObjectGetSphereRadiusNV</strong></a></p>
+</li>
+<li>
+<p><a href="#OpHitObjectIsLSSHitNV"><strong>OpHitObjectIsLSSHitNV</strong></a></p>
+</li>
+<li>
+<p><a href="#OpHitObjectIsSphereHitNV"><strong>OpHitObjectIsSphereHitNV</strong></a></p>
+</li>
+<li>
+<p><a href="#OpRayQueryGetIntersectionLSSHitValueNV"><strong>OpRayQueryGetIntersectionLSSHitValueNV</strong></a></p>
+</li>
+<li>
+<p><a href="#OpRayQueryGetIntersectionLSSPositionsNV"><strong>OpRayQueryGetIntersectionLSSPositionsNV</strong></a></p>
+</li>
+<li>
+<p><a href="#OpRayQueryGetIntersectionLSSRadiiNV"><strong>OpRayQueryGetIntersectionLSSRadiiNV</strong></a></p>
+</li>
+<li>
+<p><a href="#OpRayQueryGetIntersectionSpherePositionNV"><strong>OpRayQueryGetIntersectionSpherePositionNV</strong></a></p>
+</li>
+<li>
+<p><a href="#OpRayQueryGetIntersectionSphereRadiusNV"><strong>OpRayQueryGetIntersectionSphereRadiusNV</strong></a></p>
+</li>
+<li>
+<p><a href="#OpRayQueryIsLSSHitNV"><strong>OpRayQueryIsLSSHitNV</strong></a></p>
+</li>
+<li>
+<p><a href="#OpRayQueryIsSphereHitNV"><strong>OpRayQueryIsSphereHitNV</strong></a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_validation_rules"><a class="anchor" href="#_validation_rules"></a>Validation Rules</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>An OpExtension must be added to the SPIR-V for validation layers to check
+legal use of this extension:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>OpExtension "SPV_NV_linear_swept_spheres"</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_interactions_with_spv_khr_ray_tracing"><a class="anchor" href="#_interactions_with_spv_khr_ray_tracing"></a>Interactions with SPV_KHR_ray_tracing</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Builtins <strong>HitIsSphereNV</strong>, <strong>HitIsLSSNV</strong>, <strong>HitSpherePositionNV</strong>
+<strong>HitSphereRadiusNV</strong>, <strong>HitLSSPositionsNV</strong>,
+<strong>HitLSSRadiiNV</strong> are supported only if SPV_KHR_ray_tracing is supported.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_interactions_with_spv_khr_ray_query"><a class="anchor" href="#_interactions_with_spv_khr_ray_query"></a>Interactions with SPV_KHR_ray_query</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><strong>OpRayQueryGetIntersectionSpherePositionNV</strong>, <strong>OpRayQueryGetIntersectionSphereRadiusNV</strong>,
+<strong>OpRayQueryGetIntersectionLSSPositionsNV</strong>, <strong>OpRayQueryGetIntersectionLSSRadiiNV</strong>,
+<strong>OpRayQueryGetIntersectionLSSHitValueNV</strong>,<strong>OpRayQueryIsSphereHitNV</strong>,
+<strong>OpRayQueryIsLSSHitNV</strong> are supported only if SPV_KHR_ray_query is supported.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_interactions_with_spv_nv_shader_invocation_reorder"><a class="anchor" href="#_interactions_with_spv_nv_shader_invocation_reorder"></a>Interactions with SPV_NV_shader_invocation_reorder</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><strong>OpHitObjectGetSpherePositionNV</strong>, <strong>OpHitObjectGetSphereRadiusNV</strong>,<strong>OpHitObjectGetLSSPositionsNV</strong>,
+<strong>OpHitObjectGetLSSRadiiNV</strong>, <strong>OpHitObjectIsSphereHitNV</strong>,
+<strong>OpHitObjectIsLSSHitNV</strong> are supported only if SPV_NV_shader_invocation_reorder is supported.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_issues"><a class="anchor" href="#_issues"></a>Issues</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>None</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_revision_history"><a class="anchor" href="#_revision_history"></a>Revision History</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-rows stripes-even stretch">
+<colgroup>
+<col style="width: 9.0909%;">
+<col style="width: 27.2727%;">
+<col style="width: 27.2727%;">
+<col style="width: 36.3637%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Rev</th>
+<th class="tableblock halign-left valign-top">Date</th>
+<th class="tableblock halign-left valign-top">Author</th>
+<th class="tableblock halign-left valign-top">Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2025-01-01</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ashwin Lele</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Internal revisions.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2025-09-02</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Diego Novillo</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Modify logical pointer validation rules (spir-v#878)</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.26">
+<title>SPV_INTEL_subgroup_bitcast_shuffle</title>
+<style>
+@import "https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700";
+@import "https://cdn.jsdelivr.net/gh/asciidoctor/asciidoctor@2.0/data/stylesheets/asciidoctor-default.css";
+
+p {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: normal;
+}
+em, b, strong {
+    color: darkblue;
+}
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body class="article toc2 toc-left">
+<div id="header">
+<h1>SPV_INTEL_subgroup_bitcast_shuffle</h1>
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#_name_strings">Name Strings</a></li>
+<li><a href="#_contact">Contact</a></li>
+<li><a href="#_contributors">Contributors</a></li>
+<li><a href="#_notice">Notice</a></li>
+<li><a href="#_status">Status</a></li>
+<li><a href="#_version">Version</a></li>
+<li><a href="#_dependencies">Dependencies</a></li>
+<li><a href="#_overview">Overview</a></li>
+<li><a href="#_extension_name">Extension Name</a></li>
+<li><a href="#_modifications_to_the_spir_v_specification_version_1_6">Modifications to the SPIR-V Specification, Version 1.6</a></li>
+<li><a href="#supported-types">Supported Types</a></li>
+<li><a href="#_issues">Issues</a></li>
+<li><a href="#_revision_history">Revision History</a></li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div class="sect1">
+<h2 id="_name_strings"><a class="anchor" href="#_name_strings"></a>Name Strings</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>SPV_INTEL_subgroup_bitcast_shuffle</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_contact"><a class="anchor" href="#_contact"></a>Contact</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To report problems with this extension, please open a new issue at:</p>
+</div>
+<div class="paragraph">
+<p><a href="https://github.com/intel/llvm" class="bare">https://github.com/intel/llvm</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_contributors"><a class="anchor" href="#_contributors"></a>Contributors</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Ben Ashbaugh, Intel</p>
+</li>
+<li>
+<p>Peter Cadey, Intel</p>
+</li>
+<li>
+<p>Pawel Jurek, Intel</p>
+</li>
+<li>
+<p>Piotr Kanclerz, Intel</p>
+</li>
+<li>
+<p>Jianhui Li, Intel</p>
+</li>
+<li>
+<p>Greg Lueck, Intel</p>
+</li>
+<li>
+<p>Roland Schulz, Intel</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_notice"><a class="anchor" href="#_notice"></a>Notice</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Copyright (c) 2026 Intel Corporation. All rights reserved.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_status"><a class="anchor" href="#_status"></a>Status</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Complete</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_version"><a class="anchor" href="#_version"></a>Version</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stripes-even" style="width: 40%;">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Last Modified Date</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-08-20</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Revision</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_dependencies"><a class="anchor" href="#_dependencies"></a>Dependencies</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension is written against the SPIR-V Specification, Version 1.6, Revision 7.</p>
+</div>
+<div class="paragraph">
+<p>This extension requires SPIR-V 1.0.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_overview"><a class="anchor" href="#_overview"></a>Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This extension adds a special sub-group shuffle instruction to reinterpret
+vector or scalar source data as vector or scalar source data of a different
+type, and specifically as vector or scalar data with a different number of
+components.</p>
+</div>
+<div class="paragraph">
+<p>Unlike the core SPIR-V <strong>OpBitcast</strong> instruction, which reinterprets the
+per-invocation source data as a different type, the <strong>OpSubgroupBitcastShuffleINTEL</strong>
+instruction added by this extension also re-assigns the data from one invocation
+in the subgroup to a different invocation in the subgroup.
+Although the re-assignment performed by <strong>OpSubgroupBitcastShuffleINTEL</strong> appears to
+be more complex than the core SPIR-V <strong>OpBitcast</strong>, the re-assignment is free for
+some hardware, and therefore can be more efficient than a traditional bitcast
+for applications performing element-wise operations or that can otherwise
+account for the re-assignment.</p>
+</div>
+<div class="paragraph">
+<p>The <strong>OpSubgroupBitcastShuffleINTEL</strong> instruction added by this extension is
+especially useful for applications performing operations on the packed <em>Matrix
+B</em> data before passing it to the <strong>OpSubgroupMatrixMultiplyAccumulateINTEL</strong>
+instruction added by the SPV_INTEL_subgroup_matrix_multiply_accumulate
+extension.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_extension_name"><a class="anchor" href="#_extension_name"></a>Extension Name</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To use this extension within a SPIR-V module, the appropriate <strong>OpExtension</strong> must
+be present in the module:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>OpExtension "SPV_INTEL_subgroup_bitcast_shuffle"</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_modifications_to_the_spir_v_specification_version_1_6"><a class="anchor" href="#_modifications_to_the_spir_v_specification_version_1_6"></a>Modifications to the SPIR-V Specification, Version 1.6</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_capabilities"><a class="anchor" href="#_capabilities"></a>Capabilities</h3>
+<div class="paragraph">
+<p>Modify Section 3.2.30, Capability, adding rows to the Capability table:</p>
+</div>
+<div class="openblock">
+<div class="content">
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 6.0606%;">
+<col style="width: 48.4848%;">
+<col style="width: 45.4546%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-middle" colspan="2">Capability</th>
+<th class="tableblock halign-left valign-top">Implicitly Declares</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">6207</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>SubgroupBitcastShuffleINTEL</strong></p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_instructions"><a class="anchor" href="#_instructions"></a>Instructions</h3>
+<div class="paragraph">
+<p>Modify Section 3.3.21, Group and Subgroup Instructions, adding to the end of the list of instructions:</p>
+</div>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 8.3333%;">
+<col style="width: 16.6666%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25.0001%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><div class="content"><div class="paragraph">
+<p><a id="OpSubgroupBitcastShuffleINTEL"></a><strong>OpSubgroupBitcastShuffleINTEL</strong></p>
+</div>
+<div class="paragraph">
+<p>Performs a bit-preserving type conversion and shuffle of the source data among invocations in a subgroup.
+This instruction may execute more efficiently than a traditional bitcast.
+All invocations in the subgroup cooperate to perform this operation.</p>
+</div>
+<div class="paragraph">
+<p><em>Result Type</em> defines the result of the operation and must be a scalar or vector of <em>numerical type</em>.</p>
+</div>
+<div class="paragraph">
+<p><em>Operand</em> is the source data and must also be a scalar or vector of <em>numerical type</em>.
+It must have a different type than <em>Result Type</em>.</p>
+</div>
+<div class="paragraph">
+<p>If <em>Result Type</em> has the same number of components as the type of <em>Operand</em>, the behavior is the same as a traditional bitcast.</p>
+</div>
+<div class="paragraph">
+<p>Otherwise, when <em>Result Type</em> has a different number of components than the type of <em>Operand</em>, the total number of bits in <em>Result Type</em> must equal the total number of bits in <em>Operand</em>, and the bitcast and shuffle operation is performed as follows:</p>
+</div>
+<div class="paragraph">
+<p>Take the first component of the <em>Operand</em> source data for each invocation in the subgroup and concatenate the first components together, in order based on the subgroup local invocation ID.
+Then, repeat for the next component of the <em>Operand</em> source data for each invocation in the subgroup, until all <em>Operand</em> source data has been concatenated.
+This forms an <em>M</em> times <em>N</em> bit number, where <em>M</em> is the size in bits of each source <em>Operand</em> and <em>N</em> is the number of invocations in the subgroup.</p>
+</div>
+<div class="paragraph">
+<p>Now, take the first <em>C</em> bits of the concatenated number and assign them to the first component of the <em>Result</em> destination for the first invocation in the subgroup, where <em>C</em> is the size in bits of each component of <em>Result Type</em> when it is a vector type, or the size of the <em>Result Type</em> when it is a scalar type.
+Assign the next <em>C</em> bits to the first component of the <em>Result</em> destination for the next invocation in the subgroup, and so on, in order based on the subgroup local invocation ID.
+After <em>C</em> bits have been assigned to the first component for all invocations in the subgroup, repeat for the second component of the <em>Result</em> destination, and so on, until all bits have been assigned.</p>
+</div>
+<div class="paragraph">
+<p>Like a traditional bitcast, the bitcast and shuffle operation is reversible, so an <strong>OpSubgroupBitcastShuffleINTEL</strong> to one type followed another <strong>OpSubgroupBitcastShuffleINTEL</strong> back to the original type will result in the original source data.</p>
+</div>
+<div class="paragraph">
+<p>See <a href="#supported-types">Supported Types</a> for the supported type combinations for this instruction.</p>
+</div>
+<div class="paragraph">
+<p>Behavior is undefined unless all invocations within the subgroup execute the same dynamic instance of this instruction.</p>
+</div>
+<div class="paragraph">
+<p>Additionally, behavior is undefined unless the <strong>SubgroupSize</strong> is equal to the <strong>SubgroupMaxSize</strong>; in other words, unless it is a full subgroup.</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capability:<br>
+<strong>SubgroupBitcastShuffleINTEL</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">6208</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>Result Type</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>Result</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em><br>
+<em>Operand</em></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_examples"><a class="anchor" href="#_examples"></a>Examples</h3>
+<div class="paragraph">
+<p>In the following examples:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A 32-bit number storing packed 16-bit data is described as <code>lowbits | highbits</code>.</p>
+</li>
+<li>
+<p>A 32-bit number storing packed 8-bit data is described as <code>lowbits | ... | ... | highbits</code>.</p>
+</li>
+<li>
+<p>A vector of two 16-bit numbers is described as <code>&lt;first component, second component&gt;</code>.</p>
+</li>
+<li>
+<p>A vector of four 8-bit numbers is described as <code>&lt;first component, ..., ..., fourth component&gt;</code>.</p>
+</li>
+</ul>
+</div>
+<div class="sect3">
+<h4 id="_32_bit_scalar_to_vector_of_16_bit_data"><a class="anchor" href="#_32_bit_scalar_to_vector_of_16_bit_data"></a>32-bit Scalar to Vector of 16-bit Data</h4>
+<div class="paragraph">
+<p>Let the subgroup size be eight and let <em>Operand</em> equal:</p>
+</div>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Invocation:</th>
+<th class="tableblock halign-center valign-top">0</th>
+<th class="tableblock halign-center valign-top">1</th>
+<th class="tableblock halign-center valign-top">2</th>
+<th class="tableblock halign-center valign-top">3</th>
+<th class="tableblock halign-center valign-top">4</th>
+<th class="tableblock halign-center valign-top">5</th>
+<th class="tableblock halign-center valign-top">6</th>
+<th class="tableblock halign-center valign-top">7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Operand</em>:</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>0|1</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>2|3</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>4|5</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>6|7</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>8|9</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>10|11</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>12|13</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>14|15</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>After the bitcast and shuffle operation, <em>Result</em> will be:</p>
+</div>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Invocation:</th>
+<th class="tableblock halign-center valign-top">0</th>
+<th class="tableblock halign-center valign-top">1</th>
+<th class="tableblock halign-center valign-top">2</th>
+<th class="tableblock halign-center valign-top">3</th>
+<th class="tableblock halign-center valign-top">4</th>
+<th class="tableblock halign-center valign-top">5</th>
+<th class="tableblock halign-center valign-top">6</th>
+<th class="tableblock halign-center valign-top">7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Result</em>:</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>&lt;0,8&gt;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>&lt;1,9&gt;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>&lt;2,10&gt;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>&lt;3,11&gt;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>&lt;4,12&gt;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>&lt;5,13&gt;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>&lt;6,14&gt;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>&lt;7,15&gt;</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_vector_of_16_bit_data_to_32_bit_scalar"><a class="anchor" href="#_vector_of_16_bit_data_to_32_bit_scalar"></a>Vector of 16-bit Data to 32-bit Scalar</h4>
+<div class="paragraph">
+<p>Let the subgroup size be eight and let <em>Operand</em> equal:</p>
+</div>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Invocation:</th>
+<th class="tableblock halign-center valign-top">0</th>
+<th class="tableblock halign-center valign-top">1</th>
+<th class="tableblock halign-center valign-top">2</th>
+<th class="tableblock halign-center valign-top">3</th>
+<th class="tableblock halign-center valign-top">4</th>
+<th class="tableblock halign-center valign-top">5</th>
+<th class="tableblock halign-center valign-top">6</th>
+<th class="tableblock halign-center valign-top">7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Operand</em>:</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>&lt;0,1&gt;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>&lt;2,3&gt;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>&lt;4,5&gt;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>&lt;6,7&gt;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>&lt;8,9&gt;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>&lt;10,11&gt;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>&lt;12,13&gt;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>&lt;14,15&gt;</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>After the bitcast and shuffle operation, <em>Result</em> will be:</p>
+</div>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Invocation:</th>
+<th class="tableblock halign-center valign-top">0</th>
+<th class="tableblock halign-center valign-top">1</th>
+<th class="tableblock halign-center valign-top">2</th>
+<th class="tableblock halign-center valign-top">3</th>
+<th class="tableblock halign-center valign-top">4</th>
+<th class="tableblock halign-center valign-top">5</th>
+<th class="tableblock halign-center valign-top">6</th>
+<th class="tableblock halign-center valign-top">7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Result</em>:</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>0|2</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>4|6</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>8|10</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>12|14</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>1|3</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>5|7</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>9|11</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>13|15</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_32_bit_scalar_to_vector_of_8_bit_data"><a class="anchor" href="#_32_bit_scalar_to_vector_of_8_bit_data"></a>32-bit Scalar to Vector of 8-bit Data</h4>
+<div class="paragraph">
+<p>Let the subgroup size be four and let <em>Operand</em> equal:</p>
+</div>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Invocation:</th>
+<th class="tableblock halign-center valign-top">0</th>
+<th class="tableblock halign-center valign-top">1</th>
+<th class="tableblock halign-center valign-top">2</th>
+<th class="tableblock halign-center valign-top">3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Operand</em>:</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>0|1|2|3</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>4|5|6|7</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>8|9|10|11</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>12|13|14|15</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>After the bitcast and shuffle operation, <em>Result</em> will be:</p>
+</div>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Invocation:</th>
+<th class="tableblock halign-center valign-top">0</th>
+<th class="tableblock halign-center valign-top">1</th>
+<th class="tableblock halign-center valign-top">2</th>
+<th class="tableblock halign-center valign-top">3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Result</em>:</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>&lt;0,4,8,12&gt;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>&lt;1,5,9,13&gt;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>&lt;2,6,10,14&gt;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>&lt;3,7,11,15&gt;</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_vector_of_8_bit_data_to_32_bit_scalar"><a class="anchor" href="#_vector_of_8_bit_data_to_32_bit_scalar"></a>Vector of 8-bit Data to 32-bit Scalar</h4>
+<div class="paragraph">
+<p>Let the subgroup size be four and let <em>Operand</em> equal:</p>
+</div>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Invocation:</th>
+<th class="tableblock halign-center valign-top">0</th>
+<th class="tableblock halign-center valign-top">1</th>
+<th class="tableblock halign-center valign-top">2</th>
+<th class="tableblock halign-center valign-top">3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Operand</em>:</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>&lt;0,1,2,3&gt;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>&lt;4,5,6,7&gt;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>&lt;8,9,10,11&gt;</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>&lt;12,13,14,15&gt;</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>After the bitcast and shuffle operation, <em>Result</em> will be:</p>
+</div>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Invocation:</th>
+<th class="tableblock halign-center valign-top">0</th>
+<th class="tableblock halign-center valign-top">1</th>
+<th class="tableblock halign-center valign-top">2</th>
+<th class="tableblock halign-center valign-top">3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Result</em>:</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>0|4|8|12</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>1|5|9|13</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>2|6|10|14</code></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><code>3|7|11|15</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="supported-types"><a class="anchor" href="#supported-types"></a>Supported Types</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The table below describes valid type combinations for the bitcast and shuffle operation.
+Each row in this table describes two type combinations, one where the first type is the source operand type and the second type is the destination result type, and another where the first type is the destination result type and the second type is the source operand type:</p>
+</div>
+<table class="tableblock frame-all grid-all stripes-even" style="width: 80%;">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">First Type</th>
+<th class="tableblock halign-left valign-top">Second Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>16 bits:</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of two 8-bit integers (<code>2 x uint8_t</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scalar 16-bit Integer (<code>uint16_t</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>32 bits:</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of four 8-bit Integers (<code>4 x uint8_t</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of two 16-bit Integers (<code>2 x uint16_t</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of four 8-bit Integers (<code>4 x uint8_t</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scalar 32-bit Integer (<code>uint32_t</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of two 16-bit Integers (<code>2 x uint16_t</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scalar 32-bit Integer (<code>uint32_t</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>64 bits:</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of eight 8-bit Integers (<code>8 x uint8_t</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of four 16-bit Integers (<code>4 x uint16_t</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of eight 8-bit Integers (<code>8 x uint8_t</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of two 32-bit Integers (<code>2 x uint32_t</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of eight 8-bit Integers (<code>8 x uint8_t</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scalar 64-bit Integer (<code>uint64_t</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of four 16-bit Integers (<code>4 x uint16_t</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of two 32-bit Integers (<code>2 x uint32_t</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of four 16-bit Integers (<code>4 x uint16_t</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scalar 64-bit Integer (<code>uint64_t</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of two 32-bit Integers (<code>2 x uint32_t</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scalar 64-bit Integer (<code>uint64_t</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>128 bits:</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of sixteen 8-bit Integers (<code>16 x uint8_t</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of eight 16-bit Integers (<code>8 x uint16_t</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of sixteen 8-bit Integers (<code>16 x uint8_t</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of four 32-bit Integers (<code>4 x uint32_t</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of sixteen 8-bit Integers (<code>16 x uint8_t</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of two 64-bit Integers (<code>2 x uint64_t</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of eight 16-bit Integers (<code>8 x uint16_t</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of four 32-bit Integers (<code>4 x uint32_t</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of eight 16-bit Integers (<code>8 x uint16_t</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of two 64-bit Integers (<code>2 x uint64_t</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of four 32-bit Integers (<code>4 x uint32_t</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of two 64-bit Integers (<code>2 x uint64_t</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>256 bits:</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of sixteen 16-bit Integers (<code>16 x uint16_t</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of eight 32-bit Integers (<code>8 x uint32_t</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of sixteen 16-bit Integers (<code>16 x uint16_t</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of four 64-bit Integers (<code>4 x uint64_t</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of eight 32-bit Integers (<code>8 x uint32_t</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of four 64-bit Integers (<code>4 x uint64_t</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>512 bits:</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of sixteen 32-bit Integers (<code>16 x uint32_t</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector of eight 64-bit Integers (<code>8 x uint64_t</code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_issues"><a class="anchor" href="#_issues"></a>Issues</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>What should this extension be called?</p>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p><strong>RESOLVED</strong>: The name of the extension is SPV_INTEL_subgroup_bitcast_shuffle.
+This name describes the key properties of the extension:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>It is intended to reinterpret ("bitcast") source bits as bits of a different type.</p>
+</li>
+<li>
+<p>It is exchanging ("shuffling") data among the invocations in a group, specifically a subgroup.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Although the shuffling will likely be used to bitcast to or from a "VNNI" packing, the same instruction could be used to perform other types of reinterpretation as well, such as reinterpreting a 64-bit value as two 32-bit values, or vice versa.</p>
+</div>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_revision_history"><a class="anchor" href="#_revision_history"></a>Revision History</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-rows stripes-even stretch">
+<colgroup>
+<col style="width: 4.7619%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Rev</th>
+<th class="tableblock halign-left valign-top">Date</th>
+<th class="tableblock halign-left valign-top">Author</th>
+<th class="tableblock halign-left valign-top">Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-08-20</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ben Ashbaugh</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Initial revision for publication</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</body>
+</html>
