@@ -224,33 +224,33 @@ To:
 It is invalid for a pointer to be an operand to any instruction other than:
 
  * *OpLoad*
- 
+
  * *OpStore*
- 
+
  * *OpAccessChain*
- 
+
  * *OpInBoundsAccessChain*
- 
+
  * <<OpUntypedAccessChainKHR,*OpUntypedAccessChainKHR*>>
- 
+
  * <<OpUntypedInBoundsAccessChainKHR,*OpUntypedInBoundsAccessChainKHR*>>
- 
+
  * *OpFunctionCall*
- 
+
  * *OpImageTexelPointer*
- 
+
  * *OpCopyMemory*
- 
+
  * *OpCopyObject*
 
  * *OpArrayLength*
 
  * <<OpUntypedArrayLengthHR,*OpUntypedArrayLengthKHR*>>
- 
+
  * *OpCopyMemorySized*
- 
+
  * all *OpAtomic* instructions
- 
+
  * extended instruction-set instructions that are explicitly identified as taking pointer operands
 ****
 
@@ -807,7 +807,7 @@ Change the description of 'Result Type' in *OpPtrCastToGeneric* to:
 Change the description of *OpGenericCastToPtr* to:
 
 ****
-Convert a pointer’s 'Storage Class' to a non-*Generic* class.
+Convert a pointer's 'Storage Class' to a non-*Generic* class.
 
 'Result Type' must be a <<PointerType,pointer type>>. Its 'Storage Class' must be
 *Workgroup*, *CrossWorkgroup*, or *Function*.
@@ -846,7 +846,7 @@ numerical-type.
 It must be a different type than 'Result Type'.
 
 Before *version 1.5*: If either 'Result Type' or 'Operand' is a pointer, the other
-must be a pointer or an integer scalar. 
+must be a pointer or an integer scalar.
 Starting with *version 1.5*: If either 'Result Type' or 'Operand' is a pointer, the
 other must be a pointer, an integer scalar, or an integer vector.
 
@@ -860,7 +860,7 @@ have the same component width, and results are computed per component.
 
 If 'Result Type' has a different number of components than 'Operand', the total
 number of bits in 'Result Type' must equal the total number of bits in 'Operand'.
-Let 'L' be the type, either 'Result Type' or 'Operand'’s type, that has the larger
+Let 'L' be the type, either 'Result Type' or _Operand_'s type, that has the larger
 number of components. Let 'S' be the other type, with the smaller number of
 components. The number of components in 'L' must be an integer multiple of the
 number of components in 'S'. The first component (that is, the only or
@@ -965,7 +965,7 @@ It must be the same storage class as the 'Storage Class' operand of the 'Result 
 Refer to the client API for other storage classes.
 If 'Storage Class' is required to be explicitly laid out, then 'Data Type' must be explicitly laid out. +
  +
-'Initializer' is optional. If 'Initializer' is present, it will be the initial value of the variable’s memory content.
+'Initializer' is optional. If 'Initializer' is present, it will be the initial value of the variable's memory content.
 'Initializer' must be an '<id>' from a constant instruction or a global (module scope) <<Variable,variable>>. 'Initializer' must have the same type as 'Data Type'. 2+| Capability: +
 *UntypedPointersKHR*
 | 5 + variable | 4418 | '<id> Result Type' | 'Result <id>' | 'Storage Class' | Optional '<id> Data Type' | Optional '<id> Initializer'
@@ -1039,7 +1039,7 @@ The type of 'Pointer' must be a <<PointerType,pointer type>>.
 'Pointer' must have the same value as a descriptor.
 That is, the value must be the same as a <<Variable,variable>> decorated with *DescriptorSet* and *Binding* or an element in such a variable when the data type is an array of *Block*-decorated structures. +
  +
-'Array member' is an unsigned 32-bit integer index of the last member of 'Structure'. That member’s type must be from *OpTypeRuntimeArray*. 2+| Capability: +
+'Array member' is an unsigned 32-bit integer index of the last member of 'Structure'. That member's type must be from *OpTypeRuntimeArray*. 2+| Capability: +
 *UntypedPointersKHR*
 | 7 | 4425 | '<id> Result Type' | 'Result <id>' | '<id> Structure' | '<id> Pointer' | 'Literal Array member'
 |===

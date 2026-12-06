@@ -49,7 +49,7 @@ Video motion estimation (VME) is defined as of set motion estimation operations 
 The goal of this extension is to provide programmers with a fine-grained interface to the AVC VME media sampler in Intel graphics processors. It describes the specification of instructions that facilitate the programming of the VME media sampler to evaluate specific AVC motion estimation operations.
 
 Instructions are defined for all the major operations of the VME media sampler. The major operations of the AVC VME media sampler in Intel Graphics Processors can be described as follows:
-    
+
 . *Integer motion estimation (IME)* +
     Perform motion estimation on a given source macroblock in a source image over a single or dual reference window in a reference image, at full-pixel resolution, to determine the best integer motion vectors and their associated distortions, and the best macroblock shape partitioning combination.
 
@@ -57,7 +57,7 @@ Instructions are defined for all the major operations of the VME media sampler. 
     Perform refinement operations on the results of IME. The two sub-operations are:
 
 *   *Fractional motion estimation (FME)* +
-    Perform sub-pixel refinement on the results of an IME operation. Half-pixel (HPEL) or quarter-pixel (QPEL) refinements are performed to determine the best sub-pixel motion vectors and their associated distortions. 
+    Perform sub-pixel refinement on the results of an IME operation. Half-pixel (HPEL) or quarter-pixel (QPEL) refinements are performed to determine the best sub-pixel motion vectors and their associated distortions.
 
 *   *Bidirectional motion estimation (BME)* +
     Perform bidirectional refinement on the results of an IME     operation using two reference images to check if the bidirectional mode using two references yields lesser distortions. An FME can optionally be performed implicitly as part of a bidirectional refinement.
@@ -415,7 +415,7 @@ The sum of absolute differences of every full/sub-pixel location in the source b
 A simple wavelet transform that is used to refine the distortion measure of SAD. The per pixel difference goes through a 4x4 Haar transform. Then the SAD is replaced by the sum of the absolute values of the transform domain coefficients in the distortion. Haar transform is used as a coarse estimation of the integer transform.
 
 *Motion Vector Cost Center (CC)* +
-A MV has an associated cost w.r.t a cost center coordinate. The further away from the cost center, the larger will be the cost associated with the MV. Cost centers are specified in QPEL resolution with the 2 LSB representing the fractional part of the offset. 
+A MV has an associated cost w.r.t a cost center coordinate. The further away from the cost center, the larger will be the cost associated with the MV. Cost centers are specified in QPEL resolution with the 2 LSB representing the fractional part of the offset.
 
 *Motion Vector Cost Center Delta (CCD)* +
 The 2D offset of the cost center relative to the top left corner of the source MB. Cost center deltas are specified in QPEL resolution with the 2 LSB representing the fractional part of the offset. It is represented by a pair of signed 16-bit integers.
@@ -467,13 +467,13 @@ Luma refers to either the Y-plane of a NV12 image or a regular image with the _I
 
 *Chroma* +
 Chroma refer to the UV-plane of a NV12 image.
- 
+
 *Search Window (SW)* +
 The search area that will be covered during searching. The area of the search window is limited to 2K luma pixels.
- 
+
 *Search Window Configuration* +
 The configuration of a search window which is a combination of the search path and search window.
-                                                          
+
 The predefined search window configurations are:
 
 [width="100%"]
@@ -483,41 +483,41 @@ The predefined search window configurations are:
 | EXHAUSTIVE |  48x40 SW with exhaustive single reference search (or 32x32 dual SW for exhaustive dual-reference search); an exhaustive search means that all SU within the search window are searched in a spiral pattern with the search center being the middle of the search window.
 | SMALL |  28x28 SW with exhaustive search
 | TINY |  24x24 SW with exhaustive search
-| EXTRA TINY  |  20x20 SW with exhaustive search 
+| EXTRA TINY  |  20x20 SW with exhaustive search
 | DIAMOND |  48x40 SW with diamond single reference search (or 32x32 dual SW for diamond dual-reference search); a diamond pattern search path is used for the first 16 (or 7 per reference for dual reference search) SUs, and then gradient based searching is used for up to a maximum of 57 search unit.
 | LARGE DIAMOND |  48x40 SW with large diamond single reference search(or 32x32 dual SW for large diamond dual-reference search); a diamond pattern search pattern is used for the first 32 (or 10 per reference for dual reference search) SUs, and then gradient based searching is used for up to a maximum of 57 search units.
 |====================
 
 *Inter Estimation* +
 The process of determining motion vectors and shapes that best describe the transformation from 2D images from previously decoded images in a video sequence to the currently processed image.
- 
+
 *Intra-Prediction Estimation (IPE)* +
 The process of determining prediction angles and shapes that best describe the transformation from neighboring MBs in an image to the currently processed MB in the same image.
- 
+
 *Luma Mode* +
 The prediction angle returned by IPE for the luma component for a block. It is represented by an unsigned 8-bit integer with the upper 4 bits set to zero.
- 
+
 *Integer Motion Estimation (IME)* +
 Inter-motion estimation in integer pixel resolution.
- 
+
 *Fractional Motion Estimation (FME)* +
 Inter-motion estimation in sub-pixel resolution. The result of integer motion estimation on a reference image is used to perform fractional refinement.
- 
+
 *Bidirectional Motion Estimation (BME)* +
 The process of determining if the bi-directional prediction minimizes the distortion w.r.t to unidirectional prediction. The results of IME on forward(L0) and backward(L1) reference images are used to perform bi-directional refinement. BME can be performed in integer or sub-pixel resolution. If performed in sub-pixel resolution an implicit FME operation is done before performing the BME.
- 
+
 *Refinement (REF)* +
 A FME and/or BME refinement operation.
- 
+
 *Skip/Spot Check (SKC)* +
 The operation determining the distortion associated with a given (uni or bidirectional) MV in a reference image(s) w.r.t a source image.
- 
+
 *Skip and Intra Check (SIC)* +
 The process of performing both SKC and IPE in the same operation.
- 
+
 *Motion Check or Estimation (MCE)* +
 A generic IME, REF, or SIC operation.
- 
+
 *Forward Transform (FT)* +
 An 8x8 or 4x4 integer transform used to transform the residual to the frequency domain.
 
@@ -542,7 +542,7 @@ Modify Section **2.2.2**, **Types**, adding "VME image" type after the definitio
 
 Modify Section **2.2.2**, **Types**, adding "VME image" type after the definition of _Sampled Image_ as follows: +
 
-*__VME Image__*: An image combined with a sampler, enabling VME accesses of the image’s contents.
+*__VME Image__*: An image combined with a sampler, enabling VME accesses of the image's contents.
 
 Modify Section **2.2.2**, **Types**, adding the following to the Opaque types: +
 
@@ -560,7 +560,7 @@ Modify Section **2.2.2**, **Types**, adding the following to the Opaque types: +
 * OpTypeAvcImeSingleReferenceStreaminINTEL +
 * OpTypeAvcImeDualReferenceStreaminINTEL +
 * OpTypeAvcRefResultINTEL +
-* OpTypeAvcSicResultINTEL 
+* OpTypeAvcSicResultINTEL
 
 Modify Section **2.8**, **Types and Variables**, adding the following to the third paragraph: +
 
@@ -779,8 +779,8 @@ Modify Section **3**, **Binary Form**, adding to the numbered list the following
 [options="header"]
 [cols="10%,55%,35%"]
 |====================
-| | Field polarity values |  Enabling Capabilities 
-| 0x0 | AVC_ME_INTERLACED_SCAN_TOP_FIELD_INTEL | SubgroupAvcMotionEstimationINTEL 
+| | Field polarity values |  Enabling Capabilities
+| 0x0 | AVC_ME_INTERLACED_SCAN_TOP_FIELD_INTEL | SubgroupAvcMotionEstimationINTEL
 | 0x1 | AVC_ME_INTERLACED_SCAN_BOTTOM_FIELD_INTEL | SubgroupAvcMotionEstimationINTEL
 |====================
 
@@ -789,10 +789,10 @@ Modify Section **3**, **Binary Form**, adding to the numbered list the following
 [options="header"]
 [cols="10%,55%,35%"]
 |====================
-| | Major shape values |  Enabling Capabilities 
-| 0x0 | AVC_ME_MAJOR_16x16_INTEL | SubgroupAvcMotionEstimationINTEL 
+| | Major shape values |  Enabling Capabilities
+| 0x0 | AVC_ME_MAJOR_16x16_INTEL | SubgroupAvcMotionEstimationINTEL
 | 0x1 | AVC_ME_MAJOR_16x8_INTEL | SubgroupAvcMotionEstimationINTEL
-| 0x2 | AVC_ME_MAJOR_8x16_INTEL | SubgroupAvcMotionEstimationINTEL 
+| 0x2 | AVC_ME_MAJOR_8x16_INTEL | SubgroupAvcMotionEstimationINTEL
 | 0x3 | AVC_ME_MAJOR_8x8_INTEL | SubgroupAvcMotionEstimationINTEL
 |====================
 
@@ -801,10 +801,10 @@ Modify Section **3**, **Binary Form**, adding to the numbered list the following
 [options="header"]
 [cols="10%,55%,35%"]
 |====================
-| | Minor shape values |  Enabling Capabilities 
-| 0x0 | AVC_ME_MINOR_8x8_INTEL | SubgroupAvcMotionEstimationINTEL 
+| | Minor shape values |  Enabling Capabilities
+| 0x0 | AVC_ME_MINOR_8x8_INTEL | SubgroupAvcMotionEstimationINTEL
 | 0x1 | AVC_ME_MINOR_8x4_INTEL | SubgroupAvcMotionEstimationINTEL
-| 0x2 | AVC_ME_MINOR_4x8_INTEL | SubgroupAvcMotionEstimationINTEL 
+| 0x2 | AVC_ME_MINOR_4x8_INTEL | SubgroupAvcMotionEstimationINTEL
 | 0x3 | AVC_ME_MINOR_4x4_INTEL | SubgroupAvcMotionEstimationINTEL
 |====================
 
@@ -813,8 +813,8 @@ Modify Section **3**, **Binary Form**, adding to the numbered list the following
 [options="header"]
 [cols="10%,55%,35%"]
 |====================
-| | Major direction values |  Enabling Capabilities 
-| 0x0 | AVC_ME_MAJOR_FORWARD_INTEL | SubgroupAvcMotionEstimationINTEL 
+| | Major direction values |  Enabling Capabilities
+| 0x0 | AVC_ME_MAJOR_FORWARD_INTEL | SubgroupAvcMotionEstimationINTEL
 | 0x1 | AVC_ME_MAJOR_BACKWARD_INTEL | SubgroupAvcMotionEstimationINTEL
 | 0x2 | AVC_ME_MAJOR_BIDIRECTIONAL_INTEL | SubgroupAvcMotionEstimationINTEL
 |====================
@@ -824,8 +824,8 @@ Modify Section **3**, **Binary Form**, adding to the numbered list the following
 [options="header"]
 [cols="10%,55%,35%"]
 |====================
-| | Partition mask values |  Enabling Capabilities 
-| 0x0 | AVC_ME_PARTITION_MASK_ALL_INTEL | SubgroupAvcMotionEstimationINTEL 
+| | Partition mask values |  Enabling Capabilities
+| 0x0 | AVC_ME_PARTITION_MASK_ALL_INTEL | SubgroupAvcMotionEstimationINTEL
 | 0x7E | AVC_ME_PARTITION_MASK_16x16_INTEL | SubgroupAvcMotionEstimationINTEL
 | 0x7D | AVC_ME_PARTITION_MASK_16x8_INTEL | SubgroupAvcMotionEstimationINTEL
 | 0x7B | AVC_ME_PARTITION_MASK_8x16_INTEL | SubgroupAvcMotionEstimationINTEL
@@ -839,76 +839,76 @@ Modify Section **3**, **Binary Form**, adding to the numbered list the following
 [options="header"]
 [cols="10%,55%,35%"]
 |====================
-| | Polarity values |  Enabling Capabilities 
-| 0x0 | AVC_ME_SLICE_TYPE_PRED_INTEL | SubgroupAvcMotionEstimationINTEL 
-| 0x1 | AVC_ME_SLICE_TYPE_BPRED_INTEL | SubgroupAvcMotionEstimationINTEL 
-| 0x2 | AVC_ME_SLICE_TYPE_INTRA_INTEL | SubgroupAvcMotionEstimationINTEL 
+| | Polarity values |  Enabling Capabilities
+| 0x0 | AVC_ME_SLICE_TYPE_PRED_INTEL | SubgroupAvcMotionEstimationINTEL
+| 0x1 | AVC_ME_SLICE_TYPE_BPRED_INTEL | SubgroupAvcMotionEstimationINTEL
+| 0x2 | AVC_ME_SLICE_TYPE_INTRA_INTEL | SubgroupAvcMotionEstimationINTEL
 |====================
 
 *Search window configuration:* +
 [options="header"]
 [cols="10%,55%,35%"]
 |====================
-| | Search window configuration values |  Enabling Capabilities 
-| 0x0 | AVC_ME_SEARCH_WINDOW_EXHAUSTIVE_INTEL | SubgroupAvcMotionEstimationINTEL 
+| | Search window configuration values |  Enabling Capabilities
+| 0x0 | AVC_ME_SEARCH_WINDOW_EXHAUSTIVE_INTEL | SubgroupAvcMotionEstimationINTEL
 | 0x1 | AVC_ME_SEARCH_WINDOW_SMALL_INTEL | SubgroupAvcMotionEstimationINTEL
 | 0x2 | AVC_ME_SEARCH_WINDOW_TINY_INTEL | SubgroupAvcMotionEstimationINTEL
-| 0x3 | AVC_ME_SEARCH_WINDOW_EXTRA_TINY_INTEL | SubgroupAvcMotionEstimationINTEL 
-| 0x4 | AVC_ME_SEARCH_WINDOW_DIAMOND_INTEL | SubgroupAvcMotionEstimationINTEL 
-| 0x5 | AVC_ME_SEARCH_WINDOW_LARGE_DIAMOND_INTEL | SubgroupAvcMotionEstimationINTEL 
-| 0x6 | AVC_ME_SEARCH_WINDOW_RESERVED0_INTEL | SubgroupAvcMotionEstimationINTEL 
-| 0x7 | AVC_ME_SEARCH_WINDOW_RESERVED1_INTEL | SubgroupAvcMotionEstimationINTEL 
+| 0x3 | AVC_ME_SEARCH_WINDOW_EXTRA_TINY_INTEL | SubgroupAvcMotionEstimationINTEL
+| 0x4 | AVC_ME_SEARCH_WINDOW_DIAMOND_INTEL | SubgroupAvcMotionEstimationINTEL
+| 0x5 | AVC_ME_SEARCH_WINDOW_LARGE_DIAMOND_INTEL | SubgroupAvcMotionEstimationINTEL
+| 0x6 | AVC_ME_SEARCH_WINDOW_RESERVED0_INTEL | SubgroupAvcMotionEstimationINTEL
+| 0x7 | AVC_ME_SEARCH_WINDOW_RESERVED1_INTEL | SubgroupAvcMotionEstimationINTEL
 |====================
 
 *SAD adjustment mode:* +
 [options="header"]
 [cols="10%,55%,35%"]
 |====================
-| | SAD adjustment values |  Enabling Capabilities 
-| 0x0 | AVC_ME_SAD_ADJUST_MODE_NONE_INTEL | SubgroupAvcMotionEstimationINTEL 
-[[bookmark-HAAR]] | 0x2 | AVC_ME_SAD_ADJUST_MODE_HAAR_INTEL | SubgroupAvcMotionEstimationINTEL 
+| | SAD adjustment values |  Enabling Capabilities
+| 0x0 | AVC_ME_SAD_ADJUST_MODE_NONE_INTEL | SubgroupAvcMotionEstimationINTEL
+[[bookmark-HAAR]] | 0x2 | AVC_ME_SAD_ADJUST_MODE_HAAR_INTEL | SubgroupAvcMotionEstimationINTEL
 |====================
 
 *Pixel resolution values:* +
 [options="header"]
 [cols="10%,55%,35%"]
 |====================
-| | Pixel resolution values |  Enabling Capabilities 
-| 0x0 | AVC_ME_SUBPIXEL_MODE_INTEGER_INTEL | SubgroupAvcMotionEstimationINTEL 
-| 0x1 | [[bookmark-AVC_ME_SUBPIXEL_MODE_HPEL_INTEL]]AVC_ME_SUBPIXEL_MODE_HPEL_INTEL | SubgroupAvcMotionEstimationINTEL 
-| 0x3 | [[bookmark-AVC_ME_SUBPIXEL_MODE_QPEL_INTEL]]AVC_ME_SUBPIXEL_MODE_QPEL_INTEL | SubgroupAvcMotionEstimationINTEL 
+| | Pixel resolution values |  Enabling Capabilities
+| 0x0 | AVC_ME_SUBPIXEL_MODE_INTEGER_INTEL | SubgroupAvcMotionEstimationINTEL
+| 0x1 | [[bookmark-AVC_ME_SUBPIXEL_MODE_HPEL_INTEL]]AVC_ME_SUBPIXEL_MODE_HPEL_INTEL | SubgroupAvcMotionEstimationINTEL
+| 0x3 | [[bookmark-AVC_ME_SUBPIXEL_MODE_QPEL_INTEL]]AVC_ME_SUBPIXEL_MODE_QPEL_INTEL | SubgroupAvcMotionEstimationINTEL
 |====================
 
 *Cost precision values:* +
 [options="header"]
 [cols="10%,55%,35%"]
 |====================
-| | Cost precision values |  Enabling Capabilities 
-| 0x0 | AVC_ME_COST_PRECISION_QPEL_INTEL | SubgroupAvcMotionEstimationINTEL 
-| 0x1 | AVC_ME_COST_PRECISION_HPEL_INTEL | SubgroupAvcMotionEstimationINTEL 
+| | Cost precision values |  Enabling Capabilities
+| 0x0 | AVC_ME_COST_PRECISION_QPEL_INTEL | SubgroupAvcMotionEstimationINTEL
+| 0x1 | AVC_ME_COST_PRECISION_HPEL_INTEL | SubgroupAvcMotionEstimationINTEL
 | 0x2 | AVC_ME_COST_PRECISION_PEL_INTEL | SubgroupAvcMotionEstimationINTEL
-| 0x3 | AVC_ME_COST_PRECISION_DPEL_INTEL | SubgroupAvcMotionEstimationINTEL 
+| 0x3 | AVC_ME_COST_PRECISION_DPEL_INTEL | SubgroupAvcMotionEstimationINTEL
 |====================
 
 *Inter bidirectional weights:* +
 [options="header"]
 [cols="10%,55%,35%"]
 |====================
-| | Inter bidirectional weight values |  Enabling Capabilities 
-| 0x10 | AVC_ME_BIDIR_WEIGHT_QUARTER_INTEL | SubgroupAvcMotionEstimationINTEL 
-| 0x15 | AVC_ME_BIDIR_WEIGHT_THIRD_INTEL | SubgroupAvcMotionEstimationINTEL 
+| | Inter bidirectional weight values |  Enabling Capabilities
+| 0x10 | AVC_ME_BIDIR_WEIGHT_QUARTER_INTEL | SubgroupAvcMotionEstimationINTEL
+| 0x15 | AVC_ME_BIDIR_WEIGHT_THIRD_INTEL | SubgroupAvcMotionEstimationINTEL
 | 0x20 | AVC_ME_BIDIR_WEIGHT_HALF_INTEL | SubgroupAvcMotionEstimationINTEL
 | 0x2B | AVC_ME_BIDIR_WEIGHT_TWO_THIRD_INTEL | SubgroupAvcMotionEstimationINTEL
-| 0x30 | AVC_ME_BIDIR_WEIGHT_THREE_QUARTER_INTEL | SubgroupAvcMotionEstimationINTEL 
+| 0x30 | AVC_ME_BIDIR_WEIGHT_THREE_QUARTER_INTEL | SubgroupAvcMotionEstimationINTEL
 |====================
 
 *Inter border reached values* +
 [options="header"]
 [cols="10%,55%,35%"]
 |====================
-| | Inter border reached values |  Enabling Capabilities 
-| 0x0 | AVC_ME_BORDER_REACHED_LEFT_INTEL | SubgroupAvcMotionEstimationINTEL 
-| 0x2 | AVC_ME_BORDER_REACHED_RIGHT_INTEL | SubgroupAvcMotionEstimationINTEL 
+| | Inter border reached values |  Enabling Capabilities
+| 0x0 | AVC_ME_BORDER_REACHED_LEFT_INTEL | SubgroupAvcMotionEstimationINTEL
+| 0x2 | AVC_ME_BORDER_REACHED_RIGHT_INTEL | SubgroupAvcMotionEstimationINTEL
 | 0x4 | AVC_ME_BORDER_REACHED_TOP_INTEL | SubgroupAvcMotionEstimationINTEL
 | 0x8 | AVC_ME_BORDER_REACHED_BOTTOM_INTEL | SubgroupAvcMotionEstimationINTEL
 |====================
@@ -917,8 +917,8 @@ Modify Section **3**, **Binary Form**, adding to the numbered list the following
 [options="header"]
 [cols="10%,55%,35%"]
 |====================
-| | Intra macro-block shape values |  Enabling Capabilities 
-| 0x0 | AVC_ME_INTRA_16x16_INTEL | SubgroupAvcMotionEstimationINTEL 
+| | Intra macro-block shape values |  Enabling Capabilities
+| 0x0 | AVC_ME_INTRA_16x16_INTEL | SubgroupAvcMotionEstimationINTEL
 | 0x1 | AVC_ME_INTRA_8x8_INTEL | SubgroupAvcMotionEstimationINTEL
 | 0x2 | AVC_ME_INTRA_4x4_INTEL | SubgroupAvcMotionEstimationINTEL
 |====================
@@ -927,8 +927,8 @@ Modify Section **3**, **Binary Form**, adding to the numbered list the following
 [options="header"]
 [cols="10%,55%,35%"]
 |====================
-| | Intra macro-block shape values |  Enabling Capabilities 
-| 0x0 | AVC_ME_SKIP_BLOCK_PARTITION_16x16_INTEL | SubgroupAvcMotionEstimationINTEL 
+| | Intra macro-block shape values |  Enabling Capabilities
+| 0x0 | AVC_ME_SKIP_BLOCK_PARTITION_16x16_INTEL | SubgroupAvcMotionEstimationINTEL
 | 0x04000 | AVC_ME_SKIP_BLOCK_PARTITION_8x8_INTEL | SubgroupAvcMotionEstimationINTEL
 |====================
 
@@ -936,28 +936,28 @@ Modify Section **3**, **Binary Form**, adding to the numbered list the following
 [options="header"]
 [cols="10%,55%,35%"]
 |====================
-| | Inter skip motion vector values |  Enabling Capabilities 
-| (0x1<<24) | AVC_ME_SKIP_BLOCK_16x16_FORWARD_ENABLE_INTEL | SubgroupAvcMotionEstimationINTEL 
-| (0x2<<24) | AVC_ME_SKIP_BLOCK_16x16_BACKWARD_ ENABLE_INTEL | SubgroupAvcMotionEstimationINTEL 
-| (0x3<<24) | AVC_ME_SKIP_BLOCK_16x16_DUAL_ENABLE_INTEL | SubgroupAvcMotionEstimationINTEL 
-| (0x55<<24) | AVC_ME_SKIP_BLOCK_8x8_FORWARD_ENABLE_INTEL  | SubgroupAvcMotionEstimationINTEL 
-| (0xAA<<24) | AVC_ME_SKIP_BLOCK_8x8_BACKWARD_ENABLE_INTEL | SubgroupAvcMotionEstimationINTEL 
-| (0xFF<<24) | AVC_ME_SKIP_BLOCK_8x8_DUAL_ENABLE_INTEL  | SubgroupAvcMotionEstimationINTEL 
-| (0x1<<24) | AVC_ME_SKIP_BLOCK_8x8_0_FORWARD_ENABLE_INTEL  | SubgroupAvcMotionEstimationINTEL 
-| (0x2<<24) |  AVC_ME_SKIP_BLOCK_8x8_0_BACKWARD_ENABLE_INTEL | SubgroupAvcMotionEstimationINTEL 
-| (0x1<<26) |  AVC_ME_SKIP_BLOCK_8x8_1_FORWARD_ENABLE_INTEL  | SubgroupAvcMotionEstimationINTEL 
-| (0x2<<26) |  AVC_ME_SKIP_BLOCK_8x8_1_BACKWARD_ENABLE_INTEL | SubgroupAvcMotionEstimationINTEL 
-| (0x1<<28) | AVC_ME_SKIP_BLOCK_8x8_2_FORWARD_ENABLE_INTEL  | SubgroupAvcMotionEstimationINTEL 
-| (0x2<<28) | AVC_ME_SKIP_BLOCK_8x8_2_BACKWARD_ENABLE_INTEL | SubgroupAvcMotionEstimationINTEL 
-| (0x1<<30) | AVC_ME_SKIP_BLOCK_8x8_3_FORWARD_ENABLE_INTEL  | SubgroupAvcMotionEstimationINTEL 
-| (0x2<<30) | AVC_ME_SKIP_BLOCK_8x8_3_BACKWARD_ENABLE_INTEL | SubgroupAvcMotionEstimationINTEL 
+| | Inter skip motion vector values |  Enabling Capabilities
+| (0x1<<24) | AVC_ME_SKIP_BLOCK_16x16_FORWARD_ENABLE_INTEL | SubgroupAvcMotionEstimationINTEL
+| (0x2<<24) | AVC_ME_SKIP_BLOCK_16x16_BACKWARD_ ENABLE_INTEL | SubgroupAvcMotionEstimationINTEL
+| (0x3<<24) | AVC_ME_SKIP_BLOCK_16x16_DUAL_ENABLE_INTEL | SubgroupAvcMotionEstimationINTEL
+| (0x55<<24) | AVC_ME_SKIP_BLOCK_8x8_FORWARD_ENABLE_INTEL  | SubgroupAvcMotionEstimationINTEL
+| (0xAA<<24) | AVC_ME_SKIP_BLOCK_8x8_BACKWARD_ENABLE_INTEL | SubgroupAvcMotionEstimationINTEL
+| (0xFF<<24) | AVC_ME_SKIP_BLOCK_8x8_DUAL_ENABLE_INTEL  | SubgroupAvcMotionEstimationINTEL
+| (0x1<<24) | AVC_ME_SKIP_BLOCK_8x8_0_FORWARD_ENABLE_INTEL  | SubgroupAvcMotionEstimationINTEL
+| (0x2<<24) |  AVC_ME_SKIP_BLOCK_8x8_0_BACKWARD_ENABLE_INTEL | SubgroupAvcMotionEstimationINTEL
+| (0x1<<26) |  AVC_ME_SKIP_BLOCK_8x8_1_FORWARD_ENABLE_INTEL  | SubgroupAvcMotionEstimationINTEL
+| (0x2<<26) |  AVC_ME_SKIP_BLOCK_8x8_1_BACKWARD_ENABLE_INTEL | SubgroupAvcMotionEstimationINTEL
+| (0x1<<28) | AVC_ME_SKIP_BLOCK_8x8_2_FORWARD_ENABLE_INTEL  | SubgroupAvcMotionEstimationINTEL
+| (0x2<<28) | AVC_ME_SKIP_BLOCK_8x8_2_BACKWARD_ENABLE_INTEL | SubgroupAvcMotionEstimationINTEL
+| (0x1<<30) | AVC_ME_SKIP_BLOCK_8x8_3_FORWARD_ENABLE_INTEL  | SubgroupAvcMotionEstimationINTEL
+| (0x2<<30) | AVC_ME_SKIP_BLOCK_8x8_3_BACKWARD_ENABLE_INTEL | SubgroupAvcMotionEstimationINTEL
 |====================
 
 *Block based skip type values:* +
 [options="header"]
 [cols="10%,55%,35%"]
 |====================
-| | Block based skip type values |  Enabling Capabilities 
+| | Block based skip type values |  Enabling Capabilities
 | 0x0 | AVC_ME_BLOCK_BASED_SKIP_4x4_INTEL | SubgroupAvcMotionEstimationINTEL
 | 0x80 | AVC_ME_BLOCK_BASED_SKIP_8x8_INTEL | SubgroupAvcMotionEstimationINTEL
 |====================
@@ -966,7 +966,7 @@ Modify Section **3**, **Binary Form**, adding to the numbered list the following
 [options="header"]
 [cols="10%,55%,35%"]
 |====================
-| | Luma intra partition mask values |  Enabling Capabilities 
+| | Luma intra partition mask values |  Enabling Capabilities
 | 0x0 | AVC_ME_INTRA_LUMA_PARTITION_MASK_ALL_INTEL   | SubgroupAvcMotionEstimationINTEL, SubgroupAvcMotionEstimationIntraINTEL
 | 0x6 | AVC_ME_INTRA_LUMA_PARTITION_MASK_16x16_INTEL | SubgroupAvcMotionEstimationINTEL, SubgroupAvcMotionEstimationIntraINTEL
 | 0x5 | AVC_ME_INTRA_LUMA_PARTITION_MASK_8x8_INTEL   | SubgroupAvcMotionEstimationINTEL, SubgroupAvcMotionEstimationIntraINTEL
@@ -977,7 +977,7 @@ Modify Section **3**, **Binary Form**, adding to the numbered list the following
 [options="header"]
 [cols="10%,55%,35%"]
 |====================
-| | Intra neighbor availability mask values |  Enabling Capabilities 
+| | Intra neighbor availability mask values |  Enabling Capabilities
 | 0x60 | AVC_ME_INTRA_NEIGHBOR_LEFT_MASK_ENABLE_INTEL        | SubgroupAvcMotionEstimationINTEL, SubgroupAvcMotionEstimationIntraINTEL
 | 0x10 | AVC_ME_INTRA_NEIGHBOR_UPPER_MASK_ENABLE_INTEL       | SubgroupAvcMotionEstimationINTEL, SubgroupAvcMotionEstimationIntraINTEL
 | 0x8 | AVC_ME_INTRA_NEIGHBOR_UPPER_RIGHT_MASK_ENABLE_INTEL | SubgroupAvcMotionEstimationINTEL, SubgroupAvcMotionEstimationIntraINTEL
@@ -988,7 +988,7 @@ Modify Section **3**, **Binary Form**, adding to the numbered list the following
 [options="header"]
 [cols="10%,55%,35%"]
 |====================
-| | Luma intra mode values |  Enabling Capabilities 
+| | Luma intra mode values |  Enabling Capabilities
 | 0x0 | AVC_ME_LUMA_PREDICTOR_MODE_VERTICAL_INTEL            | SubgroupAvcMotionEstimationINTEL, SubgroupAvcMotionEstimationIntraINTEL
 | 0x1 | AVC_ME_LUMA_PREDICTOR_MODE_HORIZONTAL_INTEL          | SubgroupAvcMotionEstimationINTEL, SubgroupAvcMotionEstimationIntraINTEL
 | 0x2 | AVC_ME_LUMA_PREDICTOR_MODE_DC_INTEL                  | SubgroupAvcMotionEstimationINTEL, SubgroupAvcMotionEstimationIntraINTEL
@@ -1000,12 +1000,12 @@ Modify Section **3**, **Binary Form**, adding to the numbered list the following
 | 0x7 | AVC_ME_LUMA_PREDICTOR_MODE_VERTICAL_LEFT_INTEL       | SubgroupAvcMotionEstimationINTEL, SubgroupAvcMotionEstimationIntraINTEL
 | 0x8 | AVC_ME_LUMA_PREDICTOR_MODE_HORIZONTAL_UP_INTEL       | SubgroupAvcMotionEstimationINTEL, SubgroupAvcMotionEstimationIntraINTEL
 |====================
-          
+
 *Chroma intra modes:* +
 [options="header"]
 [cols="10%,55%,35%"]
 |====================
-| | Chroma intra mode values |  Enabling Capabilities 
+| | Chroma intra mode values |  Enabling Capabilities
 | 0x0 | AVC_ME_CHROMA_PREDICTOR_MODE_DC_INTEL         | SubgroupAvcMotionEstimationINTEL,  SubgroupAvcMotionEstimationChromaINTEL
 | 0x1 | AVC_ME_CHROMA_PREDICTOR_MODE_HORIZONTAL_INTEL | SubgroupAvcMotionEstimationINTEL, SubgroupAvcMotionEstimationChromaINTEL
 | 0x2 | AVC_ME_CHROMA_PREDICTOR_MODE_VERTICAL_INTEL   | SubgroupAvcMotionEstimationINTEL, SubgroupAvcMotionEstimationChromaINTEL
@@ -1016,7 +1016,7 @@ Modify Section **3**, **Binary Form**, adding to the numbered list the following
 [options="header"]
 [cols="10%,55%,35%"]
 |====================
-| | Reference image select values |  Enabling Capabilities 
+| | Reference image select values |  Enabling Capabilities
 | 0x1 | [[bookmark-forward]]AVC_ME_FRAME_FORWARD_INTEL  | SubgroupAvcMotionEstimationINTEL
 | 0x2 | [[bookmark-backward]]AVC_ME_FRAME_BACKWARD_INTEL | SubgroupAvcMotionEstimationINTEL
 | 0x3 | [[bookmark-dual]]AVC_ME_FRAME_DUAL_INTEL     | SubgroupAvcMotionEstimationINTEL
@@ -1122,7 +1122,7 @@ These instructions enable multi-reference image costing. They allow for the conf
 |=====
 5+|*OpSubgroupAvcMceGetDefaultInterBaseMultiReferencePenaltyINTEL* +
  +
-Get the default base multi-reference cost penalty in U4U4 format when HW assisted multi-reference search is used. 
+Get the default base multi-reference cost penalty in U4U4 format when HW assisted multi-reference search is used.
 
 _Result Type_ must be an OpTypeInt with 8-bit Width and 0 Signedness in U4U4 format.
 
@@ -1130,7 +1130,7 @@ _Slice Type_ must be an OpTypeInt with 8-bit Width and 0 Signedness that must ev
 
 _Qp_ must be a 8-bit scalar integer type and a valid quantization parameter value between 0 and 51. It is treated as an unsigned value.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 5 | 5713 | <id> Result Type | Result <id> | <id> Slice Type | <id> Qp
 |=====
@@ -1158,7 +1158,7 @@ _Reference Base Penalty_ must be 8-bit scalar integer type in U4U4 format and th
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcMcePayloadINTEL,__OpTypeAvcMcePayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 5 | 5714 | <id> Result Type | Result <id> | <id> Reference Base Penalty | <id> Payload
 |=====
@@ -1179,7 +1179,7 @@ _Slice Type_ must be an OpTypeInt with 8-bit Width and 0 Signedness that must ev
 
 _Qp_ must be a 8-bit scalar integer type and a valid quantization parameter value between 0 and 51. It is treated as an unsigned value.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 5 | 5715 | <id> Result Type | Result <id> | <id> Slice Type | <id> Qp
 |=====
@@ -1204,11 +1204,11 @@ _Packed Shape Penalty_ must be 64-bit scalar integer type. It is treated as an u
 ! 63:40 ! Must be zero
 !====================
 
-The U4U4 decoded integer values for byte 0 and byte 4 must bit fit in 12 bits, while the U4U4 decoded integer values for the other bytes must fit within 10 bits.      
+The U4U4 decoded integer values for byte 0 and byte 4 must bit fit in 12 bits, while the U4U4 decoded integer values for the other bytes must fit within 10 bits.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcMcePayloadINTEL,__OpTypeAvcMcePayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 5 | 5716 | <id> Result Type | Result <id> | <id> Packed Shape Penalty | <id> Payload
 |=====
@@ -1217,7 +1217,7 @@ _Payload_ must be the [blue]#<<bookmark-OpTypeAvcMcePayloadINTEL,__OpTypeAvcMceP
 |=====
 5+|*OpSubgroupAvcMceGetDefaultInterDirectionPenaltyINTEL* +
  +
-Get the default direction penalty for inter estimation in U4U4 format.     
+Get the default direction penalty for inter estimation in U4U4 format.
 
 _Result Type_ must be an OpTypeInt with 8-bit Width and 0 Signedness.
 
@@ -1225,7 +1225,7 @@ _Slice Type_ must be an OpTypeInt with 8-bit Width and 0 Signedness that must ev
 
 _Qp_ must be a 8-bit scalar integer type and a valid quantization parameter value between 0 and 51. It is treated as an unsigned value.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 5 | 5717 | <id> Result Type | Result <id> | <id> Slice Type | <id> Qp
 |=====
@@ -1234,7 +1234,7 @@ _Qp_ must be a 8-bit scalar integer type and a valid quantization parameter valu
 |=====
 5+|*OpSubgroupAvcMceSetInterDirectionPenaltyINTEL* +
  +
-Set the direction penalty for backward images used in inter motion estimation. 
+Set the direction penalty for backward images used in inter motion estimation.
 
 _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcMcePayloadINTEL,__OpTypeAvcMcePayloadINTEL__>># type.
 
@@ -1243,7 +1243,7 @@ the decoded integer value must fit within 12 bits. It is treated as an unsigned 
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcMcePayloadINTEL,__OpTypeAvcMcePayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 5 | 5718 | <id> Result Type | Result <id> | <id> Direction Cost | <id> Payload
 |=====
@@ -1256,7 +1256,7 @@ These instructions enable shape costing for intra estimation. They allow for the
 |=====
 5+|*OpSubgroupAvcMceGetDefaultIntraLumaShapePenaltyINTEL* +
  +
-Get the default packed luma intra penalty estimation in U4U4 format.     
+Get the default packed luma intra penalty estimation in U4U4 format.
 
 _Result Type_ must be an OpTypeInt with 32-bit Width and 0 Signedness.
 
@@ -1264,7 +1264,7 @@ _Slice Type_ must be an OpTypeInt with 8-bit Width and 0 Signedness that must ev
 
 _Qp_ must be a 8-bit scalar integer type and a valid quantization parameter value between 0 and 51. It is treated as an unsigned value.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL, SubgroupAvcMotionEstimationIntraINTEL* +
 | 5 | 5719 | <id> Result Type | Result <id> | <id> Slice Type | <id> Qp
 |=====
@@ -1285,7 +1285,7 @@ _Slice Type_ must be an OpTypeInt with 8-bit Width and 0 Signedness that must ev
 
 _Qp_ must be a 8-bit scalar integer type and a valid quantization parameter value between 0 and 51. It is treated as an unsigned value.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 5 | 5720 | <id> Result Type | Result <id> | <id> Slice Type | <id> Qp
 |=====
@@ -1298,7 +1298,7 @@ Get the default predefined packed U4U4 format high cost table for high Qp. This 
 
 _Result Type_ must be a vector(2) of i32 values and 0 Signedness.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 3 | 5721 | <id> Result Type | Result <id>
 |=====
@@ -1311,7 +1311,7 @@ Get the default predefined packed U4U4 format high cost table for medium Qp. Thi
 
 _Result Type_ must be a vector(2) of i32 values and 0 Signedness.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 3 | 5722 | <id> Result Type | Result <id>
 |=====
@@ -1324,7 +1324,7 @@ Get the default predefined packed U4U4 format low cost table for high Qp. This m
 
 _Result Type_ must be a vector(2) of i32 values and 0 Signedness.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 3 | 5723 | <id> Result Type | Result <id>
 |=====
@@ -1349,22 +1349,22 @@ _Cost Precision_ must be an OpTypeInt with 8-bit Width and 0 Signedness that mus
 !Precision ! Deltas ! Pixel Range
 ! PEL !  pixel ! 0-64
 ! DPEL !  dual pixel ! 0-127
-! HALF !  half pixel ! 0-31 
+! HALF !  half pixel ! 0-31
 ! QUARTER !  quarter pixel ! 0-15
 !====================
 
 The inter distortion for a block can be described by the following formula:
 
 ........................................
-Distortion = 
+Distortion =
     SAD(or HAAR) + MV_Cost_Penalty +
     Shape_Penalty + Direction_Cost +
-    Multi_Reference_Penalty 
+    Multi_Reference_Penalty
 ........................................
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcMcePayloadINTEL,__OpTypeAvcMcePayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 7 | 5724 | <id> Result Type | Result <id> | <id> Packed Cost Center Delta | <id> Packed Cost Table | <id> Cost Precision | <id> Payload
 |=====
@@ -1385,7 +1385,7 @@ _Slice Type_ must be an OpTypeInt with 8-bit Width and 0 Signedness that must ev
 
 _Qp_ must be a 8-bit scalar integer type and a valid quantization parameter value between 0 and 51. It is treated as an unsigned value.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL, SubgroupAvcMotionEstimationIntraINTEL* +
 | 5 | 5725 | <id> Result Type | Result <id> | <id> Slice Type | <id> Qp
 |=====
@@ -1398,7 +1398,7 @@ Get the default intra non-dc cost penalty for intra luma estimation in packed 32
 
 _Result Type_ must be an OpTypeInt with 32-bit Width and 0 Signedness.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL, SubgroupAvcMotionEstimationIntraINTEL* +
 | 3 | 5726 | <id> Result Type | Result <id>
 |=====
@@ -1407,11 +1407,11 @@ _Result Type_ must be an OpTypeInt with 32-bit Width and 0 Signedness.
 |=====
 3+|*OpSubgroupAvcMceGetDefaultIntraChromaModeBasePenaltyINTEL* +
  +
-Get the default chroma mode base penalty in U4U4 format.       
+Get the default chroma mode base penalty in U4U4 format.
 
 _Result Type_ must be an OpTypeInt with 8-bit Width and 0 Signedness in U4U4 format.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL, SubgroupAvcMotionEstimationChromaINTEL* +
 | 3 | 5727 | <id> Result Type | Result <id>
 |=====
@@ -1430,7 +1430,7 @@ _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcMcePayloadINTEL,__OpTypeAvc
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcMcePayloadINTEL,__OpTypeAvcMcePayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5728 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -1443,11 +1443,11 @@ Update the input payload to specify the field polarities for interlaced source i
 
 _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcMcePayloadINTEL,__OpTypeAvcMcePayloadINTEL__>># type.
 
-_Source Field Polarity_ must be an OpTypeInt with 8-bit Width and 0 Signedness that must evaluate to an OpTypeInt with 8-bit Width and 0 Signedness that must evaluate to a valid field polarity value as per [blue]#<<bookmark-BF,Section 3, Binary Form>># indicating the field polarity for the source image.  
+_Source Field Polarity_ must be an OpTypeInt with 8-bit Width and 0 Signedness that must evaluate to an OpTypeInt with 8-bit Width and 0 Signedness that must evaluate to a valid field polarity value as per [blue]#<<bookmark-BF,Section 3, Binary Form>># indicating the field polarity for the source image.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcMcePayloadINTEL,__OpTypeAvcMcePayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 5 | 5729 | <id> Result Type | Result <id> | <id> Source Field Polarity | <id> Payload
 |=====
@@ -1456,15 +1456,15 @@ _Payload_ must be the [blue]#<<bookmark-OpTypeAvcMcePayloadINTEL,__OpTypeAvcMceP
 |=====
 5+|*OpSubgroupAvcMceSetSingleReferenceInterlacedFieldPolarityINTEL* +
  +
-Update the input payload to specify the field polarities for interlaced reference images used for single reference inter search or check operation.  
+Update the input payload to specify the field polarities for interlaced reference images used for single reference inter search or check operation.
 
 _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcMcePayloadINTEL,__OpTypeAvcMcePayloadINTEL__>># type.
 
-_Reference Field Polarity_ must be an OpTypeInt with 8-bit Width and 0 Signedness that must evaluate to a valid field polarity value as per [blue]#<<bookmark-BF,Section 3, Binary Form>># indicating the field polarity for the reference image.  
+_Reference Field Polarity_ must be an OpTypeInt with 8-bit Width and 0 Signedness that must evaluate to a valid field polarity value as per [blue]#<<bookmark-BF,Section 3, Binary Form>># indicating the field polarity for the reference image.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcMcePayloadINTEL,__OpTypeAvcMcePayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 5 | 5730 | <id> Result Type | Result <id> | <id> Reference Field Polarity | <id> Payload
 |=====
@@ -1473,17 +1473,17 @@ _Payload_ must be the [blue]#<<bookmark-OpTypeAvcMcePayloadINTEL,__OpTypeAvcMceP
 |=====
 6+|*OpSubgroupAvcMceSetDualReferenceInterlacedFieldPolaritiesINTEL* +
  +
-Update the input payload to specify the field polarities for interlaced reference images used for dual reference inter search or check operation.  
+Update the input payload to specify the field polarities for interlaced reference images used for dual reference inter search or check operation.
 
 _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcMcePayloadINTEL,__OpTypeAvcMcePayloadINTEL__>># type.
 
 _Forward Reference Field Polarity_ must be an OpTypeInt with 8-bit Width and 0 Signedness that must evaluate to a valid field polarity value as per [blue]#<<bookmark-BF,Section 3, Binary Form>># indicating the field polarity for the forward reference image.
 
-_Backward Reference Field Polarity_ must be an OpTypeInt with 8-bit Width and 0 Signedness that must evaluate to a valid field polarity value as per [blue]#<<bookmark-BF,Section 3, Binary Form>># indicating the field polarity for the forward reference image.  
+_Backward Reference Field Polarity_ must be an OpTypeInt with 8-bit Width and 0 Signedness that must evaluate to a valid field polarity value as per [blue]#<<bookmark-BF,Section 3, Binary Form>># indicating the field polarity for the forward reference image.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcMcePayloadINTEL,__OpTypeAvcMcePayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 6 | 5731 | <id> Result Type | Result <id> | <id> Forward Reference Field Polarity | <id> Backward Reference Field Polarity | <id> Payload
 |=====
@@ -1520,14 +1520,14 @@ partition, all smaller sub-block BMVs are replicated to the same BMV, and for 8x
 is not important to extract the component BMVs itself, but is needed if the result of this instruction is used to initialize the input motion vectors of a REF initialization instruction.
 
 . With interlaced images, the MBs for the top field MBs are considered as logically
-overlapping with the bottom MBs. 
+overlapping with the bottom MBs.
 ====
 
 _Result Type_ must be an OpTypeInt with 64-bit Width and 0 Signedness.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImeResultINTEL,__OpTypeAvcImeResultINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5738 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -1545,7 +1545,7 @@ _Result Type_ must be an OpTypeInt with 16-bit Width and 0 Signedness.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImeResultINTEL,__OpTypeAvcImeResultINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5739 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -1554,13 +1554,13 @@ _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImeResultINTEL,__OpTypeAvcImeRe
 |=====
 4+|*OpSubgroupAvcMceGetBestInterDistortionsINTEL* +
  +
-Get the best inter distortion for the whole MB. 
+Get the best inter distortion for the whole MB.
 
 _Result Type_ must be an OpTypeInt with 16-bit Width and 0 Signedness.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImeResultINTEL,__OpTypeAvcImeResultINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5740 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -1580,7 +1580,7 @@ _Result Type_ must be an OpTypeInt with 8-bit Width and 0 Signedness.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImeResultINTEL,__OpTypeAvcImeResultINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5741 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -1602,7 +1602,7 @@ _Result Type_ must be an OpTypeInt with 8-bit Width and 0 Signedness.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImeResultINTEL,__OpTypeAvcImeResultINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5742 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -1631,7 +1631,7 @@ _Result Type_ must be an OpTypeInt with 8-bit Width and 0 Signedness.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImeResultINTEL,__OpTypeAvcImeResultINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5743 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -1648,7 +1648,7 @@ _Result Type_ must be an OpTypeInt with 8-bit Width and 0 Signedness.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImeResultINTEL,__OpTypeAvcImeResultINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5744 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -1684,14 +1684,14 @@ block 0.
 [NOTE]
 ====
 Unless HW assisted multi-reference search was performed using the IME streamin/streamout evaluation instructions, the individual 4-bit reference identifier pair values will all be the same (pointing to the same pair for forward/backward reference
-images). 
+images).
 ====
 
 _Result Type_ must be an OpTypeInt with 32-bit Width and 0 Signedness.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImeResultINTEL,__OpTypeAvcImeResultINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5745 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -1701,7 +1701,7 @@ _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImeResultINTEL,__OpTypeAvcImeRe
 6+|*OpSubgroupAvcMceGetInterReferenceInterlacedFieldPolaritiesINTEL* +
  +
 Get the MCE inter MB reference field polarities for the corresponding reference identifiers returned by [blue]#<<bookmark-OpSubgroupAvcMceGetInterReferenceIdsINTEL,OpSubgroupAvcMceGetInterReferenceIdsINTEL>># in a packed integer format, with the following bits specifying the reference field polarities
-for the major partitions.  
+for the major partitions.
 
 [cols="15,40",tablepcwidth=55]
 !====================
@@ -1730,13 +1730,13 @@ operation.
 
 _Result Type_ must be an OpTypeInt with 8-bit Width and 0 Signedness.
 
-_Packed Reference Ids_ must be an OpTypeInt with 32-bit Width and 0 Signedness, and is as defined by the return value of [blue]#<<bookmark-OpSubgroupAvcMceGetInterReferenceIdsINTEL,OpSubgroupAvcMceGetInterReferenceIdsINTEL>>#. 
+_Packed Reference Ids_ must be an OpTypeInt with 32-bit Width and 0 Signedness, and is as defined by the return value of [blue]#<<bookmark-OpSubgroupAvcMceGetInterReferenceIdsINTEL,OpSubgroupAvcMceGetInterReferenceIdsINTEL>>#.
 
 _Packed Reference Parameter Field Polarities_ must be an OpTypeInt with 32-bit Width and 0 Signedness, and specifies the packed bit field of field polarities for each of the (up to 16) forward/backward interleaved pairs of reference images in the same order as specified in the kernel parameter operand list, as used for the inter search operation. If less than 16 pairs are used then the corresponding bit field values are ignored.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImeResultINTEL,__OpTypeAvcImeResultINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 6 | 5746 | <id> Result Type | Result <id> | <id> Packed Reference Ids | <id> Packed Reference Parameter Field Polarities | <id> Payload
 |=====
@@ -1773,9 +1773,9 @@ _Src Coord_ must be a vector(2) of i16 values and 0 Signedness. It represents th
 [[bookmark-PartitionMask]]
 _Partition Mask_ must be an OpTypeInt with 8-bit Width and 0 Signedness. The legal values can be composed by setting the appropriate bit fields specified by partition mask values as per [blue]#<<bookmark-BF,Section 3, Binary Form>>#  using OpBitwiseAnd.
 
-_SAD Adjustment_ must be an OpTypeInt with 8-bit Width and 0 Signedness that must evaluate to a valid SAD adjustment mode as per [blue]#<<bookmark-BF,Section 3, Binary Form>>#. If it is set to [blue]#<<bookmark-HAAR, __AVC_ME_SAD_ADJUST_MODE_HAAR_INTEL__>>#, a simple wavelet transform, Haar transform, is used to refine the distortion measure of SAD. Haar transform here is used as a coarse estimation of the integer transform.  
+_SAD Adjustment_ must be an OpTypeInt with 8-bit Width and 0 Signedness that must evaluate to a valid SAD adjustment mode as per [blue]#<<bookmark-BF,Section 3, Binary Form>>#. If it is set to [blue]#<<bookmark-HAAR, __AVC_ME_SAD_ADJUST_MODE_HAAR_INTEL__>>#, a simple wavelet transform, Haar transform, is used to refine the distortion measure of SAD. Haar transform here is used as a coarse estimation of the integer transform.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 6 | 5747 | <id> Result Type | Result <id> | <id> Src Coord | <id> Partition Mask | <id> SAD Adjustment
 |=====
@@ -1805,7 +1805,7 @@ _Search Window Config_ must be an OpTypeInt with 8-bit Width and 0 Signedness, a
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImePayloadINTEL,__OpTypeAvcImePayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 6 | 5748 | <id> Result Type | Result <id> | <id> Ref Offset | <id> Search Window Config | <id> Payload
 |=====
@@ -1816,7 +1816,7 @@ _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImePayloadINTEL,__OpTypeAvcImeP
 7+|*OpSubgroupAvcImeSetDualReferenceINTEL* +
  +
 Update the input payload for a VME dual-reference search with the configurations for the
-reference window search regions, and return it. 
+reference window search regions, and return it.
 
 [IMPORTANT]
 ====
@@ -1831,7 +1831,7 @@ _Search Window Config_ must be an OpTypeInt with 8-bit Width and 0 Signedness, a
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImePayloadINTEL,__OpTypeAvcImePayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 7 | 5749 | <id> Result Type | Result <id> | <id> Fwd Ref Offset | <id> Bwd Ref Offset | <id> Search Window Config | <id> Payload
 |=====
@@ -1841,14 +1841,14 @@ _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImePayloadINTEL,__OpTypeAvcImeP
 5+|*OpSubgroupAvcImeRefWindowSizeINTEL* +
  +
 Get the 2D size of the reference window in pixel units.
-            
+
 _Result Type_ must be a vector(2) of i16 values and 0 Signedness.
 
 _Search Window Config_ must be an OpTypeInt with 8-bit Width and 0 Signedness, and must come from a constant instruction of an integer-type scalar whose value is a valid unreserved search window configuration value as per [blue]#<<bookmark-BF,Section 3, Binary Form>>#.
 
 _Dual Ref_ must be a 8-bit scalar integer type and must evaluate to zero for a single reference search window and one for a dual-reference search window. It is treated as an unsigned value.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 5 | 5750 | <id> Result Type | Result <id> | <id> Search Window Config | <id> Dual Ref
 |=====
@@ -1870,10 +1870,10 @@ If the reference image is an interlaced scan image, then the bottom field lines 
 A call to OpSubgroupAvcImeAdjustRefOffsetINTEL is optional. It is required only if the reference window offsets inputs to [blue]#<<bookmark-OpSubgroupAvcImeSetSingleReferenceINTEL,OpSubgroupAvcImeSetSingleReferenceINTEL>>#  or
 [blue]#<<bookmark-OpSubgroupAvcImeSetDualReferenceINTEL,OpSubgroupAvcImeSetDualReferenceINTEL>>#  is potentially out-of-bounds and need to be adjusted.
 ====
-            
+
 _Result Type_ must be a vector(2) of i16 values and interpreted as signed values.
 
-_Ref Offset_ must be a vector(2) of i16 values and interpreted as signed values. It specifies the 2D reference window offset. The X and Y coordinates must be in the range [-2048, 2047], otherwise the results are undefined.         
+_Ref Offset_ must be a vector(2) of i16 values and interpreted as signed values. It specifies the 2D reference window offset. The X and Y coordinates must be in the range [-2048, 2047], otherwise the results are undefined.
 
 _Src Coord_ must be a vector(2) of i16 values and 0 Signedness. It represents the 2D offset of the top left corner of the source MB in pixel units in the source image. Source MBs at the image borders are allowed to be partial, but the top-left corner must be within the image.
 
@@ -1883,7 +1883,7 @@ the 2D size of the reference window in pixel units.
 _Image Size_ must be a vector(2) of i16 values and 0 Signedness. It specifies the 2D
 size of the progressive scan, or top or bottom fields, of the interlaced scan image in pixel units.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 7 | 5751 | <id> Result Type | Result <id> | <id> Ref Offset | <id> Src Coord | <id> Ref Window Size | <id> Image Size
 |=====
@@ -1902,7 +1902,7 @@ _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcMcePayloadINTEL,__OpTypeAvc
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImePayloadINTEL,__OpTypeAvcImePayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5752 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -1917,7 +1917,7 @@ _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcImePayloadINTEL,__OpTypeAvc
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcMcePayloadINTEL,__OpTypeAvcMcePayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5732 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -1940,11 +1940,11 @@ This can be used to handle the restriction for certain profiles for AVC in that 
 
 _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcImePayloadINTEL,__OpTypeAvcImePayloadINTEL__>># type.
 
-_Max Motion Vector Count_ must be an OpTypeInt with 8-bit Width and 0 Signedness, and specifies the maximum number of motion vectors allowed for the current MB. It must be in the range [1, 32], otherwise the results are undefined.  
+_Max Motion Vector Count_ must be an OpTypeInt with 8-bit Width and 0 Signedness, and specifies the maximum number of motion vectors allowed for the current MB. It must be in the range [1, 32], otherwise the results are undefined.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImePayloadINTEL,__OpTypeAvcImePayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 5 | 5753 | <id> Result Type | Result <id> | <id> Max Motion Vector Count | <id> Payload
 |=====
@@ -1961,7 +1961,7 @@ _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcImePayloadINTEL,__OpTypeAvc
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImePayloadINTEL,__OpTypeAvcImePayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5754 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -1973,14 +1973,14 @@ _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImePayloadINTEL,__OpTypeAvcImeP
 Specifies the threshold value of a distortion compute of a 16x16 partition of a MB for a
 single-reference search, below which no more searching is performed for the MB.
 
-The input payload must have been configured for a single-reference search with the 16x16 partition enabled for this threshold to be set, or else the results are undefined. 
+The input payload must have been configured for a single-reference search with the 16x16 partition enabled for this threshold to be set, or else the results are undefined.
 _Result Type_ must be an OpTypeInt with 8-bit Width and 0 Signedness.
 
 _Threshold_ must be an OpTypeInt with 8-bit Width and 0 Signedness, and is specified in U4U4 format. Additionally, the integer value must fit within 14 bits.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImePayloadINTEL,__OpTypeAvcImePayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 5 | 5755 | <id> Result Type | Result <id> | <id> Threshold | <id> Payload
 |=====
@@ -2001,20 +2001,20 @@ Control Mapping:
    0 1 4 5
    2 3 6 7
    8 9 C D
-   A B E F            
+   A B E F
 
 A prior call to [blue]#<<bookmark-OpSubgroupAvcImeSetSingleReferenceINTEL,OpSubgroupAvcImeSetSingleReferenceINTEL>># to set up the forward reference image is required.
 
 [NOTE]
 ====
-This feature is mainly intended for improved block matching in image-rate conversion (FRC) kernels. 
+This feature is mainly intended for improved block matching in image-rate conversion (FRC) kernels.
 ====
 
 _Packed Sad Weights_ must be an OpTypeInt with 32-bit Width and 0 Signedness. Each weight is of 2 bits represented in a packed format for each of the 4x4 blocks in Z order.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImePayloadINTEL,__OpTypeAvcImePayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 5 | 5756 | <id> Result Type | Result <id> | <id> Packed Sad Weights | <id> Payload
 |=====
@@ -2031,13 +2031,13 @@ Evaluate the basic IME operation with a single reference and return its results.
 
 _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcImeResultINTEL,__OpTypeAvcImeResultINTEL__>># type.
 
-_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image.  
+_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image.
 
-_Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a forward reference image.   
+_Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a forward reference image.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImePayloadINTEL,__OpTypeAvcImePayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 6 | 5757 | <id> Result Type | Result <id> | <id> Src Image | <id> Ref Image | <id> Payload
 |=====
@@ -2050,15 +2050,15 @@ Evaluate the basic IME operation with dual references and return its results. Th
 
 _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcImeResultINTEL,__OpTypeAvcImeResultINTEL__>># type.
 
-_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image.  
+_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image.
 
-_Fwd Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a forward reference image.  
+_Fwd Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a forward reference image.
 
-_Bwd Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a backward reference image.   
+_Bwd Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a backward reference image.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImePayloadINTEL,__OpTypeAvcImePayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 7 | 5758 | <id> Result Type | Result <id> | <id> Src Image | <id> Fwd Ref Image | <id> Bwd Ref Image | <id> Payload
 |=====
@@ -2071,13 +2071,13 @@ Evaluate the single reference IME operation with streamout and return its result
 
 _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcImeResultSingleReferenceStreamoutINTEL,__OpTypeAvcImeResultSingleReferenceStreamoutINTEL__>># type.
 
-_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image.  
+_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image.
 
-_Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a forward reference image.   
+_Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a forward reference image.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImePayloadINTEL,__OpTypeAvcImePayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 6 | 5761 | <id> Result Type | Result <id> | <id> Src Image | <id> Ref Image | <id> Payload
 |=====
@@ -2090,15 +2090,15 @@ Evaluate the basic IME operation with dual references with streamout and return 
 
 _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcImeResultDualReferenceStreamoutINTEL,__OpTypeAvcImeResultDualReferenceStreamoutINTEL__>># type.
 
-_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image.  
+_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image.
 
-_Fwd Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a forward reference image.  
+_Fwd Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a forward reference image.
 
-_Bwd Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a backward reference image.   
+_Bwd Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a backward reference image.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImePayloadINTEL,__OpTypeAvcImePayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 7 | 5762 | <id> Result Type | Result <id> | <id> Src Image | <id> Fwd Ref Image | <id> Bwd Ref Image | <id> Payload
 |=====
@@ -2111,15 +2111,15 @@ Evaluate the single reference IME operation with streamin and return its results
 
 _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcImeResultINTEL,__OpTypeAvcImeResultINTEL__>># type.
 
-_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image. +  
+_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image. +
 
-_Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a forward reference image.   
+_Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a forward reference image.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImePayloadINTEL,__OpTypeAvcImePayloadINTEL__>># type.
 
 _Streamin Components_ must be the [blue]#<<bookmark-OpTypeAvcImeSingleReferenceStreaminINTEL,__OpTypeAvcImeSingleReferenceStreaminINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 7 | 5759 | <id> Result Type | Result <id> | <id> Src Image | <id> Ref Image | <id> Payload | <id> Streamin Components
 |=====
@@ -2132,17 +2132,17 @@ Evaluate the dual reference IME operation with streamin and return its results. 
 
 _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcImeResultINTEL,__OpTypeAvcImeResultINTEL__>># type.
 
-_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image. +  
+_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image. +
 
-_Fwd Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a forward reference image.   
+_Fwd Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a forward reference image.
 
-_Bwd Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a backward reference image.  
+_Bwd Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a backward reference image.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImePayloadINTEL,__OpTypeAvcImePayloadINTEL__>># type.
 
 _Streamin Components_ must be the [blue]#<<bookmark-OpTypeAvcImeDualReferenceStreaminINTEL,__OpTypeAvcImeDualReferenceStreaminINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 8 | 5760 | <id> Result Type | Result <id> | <id> Src Image | <id> Fwd Ref Image | <id> Bwd Ref Image | <id> Payload | <id> Streamin Components
 |=====
@@ -2155,7 +2155,7 @@ Evaluate the single reference IME operation with streamin/streamout and return i
 
 _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcImeResultSingleReferenceStreamoutINTEL,__OpTypeAvcImeResultSingleReferenceStreamoutINTEL__>># type.
 
-_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image. +  
+_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image. +
 
 _Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a forward reference image.+
 
@@ -2163,7 +2163,7 @@ _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImePayloadINTEL,__OpTypeAvcImeP
 
 _Streamin Components_ must be the [blue]#<<bookmark-OpTypeAvcImeSingleReferenceStreaminINTEL,__OpTypeAvcImeSingleReferenceStreaminINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 7 | 5763 | <id> Result Type | Result <id> | <id> Src Image | <id> Ref Image | <id> Payload | <id> Streamin Components
 |=====
@@ -2176,17 +2176,17 @@ Evaluate the dual reference IME operation with streamin/streamout and return its
 
 _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcImeResultDualReferenceStreamoutINTEL,__OpTypeAvcImeResultDualReferenceStreamoutINTEL__>># type.
 
-_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image. +  
+_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image. +
 
-_Fwd Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a forward reference image.   
+_Fwd Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a forward reference image.
 
-_Bwd Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a backward reference image.  
+_Bwd Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a backward reference image.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImePayloadINTEL,__OpTypeAvcImePayloadINTEL__>># type.
 
 _Streamin Components_ must be the [blue]#<<bookmark-OpTypeAvcImeDualReferenceStreaminINTEL,__OpTypeAvcImeDualReferenceStreaminINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 8 | 5764 | <id> Result Type | Result <id> | <id> Src Image | <id> Fwd Ref Image | <id> Bwd Ref Image | <id> Payload | <id> Streamin Components
 |=====
@@ -2205,7 +2205,7 @@ _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcMceResultINTEL,__OpTypeAvcM
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImeResultINTEL,__OpTypeAvcImeResultINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5765 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -2220,7 +2220,7 @@ _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcImeResultINTEL,__OpTypeAvcI
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcMceResultINTEL,__OpTypeAvcMceResultINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5733 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -2239,7 +2239,7 @@ _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcImeSingleReferenceStreaminI
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImeResultSingleReferenceStreamoutINTEL,__OpTypeAvcImeResultSingleReferenceStreamoutINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5766 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -2254,7 +2254,7 @@ _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcImeDualReferenceStreaminINT
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImeResultDualReferenceStreamoutINTEL,__OpTypeAvcImeResultDualReferenceStreamoutINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5767 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -2269,7 +2269,7 @@ _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcImeResultINTEL,__OpTypeAvcI
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImeResultSingleReferenceStreamoutINTEL,__OpTypeAvcImeResultSingleReferenceStreamoutINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5768 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -2284,7 +2284,7 @@ _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcImeResultINTEL,__OpTypeAvcI
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImeResultDualReferenceStreamoutINTEL,__OpTypeAvcImeResultDualReferenceStreamoutINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5769 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -2301,7 +2301,7 @@ Up to 4 packed MVs are returned, one per work-item. If the major shape is:
 
 * 16x6, then one packed MV is returned by work-item 0
 * 16x8, or 8x16, then two packed MVs are returned by work-items 0 and 1
-* 8x8, then four packed MVs are returned by work-items 0 to 3.   
+* 8x8, then four packed MVs are returned by work-items 0 to 3.
 
 _Result Type_ must be a OpTypeInt with 32-bit Width and 0 Signedness.
 
@@ -2309,7 +2309,7 @@ _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImeResultSingleReferenceStreamo
 
 _Major Shape_ must be a OpTypeInt with 8-bit Width and 0 Signedness, and must come from a constant instruction of an integer-type scalar whose value is a valid inter macro-block major shape value as per [blue]#<<bookmark-BF,Section 3, Binary Form>>#.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 5 | 5770 | <id> Result Type | Result <id> | <id> Payload | <id> Major Shape
 |=====
@@ -2342,7 +2342,7 @@ _Direction_ must be a OpTypeInt with 8-bit Width and 0 Signedness, and must come
 5+|*OpSubgroupAvcImeGetStreamoutSingleReferenceMajorShapeDistortionsINTEL* +
  +
 Get the distortions for the input major shape from the IME single reference streamout results.
-           
+
 Up to 4 distortions are returned, one per work-item in the same format as for motion
 vectors as described in [blue]#<<bookmark-singlerefmv,OpSubgroupAvcImeGetStreamoutSingleReferenceMajorShapeMotionVectorsINTEL>>#.
 
@@ -2352,7 +2352,7 @@ _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImeResultSingleReferenceStreamo
 
 _Major Shape_ must be a OpTypeInt with 8-bit Width and 0 Signedness, and must come from a constant instruction of an integer-type scalar whose value is a valid inter macro-block major shape value as per [blue]#<<bookmark-BF,Section 3, Binary Form>>#.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 5 | 5771 | <id> Result Type | Result <id> | <id> Payload | <id> Major Shape
 |=====
@@ -2374,7 +2374,7 @@ _Major Shape_ must be a OpTypeInt with 8-bit Width and 0 Signedness, and must co
 
 _Direction_ must be a OpTypeInt with 8-bit Width and 0 Signedness, and must come from a constant instruction of an integer-type scalar whose value is a valid inter macro-block major direction value as per [blue]#<<bookmark-BF,Section 3, Binary Form>>#.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 6 | 5774| <id> Result Type | Result <id> | <id> Payload | <id> Major Shape | <id> Direction
 |=====
@@ -2384,7 +2384,7 @@ _Direction_ must be a OpTypeInt with 8-bit Width and 0 Signedness, and must come
 5+|*OpSubgroupAvcImeGetStreamoutSingleReferenceMajorShapeReferenceIdsINTEL* +
  +
 Get the reference identifiers for the input major shape and direction from the IME dual reference streamout results
-           
+
 Up to 4 reference identifiers are returned, one per work-item in the same format as for motion
 vectors as described in [blue]#<<bookmark-singlerefmv,OpSubgroupAvcImeGetStreamoutSingleReferenceMajorShapeMotionVectorsINTEL>>#.
 
@@ -2394,7 +2394,7 @@ _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImeResultSingleReferenceStreamo
 
 _Major Shape_ must be a OpTypeInt with 8-bit Width and 0 Signedness, and must come from a constant instruction of an integer-type scalar whose value is a valid inter macro-block major shape value as per [blue]#<<bookmark-BF,Section 3, Binary Form>>#.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 5 | 5772 | <id> Result Type | Result <id> | <id> Payload | <id> Major Shape
 |=====
@@ -2415,7 +2415,7 @@ _Major Shape_ must be a OpTypeInt with 8-bit Width and 0 Signedness, and must co
 
 _Direction_ must be a OpTypeInt with 8-bit Width and 0 Signedness, and must come from a constant instruction of an integer-type scalar whose value is a valid inter macro-block major direction value as per [blue]#<<bookmark-BF,Section 3, Binary Form>>#.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 6 | 5775 | <id> Result Type | Result <id> | <id> Payload | <id> Major Shape | <id> Direction
 |=====
@@ -2435,7 +2435,7 @@ _Image Select_ must be a OpTypeInt with 8-bit Width and 0 Signedness, and must c
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImeResultINTEL,__OpTypeAvcImeResultINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 5 | 5776 | <id> Result Type | Result <id> | <id> Image Select | <id> Payload
 |=====
@@ -2446,13 +2446,13 @@ _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImeResultINTEL,__OpTypeAvcImeRe
  +
 Get the indication that the search operation was prevented from providing the lowest
 distortion solution due to the tighter constraints on the maximum number of MB motion
-vectors configured for the search operation.   
+vectors configured for the search operation.
 
 _Result Type_ must be a OpTypeInt with 8-bit Width and 0 Signedness.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImeResultINTEL,__OpTypeAvcImeResultINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5777 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -2461,13 +2461,13 @@ _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImeResultINTEL,__OpTypeAvcImeRe
 |=====
 4+|*OpSubgroupAvcImeGetUnidirectionalEarlySearchTerminationINTEL* +
  +
-Get the indication that unidirectional search operation terminated early because the configured distortion threshold was met.   
+Get the indication that unidirectional search operation terminated early because the configured distortion threshold was met.
 
 _Result Type_ must be a OpTypeInt with 8-bit Width and 0 Signedness.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImeResultINTEL,__OpTypeAvcImeResultINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5778 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -2489,7 +2489,7 @@ _Result Type_ must be a OpTypeInt with 32-bit Width and 0 Signedness.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImeResultINTEL,__OpTypeAvcImeResultINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5779 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -2504,7 +2504,7 @@ _Result Type_ must be a OpTypeInt with 16-bit Width and 0 Signedness.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcImeResultINTEL,__OpTypeAvcImeResultINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5780 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -2558,7 +2558,7 @@ _Pixel Resolution_ must be an OpTypeInt with 8-bit Width and 0 Signedness. Legal
 
 _Sad Adjustment_ must be an OpTypeInt with 8-bit Width and 0 Signedness that must evaluate to a valid sad adjustment value as per [blue]#<<bookmark-BF,Section 3, Binary Form>>#.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 10 | 5781 | <id> Result Type | Result <id> | <id> Src Coord | <id> Motion Vectors | <id> Major Shapes | <id> Minor Shapes | <id> Direction | <id> Pixel Resolution | <id> Sad Adjustment
 |=====
@@ -2604,7 +2604,7 @@ _Bidirectional Weight_ must be an OpTypeInt with 8-bit Width and 0 Signedness th
 
 _Sad Adjustment_ must be an OpTypeInt with 8-bit Width and 0 Signedness that must evaluate to a valid sad adjustment value as per [blue]#<<bookmark-BF,Section 3, Binary Form>>#.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 11 | 5782 | <id> Result Type | Result <id> | <id> Src Coord | <id> Motion Vectors | <id> Major Shapes | <id> Minor Shapes | <id> Direction | <id> Pixel Resolution | <id> Bidirectional Weight | <id> Sad Adjustment
 |=====
@@ -2622,7 +2622,7 @@ _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcMcePayloadINTEL,__OpTypeAvc
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcRefPayloadINTEL,__OpTypeAvcRefPayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5783 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -2637,7 +2637,7 @@ _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcRefPayloadINTEL,__OpTypeAvc
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcMcePayloadINTEL,__OpTypeAvcMcePayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5734 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -2658,7 +2658,7 @@ _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcRefPayloadINTEL,__OpTypeAvc
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcRefPayloadINTEL,__OpTypeAvcRefPayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5784 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -2681,7 +2681,7 @@ _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcRefPayloadINTEL,__OpTypeAvc
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcRefPayloadINTEL,__OpTypeAvcRefPayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5785 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -2698,13 +2698,13 @@ Evaluate the basic REF operation with a single reference and return its results.
 
 _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcRefResultINTEL,__OpTypeAvcRefResultINTEL__>># type.
 
-_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image.  
+_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image.
 
-_Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a forward reference image.   
+_Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a forward reference image.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcRefPayloadINTEL,__OpTypeAvcRefPayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 6 | 5786 | <id> Result Type | Result <id> | <id> Src Image | <id> Ref Image | <id> Payload
 |=====
@@ -2718,15 +2718,15 @@ Evaluate the basic REF operation with dual references and return its results.
 
 _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcRefResultINTEL,__OpTypeAvcRefResultINTEL__>># type.
 
-_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image.  
+_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image.
 
-_Fwd Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a forward reference image.  
+_Fwd Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a forward reference image.
 
-_Bwd Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a backward reference image.   
+_Bwd Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a backward reference image.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcRefPayloadINTEL,__OpTypeAvcRefPayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 7 | 5787 | <id> Result Type | Result <id> | <id> Src Image | <id> Fwd Ref Image | <id> Bwd Ref Image | <id> Payload
 |=====
@@ -2740,7 +2740,7 @@ Evaluate the basic REF operation with multi references and return its results.
 
 _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcRefResultINTEL,__OpTypeAvcRefResultINTEL__>># type.
 
-_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image.  
+_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image.
 
 _Packed Reference Ids_ must be an OpTypeInt with 32-bit Width and 0 Signedness, with the following bits specifying the values for the pair of reference images for each major partition.
 
@@ -2774,7 +2774,7 @@ The value for the _Packed Reference Ids_ is typically obtained by calling [blue]
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcRefPayloadINTEL,__OpTypeAvcRefPayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 6 | 5788 | <id> Result Type | Result <id> | <id> Src Image | <id> Packed Reference Ids | <id> Payload
 |=====
@@ -2785,11 +2785,11 @@ _Payload_ must be the [blue]#<<bookmark-OpTypeAvcRefPayloadINTEL,__OpTypeAvcRefP
 7+|*OpSubgroupAvcRefEvaluateWithMultiReferenceInterlacedINTEL* +
  +
 Evaluate the basic REF operation with multi references and return its results. This
-is used for interlaced source and reference images.     
+is used for interlaced source and reference images.
 
 _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcRefResultINTEL,__OpTypeAvcRefResultINTEL__>># type.
 
-_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image.  
+_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image.
 
 _Packed Reference Ids_ must be an OpTypeInt with 32-bit Width and 0 Signedness, with the following bits specifying the values for the pair of reference images for each major partition.
 
@@ -2840,11 +2840,11 @@ backward reference field polarities are not used.
 
 The blocks are numbered using the traditional Z order. For larger block sizes, the
 sub-block reference field polarities are replicated. For example, for a 16x16 block all
-four pairs of reference field polarities are replicated to the value of the first pair for block 0.   
+four pairs of reference field polarities are replicated to the value of the first pair for block 0.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcRefPayloadINTEL,__OpTypeAvcRefPayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 7 | 5789 | <id> Result Type | Result <id> | <id> Src Image | <id> Packed Reference Ids | <id> Packed Reference Field Polarities | <id> Payload
 |=====
@@ -2863,7 +2863,7 @@ _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcMceResultINTEL,__OpTypeAvcM
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcRefResultINTEL,__OpTypeAvcRefResultINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5790 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -2878,7 +2878,7 @@ _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcRefResultINTEL,__OpTypeAvcR
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcMceResultINTEL,__OpTypeAvcMceResultINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5735 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -2912,7 +2912,7 @@ are considered as logically overlapping with the bottom MBs) for the purposes fo
 . If the SIC operation is being configured for chroma based intra estimation, then the x and y coordinates of _Src Coord_ must be multiples of 2.
 ====
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5791 | <id> Result Type | Result <id> | <id> Src Coord
 |=====
@@ -2943,7 +2943,7 @@ _Bidirectional Weight_ must be an OpTypeInt with 8-bit Width and 0 Signedness th
 
 _Sad Adjustment_ must be an OpTypeInt with 8-bit Width and 0 Signedness that must evaluate to a valid sad adjustment value as per [blue]#<<bookmark-BF,Section 3, Binary Form>>#.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 9 | 5792 | <id> Result Type | Result <id> | <id> Skip Block Partition Type | <id> Skip Motion Vector Mask | <id> Motion Vectors | <id> Bidirectional Weight | <id> Sad Adjustment | <id> Payload
 |=====
@@ -2967,11 +2967,11 @@ and top right edges with each work-item providing each pixel value. These pixels
 For the left and top edge pixels, successive subgroup work-items 0 to 15 provide the
 successive edge pixels. For the top-right edge, successive work-items 0 to 7 provide the
 successive edge pixels; the pixel values in work-items 8 to 15 are ignored. The top-left
-corner pixel is a uniform pixel value with each work-item providing the same corner pixel.   
+corner pixel is a uniform pixel value with each work-item providing the same corner pixel.
 
 _Sad Adjustment_ must be an OpTypeInt with 8-bit Width and 0 Signedness that must evaluate to a valid sad adjustment value as per [blue]#<<bookmark-BF,Section 3, Binary Form>>#.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL, SubgroupAvcMotionEstimationIntraINTEL* +
 | 11 | 5793 | <id> Result Type | Result <id> | <id> Luma Intra Partition Mask | <id> Intra Neighbour Availabilty | <id> Left Edge Luma Pixels | <id> Upper Left Corner Luma Pixel | <id> Upper Edge Luma Pixels | <id> Upper Right Edge Luma Pixels | <id> Sad Adjustment | <id> Payload
 |=====
@@ -2981,7 +2981,7 @@ _Sad Adjustment_ must be an OpTypeInt with 8-bit Width and 0 Signedness that mus
 |=====
 14+|*OpSubgroupAvcSicConfigureIpeLumaChromaINTEL* +
  +
-Return an initialized payload for a VME luma and chroma intra prediction estimation (IPE) operation.  
+Return an initialized payload for a VME luma and chroma intra prediction estimation (IPE) operation.
 
 _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcSicPayloadINTEL,__OpTypeAvcSicPayloadINTEL__>># type.
 
@@ -2989,18 +2989,18 @@ _Luma Intra Partition Mask_ must be an OpTypeInt with 8-bit Width and 0 Signedne
 
 _Intra Neighbour Availabilty_ must be an OpTypeInt with 8-bit Width and 0 Signedness that must evaluate to a valid intra neighbour availabilty value as per [blue]#<<bookmark-BF,Section 3, Binary Form>>#.
 
-_Left Edge Luma Pixels_, _Upper Left Corner Luma Pixel_, _Upper Edge Luma Pixels_, _Upper Right Edge Luma Pixels_, _Left Edge Chroma Pixels_, _Upper Left Corner Chroma Pixel_, _Upper Edge Chroma Pixels_  must be an OpTypeInt with 8-bit Width and 0 Signedness, and  specify the neighbor luma and chroma edge pixels for the left, top-left corner, top and top-right (luma only) edges with each work-item providing each pixel value. These pixels values are used to perform the intra mode estimation.  
+_Left Edge Luma Pixels_, _Upper Left Corner Luma Pixel_, _Upper Edge Luma Pixels_, _Upper Right Edge Luma Pixels_, _Left Edge Chroma Pixels_, _Upper Left Corner Chroma Pixel_, _Upper Edge Chroma Pixels_  must be an OpTypeInt with 8-bit Width and 0 Signedness, and  specify the neighbor luma and chroma edge pixels for the left, top-left corner, top and top-right (luma only) edges with each work-item providing each pixel value. These pixels values are used to perform the intra mode estimation.
 
 For the left and top edge pixels, successive subgroup work-items 0 to 15 provide the
 successive edge pixels. For the top-right edge, successive work-items 0 to 7 provide the
 successive edge pixels; the pixel values in work-items 8 to 15 are ignored. The top-left
 corner pixel is a uniform pixel value with each work-item providing the same corner pixel.
 
-For the left and top chroma CbCr pixels, successive subgroup work-items 0 to 7 provide the successive CbCr pixels; the pixel values in work-items 8 to 15 are ignored. The top-left corner pixel is a uniform CbCr pixel value with each work-item providing the same corner CbCr pixel.   
+For the left and top chroma CbCr pixels, successive subgroup work-items 0 to 7 provide the successive CbCr pixels; the pixel values in work-items 8 to 15 are ignored. The top-left corner pixel is a uniform CbCr pixel value with each work-item providing the same corner CbCr pixel.
 
 _Sad Adjustment_ must be an OpTypeInt with 8-bit Width and 0 Signedness that must evaluate to a valid sad adjustment value as per [blue]#<<bookmark-BF,Section 3, Binary Form>>#.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL, SubgroupAvcMotionEstimationChromaINTEL* +
 | 14 | 5794 | <id> Result Type | Result <id> | <id> Luma Intra Partition Mask | <id> Intra Neighbour Availabilty | <id> Left Edge Luma Pixels | <id> Upper Left Corner Luma Pixel | <id> Upper Edge Luma Pixels | <id> Upper Right Edge Luma Pixels | <id> Left Edge Chroma Pixels | <id> Upper Left Corner Chroma Pixel | <id> Upper Edge Chroma Pixels | <id> Sad Adjustment | <id> Payload
 |=====
@@ -3016,15 +3016,15 @@ _Result Type_ must be an OpTypeInt with 32-bit Width and 0 Signedness.
 
 _Skip Block Partition Type_ must be an OpTypeInt with 32-bit Width and 0 Signedness, which must evaluate to valid partition mask values for either 16x16 or 8x8 as per [blue]#<<bookmark-BF,Section 3, Binary Form>>#.
 
-_Direction_ must be an OpTypeInt with 8-bit Width and 0 Signedness. It is a bit field with the directions for the 4 8x8 sub-partitions in traditional Z order, or for only the 16x16 partition. Two bits are reserved for each of the four sub-partitions in row-major order.  The 2-bit values are as per the inter macro-block major direction values. If the _Skip Block Partition Type_ indicates a 16x16 shape, then only the 1^st^ 2 bits contains the direction, and other bits must be zeroed.  
+_Direction_ must be an OpTypeInt with 8-bit Width and 0 Signedness. It is a bit field with the directions for the 4 8x8 sub-partitions in traditional Z order, or for only the 16x16 partition. Two bits are reserved for each of the four sub-partitions in row-major order.  The 2-bit values are as per the inter macro-block major direction values. If the _Skip Block Partition Type_ indicates a 16x16 shape, then only the 1^st^ 2 bits contains the direction, and other bits must be zeroed.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 5 | 5795 | <id> Result Type | Result <id> | <id> Skip Block Partition Type | <id> Direction
 |=====
 
 ===== Payload type conversion instructions
-   
+
 These are optional instructions that may be called following the search configuration phase to convert SIC payload to MCE payloads and vice-versa.
 
 [cols="1,1,1,1,1",width="100%"]
@@ -3037,7 +3037,7 @@ _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcMcePayloadINTEL,__OpTypeAvc
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcSicPayloadINTEL,__OpTypeAvcSicPayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5796 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -3052,7 +3052,7 @@ _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcSicPayloadINTEL,__OpTypeAvc
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcMcePayloadINTEL,__OpTypeAvcMcePayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5736 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -3077,11 +3077,11 @@ _Packed Shape Penalty_ must be a 32-bit scalar integer type. It is treated as an
 ! 31:24 !  4x4
 !====================
 
-The U4U4 decoded integer values for each of the bytes must fit within 12 bits.      
+The U4U4 decoded integer values for each of the bytes must fit within 12 bits.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcSicPayloadINTEL,__OpTypeAvcSicPayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 5 | 5797 | <id> Result Type | Result <id> | <id> Packed Shape Penalty | <id> Payload
 |=====
@@ -3105,9 +3105,9 @@ below.
     0 1 4 5
     2 3 6 7
     8 9 C D
-    A B E F    
+    A B E F
 
-The following bits specify the neighbor modes. 
+The following bits specify the neighbor modes.
 
 [cols="1,3",tablepcwidth=55]
 !====================
@@ -3138,25 +3138,25 @@ _Payload_ must be the [blue]#<<bookmark-OpTypeAvcSicPayloadINTEL,__OpTypeAvcSicP
 The intra distortion for each intra luma block can be described by the following formulas:
 
 .....................................................
-Intra_4x4_SAD(or Haar) +  
-Luma_Shape_Penalty_4x4 +  
-Luma_Non_Dc_4x4_Penalty(if not  DC) +  
-Luma_Mode_Penalty(if computed mode is not 
+Intra_4x4_SAD(or Haar) +
+Luma_Shape_Penalty_4x4 +
+Luma_Non_Dc_4x4_Penalty(if not  DC) +
+Luma_Mode_Penalty(if computed mode is not
 the same predicted mode from neighbor modes)
 
-Intra_8x8_SAD(or Haar) +  
-Luma_Shape_Penalty_8x8 +   
-Luma_Non_Dc_8x8_Penalty(if not  DC) +  
-Luma_Mode_Penalty(if computed mode is not 
+Intra_8x8_SAD(or Haar) +
+Luma_Shape_Penalty_8x8 +
+Luma_Non_Dc_8x8_Penalty(if not  DC) +
+Luma_Mode_Penalty(if computed mode is not
 the same predicted mode from neighbor modes)
 end{gather}
 
-Intra_16x16_SAD(or Haar) +  
-Luma_Shape_Penalty_16x16 +  
+Intra_16x16_SAD(or Haar) +
+Luma_Shape_Penalty_16x16 +
 Luma_Non_Dc_16x16_Penalty(if not DC)
 .....................................................
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL, SubgroupAvcMotionEstimationIntraINTEL* +
 | 7 | 5798 | <id> Result Type | Result <id> | <id> Luma Mode Penalty | <id> Luma Packed Neighbor Modes | <id> Luma Packed Non Dc Penalty | <id> Payload
 |=====
@@ -3194,11 +3194,11 @@ formula:
 .....................................
 Distortion =
     SAD(or Haar) +
-    Chroma_Mode_Base_Penalty 
+    Chroma_Mode_Base_Penalty
     (scaled based on computed mode)
 .....................................
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL, SubgroupAvcMotionEstimationChromaINTEL* +
 | 5 | 5799 | <id> Result Type | Result <id> | <id> Chroma Mode Base Penalty | <id> Payload
 |=====
@@ -3225,7 +3225,7 @@ _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcSicPayloadINTEL,__OpTypeAvc
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcSicPayloadINTEL,__OpTypeAvcSicPayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5800 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -3244,7 +3244,7 @@ results of the forward transform are compared one coefficient at a time against 
 user-specified threshold, in the input argument packed_sad_coefficients, to
 emulate quantization's zeroing effect. The user is returned the count of coefficients that exceeded their threshold along with a sum of the amount exceeded, both grouped at the 8x8 block level (i.e. for each 8x8 block).
 
-This is valid only for SKC operations. 
+This is valid only for SKC operations.
 
 _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcSicPayloadINTEL,__OpTypeAvcSicPayloadINTEL__>># type.
 
@@ -3260,7 +3260,7 @@ _Packed Sad Coefficients_ must be an OpTypeInt with 64-bit Width and 0 Signednes
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcSicPayloadINTEL,__OpTypeAvcSicPayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 5 | 5801 | <id> Result Type | Result <id> | <id> Packed Sad Coefficients | <id> Payload
 |=====
@@ -3281,7 +3281,7 @@ _Block Based Skip Type_ must be an OpTypeInt with 8-bit Width and 0 Signedness, 
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcSicPayloadINTEL,__OpTypeAvcSicPayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 5 | 5802 | <id> Result Type | Result <id> | <id> Block Based Skip Type | <id> Payload
 |=====
@@ -3294,15 +3294,15 @@ These instructions perform the evaluation of the SIC operation configured in the
 |=====
 5+|*OpSubgroupAvcSicEvaluateIpeINTEL* +
  +
-Evaluate the SIC IPE operation and return its results. 
+Evaluate the SIC IPE operation and return its results.
 
 _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcSicResultINTEL,__OpTypeAvcSicResultINTEL__>># type.
 
-_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image.  
+_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcSicPayloadINTEL,__OpTypeAvcSicPayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL, SubgroupAvcMotionEstimationIntraINTEL* +
 | 5 | 5803 | <id> Result Type | Result <id> | <id> Src Image | <id> Payload
 |=====
@@ -3315,13 +3315,13 @@ Evaluate the SIC operation with single reference and return its results.
 
 _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcSicResultINTEL,__OpTypeAvcSicResultINTEL__>># type.
 
-_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image.  
+_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image.
 
-_Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a forward reference image.   
+_Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a forward reference image.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcSicPayloadINTEL,__OpTypeAvcSicPayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 6 | 5804 | <id> Result Type | Result <id> | <id> Src Image | <id> Ref Image | <id> Payload
 |=====
@@ -3334,15 +3334,15 @@ Evaluate the SIC operation with dual references and return its results.
 
 _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcSicResultINTEL,__OpTypeAvcSicResultINTEL__>># type.
 
-_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image.  
+_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image.
 
 _Fwd Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a forward reference image.
 
-_Bwd Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a backward reference image.   
+_Bwd Ref Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies a backward reference image.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcSicPayloadINTEL,__OpTypeAvcSicPayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 7 | 5805 | <id> Result Type | Result <id> | <id> Src Image | <id> Fwd Ref Image | <id> Bwd Ref Image | <id> Payload
 |=====
@@ -3352,11 +3352,11 @@ _Payload_ must be the [blue]#<<bookmark-OpTypeAvcSicPayloadINTEL,__OpTypeAvcSicP
 |=====
 6+|*OpSubgroupAvcSicEvaluateWithMultiReferenceINTEL* +
  +
-Evaluate the SIC operation with multi references and return its results.  
+Evaluate the SIC operation with multi references and return its results.
 
 _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcSicResultINTEL,__OpTypeAvcSicResultINTEL__>># type.
 
-_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image.  
+_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image.
 
 _Packed Reference Ids_ must be an OpTypeInt with 32-bit Width and 0 Signedness, with the following bits specifying the values for the pair of reference images for each major partition.
 
@@ -3385,7 +3385,7 @@ for block 0.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcSicPayloadINTEL,__OpTypeAvcSicPayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 6 | 5806 | <id> Result Type | Result <id> | <id> Src Image | <id> Packed Reference Ids | <id> Payload
 |=====
@@ -3395,11 +3395,11 @@ _Payload_ must be the [blue]#<<bookmark-OpTypeAvcSicPayloadINTEL,__OpTypeAvcSicP
 |=====
 7+|*OpSubgroupAvcSicEvaluateWithMultiReferenceInterlacedINTEL* +
  +
-Evaluate the SIC operation with multi references and return its results. This is used for interlaced source and reference images.     
+Evaluate the SIC operation with multi references and return its results. This is used for interlaced source and reference images.
 
 _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcSicResultINTEL,__OpTypeAvcSicResultINTEL__>># type.
 
-_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image.  
+_Src Image_ is an object whose type is an [blue]#<<bookmark-OpTypeVmeImageINTEL,__OpTypeVmeImageINTEL__>>#, and specifies the source image.
 
 _Packed Reference Ids_ must be an OpTypeInt with 32-bit Width and 0 Signedness, with the following bits specifying the values for the pair of reference images for each major partition.
 
@@ -3450,11 +3450,11 @@ backward reference field polarities are not used.
 
 The blocks are numbered using the traditional Z order. For larger block sizes, the
 sub-block reference field polarities are replicated. For example, for a 16x16 block all
-four pairs of reference field polarities are replicated to the value of the first pair for block 0.   
+four pairs of reference field polarities are replicated to the value of the first pair for block 0.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcSicPayloadINTEL,__OpTypeAvcSicPayloadINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 7 | 5807 | <id> Result Type | Result <id> | <id> Src Image | <id> Packed Reference Ids | <id> Packed Reference Field Polarities | <id> Payload
 |=====
@@ -3473,7 +3473,7 @@ _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcMceResultINTEL,__OpTypeAvcM
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcSicResultINTEL,__OpTypeAvcSicResultINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5808 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -3488,7 +3488,7 @@ _Result Type_ must be the [blue]#<<bookmark-OpTypeAvcSicResultINTEL,__OpTypeAvcS
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcMceResultINTEL,__OpTypeAvcMceResultINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5737 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -3502,7 +3502,7 @@ These instructions are called following the evaluation phase to extract the vari
 |=====
 4+|*OpSubgroupAvcSicGetIpeLumaShapeINTEL* +
  +
-Return the best intra shape from the SIC result. 
+Return the best intra shape from the SIC result.
 
 The returned values are valid intra-MB shapes as per [blue]#<<bookmark-BF,Section 3, Binary Form>>#.
 
@@ -3510,7 +3510,7 @@ _Result Type_ must be a OpTypeInt with 8-bit Width and 0 Signedness.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcSicResultINTEL,__OpTypeAvcSicResultINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL, SubgroupAvcMotionEstimationIntraINTEL* +
 | 4 | 5809 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -3519,13 +3519,13 @@ _Payload_ must be the [blue]#<<bookmark-OpTypeAvcSicResultINTEL,__OpTypeAvcSicRe
 |=====
 4+|*OpSubgroupAvcSicGetBestIpeLumaDistortionINTEL* +
  +
-Return the best intra luma distortion for the shape return by [blue]#<<bookmark-OpSubgroupAvcSicGetIpeLumaShapeINTEL,__OpSubgroupAvcSicGetIpeLumaShapeINTEL__>>#  from the SIC result.  
+Return the best intra luma distortion for the shape return by [blue]#<<bookmark-OpSubgroupAvcSicGetIpeLumaShapeINTEL,__OpSubgroupAvcSicGetIpeLumaShapeINTEL__>>#  from the SIC result.
 
 _Result Type_ must be a OpTypeInt with 16-bit Width and 0 Signedness.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcSicResultINTEL,__OpTypeAvcSicResultINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL, SubgroupAvcMotionEstimationIntraINTEL* +
 | 4 | 5810 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -3534,13 +3534,13 @@ _Payload_ must be the [blue]#<<bookmark-OpTypeAvcSicResultINTEL,__OpTypeAvcSicRe
 |=====
 4+|*OpSubgroupAvcSicGetBestIpeChromaDistortionINTEL* +
  +
-Return the best intra chroma distortion for the 8x8 shape from the SIC result.  
+Return the best intra chroma distortion for the 8x8 shape from the SIC result.
 
 _Result Type_ must be a OpTypeInt with 16-bit Width and 0 Signedness.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcSicResultINTEL,__OpTypeAvcSicResultINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5811 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -3550,7 +3550,7 @@ _Payload_ must be the [blue]#<<bookmark-OpTypeAvcSicResultINTEL,__OpTypeAvcSicRe
 4+|*OpSubgroupAvcSicGetPackedIpeLumaModesINTEL* +
  +
 
-Return the packed intra luma modes for all blocks from the SIC result. 
+Return the packed intra luma modes for all blocks from the SIC result.
 
 There are four bits per
 luma mode for a block and legal values are valid intra luma modes as per [blue]#<<bookmark-BF,Section 3, Binary Form>>#.
@@ -3566,13 +3566,13 @@ If the luma shape is:
    0 1 4 5
    2 3 6 7
    8 9 C D
-   A B E F     
+   A B E F
 
 _Result Type_ must be a OpTypeInt with 64-bit Width and 0 Signedness.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcSicResultINTEL,__OpTypeAvcSicResultINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL, SubgroupAvcMotionEstimationIntraINTEL* +
 | 4 | 5812 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -3589,7 +3589,7 @@ _Result Type_ must be a OpTypeInt with 8-bit Width and 0 Signedness.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcSicResultINTEL,__OpTypeAvcSicResultINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL, SubgroupAvcMotionEstimationChromaINTEL* +
 | 4 | 5813 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -3607,13 +3607,13 @@ The format of the results is as follows:
 * count of coefficients that exceeded their respective threshold for block 8x8_2 is returned in bit [16, 23]
 * count of coefficients that exceeded their respective threshold for block 8x8_0 is returned in bit [24, 31]
 
-The results are only valid if the SIC operation was configured with frequency domain SAD transform coefficients using  [blue]#<<bookmark-OpSubgroupAvcSicSetSkcForwardTransformEnableINTEL,__OpSubgroupAvcSicSetSkcForwardTransformEnableINTEL__>>#  . 
+The results are only valid if the SIC operation was configured with frequency domain SAD transform coefficients using  [blue]#<<bookmark-OpSubgroupAvcSicSetSkcForwardTransformEnableINTEL,__OpSubgroupAvcSicSetSkcForwardTransformEnableINTEL__>>#  .
 
 _Result Type_ must be a OpTypeInt with 32-bit Width and 0 Signedness.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcSicResultINTEL,__OpTypeAvcSicResultINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL, SubgroupAvcMotionEstimationIntraINTEL* +
 | 4 | 5814 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -3631,13 +3631,13 @@ The format of the results is as follows:
 * sum of coefficients that exceeded their respective threshold for block 8x8_2 is returned in bit [32,47]
 * sum of coefficients that exceeded their respective threshold for block 8x8_0 is returned in bit [48, 63]
 
-The results are only valid if the SIC operation was configured with frequency domain SAD transform coefficients using  [blue]#<<bookmark-OpSubgroupAvcSicSetSkcForwardTransformEnableINTEL,__OpSubgroupAvcSicSetSkcForwardTransformEnableINTEL__>>#  . 
+The results are only valid if the SIC operation was configured with frequency domain SAD transform coefficients using  [blue]#<<bookmark-OpSubgroupAvcSicSetSkcForwardTransformEnableINTEL,__OpSubgroupAvcSicSetSkcForwardTransformEnableINTEL__>>#  .
 
 _Result Type_ must be a OpTypeInt with 64-bit Width and 0 Signedness.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcSicResultINTEL,__OpTypeAvcSicResultINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL, SubgroupAvcMotionEstimationIntraINTEL* +
 | 4 | 5815 | <id> Result Type | Result <id> | <id> Payload
 |=====
@@ -3646,13 +3646,13 @@ _Payload_ must be the [blue]#<<bookmark-OpTypeAvcSicResultINTEL,__OpTypeAvcSicRe
 |=====
 4+|*OpSubgroupAvcSicGetInterRawSadsINTEL* +
  +
-Return the skip check raw SAD (i.e. without any mode or shape costs included) for the entire MB if the input payload was note configured for block based skip checks, otherwise return the maximal SAD of individual 4x4 (or 8x8, if the block size for block based skip checking was configured as 8x8) blocks with the MB.    
+Return the skip check raw SAD (i.e. without any mode or shape costs included) for the entire MB if the input payload was note configured for block based skip checks, otherwise return the maximal SAD of individual 4x4 (or 8x8, if the block size for block based skip checking was configured as 8x8) blocks with the MB.
 
 _Result Type_ must be a OpTypeInt with 16-bit Width and 0 Signedness.
 
 _Payload_ must be the [blue]#<<bookmark-OpTypeAvcSicResultINTEL,__OpTypeAvcSicResultINTEL__>># type.
 
-| Capability: + 
+| Capability: +
 *SubgroupAvcMotionEstimationINTEL* +
 | 4 | 5816 | <id> Result Type | Result <id> | <id> Payload
 |=====

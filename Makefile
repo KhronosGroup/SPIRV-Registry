@@ -67,3 +67,6 @@ docker-%:
 	  --interactive --tty --rm \
 	  --volume $(SPIRV_DIR):/spirv khronosgroup/docker-images:asciidoctor-spec \
 	  $(MAKE) MAKEFLAGS="$(MAKEFLAGS)" --directory=/spirv $*
+
+clean:
+	-rm -f $(DST_HTML)
