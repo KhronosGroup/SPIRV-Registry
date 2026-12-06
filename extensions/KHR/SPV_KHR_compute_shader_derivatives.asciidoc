@@ -1,5 +1,5 @@
 SPV_KHR_compute_shader_derivatives
-=================================
+==================================
 
 Name Strings
 ------------
@@ -50,7 +50,7 @@ This extension requires SPIR-V 1.0.
 Overview
 --------
 
-This extension provides a capability to enable derivatives in any 
+This extension provides a capability to enable derivatives in any
 Execution Model that has defined workgroups. There are two new execution
 modes added which specify which four shader invocations are grouped together.
 
@@ -142,8 +142,8 @@ Uses the *DerivativeGroupLinearKHR* execution mode. | *Shader*
 
 (Modify Section 3.32.10, Image Instructions) ::
 
-(Modify the description of the following instructions to allow them in 
-any Execution Model that has defined workgroups in addition to the *Fragment* 
+(Modify the description of the following instructions to allow them in
+any Execution Model that has defined workgroups in addition to the *Fragment*
 Execution Model)
 +
 --
@@ -154,15 +154,15 @@ Execution Model)
  * OpImageQueryLod
  * OpImageSparseSampleImplicitLod
  * OpImageSparseSampleDrefImplicitLod
- ** This instruction is only valid in the *Fragment* and any Execution Model 
- that has defined workgroups. In addition, it consumes an implicit derivative 
+ ** This instruction is only valid in the *Fragment* and any Execution Model
+ that has defined workgroups. In addition, it consumes an implicit derivative
  that can be affected by code motion.
 --
 
 (Modify Section 3.32.16, Derivative Instructions) ::
 
 (Modify the description of the following instructions to allow them in any
- Execution Model that has defined workgroup in addition to the *Fragment* 
+ Execution Model that has defined workgroup in addition to the *Fragment*
  Execution Model)
 +
 --
@@ -175,7 +175,7 @@ Execution Model)
 * OpDPdxCoarse
 * OpDPdyCoarse
 * OpFwidthCoarse
-** This instruction is only valid in the *Fragment* and any Execution Model that 
+** This instruction is only valid in the *Fragment* and any Execution Model that
 has defined workgroups.
 
 (Modify the existing descriptions of OpDPd{x,y}{Fine,Course}, prefacing the
@@ -188,7 +188,7 @@ has defined workgroups.
 In any Execution Model that has defined workgroups: +
 _Result_ is the partial derivative of _P_ evaluated over groups of four invocations.
 Selection of the four invocations is determined by the *DerivativeGroup*KHR*
-execution mode that was specified for the entry point. For these instructions to be 
+execution mode that was specified for the entry point. For these instructions to be
 used, one of the derivative group modes must be specified.
 --
 

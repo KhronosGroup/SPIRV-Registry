@@ -94,17 +94,17 @@ MbcntAMD = 4
 
 To use the new core instructions, declare:
 
----------------------------------------------------------------
+----
 OpCapability Groups
 OpExtension "SPV_AMD_shader_ballot"
----------------------------------------------------------------
+----
 
 To use the new extended instructions, declare:
 
----------------------------------------------------------------
+----
 OpExtension "SPV_AMD_shader_ballot"
 OpExtInstImport %ext "SPV_AMD_shader_ballot"
----------------------------------------------------------------
+----
 
 
 Modifications to the SPIR-V Specification, Version 1.1
@@ -370,7 +370,7 @@ The type of <X> must be the same as <Result Type>.
 ----
 
 SwizzleInvocationsAMD
-~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
 
 Swizzles data within a group of 4 consecutive invocations of the subgroup based
 on <offset> as described below:
@@ -382,8 +382,6 @@ for (i = 0; i < SubgroupSize; i+=4) {
     dataOut[i+2] = isActive[i+offset.z] ? dataIn[i+offset.z] : 0;
     dataOut[i+3] = isActive[i+offset.w] ? dataIn[i+offset.w] : 0;
 }
-
-
 ----
 
 Where:
@@ -406,7 +404,7 @@ Result Type and the type of operand <data> must be the same type.
 
 
 SwizzleInvocationsMaskedAMD
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Swizzles data within a group of 32 consecutive invocations with a
 limited mask as described below:
@@ -498,7 +496,7 @@ Supported <result types> for group operation instructions depend on capabilities
 defined elsewhere in the SPIR-V code. In specific, these capabilities may come from
 other SPIR-V extensions, which are out of scope of this extension specification.
 
-Due to the above, we have decided to relax the language restricting allowed result types for 
+Due to the above, we have decided to relax the language restricting allowed result types for
 group operation instructions so that it now mentions general integer type, instead of
 specialized integer types.
 

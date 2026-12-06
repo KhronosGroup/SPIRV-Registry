@@ -1,5 +1,5 @@
 SPV_KHR_16bit_storage
-======================
+=====================
 
 Name Strings
 ------------
@@ -170,7 +170,7 @@ Other uses of 16-bit types are not enabled by this capability. | *StorageUniform
 | 4435 | *StoragePushConstant16* +
 Allows 16-bit <<OpTypeFloat, *OpTypeFloat*>> and <<OpTypeInt, *OpTypeInt*>>
 instructions for creating scalar, vector, and composite types that become members of a block
-residing in the *PushConstant* <<Storage_Class,Storage Class>>. 
+residing in the *PushConstant* <<Storage_Class,Storage Class>>.
 A type that is, or contains, such a 16-bit type can be used only as an operand of an
 <<OpTypePointer, *OpTypePointer*>> instruction.
 
@@ -190,7 +190,7 @@ Validation Rules
 ----------------
 
 If the *StorageUniformBufferBlock16*, *StorageUniform16*, *StoragePushConstant16*, or *StorageInputOutput16* capability is declared:
- 
+
  - An <<OpTypePointer, *OpTypePointer*>> pointing to a 16-bit scalar, a 16-bit vector,
 or a composite containing a 16-bit member can be used as the result type of an <<OpVariable, *OpVariable*>>,
 <<OpAccessChain, *OpAccessChain*>>, or <<OpInBoundsAccessChain, *OpInBoundsAccessChain*>>.
@@ -199,11 +199,11 @@ or a composite containing a 16-bit member can be used as the result type of an <
  - <<OpCopyObject, *OpCopyObject*>> can be used for 16-bit scalars or composites containing 16-bit members.
  - 16-bit scalars or 16-bit vectors can be used as operands to a width-only conversion
 instruction to a 32-bit type (<<OpFConvert, *OpFConvert*>>, <<OpSConvert, *OpSConvert*>>,
-or <<OpUConvert, *OpUConvert*>>), and can be produced as results of a width-only conversion instruction 
+or <<OpUConvert, *OpUConvert*>>), and can be produced as results of a width-only conversion instruction
 from a 32-bit type.
  - A structure containing a 16-bit member can be an operand to <<OpArrayLength, *OpArrayLength*>>.
- - Any other instructions not explicitly listed by the capabilities or allowed by the validations rules 
-   cannot operate on variables with 16-bit scalar, 16-bit vector, or 16-bit composite types. 
+ - Any other instructions not explicitly listed by the capabilities or allowed by the validations rules
+   cannot operate on variables with 16-bit scalar, 16-bit vector, or 16-bit composite types.
 
 A *FPRoundingMode* decoration can be applied only to:
 

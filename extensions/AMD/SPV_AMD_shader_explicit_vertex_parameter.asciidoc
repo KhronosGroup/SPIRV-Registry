@@ -29,7 +29,7 @@ Copyright (c) 2016 AMD.
 Status
 ------
 
-Released. 
+Released.
 
 Version
 -------
@@ -83,26 +83,26 @@ must only decorate input variable which type is a 32-bit float vector with
 2 components, like:
 
 
----------------------------------------------------------------
+----
 OpDecorate %BaryCoordNoPerspAMD BuiltIn BaryCoordNoPerspAMD
 
 %float32_t           = OpTypeFloat 32
 %vec2                = OpTypeVector %float32_t 2
 %vec2_ptr            = OpTypePointer Input %vec2
 %BaryCoordNoPerspAMD = OpVariable %vec2_ptr Input
----------------------------------------------------------------
+----
 
 *BaryCoordPullModelAMD* must only decorate input variables whose type is a 32-bit
 float vector with 3 components, like:
 
----------------------------------------------------------------
+----
 OpDecorate %BaryCoordPullModelAMD BuiltIn BaryCoordPullModelAMD
 
 %float32_t           = OpTypeFloat 32
 %vec3                = OpTypeVector %float32_t 3
 %vec3_ptr            = OpTypePointer Input %vec3
 %BaryCoordNoPerspAMD = OpVariable %vec3_ptr Input
----------------------------------------------------------------
+----
 
 New Decorations
 ---------------
@@ -129,9 +129,9 @@ InterpolateAtVertexAMD
 
 To use the extended instructions described below, declare:
 
----------------------------------------------------------------
+----
 OpExtInstImport %ext "SPV_AMD_shader_explicit_vertex_parameter"
----------------------------------------------------------------
+----
 
 Modifications to the SPIR-V Specification, Version 1.1
 ------------------------------------------------------
@@ -199,7 +199,7 @@ is represented with the following table.
 |========================================
 
 However this order has no association with the vertex order specified
-by the application in the originating draw. 
+by the application in the originating draw.
 
 The operand <interpolant> must be a pointer to the Input Storage Class.
 

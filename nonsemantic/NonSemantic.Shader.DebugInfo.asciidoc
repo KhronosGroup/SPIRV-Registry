@@ -290,7 +290,7 @@ Forward references
 Forward references are not allowed, to be compliant with *SPV_KHR_non_semantic_info*.
 
 Line and Columns index
-~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
 
 The 'Line' is an unsigned integer indicating a source line number.
 'Lines' are numbered beginning at 1.
@@ -303,8 +303,9 @@ The value 0 is reserved to indicate that a statement begins at the â€œleft edgeâ
 Enumerations
 ------------
 
-Instruction Enumeration [[InstEnum]]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[[InstEnum]]
+Instruction Enumeration
+~~~~~~~~~~~~~~~~~~~~~~~
 
 [cols="^1,7",options="header", width="50%"]
 |======
@@ -359,8 +360,9 @@ Instruction Enumeration [[InstEnum]]
 |======
 
 
-Debug Info Flags [[DebugFlags]]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[[DebugFlags]]
+Debug Info Flags
+~~~~~~~~~~~~~~~~
 
 [cols="^4,8",options="header", width="50%"]
 |======
@@ -386,8 +388,9 @@ Debug Info Flags [[DebugFlags]]
 | 1 << 17 | *FlagUnknownPhysicalLayout*
 |======
 
-Build Identifier Flags [[BuildIdentifierFlags]]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[[BuildIdentifierFlags]]
+Build Identifier Flags
+~~~~~~~~~~~~~~~~~~~~~~
 
 Used by <<DebugBuildIdentifier,*DebugBuildIdentifier*>> +
 
@@ -403,8 +406,9 @@ Used by <<DebugBuildIdentifier,*DebugBuildIdentifier*>> +
 |======
 
 
-Base Type Attribute Encodings [[BaseTypeAttributeEncoding]]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[[BaseTypeAttributeEncoding]]
+Base Type Attribute Encodings
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Used by <<DebugTypeBasic,*DebugTypeBasic*>> +
 
@@ -421,8 +425,11 @@ Used by <<DebugTypeBasic,*DebugTypeBasic*>> +
 | 7 | *UnsignedChar*
 |======
 
-Composite Types [[CompositeTypes]]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[[CompositeTypes]]
+Composite Types
+~~~~~~~~~~~~~~~
+
 Used by <<DebugTypeComposite,*DebugTypeComposite*>> +
 
 [cols="^1,10",options="header",width = "50%"]
@@ -433,8 +440,11 @@ Used by <<DebugTypeComposite,*DebugTypeComposite*>> +
 | 2 | *Union*
 |======
 
-Type Qualifiers [[TypeQualifiers]]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[[TypeQualifiers]]
+Type Qualifiers
+~~~~~~~~~~~~~~~
+
 Used by <<DebugTypeQualifier,*DebugTypeQualifier*>> +
 
 [cols="^1,10",options="header",width = "50%"]
@@ -446,8 +456,11 @@ Used by <<DebugTypeQualifier,*DebugTypeQualifier*>> +
 | 3 | *AtomicType*
 |======
 
-Debug Operations [[Operation]]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[[Operation]]
+Debug Operations
+~~~~~~~~~~~~~~~~
+
 These operations are used to form a DWARF expression.
 Such expressions provide information about the current location
 (described by <<DebugDeclare,*DebugDeclare*>>) or value
@@ -477,8 +490,10 @@ Used by <<DebugOperation,*DebugOperation*>> +
 | 9 | *Fragment*         | 2               | Has the same semantics as *BitPiece*, but the 'offset' operand defines location within the source variable.
 |======
 
-Imported Entities [[ImportedEntities]]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[[ImportedEntities]]
+Imported Entities
+~~~~~~~~~~~~~~~~~
+
 Used by <<DebugImportedEntity,*DebugImportedEntity*>> +
 
 [cols="^1,10",options="header",width = "50%"]
@@ -1948,10 +1963,10 @@ Issues
 +
 --
 *RESOLVED*:
-	The spec is duplicated. The number of changes is significant enough that having to read
-	two specifications to understand this one is not desirable. It's also not guaranteed
-	that changes to OpenCL.DebugInfo.100 should be automatically reflected in this
-	extension.
+        The spec is duplicated. The number of changes is significant enough that having to read
+        two specifications to understand this one is not desirable. It's also not guaranteed
+        that changes to OpenCL.DebugInfo.100 should be automatically reflected in this
+        extension.
 --
 
 . Should *DebugSourceContinued* exist or should *DebugSource* take an optional list of
@@ -1959,18 +1974,18 @@ Issues
 +
 --
 *RESOLVED*:
-	We mirror *OpSource* and *OpSourceContinued* both because it is an existing
+        We mirror *OpSource* and *OpSourceContinued* both because it is an existing
         pattern for specifying overflowing strings longer than a 16-bit length allows, as
-	well as for compatibility with OpenCL.DebugInfo.100 which only allows a single
-	'<id>' for its *DebugSource*.
+        well as for compatibility with OpenCL.DebugInfo.100 which only allows a single
+        '<id>' for its *DebugSource*.
 --
 
 . Should we add a *DebugNoLine* or use *OpNoLine*?
 +
 --
 *RESOLVED*:
-	We have added *DebugNoLine* for symmetry and to clearly separate from *OpLine* and
-	*OpNoLine*.
+        We have added *DebugNoLine* for symmetry and to clearly separate from *OpLine* and
+        *OpNoLine*.
 --
 
 
