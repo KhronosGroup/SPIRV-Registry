@@ -1,31 +1,25 @@
-SPV_NV_ray_tracing
-==================
+= SPV_NV_ray_tracing
 
-Name Strings
-------------
+== Name Strings
 
 SPV_NV_ray_tracing
 
-Contact
--------
+== Contact
 
 See *Issues* list in the Khronos SPIRV-Registry repository:
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Eric Werness, NVIDIA
 - Ashwin Lele, NVIDIA
 - Daniel Koch, NVIDIA
 
-Status
-------
+== Status
 
 - Complete
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -33,22 +27,19 @@ Version
 | Revision           | 5
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.1 Revision 4.
 
 This extension requires SPIR-V 1.0.
 
-Overview
---------
+== Overview
 
 This extension adds new functionality to support the Vulkan
 VK_NV_ray_tracing extension in SPIR-V.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -57,8 +48,7 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_NV_ray_tracing"
 ----
 
-New Execution Models
---------------------
+== New Execution Models
 
 This extension introduces new execution models:
 
@@ -74,8 +64,7 @@ CallableNV
 these depend on the *RayTracingNV* capability.
 
 
-New Capabilities
-----------------
+== New Capabilities
 
 This extension introduces new capabilities:
 
@@ -83,8 +72,7 @@ This extension introduces new capabilities:
 RayTracingNV
 ----
 
-New Storage Classes
--------------------
+== New Storage Classes
 
 Storage classes added under the *RayTracingNV* capability
 
@@ -97,8 +85,7 @@ IncomingCallableDataNV
 ShaderRecordBufferNV
 ----
 
-New Builtins
-------------
+== New Builtins
 
 Builtins added under the *RayTracingNV* capability
 
@@ -119,8 +106,7 @@ HitKindNV
 IncomingRayFlagsNV
 ----
 
-New Instructions
-----------------
+== New Instructions
 
 Instructions added under the *RayTracingNV* capability
 
@@ -133,8 +119,7 @@ OpTypeAccelerationStructureNV
 OpExecuteCallableNV
 ----
 
-Modifications to the SPIR-V Specification, Version 1.1
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.1
 
 (Modify Section 2.2.2, Types ) ::
 +
@@ -380,7 +365,7 @@ bit pattern.
 
 1+|Capability: +
 *RayTracingNV*
-| 2 | 5341 | '<id>' 'Result'
+| 2 | 5341 | _<id>_ _Result_
 |=====
 --
 
@@ -393,43 +378,43 @@ bit pattern.
  +
  Trace a ray into the acceleration structure. +
  +
- 'Acceleration Structure' is the descriptor for the acceleration structure to trace into. +
+ _Acceleration Structure_ is the descriptor for the acceleration structure to trace into. +
  +
- 'Ray Flags' controls the properties for the trace. See the Ray Tracing chapter of Vulkan API specification for more details. +
+ _Ray Flags_ controls the properties for the trace. See the Ray Tracing chapter of Vulkan API specification for more details. +
  +
- 'Cull Mask' is the 8-bit mask for test against the instance mask. +
+ _Cull Mask_ is the 8-bit mask for test against the instance mask. +
  +
- 'SBT Offset' and 'SBT Stride' control indexing into the SBT for hit shaders called from this trace.
- 'SBT' stands for Shader Binding Table. Refer to the Ray Tracing chapter of Vulkan API specification for details. +
+ _SBT Offset_ and _SBT Stride_ control indexing into the SBT for hit shaders called from this trace.
+ _SBT_ stands for Shader Binding Table. Refer to the Ray Tracing chapter of Vulkan API specification for details. +
  +
- 'Miss Index' is the index of the miss shader to be called from this trace call. +
+ _Miss Index_ is the index of the miss shader to be called from this trace call. +
  +
- 'Ray Origin', 'Ray Tmin', 'Ray Direction', and 'Ray Tmax' control the basic parameters of the ray to be traced. +
+ _Ray Origin_, _Ray Tmin_, _Ray Direction_, and _Ray Tmax_ control the basic parameters of the ray to be traced. +
  +
- 'Payload number' matches the declared location of the payload structure to use for this trace. +
+ _Payload number_ matches the declared location of the payload structure to use for this trace. +
  +
- 'Ray Flags', 'Cull Mask', 'SBT Offset', 'SBT Stride', and 'Miss Index' must be a 32-bit 'integer type' scalar. +
+ _Ray Flags_, _Cull Mask_, _SBT Offset_, _SBT Stride_, and _Miss Index_ must be a 32-bit _integer type_ scalar. +
  +
- 'Ray Origin' and 'Ray Direction' must be a 32-bit 'float type' 3-component vector. +
+ _Ray Origin_ and _Ray Direction_ must be a 32-bit _float type_ 3-component vector. +
  +
- 'Ray Tmin' and 'Ray Tmax' must be a 32-bit 'float type' scalar. +
+ _Ray Tmin_ and _Ray Tmax_ must be a 32-bit _float type_ scalar. +
  +
  This instruction is allowed only in *RayGenerationNV*, *ClosestHitNV* and *MissNV* execution models. +
  +
 1+|Capability: +
 *RayTracingNV*
 | 12 | 5337
-| '<id> Acceleration Structure'
-| '<id> Ray Flags'
-| '<id>' 'Cull Mask'
-| '<id>' 'SBT Offset'
-| '<id>' 'SBT Stride'
-| '<id>' 'Miss Index'
-| '<id>' 'Ray Origin'
-| '<id>' 'Ray Tmin'
-| '<id>' 'Ray Direction'
-| '<id>' 'Ray Tmax'
-| '<id>' 'Payload number'
+| _<id> Acceleration Structure_
+| _<id> Ray Flags_
+| _<id>_ _Cull Mask_
+| _<id>_ _SBT Offset_
+| _<id>_ _SBT Stride_
+| _<id>_ _Miss Index_
+| _<id>_ _Ray Origin_
+| _<id>_ _Ray Tmin_
+| _<id>_ _Ray Direction_
+| _<id>_ _Ray Tmax_
+| _<id>_ _Payload number_
 |======
 
 [cols="1,1,4*3",width="100%"]
@@ -438,21 +423,21 @@ bit pattern.
  +
 Reports an intersection back to the traversal infrastructure.
 
-'Hit' is the floating point parametric value along ray for the intersection.
+_Hit_ is the floating point parametric value along ray for the intersection.
 
-'Hit Kind' is the integer hit kind reported back to other shaders and accessible by the hit kind builtin.
+_Hit Kind_ is the integer hit kind reported back to other shaders and accessible by the hit kind builtin.
 
-'Result Type' must be a scalar boolean.
+_Result Type_ must be a scalar boolean.
 
-'Hit' must be a 32-bit 'float type' scalar.
+_Hit_ must be a 32-bit _float type_ scalar.
 
-'Hit Kind' must be a 32-bit 'unsigned integer type' scalar.
+_Hit Kind_ must be a 32-bit _unsigned integer type_ scalar.
 
 This instruction is allowed only in *IntersectionNV* execution model.
 
 1+|Capability: +
 *RayTracingNV*
-| 5 | 5334 | '<id>' 'Result Type' | '<id>' 'Result' |  '<id>' 'Hit' | '<id>' 'Hit Kind'
+| 5 | 5334 | _<id>_ _Result Type_ | _<id>_ _Result_ |  _<id>_ _Hit_ | _<id>_ _Hit Kind_
 |=====
 
 [cols="1,1,0*3",width="100%"]
@@ -487,21 +472,20 @@ This instruction is allowed only in *AnyHitNV* execution model.
  +
 Invoke a callable shader
 
-'SBT Index' is the index into the SBT table to select callable shader to execute
+_SBT Index_ is the index into the SBT table to select callable shader to execute
 
-'Callable Data Number' matches the declared location of the callable data to pass into through this call
+_Callable Data Number_ matches the declared location of the callable data to pass into through this call
 
 This instruction is allowed only in *RayGenerationNV*, *ClosestHitNV*, *MissNV* and *CallableNV* execution models.
 
 1+|Capability: +
 *RayTracingNV*
-| 3 | 5344 | '<id>' 'SBT Index' | '<id>' 'Callable Data Number'
+| 3 | 5344 | _<id>_ _SBT Index_ | _<id>_ _Callable Data Number_
 |=====
 --
 
 
-Validation Rules
-----------------
+== Validation Rules
 
 An OpExtension must be added to the SPIR-V for validation layers to check
 legal use of this extension:
@@ -510,13 +494,11 @@ legal use of this extension:
 OpExtension "SPV_NV_ray_tracing"
 ----
 
-Issues
-------
+== Issues
 
 None yet!
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

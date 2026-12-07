@@ -1,38 +1,31 @@
-SPV_KHR_storage_buffer_storage_class
-====================================
+= SPV_KHR_storage_buffer_storage_class
 
-Name Strings
-------------
+== Name Strings
 
 SPV_KHR_storage_buffer_storage_class
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Alexander Galazin, ARM
 - David Neto, Google
 - John Kessenich, Google
 
-Notice
-------
+== Notice
 
 Copyright (c) 2017 The Khronos Group Inc. Copyright terms at
 http://www.khronos.org/registry/speccopyright.html
 
-Status
-------
+== Status
 
  - Approved by SPIR-V working group 2017-Mar-29.
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -40,8 +33,7 @@ Version
 | Revision           | 1
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.1.
@@ -52,8 +44,7 @@ This extension interacts with https://www.khronos.org/registry/spir-v/extensions
 
 This extension interacts with https://www.khronos.org/registry/vulkan/specs/misc/GL_KHR_vulkan_glsl.txt[GL_KHR_vulkan_glsl].
 
-Overview
---------
+== Overview
 
 This extension adds a new *StorageBuffer* <<Storage_Class,Storage Class>>.
 A *Block*-decorated object in this class is equivalent to a *BufferBlock*-decorated
@@ -61,8 +52,7 @@ object in the *Uniform* <<Storage_Class,Storage Class>>.
 
 This extension also deprecates the *BufferBlock* <<Decoration,Decoration>>.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -71,8 +61,7 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_KHR_storage_buffer_storage_class"
 ----
 
-New Storage Classes
--------------------
+== New Storage Classes
 
 This extension introduces new storage class:
 
@@ -80,23 +69,19 @@ This extension introduces new storage class:
 StorageBuffer
 ----
 
-New Capabilities
-----------------
+== New Capabilities
 
 None.
 
-New Builtins
-------------
+== New Builtins
 
 None.
 
-New Instructions
-----------------
+== New Instructions
 
 None.
 
-Token Number Assignments
-------------------------
+== Token Number Assignments
 
 [width="40%"]
 [cols="70%,30%"]
@@ -105,8 +90,7 @@ Token Number Assignments
 |====
 
 
-Modifications to the SPIR-V Specification, Version 1.1
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.1
 
 Modify Section 3.7, Storage Class, adding this row to the Storage Classes table:
 
@@ -180,14 +164,12 @@ Change the fourth sentence of the description of the *OpTypeRuntimeArray* instru
 <<Object,Objects>> of this type can only be created with <<OpVariable,*OpVariable*>>
 using the *Uniform* or the *StorageBuffer* <<Storage_Class,Storage Classes>>.
 
-Validation Rules
-----------------
+== Validation Rules
 It is invalid to have a construct that uses the *StorageBuffer* <<Storage_Class,Storage Class>>  and
 a construct that uses the *Uniform* <<Storage_Class,Storage Class>> with the *BufferBlock* <<Decoration, Decoration>>
 in the same SPIR-V module.
 
-Interactions with SPV_KHR_16bit_storage
----------------------------------------
+== Interactions with SPV_KHR_16bit_storage
 
 If https://www.khronos.org/registry/spir-v/extensions/KHR/SPV_KHR_16bit_storage.html[SPV_KHR_16bit_storage] is supported, ::
 
@@ -210,19 +192,16 @@ Same as *StorageUniformBufferBlock16* |
 Same as *StorageUniform16*| *StorageBuffer16BitAccess*
 |====
 
-Interactions with GL_KHR_vulkan_glsl
-------------------------------------
+== Interactions with GL_KHR_vulkan_glsl
 If https://www.khronos.org/registry/vulkan/specs/misc/GL_KHR_vulkan_glsl.txt[GL_KHR_vulkan_glsl] is supported, ::
 
 Modify Mapping to SPIR-V section, adding the following statement to mapping of storage classes: :::
 
 buffer  blockN { ... } ...;  -> StorageBuffer, with Block decoration
 
-Issues
-------
+== Issues
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

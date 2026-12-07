@@ -1,19 +1,15 @@
-SPV_NV_shader_invocation_reorder
-================================
+= SPV_NV_shader_invocation_reorder
 
-Name Strings
-------------
+== Name Strings
 
 SPV_NV_shader_invocation_reorder
 
-Contact
--------
+== Contact
 
 See *Issues* list in the Khronos SPIRV-Registry repository:
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Ashwin Lele, NVIDIA
 - Eric Werness, NVIDIA
@@ -21,13 +17,11 @@ Contributors
 - Pankaj Mistry, NVIDIA
 - Pradyuman Singh, NVIDIA
 
-Status
-------
+== Status
 
 - Complete
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -35,8 +29,7 @@ Version
 | Revision           | 4
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the Unified SPIR-V Specification,
 Version 1.6, Revision 1.
@@ -50,14 +43,12 @@ or SPIR-V 1.5.
 
 This extension interacts with SPV_NV_ray_tracing_motion_blur.
 
-Overview
---------
+== Overview
 
 This extension adds hit objects and reordering builtins to provide finer
 grain control over traversal during ray tracing.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -67,8 +58,7 @@ OpExtension "SPV_NV_shader_invocation_reorder"
 ----
 
 
-New Capabilities
-----------------
+== New Capabilities
 
 This extension introduces new capabilities:
 
@@ -76,8 +66,7 @@ This extension introduces new capabilities:
 ShaderInvocationReorderNV
 ----
 
-New Storage Classes
--------------------
+== New Storage Classes
 
 Storage classes added under the *ShaderInvocationReorderNV* capability
 
@@ -85,8 +74,7 @@ Storage classes added under the *ShaderInvocationReorderNV* capability
 HitObjectAttributeNV
 ----
 
-New Decorations
----------------
+== New Decorations
 
 This extension introduces new decorations:
 
@@ -94,8 +82,7 @@ This extension introduces new decorations:
 HitObjectShaderRecordBufferNV
 ----
 
-New Instructions
-----------------
+== New Instructions
 
 Instructions added under the *ShaderInvocationReorderNV* capability
 
@@ -136,8 +123,7 @@ OpHitObjectTraceRayMotionNV
 ----
 
 
-Modifications to the SPIR-V Specification
------------------------------------------
+== Modifications to the SPIR-V Specification
 
 (Modify Section 2.2.1, Instructions ) ::
 +
@@ -148,7 +134,7 @@ of shader call instructions.
 (Add the following terminology to section 2.2.2, Types) ::
 +
 --
-'Hit object type': The type returned by *OpTypeHitObjectNV*.
+_Hit object type_: The type returned by *OpTypeHitObjectNV*.
 --
 
 (Add to the list of opaque types in section 2.2.2, Types) ::
@@ -199,21 +185,21 @@ Only allowed in *RayGenerationKHR*, *ClosestHitKHR*, and *MissKHR* execution mod
 (Add the following line to the description of OpTypePointer, in Section 3.32.6, Type-Declaration Instructions) ::
 +
 --
-If 'Type' is *OpTypeHitObjectNV*, 'Storage Class' must be 'Private' or 'Function'.
+If _Type_ is *OpTypeHitObjectNV*, _Storage Class_ must be _Private_ or _Function_.
 --
 
 
 (Add the following line to the description of OpStore and OpLoad, in Section 3.32.8, Memory Instructions) ::
 +
 --
-The 'Type' operand to the *OpTypePointer* used for 'Pointer' must not be *OpTypeHitObjectNV*.
+The _Type_ operand to the *OpTypePointer* used for _Pointer_ must not be *OpTypeHitObjectNV*.
 --
 
 
 (Add the following line to the description of OpCopyMemory and OpCopyMemorySized, in Section 3.32.8, Memory Instructions) ::
 +
 --
-The 'Type' operand to the *OpTypePointer* used for 'Target' or 'Source' must not be *OpTypeHitObjectNV*.
+The _Type_ operand to the *OpTypePointer* used for _Target_ or _Source_ must not be *OpTypeHitObjectNV*.
 --
 
 
@@ -224,33 +210,33 @@ The 'Type' operand to the *OpTypePointer* used for 'Target' or 'Source' must not
 |======
 3+|[[OpReorderThreadWithHintNV]]*OpReorderThreadWithHintNV* +
  +
- Reorder threads based on user provided hint. Similar 'Hint' values indicate similarity of  subsequent work done after this call. Behavior is implementation-defined. +
+ Reorder threads based on user provided hint. Similar _Hint_ values indicate similarity of  subsequent work done after this call. Behavior is implementation-defined. +
  +
- 'Hint' must be a 32-bit 'integer-type' scalar. +
+ _Hint_ must be a 32-bit _integer-type_ scalar. +
  +
- 'Bits' must be a 32-bit 'integer-type' scalar. +
+ _Bits_ must be a 32-bit _integer-type_ scalar. +
  +
  This instruction is allowed only in *RayGenerationKHR* execution models. +
 1+|Capability: +
 *ShaderInvocationReorderNV*
 | 3 | 5280
-| '<id> Hint'
-| '<id> Bits'
+| _<id> Hint_
+| _<id> Bits_
 |======
 
 [cols="5*1"]
 |======
 4+|[[OpReorderThreadWithHitObjectNV]]*OpReorderThreadWithHitObjectNV* +
  +
- Reorder threads based on hit object supplemented by 'Hint' and 'Bits' if they are optionally provided values. Behavior is implementation-defined. +
+ Reorder threads based on hit object supplemented by _Hint_ and _Bits_ if they are optionally provided values. Behavior is implementation-defined. +
  +
- 'Hit Object' must be a pointer to hit object used to reorder threads. +
+ _Hit Object_ must be a pointer to hit object used to reorder threads. +
  +
- 'Hint' must be a 32-bit 'integer-type' scalar. +
+ _Hint_ must be a 32-bit _integer-type_ scalar. +
  +
- 'Bits' must be a 32-bit 'integer-type' scalar. +
+ _Bits_ must be a 32-bit _integer-type_ scalar. +
  +
- 'Hint' and 'Bits' are optional together i.e Either both 'Hint' and 'Bits'
+ _Hint_ and _Bits_ are optional together i.e Either both _Hint_ and _Bits_
  should be provided or neither. +
  +
  This instruction is allowed only in *RayGenerationKHR* execution models. +
@@ -258,9 +244,9 @@ The 'Type' operand to the *OpTypePointer* used for 'Target' or 'Source' must not
 1+|Capability: +
 *ShaderInvocationReorderNV*
 | 2 + variable | 5279
-| '<id> Hit Object'
-| Optional '<id> Hint'
-| Optional '<id> Bits'
+| _<id> Hit Object_
+| Optional _<id> Hint_
+| Optional _<id> Bits_
 |======
 --
 
@@ -268,8 +254,8 @@ The 'Type' operand to the *OpTypePointer* used for 'Target' or 'Source' must not
 +
 The semantics of the arguments of *OpHitObjectTraceRayNV* and *OpHitObjectTraceRayMotionNV*
 are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
-<<OpTraceRayMotioNV,*OpTraceRayMotionNV*>> as defined in the 'SPV_KHR_ray_tracing' and
-'SPV_NV_ray_tracing_motion_blur' extensions, respectively.
+<<OpTraceRayMotioNV,*OpTraceRayMotionNV*>> as defined in the `SPV_KHR_ray_tracing` and
+`SPV_NV_ray_tracing_motion_blur` extensions, respectively.
 --
 
 [cols="14*1"]
@@ -278,34 +264,34 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
  +
  Traces a ray and triggers execution on any-hit or intersection shaders and populates resulting hit or miss information in the hit object. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
- 'Acceleration Structure' is the descriptor for the acceleration structure to trace into. +
+ _Acceleration Structure_ is the descriptor for the acceleration structure to trace into. +
  +
- 'Ray Flags' contains one or more of the ray flag values. Refer to the client API specification for details.
+ _Ray Flags_ contains one or more of the ray flag values. Refer to the client API specification for details.
  +
- 'Cull Mask' is the mask to test against the instance mask. +
+ _Cull Mask_ is the mask to test against the instance mask. +
  +
- 'SBT Offset' and 'SBT Stride' control indexing into the SBT for hit shaders called from this trace.
- 'SBT' stands for Shader Binding Table. Refer to the client API specification for details. +
+ _SBT Offset_ and _SBT Stride_ control indexing into the SBT for hit shaders called from this trace.
+ _SBT_ stands for Shader Binding Table. Refer to the client API specification for details. +
  +
- 'Miss Index' is the index of the miss shader to be called from this trace call. +
+ _Miss Index_ is the index of the miss shader to be called from this trace call. +
  +
- 'Ray Origin', 'Ray Tmin', 'Ray Direction', and 'Ray Tmax' control the basic parameters of the ray to be traced. +
+ _Ray Origin_, _Ray Tmin_, _Ray Direction_, and _Ray Tmax_ control the basic parameters of the ray to be traced. +
  +
- 'Payload' is a pointer to the ray payload structure to use for this trace. 'Payload' must be the result of an *OpVariable* with a storage class of *RayPayloadKHR* or **IncomingRayPayloadKHR**. +
+ _Payload_ is a pointer to the ray payload structure to use for this trace. _Payload_ must be the result of an *OpVariable* with a storage class of *RayPayloadKHR* or **IncomingRayPayloadKHR**. +
  +
- 'Ray Flags', 'Cull Mask', 'SBT Offset', 'SBT Stride', and 'Miss Index' must be a 32-bit 'integer type' scalar. +
+ _Ray Flags_, _Cull Mask_, _SBT Offset_, _SBT Stride_, and _Miss Index_ must be a 32-bit _integer type_ scalar. +
  +
- Only the 8 least-significant bits of 'Cull Mask' are used by this instruction - other bits are ignored.
+ Only the 8 least-significant bits of _Cull Mask_ are used by this instruction - other bits are ignored.
  +
- Only the 4 least-significant bits of 'SBT Offset' and 'SBT Stride' are used by this instruction - other bits are ignored.
+ Only the 4 least-significant bits of _SBT Offset_ and _SBT Stride_ are used by this instruction - other bits are ignored.
  +
- Only the 16 least-significant bits of 'Miss Index' are used by this instruction - other bits are ignored.
+ Only the 16 least-significant bits of _Miss Index_ are used by this instruction - other bits are ignored.
  +
- 'Ray Origin' and 'Ray Direction' must be a 32-bit 'float type' 3-component vector. +
+ _Ray Origin_ and _Ray Direction_ must be a 32-bit _float type_ 3-component vector. +
  +
- 'Ray Tmin' and 'Ray Tmax' must be a 32-bit 'float type' scalar. +
+ _Ray Tmin_ and _Ray Tmax_ must be a 32-bit _float type_ scalar. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
  +
@@ -314,18 +300,18 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
 1+|Capability: +
 *ShaderInvocationReorderNV*
 | 13 | 5260
-| '<id>' 'Hit Object'
-| '<id>' 'Acceleration Structure'
-| '<id>' 'Ray Flags'
-| '<id>' 'Cull Mask'
-| '<id>' 'SBT Offset'
-| '<id>' 'SBT Stride'
-| '<id>' 'Miss Index'
-| '<id>' 'Ray Origin'
-| '<id>' 'Ray Tmin'
-| '<id>' 'Ray Direction'
-| '<id>' 'Ray Tmax'
-| '<id>' 'Payload'
+| _<id>_ _Hit Object_
+| _<id>_ _Acceleration Structure_
+| _<id>_ _Ray Flags_
+| _<id>_ _Cull Mask_
+| _<id>_ _SBT Offset_
+| _<id>_ _SBT Stride_
+| _<id>_ _Miss Index_
+| _<id>_ _Ray Origin_
+| _<id>_ _Ray Tmin_
+| _<id>_ _Ray Direction_
+| _<id>_ _Ray Tmax_
+| _<id>_ _Payload_
 |======
 
 [cols="15*1"]
@@ -334,36 +320,36 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
  +
  Traces a ray and triggers execution of any-hit or intersection shaders and populates resulting hit or miss information in the hit object. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
- 'Acceleration Structure' is the descriptor for the acceleration structure to trace into. +
+ _Acceleration Structure_ is the descriptor for the acceleration structure to trace into. +
  +
- 'Ray Flags' contains one or more of the ray flag values. Refer to the client API specification for details.
+ _Ray Flags_ contains one or more of the ray flag values. Refer to the client API specification for details.
  +
- 'Cull Mask' is the mask to test against the instance mask. +
+ _Cull Mask_ is the mask to test against the instance mask. +
  +
- 'SBT Offset' and 'SBT Stride' control indexing into the SBT for hit shaders called from this trace.
- 'SBT' stands for Shader Binding Table. Refer to the client API specification for details. +
+ _SBT Offset_ and _SBT Stride_ control indexing into the SBT for hit shaders called from this trace.
+ _SBT_ stands for Shader Binding Table. Refer to the client API specification for details. +
  +
- 'Miss Index' is the index of the miss shader to be called from this trace call. +
+ _Miss Index_ is the index of the miss shader to be called from this trace call. +
  +
- 'Ray Origin', 'Ray Tmin', 'Ray Direction', and 'Ray Tmax' control the basic parameters of the ray to be traced. +
+ _Ray Origin_, _Ray Tmin_, _Ray Direction_, and _Ray Tmax_ control the basic parameters of the ray to be traced. +
  +
- 'Payload' is a pointer to the ray payload structure to use for this trace. 'Payload' must be the result of an *OpVariable* with a storage class of *RayPayloadKHR* or **IncomingRayPayloadKHR**. +
+ _Payload_ is a pointer to the ray payload structure to use for this trace. _Payload_ must be the result of an *OpVariable* with a storage class of *RayPayloadKHR* or **IncomingRayPayloadKHR**. +
  +
- 'Ray Flags', 'Cull Mask', 'SBT Offset', 'SBT Stride', and 'Miss Index' must be a 32-bit 'integer type' scalar. +
+ _Ray Flags_, _Cull Mask_, _SBT Offset_, _SBT Stride_, and _Miss Index_ must be a 32-bit _integer type_ scalar. +
  +
- Only the 8 least-significant bits of 'Cull Mask' are used by this instruction - other bits are ignored.
+ Only the 8 least-significant bits of _Cull Mask_ are used by this instruction - other bits are ignored.
  +
- Only the 4 least-significant bits of 'SBT Offset' and 'SBT Stride' are used by this instruction - other bits are ignored.
+ Only the 4 least-significant bits of _SBT Offset_ and _SBT Stride_ are used by this instruction - other bits are ignored.
  +
- Only the 16 least-significant bits of 'Miss Index' are used by this instruction - other bits are ignored.
+ Only the 16 least-significant bits of _Miss Index_ are used by this instruction - other bits are ignored.
  +
- 'Ray Origin' and 'Ray Direction' must be a 32-bit 'float type' 3-component vector. +
+ _Ray Origin_ and _Ray Direction_ must be a 32-bit _float type_ 3-component vector. +
  +
- 'Ray Tmin' and 'Ray Tmax' must be a 32-bit 'float type' scalar. +
+ _Ray Tmin_ and _Ray Tmax_ must be a 32-bit _float type_ scalar. +
  +
- 'Current Time' must be a 32-bit float type scalar. +
+ _Current Time_ must be a 32-bit float type scalar. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
  +
@@ -374,19 +360,19 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
 1+|Capability: +
 *ShaderInvocationReorderNV*
 | 14 | 5256
-| '<id>' 'Hit Object'
-| '<id>' 'Acceleration Structure'
-| '<id>' 'Ray Flags'
-| '<id>' 'Cull Mask'
-| '<id>' 'SBT Offset'
-| '<id>' 'SBT Stride'
-| '<id>' 'Miss Index'
-| '<id>' 'Ray Origin'
-| '<id>' 'Ray Tmin'
-| '<id>' 'Ray Direction'
-| '<id>' 'Ray Tmax'
-| '<id>' 'Current Time'
-| '<id>' 'Payload'
+| _<id>_ _Hit Object_
+| _<id>_ _Acceleration Structure_
+| _<id>_ _Ray Flags_
+| _<id>_ _Cull Mask_
+| _<id>_ _SBT Offset_
+| _<id>_ _SBT Stride_
+| _<id>_ _Miss Index_
+| _<id>_ _Ray Origin_
+| _<id>_ _Ray Tmin_
+| _<id>_ _Ray Direction_
+| _<id>_ _Ray Tmax_
+| _<id>_ _Current Time_
+| _<id>_ _Payload_
 |======
 
 [cols="15*1"]
@@ -395,61 +381,61 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
  +
  Populates the hit object to represent a hit without tracing a ray. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
- 'Acceleration Structure' is the descriptor for the acceleration structure to trace into. +
+ _Acceleration Structure_ is the descriptor for the acceleration structure to trace into. +
  +
- 'Instance Id' refers to the index of the instance within 'Acceleration Structure' which
+ _Instance Id_ refers to the index of the instance within _Acceleration Structure_ which
  to be encoded in the hit object. +
  +
- 'Instance Id' must be a 32 bit 'integer type' scalar.
+ _Instance Id_ must be a 32 bit _integer type_ scalar.
  +
- 'Primitive Id' refers to the index of the primitive within 'Acceleration Strucutre' which
+ _Primitive Id_ refers to the index of the primitive within _Acceleration Strucutre_ which
  is to be encoded in the hit object. +
  +
- 'Primitive Id' must be a 32 bit 'integer type' scalar.
+ _Primitive Id_ must be a 32 bit _integer type_ scalar.
  +
- 'Geometry Index' refers to the index of the geometry within 'Acceleration Structure' which
+ _Geometry Index_ refers to the index of the geometry within _Acceleration Structure_ which
  is to be encoded in the hit object. +
  +
- 'Geometry Index' must be a 32 bit 'integer type' scalar.
+ _Geometry Index_ must be a 32 bit _integer type_ scalar.
  +
- 'Hit Kind' is the integer hit kind reported back to other shaders and accessible by the  hit kind builtin. +
+ _Hit Kind_ is the integer hit kind reported back to other shaders and accessible by the  hit kind builtin. +
  +
- 'Hit Kind' must be a 32 bit 'unsigned integer type' scalar.
+ _Hit Kind_ must be a 32 bit _unsigned integer type_ scalar.
  +
- 'SBT Record Offset' and 'SBT Record Stride' control indexing into the SBT to determine the closest-hit shader to be encoded in the hit object.
- 'SBT' stands for Shader Binding Table. Refer to the client API specification for details. +
- 'SBT' stands for Shader Binding Table. Refer to the client API specification for details.    +
+ _SBT Record Offset_ and _SBT Record Stride_ control indexing into the SBT to determine the closest-hit shader to be encoded in the hit object.
+ _SBT_ stands for Shader Binding Table. Refer to the client API specification for details. +
+ _SBT_ stands for Shader Binding Table. Refer to the client API specification for details.    +
  +
- 'SBT Record Offset' and 'SBT Record Stride' must be a 32 bit 'integer type' scalar.
+ _SBT Record Offset_ and _SBT Record Stride_ must be a 32 bit _integer type_ scalar.
  +
- 'Ray Origin', 'Ray Tmin', 'Ray Direction', and 'Ray Tmax' control the basic parameters of the ray. +
+ _Ray Origin_, _Ray Tmin_, _Ray Direction_, and _Ray Tmax_ control the basic parameters of the ray. +
  +
- 'Ray Origin' and 'Ray Direction' must be a 32-bit 'float type' 3-component vector. +
+ _Ray Origin_ and _Ray Direction_ must be a 32-bit _float type_ 3-component vector. +
  +
- 'Ray Tmin' and 'Ray Tmax' must be a 32-bit 'float type' scalar. +
+ _Ray Tmin_ and _Ray Tmax_ must be a 32-bit _float type_ scalar. +
  +
- 'Hit Object Attributes' contains the attributes of the hit which are to be encoded in 'Hit Object'. This must be an OpVariable in *HitObjectAttributeNV* storage class. +
+ _Hit Object Attributes_ contains the attributes of the hit which are to be encoded in _Hit Object_. This must be an OpVariable in *HitObjectAttributeNV* storage class. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
  +
 1+|Capability: +
 *ShaderInvocationReorderNV*
 | 14 | 5261
-| '<id>' 'Hit Object'
-| '<id>' 'Acceleration Structure'
-| '<id>' 'Instance Id'
-| '<id>' 'Primitive Id'
-| '<id>' 'Geometry Index'
-| '<id>' 'Hit Kind'
-| '<id>' 'SBT Record Offset'
-| '<id>' 'SBT Record Stride'
-| '<id>' 'Ray Origin'
-| '<id>' 'Ray TMin'
-| '<id>' 'Ray Direction'
-| '<id>' 'Ray TMax'
-| '<id>' 'Hit Object Attributes'
+| _<id>_ _Hit Object_
+| _<id>_ _Acceleration Structure_
+| _<id>_ _Instance Id_
+| _<id>_ _Primitive Id_
+| _<id>_ _Geometry Index_
+| _<id>_ _Hit Kind_
+| _<id>_ _SBT Record Offset_
+| _<id>_ _SBT Record Stride_
+| _<id>_ _Ray Origin_
+| _<id>_ _Ray TMin_
+| _<id>_ _Ray Direction_
+| _<id>_ _Ray TMax_
+| _<id>_ _Hit Object Attributes_
 |======
 
 [cols="16*1"]
@@ -458,44 +444,44 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
  +
  Populates the hit object to represent a hit without tracing a ray. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
- 'Acceleration Structure' is the descriptor for the acceleration structure to trace into. +
+ _Acceleration Structure_ is the descriptor for the acceleration structure to trace into. +
  +
- 'Instance Id' refers to the index of the instance within 'Acceleration Structure' which
+ _Instance Id_ refers to the index of the instance within _Acceleration Structure_ which
  to be encoded in the hit object. +
  +
- 'Instance Id' must be a 32 bit 'integer type' scalar.
+ _Instance Id_ must be a 32 bit _integer type_ scalar.
  +
- 'Primitive Id' refers to the index of the primitive within 'Acceleration Strucutre' which
+ _Primitive Id_ refers to the index of the primitive within _Acceleration Strucutre_ which
  is to be encoded in the hit object. +
  +
- 'Primitive Id' must be a 32 bit 'integer type' scalar.
+ _Primitive Id_ must be a 32 bit _integer type_ scalar.
  +
- 'Geometry Index' refers to the index of the geometry within 'Acceleration Structure' which
+ _Geometry Index_ refers to the index of the geometry within _Acceleration Structure_ which
  is to be encoded in the hit object. +
  +
- 'Geometry Index' must be a 32 bit 'integer type' scalar.
+ _Geometry Index_ must be a 32 bit _integer type_ scalar.
  +
- 'Hit Kind' is the integer hit kind reported back to other shaders and accessible by the  hit kind builtin. +
+ _Hit Kind_ is the integer hit kind reported back to other shaders and accessible by the  hit kind builtin. +
  +
- 'Hit Kind' must be a 32 bit 'unsigned integer type' scalar.
+ _Hit Kind_ must be a 32 bit _unsigned integer type_ scalar.
  +
- 'SBT Record Offset' and 'SBT Record Stride' control indexing into the SBT to determine the closest-hit shader to be encoded in the hit object.
- 'SBT' stands for Shader Binding Table. Refer to the client API specification for details. +
- 'SBT' stands for Shader Binding Table. Refer to the client API specification for details.    +
+ _SBT Record Offset_ and _SBT Record Stride_ control indexing into the SBT to determine the closest-hit shader to be encoded in the hit object.
+ _SBT_ stands for Shader Binding Table. Refer to the client API specification for details. +
+ _SBT_ stands for Shader Binding Table. Refer to the client API specification for details.    +
  +
- 'SBT Record Offset' and 'SBT Record Stride' must be a 32 bit 'integer type' scalar.
+ _SBT Record Offset_ and _SBT Record Stride_ must be a 32 bit _integer type_ scalar.
  +
- 'Ray Origin', 'Ray Tmin', 'Ray Direction', and 'Ray Tmax' control the basic parameters of the ray. +
+ _Ray Origin_, _Ray Tmin_, _Ray Direction_, and _Ray Tmax_ control the basic parameters of the ray. +
  +
- 'Ray Origin' and 'Ray Direction' must be a 32-bit 'float type' 3-component vector. +
+ _Ray Origin_ and _Ray Direction_ must be a 32-bit _float type_ 3-component vector. +
  +
- 'Ray Tmin' and 'Ray Tmax' must be a 32-bit 'float type' scalar. +
+ _Ray Tmin_ and _Ray Tmax_ must be a 32-bit _float type_ scalar. +
  +
- 'Current Time' must be a 32-bit float type scalar. +
+ _Current Time_ must be a 32-bit float type scalar. +
  +
- 'Hit Object Attributes' contains the attributes of the hit which are to be encoded in 'Hit Object'. This must be an OpVariable in *HitObjectAttributeNV* storage class. +
+ _Hit Object Attributes_ contains the attributes of the hit which are to be encoded in _Hit Object_. This must be an OpVariable in *HitObjectAttributeNV* storage class. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
  +
@@ -504,20 +490,20 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
 1+|Capability: +
 *ShaderInvocationReorderNV*
 | 15 | 5249
-| '<id>' 'Hit Object'
-| '<id>' 'Acceleration Structure'
-| '<id>' 'Instance Id'
-| '<id>' 'Primitive Id'
-| '<id>' 'Geometry Index'
-| '<id>' 'Hit Kind'
-| '<id>' 'SBT Record Offset'
-| '<id>' 'SBT Record Stride'
-| '<id>' 'Ray Origin'
-| '<id>' 'Ray TMin'
-| '<id>' 'Ray Direction'
-| '<id>' 'Ray TMax'
-| '<id>' 'Current Time'
-| '<id>' 'Hit Object Attributes'
+| _<id>_ _Hit Object_
+| _<id>_ _Acceleration Structure_
+| _<id>_ _Instance Id_
+| _<id>_ _Primitive Id_
+| _<id>_ _Geometry Index_
+| _<id>_ _Hit Kind_
+| _<id>_ _SBT Record Offset_
+| _<id>_ _SBT Record Stride_
+| _<id>_ _Ray Origin_
+| _<id>_ _Ray TMin_
+| _<id>_ _Ray Direction_
+| _<id>_ _Ray TMax_
+| _<id>_ _Current Time_
+| _<id>_ _Hit Object Attributes_
 |======
 
 [cols="14*1"]
@@ -526,60 +512,60 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
  +
  Encodes the hit object to represent a hit without tracing a ray. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
- 'Acceleration Structure' is the descriptor for the acceleration structure to trace into. +
- 'Instance Id' refers to the index of the instance within 'Acceleration Structure' which
+ _Acceleration Structure_ is the descriptor for the acceleration structure to trace into. +
+ _Instance Id_ refers to the index of the instance within _Acceleration Structure_ which
  to be encoded in the hit object. +
  +
- 'Instance Id' must be a 32 bit 'integer type' scalar.
+ _Instance Id_ must be a 32 bit _integer type_ scalar.
  +
- 'Primitive Id' refers to the index of the primitive within 'Acceleration Strucutre' which
+ _Primitive Id_ refers to the index of the primitive within _Acceleration Strucutre_ which
  is to be encoded in the hit object. +
  +
- 'Primitive Id' must be a 32 bit 'integer type' scalar.
+ _Primitive Id_ must be a 32 bit _integer type_ scalar.
  +
- 'Geometry Index' refers to the index of the geometry within 'Acceleration Structure' which
+ _Geometry Index_ refers to the index of the geometry within _Acceleration Structure_ which
  is to be encoded in the hit object. +
  +
- 'Geometry Index' must be a 32 bit 'integer type' scalar.
+ _Geometry Index_ must be a 32 bit _integer type_ scalar.
  +
- 'Hit Kind' is the integer hit kind reported back to other shaders and accessible by the  hit kind builtin. +
+ _Hit Kind_ is the integer hit kind reported back to other shaders and accessible by the  hit kind builtin. +
  +
- 'Hit Kind' must be a 32 bit 'unsigned integer type' scalar.
+ _Hit Kind_ must be a 32 bit _unsigned integer type_ scalar.
  +
- 'SBT Index' is record index for the closest-hit shader in the SBT to encode into the
+ _SBT Index_ is record index for the closest-hit shader in the SBT to encode into the
  hit object.
  +
- 'SBT' stands for Shader Binding Table. Refer to the client API specification for details.    +
+ _SBT_ stands for Shader Binding Table. Refer to the client API specification for details.    +
  +
- 'SBT Index' must be a 32 bit 'unsigned integer type' scalar.
+ _SBT Index_ must be a 32 bit _unsigned integer type_ scalar.
  +
- 'Ray Origin', 'Ray Tmin', 'Ray Direction', and 'Ray Tmax' control the basic parameters of the ray. +
+ _Ray Origin_, _Ray Tmin_, _Ray Direction_, and _Ray Tmax_ control the basic parameters of the ray. +
  +
- 'Ray Origin' and 'Ray Direction' must be a 32-bit 'float type' 3-component vector. +
+ _Ray Origin_ and _Ray Direction_ must be a 32-bit _float type_ 3-component vector. +
  +
- 'Ray Tmin' and 'Ray Tmax' must be a 32-bit 'float type' scalar. +
+ _Ray Tmin_ and _Ray Tmax_ must be a 32-bit _float type_ scalar. +
  +
- 'Hit Object Attributes' contains the attributes of the hit which are to be encoded in 'Hit Object'. This must be an OpVariable in *HitObjectAttributeNV* storage class. +
+ _Hit Object Attributes_ contains the attributes of the hit which are to be encoded in _Hit Object_. This must be an OpVariable in *HitObjectAttributeNV* storage class. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
  +
 1+|Capability: +
 *ShaderInvocationReorderNV*
 | 13 | 5262
-| '<id>' 'Hit Object'
-| '<id>' 'Acceleration Structure'
-| '<id>' 'Instance Id'
-| '<id>' 'Primitive Id'
-| '<id>' 'Geometry Index'
-| '<id>' 'Hit Kind'
-| '<id>' 'SBT Index'
-| '<id>' 'Ray Origin'
-| '<id>' 'Ray TMin'
-| '<id>' 'Ray Direction'
-| '<id>' 'Ray TMax'
-| '<id>' 'Hit Object Attributes'
+| _<id>_ _Hit Object_
+| _<id>_ _Acceleration Structure_
+| _<id>_ _Instance Id_
+| _<id>_ _Primitive Id_
+| _<id>_ _Geometry Index_
+| _<id>_ _Hit Kind_
+| _<id>_ _SBT Index_
+| _<id>_ _Ray Origin_
+| _<id>_ _Ray TMin_
+| _<id>_ _Ray Direction_
+| _<id>_ _Ray TMax_
+| _<id>_ _Hit Object Attributes_
 |======
 
 [cols="15*1"]
@@ -588,44 +574,44 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
  +
  Encodes the hit object to represent a hit without tracing a ray. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
- 'Acceleration Structure' is the descriptor for the acceleration structure to trace into. +
- 'Instance Id' refers to the index of the instance within 'Acceleration Structure' which
+ _Acceleration Structure_ is the descriptor for the acceleration structure to trace into. +
+ _Instance Id_ refers to the index of the instance within _Acceleration Structure_ which
  to be encoded in the hit object. +
  +
- 'Instance Id' must be a 32 bit 'integer type' scalar.
+ _Instance Id_ must be a 32 bit _integer type_ scalar.
  +
- 'Primitive Id' refers to the index of the primitive within 'Acceleration Strucutre' which
+ _Primitive Id_ refers to the index of the primitive within _Acceleration Strucutre_ which
  is to be encoded in the hit object. +
  +
- 'Primitive Id' must be a 32 bit 'integer type' scalar.
+ _Primitive Id_ must be a 32 bit _integer type_ scalar.
  +
- 'Geometry Index' refers to the index of the geometry within 'Acceleration Structure' which
+ _Geometry Index_ refers to the index of the geometry within _Acceleration Structure_ which
  is to be encoded in the hit object. +
  +
- 'Geometry Index' must be a 32 bit 'integer type' scalar.
+ _Geometry Index_ must be a 32 bit _integer type_ scalar.
  +
- 'Hit Kind' is the integer hit kind reported back to other shaders and accessible by the  hit kind builtin. +
+ _Hit Kind_ is the integer hit kind reported back to other shaders and accessible by the  hit kind builtin. +
  +
- 'Hit Kind' must be a 32 bit 'unsigned integer type' scalar.
+ _Hit Kind_ must be a 32 bit _unsigned integer type_ scalar.
  +
- 'SBT Index' is record index for the closest-hit shader in the SBT to encode into the
+ _SBT Index_ is record index for the closest-hit shader in the SBT to encode into the
  hit object.
  +
- 'SBT' stands for Shader Binding Table. Refer to the client API specification for details.    +
+ _SBT_ stands for Shader Binding Table. Refer to the client API specification for details.    +
  +
- 'SBT Index' must be a 32 bit 'unsigned integer type' scalar.
+ _SBT Index_ must be a 32 bit _unsigned integer type_ scalar.
  +
- 'Ray Origin', 'Ray Tmin', 'Ray Direction', and 'Ray Tmax' control the basic parameters of the ray. +
+ _Ray Origin_, _Ray Tmin_, _Ray Direction_, and _Ray Tmax_ control the basic parameters of the ray. +
  +
- 'Ray Origin' and 'Ray Direction' must be a 32-bit 'float type' 3-component vector. +
+ _Ray Origin_ and _Ray Direction_ must be a 32-bit _float type_ 3-component vector. +
  +
- 'Ray Tmin' and 'Ray Tmax' must be a 32-bit 'float type' scalar. +
+ _Ray Tmin_ and _Ray Tmax_ must be a 32-bit _float type_ scalar. +
  +
- 'Current Time' must be a 32-bit float type scalar. +
+ _Current Time_ must be a 32-bit float type scalar. +
  +
- 'Hit Object Attributes' contains the attributes of the hit which are to be encoded in 'Hit Object'. This must be an OpVariable in *HitObjectAttributeNV* storage class. +
+ _Hit Object Attributes_ contains the attributes of the hit which are to be encoded in _Hit Object_. This must be an OpVariable in *HitObjectAttributeNV* storage class. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
  +
@@ -634,19 +620,19 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
 1+|Capability: +
 *ShaderInvocationReorderNV*
 | 14 | 5250
-| '<id>' 'Hit Object'
-| '<id>' 'Acceleration Structure'
-| '<id>' 'Instance Id'
-| '<id>' 'Primitive Id'
-| '<id>' 'Geometry Index'
-| '<id>' 'Hit Kind'
-| '<id>' 'SBT Index'
-| '<id>' 'Ray Origin'
-| '<id>' 'Ray TMin'
-| '<id>' 'Ray Direction'
-| '<id>' 'Ray TMax'
-| '<id>' 'Current Time'
-| '<id>' 'Hit Object Attributes'
+| _<id>_ _Hit Object_
+| _<id>_ _Acceleration Structure_
+| _<id>_ _Instance Id_
+| _<id>_ _Primitive Id_
+| _<id>_ _Geometry Index_
+| _<id>_ _Hit Kind_
+| _<id>_ _SBT Index_
+| _<id>_ _Ray Origin_
+| _<id>_ _Ray TMin_
+| _<id>_ _Ray Direction_
+| _<id>_ _Ray TMax_
+| _<id>_ _Current Time_
+| _<id>_ _Hit Object Attributes_
 |======
 
 
@@ -656,29 +642,29 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
  +
  Encodes the hit object to represent a miss without tracing a ray. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
- 'Miss Index' is the index of the miss shader to be encode in the hit object. +
+ _Miss Index_ is the index of the miss shader to be encode in the hit object. +
  +
- 'Miss Index' must be a 32-bit 'unsigned integer type' scalar.
+ _Miss Index_ must be a 32-bit _unsigned integer type_ scalar.
  +
- 'Ray Origin', 'Ray Tmin', 'Ray Direction', and 'Ray Tmax' control the basic parameters of the ray. +
+ _Ray Origin_, _Ray Tmin_, _Ray Direction_, and _Ray Tmax_ control the basic parameters of the ray. +
  +
- 'Ray Origin' and 'Ray Direction' must be a 32-bit 'float type' 3-component vector. +
+ _Ray Origin_ and _Ray Direction_ must be a 32-bit _float type_ 3-component vector. +
  +
- 'Ray Tmin' and 'Ray Tmax' must be a 32-bit 'float type' scalar. +
+ _Ray Tmin_ and _Ray Tmax_ must be a 32-bit _float type_ scalar. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
  +
 1+|Capability: +
 *ShaderInvocationReorderNV*
 | 7 | 5263
-| '<id>' 'Hit Object'
-| '<id>' 'Miss Index'
-| '<id>' 'Ray Origin'
-| '<id>' 'Ray TMin'
-| '<id>' 'Ray Direction'
-| '<id>' 'Ray TMax'
+| _<id>_ _Hit Object_
+| _<id>_ _Miss Index_
+| _<id>_ _Ray Origin_
+| _<id>_ _Ray TMin_
+| _<id>_ _Ray Direction_
+| _<id>_ _Ray TMax_
 |======
 
 [cols="9*1"]
@@ -687,19 +673,19 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
  +
  Encodes the hit object to represent a miss without tracing a ray. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
- 'Miss Index' is the index of the miss shader to be encode in the hit object. +
+ _Miss Index_ is the index of the miss shader to be encode in the hit object. +
  +
- 'Miss Index' must be a 32-bit 'unsigned integer type' scalar.
+ _Miss Index_ must be a 32-bit _unsigned integer type_ scalar.
  +
- 'Ray Origin', 'Ray Tmin', 'Ray Direction', and 'Ray Tmax' control the basic parameters of the ray. +
+ _Ray Origin_, _Ray Tmin_, _Ray Direction_, and _Ray Tmax_ control the basic parameters of the ray. +
  +
- 'Ray Origin' and 'Ray Direction' must be a 32-bit 'float type' 3-component vector. +
+ _Ray Origin_ and _Ray Direction_ must be a 32-bit _float type_ 3-component vector. +
  +
- 'Ray Tmin' and 'Ray Tmax' must be a 32-bit 'float type' scalar. +
+ _Ray Tmin_ and _Ray Tmax_ must be a 32-bit _float type_ scalar. +
  +
- 'Current Time' must be a 32-bit float type scalar. +
+ _Current Time_ must be a 32-bit float type scalar. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
  +
@@ -708,13 +694,13 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
 1+|Capability: +
 *ShaderInvocationReorderNV*
 | 8 | 5251
-| '<id>' 'Hit Object'
-| '<id>' 'Miss Index'
-| '<id>' 'Ray Origin'
-| '<id>' 'Ray TMin'
-| '<id>' 'Ray Direction'
-| '<id>' 'Ray TMax'
-| '<id>' 'Current Time'
+| _<id>_ _Hit Object_
+| _<id>_ _Miss Index_
+| _<id>_ _Ray Origin_
+| _<id>_ _Ray TMin_
+| _<id>_ _Ray Direction_
+| _<id>_ _Ray TMax_
+| _<id>_ _Current Time_
 |======
 
 
@@ -724,13 +710,13 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
  +
  Encodes the hit object to represent an empty hit object which is neither a hit nor a miss. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
 1+|Capability: +
 *ShaderInvocationReorderNV*
 | 2 | 5259
-| '<id>' 'Hit Object'
+| _<id>_ _Hit Object_
 |======
 
 [cols="4*1"]
@@ -739,9 +725,9 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
  +
  Executes the closest-hit or miss shader as encoded in the hit object. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
- 'Payload' is a pointer to the ray payload structure to use for this trace. 'Payload' must be the result of an *OpVariable* with a storage class of *RayPayloadKHR* or **IncomingRayPayloadKHR**. +
+ _Payload_ is a pointer to the ray payload structure to use for this trace. _Payload_ must be the result of an *OpVariable* with a storage class of *RayPayloadKHR* or **IncomingRayPayloadKHR**. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
  +
@@ -750,8 +736,8 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
 1+|Capability: +
 *ShaderInvocationReorderNV*
 | 3 | 5264
-| '<id>' 'Hit Object'
-| '<id>' 'Payload'
+| _<id>_ _Hit Object_
+| _<id>_ _Payload_
 |======
 
 [cols="5*1"]
@@ -760,11 +746,11 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
  +
  Returns the current time value encoded in the hit object. +
  +
- 'Result' is the current time value as encoded in the hit object. +
+ _Result_ is the current time value as encoded in the hit object. +
  +
- 'Result Type' must be a 32-bit 'floating-point type' scalar. +
+ _Result Type_ must be a 32-bit _floating-point type_ scalar. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
  +
@@ -772,9 +758,9 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
 1+|Capability: +
 *ShaderInvocationReorderNV*
 | 4 | 5265
-| '<id>' 'Result Type'
-| '<id>' 'Result'
-| '<id>' 'Hit Object'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Hit Object_
 |======
 
 [cols="4*1"]
@@ -783,16 +769,16 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
  +
  Returns the attributes as encoded in the hit object. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
- 'Hit Object Attributes' contains the attributes of the hit which are to be encoded in 'Hit Object'. This must be an OpVariable in *HitObjectAttributeNV* storage class. +
+ _Hit Object Attributes_ contains the attributes of the hit which are to be encoded in _Hit Object_. This must be an OpVariable in *HitObjectAttributeNV* storage class. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
 1+|Capability: +
 *ShaderInvocationReorderNV*
 | 3 | 5266
-| '<id>' 'Hit Object'
-| '<id>' 'Hit Object Attributes'
+| _<id>_ _Hit Object_
+| _<id>_ _Hit Object Attributes_
 |======
 
 [cols="5*1"]
@@ -802,20 +788,20 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
  Returns a unsigned integer value if the hit as encoded in the hit object with front
  face or back face of a primitive. +
  +
- 'Result' is 0xFE if hit encoded in the hit object is with front facing primitive else
+ _Result_ is 0xFE if hit encoded in the hit object is with front facing primitive else
  is 0xFF if it is back facing primitive. +
  +
- 'Result Type' must be a '32bit integer type' scalar. +
+ _Result Type_ must be a _32-bit integer type_ scalar. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
 1+|Capability: +
 *ShaderInvocationReorderNV*
 | 4 | 5267
-| '<id>' 'Result Type'
-| '<id>' 'Result'
-| '<id>' 'Hit Object'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Hit Object_
 |======
 
 [cols="5*1"]
@@ -824,19 +810,19 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
  +
  Returns the primitive index as encoded in the hit object. +
  +
- 'Result' is the primitive index as encoded in the hit object. +
+ _Result_ is the primitive index as encoded in the hit object. +
  +
- 'Result Type' must be a 32-bit 'integer type' scalar. +
+ _Result Type_ must be a 32-bit _integer type_ scalar. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
 1+|Capability: +
 *ShaderInvocationReorderNV*
 | 4 | 5268
-| '<id>' 'Result Type'
-| '<id>' 'Result'
-| '<id>' 'Hit Object'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Hit Object_
 |======
 
 [cols="5*1"]
@@ -845,19 +831,19 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
  +
  Returns the geometry index as encoded in the hit object. +
  +
- 'Result' is the geometry index as encoded in the hit object. +
+ _Result_ is the geometry index as encoded in the hit object. +
  +
- 'Result Type' must be a 32-bit 'integer type' scalar. +
+ _Result Type_ must be a 32-bit _integer type_ scalar. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
 1+|Capability: +
 *ShaderInvocationReorderNV*
 | 4 | 5269
-| '<id>' 'Result Type'
-| '<id>' 'Result'
-| '<id>' 'Hit Object'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Hit Object_
 |======
 
 [cols="5*1"]
@@ -866,19 +852,19 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
  +
  Returns the instance id as encoded in the hit object. +
  +
- 'Result' is the instance id as encoded in the hit object. +
+ _Result_ is the instance id as encoded in the hit object. +
  +
- 'Result Type' must be a 32-bit 'integer type' scalar. +
+ _Result Type_ must be a 32-bit _integer type_ scalar. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
 1+|Capability: +
 *ShaderInvocationReorderNV*
 | 4 | 5270
-| '<id>' 'Result Type'
-| '<id>' 'Result'
-| '<id>' 'Hit Object'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Hit Object_
 |======
 
 [cols="5*1"]
@@ -887,19 +873,19 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
  +
  Returns the application specified custom index value as encoded in the hit object. +
  +
- 'Result' is the application specified custom index value as encoded in the hit object. +
+ _Result_ is the application specified custom index value as encoded in the hit object. +
  +
- 'Result Type' must be a 32-bit 'integer type' scalar. +
+ _Result Type_ must be a 32-bit _integer type_ scalar. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
 1+|Capability: +
 *ShaderInvocationReorderNV*
 | 4 | 5271
-| '<id>' 'Result Type'
-| '<id>' 'Result'
-| '<id>' 'Hit Object'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Hit Object_
 |======
 
 [cols="5*1"]
@@ -908,19 +894,19 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
  +
  Returns the object-space ray origin as encoded in the hit object. +
  +
- 'Result' is the ray object-space ray origin as encoded in the hit object. +
+ _Result_ is the ray object-space ray origin as encoded in the hit object. +
  +
- 'Result Type' must be a 32-bit 'floating-point type' 3-component vector. +
+ _Result Type_ must be a 32-bit _floating-point type_ 3-component vector. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
 1+|Capability: +
 *ShaderInvocationReorderNV*
 | 4 | 5255
-| '<id>' 'Result Type'
-| '<id>' 'Result'
-| '<id>' 'Hit Object'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Hit Object_
 |======
 
 [cols="5*1"]
@@ -929,19 +915,19 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
  +
  Returns the object-space ray direction as encoded in the hit object. +
  +
- 'Result' is the ray object-space ray direction as encoded in the hit object. +
+ _Result_ is the ray object-space ray direction as encoded in the hit object. +
  +
- 'Result Type' must be a 32-bit 'floating-point type' 3-component vector. +
+ _Result Type_ must be a 32-bit _floating-point type_ 3-component vector. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
 1+|Capability: +
 *ShaderInvocationReorderNV*
 | 4 | 5254
-| '<id>' 'Result Type'
-| '<id>' 'Result'
-| '<id>' 'Hit Object'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Hit Object_
 |======
 
 [cols="5*1"]
@@ -950,19 +936,19 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
  +
  Returns the world-space ray direction as encoded in the hit object. +
  +
- 'Result' is the ray world-space ray direction as encoded in the hit object. +
+ _Result_ is the ray world-space ray direction as encoded in the hit object. +
  +
- 'Result Type' must be a 32-bit 'floating-point type' 3-component vector. +
+ _Result Type_ must be a 32-bit _floating-point type_ 3-component vector. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
 1+|Capability: +
 *ShaderInvocationReorderNV*
 | 4 | 5272
-| '<id>' 'Result Type'
-| '<id>' 'Result'
-| '<id>' 'Hit Object'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Hit Object_
 |======
 
 [cols="5*1"]
@@ -971,19 +957,19 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
  +
  Returns the world-space ray origin as encoded in the hit object. +
  +
- 'Result' is the ray world-space ray origin as encoded in the hit object. +
+ _Result_ is the ray world-space ray origin as encoded in the hit object. +
  +
- 'Result Type' must be a 32-bit 'floating-point type' 3-component vector. +
+ _Result Type_ must be a 32-bit _floating-point type_ 3-component vector. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
 1+|Capability: +
 *ShaderInvocationReorderNV*
 | 4 | 5273
-| '<id>' 'Result Type'
-| '<id>' 'Result'
-| '<id>' 'Hit Object'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Hit Object_
 |======
 
 [cols="5*1"]
@@ -992,19 +978,19 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
  +
  Returns a matrix that transforms values from object-space to world-space as encoded in the hit object. +
  +
- 'Result' is the matrix. +
+ _Result_ is the matrix. +
  +
- 'Result Type'  must be a matrix with a 'Column Count' of 4, and a 'Column Type' that is a vector type with a 'Component Type' that is a 32-bit 'floating-point type' and a 'Component Count' of 3. +
+ _Result Type_  must be a matrix with a _Column Count_ of 4, and a _Column Type_ that is a vector type with a _Component Type_ that is a 32-bit _floating-point type_ and a _Component Count_ of 3. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
 1+|Capability: +
 *ShaderInvocationReorderNV*
 | 4 | 5253
-| '<id>' 'Result Type'
-| '<id>' 'Result'
-| '<id>' 'Hit Object'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Hit Object_
 |======
 
 
@@ -1014,19 +1000,19 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
  +
  Returns a matrix that transforms values from world-space to object-space as encoded in the hit object. +
  +
- 'Result' is the matrix. +
+ _Result_ is the matrix. +
  +
- 'Result Type'  must be a matrix with a 'Column Count' of 4, and a 'Column Type' that is a vector type with a 'Component Type' that is a 32-bit 'floating-point type' and a 'Component Count' of 3. +
+ _Result Type_  must be a matrix with a _Column Count_ of 4, and a _Column Type_ that is a vector type with a _Component Type_ that is a 32-bit _floating-point type_ and a _Component Count_ of 3. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
 1+|Capability: +
 *ShaderInvocationReorderNV*
 | 4 | 5253
-| '<id>' 'Result Type'
-| '<id>' 'Result'
-| '<id>' 'Hit Object'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Hit Object_
 |======
 
 
@@ -1034,44 +1020,44 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
 |======
 4+|[[OpHitObjectGetRayTMaxNV]]*OpHitObjectGetRayTMaxNV* +
  +
- Returns the 'Ray Tmax' value encoded in the hit object. +
+ Returns the _Ray Tmax_ value encoded in the hit object. +
  Semantics are similar to RayTMaxKHR builtin as defined in SPV_KHR_ray_tracing.
  +
- 'Result' is the Ray Tmax value as encoded in the hit object. +
+ _Result_ is the Ray Tmax value as encoded in the hit object. +
  +
- 'Result Type' must be a 32-bit 'floating-point type' scalar. +
+ _Result Type_ must be a 32-bit _floating-point type_ scalar. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
 1+|Capability: +
 *ShaderInvocationReorderNV*
 | 4 | 5274
-| '<id>' 'Result Type'
-| '<id>' 'Result'
-| '<id>' 'Hit Object'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Hit Object_
 |======
 
 [cols="5*1"]
 |======
 4+|[[OpHitObjectGetRayTMinNV]]*OpHitObjectGetRayTMinNV* +
  +
- Returns the 'Ray Tmin' value encoded in the hit object. +
+ Returns the _Ray Tmin_ value encoded in the hit object. +
  Semantics are similar to RayTMinKHR builtin as defined in SPV_KHR_ray_tracing.
  +
- 'Result' is the Ray Tmin value as encoded in the hit object. +
+ _Result_ is the Ray Tmin value as encoded in the hit object. +
  +
- 'Result Type' must be a 32-bit 'floating-point type' scalar. +
+ _Result Type_ must be a 32-bit _floating-point type_ scalar. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
 1+|Capability: +
 *ShaderInvocationReorderNV*
 | 4 | 5275
-| '<id>' 'Result Type'
-| '<id>' 'Result'
-| '<id>' 'Hit Object'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Hit Object_
 |======
 
 [cols="5*1"]
@@ -1080,19 +1066,19 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
  +
  Returns the index for the record in shader binding table as encoded in hit object. +
  +
- 'Result' is the current time value as encoded in the hit object. +
+ _Result_ is the current time value as encoded in the hit object. +
  +
- 'Result Type' must be a 32-bit 'integer type' scalar. +
+ _Result Type_ must be a 32-bit _integer type_ scalar. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
 1+|Capability: +
 *ShaderInvocationReorderNV*
 | 4 | 5258
-| '<id>' 'Result Type'
-| '<id>' 'Result'
-| '<id>' 'Hit Object'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Hit Object_
 |======
 
 [cols="5*1"]
@@ -1101,19 +1087,19 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
  +
  Returns the address of shader record buffer for the hit or miss record encoded in hit object. +
  +
- 'Result' is the address of data in shader record as encoded in the hit object. +
+ _Result_ is the address of data in shader record as encoded in the hit object. +
  +
- 'Result Type' must be a 32-bit 'integer type' 2-component vector. +
+ _Result Type_ must be a 32-bit _integer type_ 2-component vector. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
 1+|Capability: +
 *ShaderInvocationReorderNV*
 | 4 | 5257
-| '<id>' 'Result Type'
-| '<id>' 'Result'
-| '<id>' 'Hit Object'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Hit Object_
 |======
 
 
@@ -1123,19 +1109,19 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
  +
  Returns a boolean indicating whether the hit object is an empty hit object. +
  +
- 'Result' is true if hit object encodes a NOP, false otherwise. +
+ _Result_ is true if hit object encodes a NOP, false otherwise. +
  +
- 'Result Type' must be a 'boolean type' scalar. +
+ _Result Type_ must be a _boolean type_ scalar. +
  +
- 'Hit Object' must be a pointer to hit object. +
+ _Hit Object_ must be a pointer to hit object. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
 1+|Capability: +
 *ShaderInvocationReorderNV*
 | 4 | 5276
-| '<id>' 'Result Type'
-| '<id>' 'Result'
-| '<id>' 'Hit Object'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Hit Object_
 |======
 
 
@@ -1145,19 +1131,19 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
  +
  Returns a boolean indicating whether the hit object has encoded a hit. +
  +
- 'Result' is true if hit object encodes a hit, false otherwise. +
+ _Result_ is true if hit object encodes a hit, false otherwise. +
  +
- 'Result Type' must be a 'boolean type' scalar. +
+ _Result Type_ must be a _boolean type_ scalar. +
  +
- 'Hit Object' must be a pointer to hit object. +
+ _Hit Object_ must be a pointer to hit object. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
 1+|Capability: +
 *ShaderInvocationReorderNV*
 | 4 | 5277
-| '<id>' 'Result Type'
-| '<id>' 'Result'
-| '<id>' 'Hit Object'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Hit Object_
 |======
 
 
@@ -1167,19 +1153,19 @@ are same as those with the same names of <<OpTraceRayKHR,*OpTraceRayKHR*>> and
  +
  Returns a boolean indicating whether the hit object has encoded a miss. +
  +
- 'Result' is true if hit object encodes a miss, false otherwise. +
+ _Result_ is true if hit object encodes a miss, false otherwise. +
  +
- 'Result Type' must be a 'boolean type' scalar. +
+ _Result Type_ must be a _boolean type_ scalar. +
  +
- 'Hit Object' must be a pointer to hit object. +
+ _Hit Object_ must be a pointer to hit object. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
 1+|Capability: +
 *ShaderInvocationReorderNV*
 | 3 | 5278
-| '<id>' 'Result Type'
-| '<id>' 'Result'
-| '<id>' 'Hit Object'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Hit Object_
 |======
 --
 
@@ -1200,7 +1186,7 @@ bit pattern.
 
 1+|Capability: +
 *ShaderInvocationReorderNV*
-| 2 | 5281 | '<id>' 'Result'
+| 2 | 5281 | _<id>_ _Result_
 |=====
 --
 
@@ -1246,10 +1232,9 @@ to include:
 * <<OpHitObjectRecordHitWithIndexMotionNV,*OpHitObjectRecordHitWithIndexMotionNV*>>
 * <<OpHitObjectRecordHitMotionNV,*OpHitObjectRecordHitMotionNV*>>
 ====
-+
 
-Validation Rules
-----------------
+
+== Validation Rules
 
 An OpExtension must be added to the SPIR-V for validation layers to check
 legal use of this extension:
@@ -1258,22 +1243,19 @@ legal use of this extension:
 OpExtension "SPV_NV_shader_invocation_reorder"
 ----
 
-Interactions with SPV_NV_ray_tracing_motion_blur
-------------------------------------------------
+== Interactions with SPV_NV_ray_tracing_motion_blur
 
-If the 'SPV_NV_ray_tracing_motion_blur' extension is not supported, the
+If the `SPV_NV_ray_tracing_motion_blur` extension is not supported, the
 *OpHitObjectTraceRayMotionNV*, *OpHitObjectRecordHitMotionNV*,
 *OpHitObjectRecordHitWithIndexMotionNV*, *OpHitObjectRecordMissMotionNV*, and
 *OpHitObjectGetCurrentTimeNV* instructions are not supported.
 
 
-Issues
-------
+== Issues
 
 None
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

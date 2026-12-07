@@ -1,35 +1,28 @@
-SPV_ARM_cooperative_matrix_layouts
-==================================
+= SPV_ARM_cooperative_matrix_layouts
 
-Name Strings
-------------
+== Name Strings
 
 SPV_ARM_cooperative_matrix_layouts
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
 - Kevin Petit, Arm Ltd. +
 
-Notice
-------
+== Notice
 
 Copyright (c) 2023-2025 Arm Ltd.
 
-Status
-------
+== Status
 
 Complete.
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -37,8 +30,7 @@ Version
 | Revision           | 2
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.6 Revision 2.
@@ -47,13 +39,11 @@ This extension requires SPIR-V 1.6.
 
 This extension requires SPV_KHR_cooperative_matrix.
 
-Overview
---------
+== Overview
 
 This extension adds support for cooperative matrix memory layouts used on Arm GPUs.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -62,35 +52,32 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_ARM_cooperative_matrix_layouts"
 ----
 
-Modifications to the SPIR-V Specification, Version 1.6
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.6
 
-Validation Rules
-~~~~~~~~~~~~~~~~
+=== Validation Rules
 
 ==== Modify section 2.16.1 Universal Validation Rules:
 
-* If the 'MemoryLayout' provided to *OpCooperativeMatrixLoadKHR* or
+* If the _MemoryLayout_ provided to *OpCooperativeMatrixLoadKHR* or
 *OpCooperativeMatrixStoreKHR* is *RowBlockedInterleavedARM*
-or *ColumnBlockedInterleavedARM* then 'Stride' must be present,
+or *ColumnBlockedInterleavedARM* then _Stride_ must be present,
 come from a constant instruction, and be equal to 1, 2, or 4.
 
-* If the 'MemoryLayout' provided to *OpCooperativeMatrixLoadKHR* or
+* If the _MemoryLayout_ provided to *OpCooperativeMatrixLoadKHR* or
 *OpCooperativeMatrixStoreKHR* is *RowBlockedInterleavedARM*
-then their 'Result Type', or 'Object', respectively, must be a cooperative
-matrix type whose 'Rows' is a multiple of 4 and whose 'Columns' is a multiple
-of 16 / `sizeof`('Component Type') multiplied by the 'Stride' operand to the
+then their _Result Type_, or _Object_, respectively, must be a cooperative
+matrix type whose _Rows_ is a multiple of 4 and whose _Columns_ is a multiple
+of 16 / `sizeof`(_Component Type_) multiplied by the _Stride_ operand to the
 *OpCooperativeMatrixLoadKHR* or *OpCooperativeMatrixStoreKHR* instruction.
 
-* If the 'MemoryLayout' provided to *OpCooperativeMatrixLoadKHR* or
+* If the _MemoryLayout_ provided to *OpCooperativeMatrixLoadKHR* or
 *OpCooperativeMatrixStoreKHR* is *ColumnBlockedInterleavedARM*
-then their 'Result Type', or 'Object', respectively, must be a cooperative
-matrix type whose 'Rows' is a multiple of 4 times the 'Stride' operand to
+then their _Result Type_, or _Object_, respectively, must be a cooperative
+matrix type whose _Rows_ is a multiple of 4 times the _Stride_ operand to
 the *OpCooperativeMatrixLoadKHR* or *OpCooperativeMatrixStoreKHR* instruction
-and whose 'Columns' is a multiple of 16 / `sizeof`('Component Type').
+and whose _Columns_ is a multiple of 16 / `sizeof`(_Component Type_).
 
-Capabilities
-~~~~~~~~~~~~
+=== Capabilities
 
 Modify Section 3.31, "Capability", adding these rows to the Capability table:
 
@@ -103,8 +90,7 @@ Uses ARM cooperative matrix layouts | *CooperativeMatrixKHR*
 |====
 --
 
-3.X Cooperative Matrix Layout
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+=== 3.X Cooperative Matrix Layout
 
 Add the following to the table introduced by SPV_KHR_cooperative_matrix:
 
@@ -114,32 +100,30 @@ Add the following to the table introduced by SPV_KHR_cooperative_matrix:
 2+^| Cooperative Matrix Layout | Enabling Capabilities
 | 4202 | *RowBlockedInterleavedARM* +
 Matrix elements are grouped in blocks of 64 bytes. Each block stores a sub-matrix
-of 4 rows and a number of columns that depends on the size of the 'Component Type'
+of 4 rows and a number of columns that depends on the size of the _Component Type_
 of the matrix. The number of columns in a block is given by
-16 / `sizeof`('Component Type'). The matrix elements within individual blocks are
+16 / `sizeof`(_Component Type_). The matrix elements within individual blocks are
 laid out in row-major order. Blocks are laid out in row-major order. Blocks are
 interleaved at a 4-byte granularity in in groups whose size is given by the
-'Stride' operand to *OpCooperativeMatrixLoadKHR* or *OpCooperativeMatrixStoreKHR*.
+_Stride_ operand to *OpCooperativeMatrixLoadKHR* or *OpCooperativeMatrixStoreKHR*.
 | *CooperativeMatrixLayoutsARM*
 
 | 4203 | *ColumnBlockedInterleavedARM* +
 Matrix elements are grouped in blocks of 64 bytes. Each block stores a sub-matrix
-of 4 rows and a number of columns that depends on the size of the 'Component Type'
+of 4 rows and a number of columns that depends on the size of the _Component Type_
 of the matrix. The number of columns in a block is given by
-16 / `sizeof`('Component Type'). The matrix elements within individual blocks are
+16 / `sizeof`(_Component Type_). The matrix elements within individual blocks are
 laid out in row-major order. Blocks are laid out in column-major order. Blocks are
 interleaved at a 4-byte granularity in in groups whose size is given by the
-'Stride' operand to *OpCooperativeMatrixLoadKHR* or *OpCooperativeMatrixStoreKHR*.
+_Stride_ operand to *OpCooperativeMatrixLoadKHR* or *OpCooperativeMatrixStoreKHR*.
 | *CooperativeMatrixLayoutsARM*
 |====
 --
-Issues
-------
+== Issues
 
 None.
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

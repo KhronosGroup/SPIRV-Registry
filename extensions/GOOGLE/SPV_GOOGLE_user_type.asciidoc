@@ -1,31 +1,25 @@
-SPV_GOOGLE_user_type
-====================
+= SPV_GOOGLE_user_type
 
-Name Strings
-------------
+== Name Strings
 
 SPV_GOOGLE_user_type
 
-Contact
--------
+== Contact
 
 See *Issues* list in the Khronos SPIRV-Registry repository:
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Hai Nguyen, Google
 - David Neto, Google
 - Ehsan Nasiri, Google
 - Natalie Chouinard, Google
 
-Status
-------
+== Status
 - Draft
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -33,8 +27,7 @@ Version
 | Revision           | 5
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.2 Revision 4, Unified.
@@ -44,8 +37,7 @@ This extension requires SPIR-V 1.0.
 This extension also implicitly includes the SPV_GOOGLE_decorate_string
 extension.
 
-Overview
---------
+== Overview
 This extension provides one new decoration, UserTypeGOOGLE, that allows HLL
 shader compilers to optionally embed unambiguous type information.
 
@@ -108,8 +100,7 @@ the SPIR-V variable corresponding to an HLSL variable with type
 `Texture2DMSArray<float4, 64>` would be decorated with
 `"texture2dmsarray:<float4,64>"`.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -118,28 +109,23 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_GOOGLE_user_type"
 ----
 
-New Capabilities
-----------------
+== New Capabilities
 
 None.
 
-New Decorations
----------------
+== New Decorations
 
 ----
 UserTypeGOOGLE
 ----
 
-New Builtins
-------------
+== New Builtins
 None.
 
-New Instructions
-----------------
+== New Instructions
 None.
 
-Token Number Assignments
-------------------------
+== Token Number Assignments
 
 [width="40%"]
 [cols="70%,30%"]
@@ -148,8 +134,7 @@ Token Number Assignments
 |UserTypeGoogle       | 5636
 |====
 
-Modifications to the SPIR-V Specification, Version 1.0
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.0
 (Modify Section 3.20, Decoration) ::
 
 [cols="1,10,5,2,2",options="header",width = "100%"]
@@ -161,8 +146,7 @@ Modifications to the SPIR-V Specification, Version 1.0
       User Type Name
 |====
 
-Validation Rules
-----------------
+== Validation Rules
 
 An OpExtension must be added to the SPIR-V for validation layers to check
 legal use of this extension:
@@ -171,8 +155,7 @@ legal use of this extension:
 OpExtension "SPV_GOOGLE_user_type"
 ----
 
-Issues
-------
+== Issues
 
 . Can UserTypeGOOGLE be used with variables or is it restricted to types?
 
@@ -184,8 +167,7 @@ This is ok.
 SPV_GOOGLE_decorate_string can be used without explicitly declaring that
 SPV_GOOGLE_decorate_string extension.
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

@@ -1,37 +1,30 @@
-SPV_NV_cooperative_matrix
-=========================
+= SPV_NV_cooperative_matrix
 
-Name Strings
-------------
+== Name Strings
 
 SPV_NV_cooperative_matrix
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Jeff Bolz, NVIDIA
 - Daniel Koch, NVIDIA
 - Markus Tavenrath, NVIDIA
 
-Notice
-------
+== Notice
 
 Copyright (c) 2018-2025 NVIDIA Corp.
 
-Status
-------
+== Status
 
 - Complete
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -39,8 +32,7 @@ Version
 | Revision           | 5
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.3, Revision 5, Unified.
@@ -51,8 +43,7 @@ This extension requires SPV_KHR_vulkan_memory_model.
 
 This extension interacts with SPV_EXT_physical_storage_buffer.
 
-Overview
---------
+== Overview
 
 This extension adds a new set of types known as "cooperative matrix" types,
 where the storage for and computations performed on the matrix are spread
@@ -67,8 +58,7 @@ cooperative types can be specialized via specialization constants. Since
 the scope parameter is also something that could potentially be specialized,
 this extension allows all scope ids to be specialization constants.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -77,21 +67,20 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_NV_cooperative_matrix"
 ----
 
-Modifications to the SPIR-V Specification, Version 1.3
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.3
 
-2.2 Terms
-~~~~~~~~~
+=== 2.2 Terms
 
 Add new terms to section 2.2.2 Types:
 
-[[CooperativeMatrix]]'Cooperative Matrix:' A two-dimensional ordered
+[[CooperativeMatrix]]
+_Cooperative Matrix:_ A two-dimensional ordered
 collection of scalars, whose storage is spread across multiple shader
 invocations.
 
-Add 'Cooperative Matrix' to the definition of 'Concrete Type'.
+Add _Cooperative Matrix_ to the definition of _Concrete Type_.
 
-Add 'Cooperative Matrix' to the definition of 'Composite'. As a composite,
+Add _Cooperative Matrix_ to the definition of _Composite_. As a composite,
 a cooperative matrix acts like a vector with an implementation-dependent
 number of components (which can be queried with
 *OpCooperativeMatrixLengthNV*). It can be used as a composite for all
@@ -99,8 +88,7 @@ operations that act on composite types, including *OpCompositeExtract*,
 *OpCompositeInsert*, *OpAccessChain*, etc.. The mapping of components to
 invocations and indexes is implementation-dependent.
 
-2.16 Validation Rules
-~~~~~~~~~~~~~~~~~~~~~
+=== 2.16 Validation Rules
 
 Modify section 2.16.1. Universal Validation Rules:
 
@@ -119,8 +107,7 @@ All <id> used for Scope and Memory Semantics must be the result of a constant
 instruction.
 
 
-3.26 Memory Access
-~~~~~~~~~~~~~~~~~~
+=== 3.26 Memory Access
 
 Modify Section 3.26, "Memory Access":
 
@@ -132,8 +119,7 @@ In the description of *MakePointerVisibleKHR* added by
 SPV_KHR_vulkan_memory_model, change "Not valid with *OpStore*" to "Not valid
 with *OpStore* or *OpCooperativeMatrixStoreNV*".
 
-3.31 Capabilities
-~~~~~~~~~~~~~~~~~
+=== 3.31 Capabilities
 
 Modify Section 3.31, "Capability", adding these rows to the Capability table:
 
@@ -147,36 +133,34 @@ Enables cooperative matrix types and instructions operating on them.
 |====
 --
 
-3.32.6 Type-Declaration Instructions
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+=== 3.32.6 Type-Declaration Instructions
 
 [cols="1,1,5*3",width="100%"]
 |=====
 6+|[[OpTypeCooperativeMatrixNV]]*OpTypeCooperativeMatrixNV* +
  +
-Declare a new cooperative matrix type, where all invocations in 'Scope'
+Declare a new cooperative matrix type, where all invocations in _Scope_
 cooperate to compute and store the matrix. +
  +
-'Component Type' must be a scalar 'numerical type'. +
+_Component Type_ must be a scalar _numerical type_. +
  +
-'Rows' must be a 'constant instruction' with scalar 'integer type'. +
+_Rows_ must be a _constant instruction_ with scalar _integer type_. +
  +
-'Columns' must be a 'constant instruction' with scalar 'integer type'.
+_Columns_ must be a _constant instruction_ with scalar _integer type_.
 1+|Capability: +
 *CooperativeMatrixNV*
-1+| 6 | 5358 | 'Result <id>' | '<id>' +
-'Component Type' | Scope '<id>' +
-'Scope' | '<id>' +
-'Rows' | '<id>' +
-'Columns'
+1+| 6 | 5358 | _Result <id>_ | _<id>_ +
+_Component Type_ | Scope _<id>_ +
+_Scope_ | _<id>_ +
+_Rows_ | _<id>_ +
+_Columns_
 |=====
 
-3.32.7 Constant-Creation Instructions
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+=== 3.32.7 Constant-Creation Instructions
 
 Modify *OpConstantComposite* to make an exception for cooperative matrix types:
-"If the 'Result Type' is a cooperative matrix type, then there must be only one
-'Constituent', with scalar type matching the cooperative matrix 'Component Type',
+"If the _Result Type_ is a cooperative matrix type, then there must be only one
+_Constituent_, with scalar type matching the cooperative matrix _Component Type_,
 and all components of the matrix are initialized to that value."
 
 Modify *OpSpecConstantOp* to add:
@@ -184,8 +168,7 @@ If the *CooperativeMatrixNV* capability was declared, the following opcode is
 also valid: *OpCooperativeMatrixLengthNV*. Relax the limitation on operands for
 this instruction to allow the operand to be a cooperative matrix type.
 
-3.32.8 Memory Instructions
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+=== 3.32.8 Memory Instructions
 
 [cols="1,1,6*3",width="100%"]
 |=====
@@ -193,30 +176,30 @@ this instruction to allow the operand to be a cooperative matrix type.
  +
 Load a cooperative matrix through a pointer. +
  +
-'Result Type' is the type of the loaded object. It must be a cooperative matrix
+_Result Type_ is the type of the loaded object. It must be a cooperative matrix
 type. +
  +
-'Pointer' is a pointer into an array. Its type must be an *OpTypePointer* whose
-'Type' operand is a scalar or vector type. The storage class of 'Pointer' must be
+_Pointer_ is a pointer into an array. Its type must be an *OpTypePointer* whose
+_Type_ operand is a scalar or vector type. The storage class of _Pointer_ must be
 *Workgroup*, *StorageBuffer*, or (if SPV_EXT_physical_storage_buffer is
 supported) *PhysicalStorageBufferEXT*. +
  +
-'Stride' is the number of elements in the array in memory between the first
+_Stride_ is the number of elements in the array in memory between the first
 component of consecutive rows (or columns) in the result. It must be a 32-bit scalar
-'integer type'. +
+_integer type_. +
  +
-'ColumnMajor' indicates whether the values loaded from memory are arranged in
+_ColumnMajor_ indicates whether the values loaded from memory are arranged in
 column-major or row-major order. It must be a boolean constant instruction, with
 false indicating row major and true indicating column major. +
  +
-'Memory Access' must be a +Memory Access+ literal. If not present, it is the
+_Memory Access_ must be a `Memory Access` literal. If not present, it is the
 same as specifying *None*. +
  +
-If 'ColumnMajor' is false, then elements (row,$$*$$) of the result are taken in
-order from contiguous locations starting at 'Pointer'[row*'Stride']. If
-'ColumnMajor' is true, then elements ($$*$$,col) of the result are taken in order
-from contiguous locations starting from 'Pointer'[col*'Stride']. Any
-*ArrayStride* decoration on 'Pointer' is ignored. +
+If _ColumnMajor_ is false, then elements (row,$$*$$) of the result are taken in
+order from contiguous locations starting at _Pointer_[row*_Stride_]. If
+_ColumnMajor_ is true, then elements ($$*$$,col) of the result are taken in order
+from contiguous locations starting from _Pointer_[col*_Stride_]. Any
+*ArrayStride* decoration on _Pointer_ is ignored. +
  +
 For a given dynamic instance of this instruction, all operands of this
 instruction must be the same for all invocations in a given scope instance
@@ -225,12 +208,12 @@ All invocations in a given scope instance must be active or all must be
 inactive.
 1+|Capability: +
 *CooperativeMatrixNV*
-1+| 6+variable | 5359 | '<id>' +
-'Result Type' |'Result <id>' | '<id>' +
-'Pointer' | '<id>' +
-'Stride' | '<id>' +
-'ColumnMajor' | Optional +
-'Memory Access'
+1+| 6+variable | 5359 | _<id>_ +
+_Result Type_ |_Result <id>_ | _<id>_ +
+_Pointer_ | _<id>_ +
+_Stride_ | _<id>_ +
+_ColumnMajor_ | Optional +
+_Memory Access_
 |=====
 
 [cols="1,1,5*3",width="100%"]
@@ -239,30 +222,30 @@ inactive.
  +
 Store a cooperative matrix through a pointer. +
  +
-'Pointer' is a pointer into an array. Its type must be an *OpTypePointer* whose
-'Type' operand is a scalar or vector type. The storage class of 'Pointer'
+_Pointer_ is a pointer into an array. Its type must be an *OpTypePointer* whose
+_Type_ operand is a scalar or vector type. The storage class of _Pointer_
 must be *Workgroup*, *StorageBuffer*, or (if SPV_EXT_physical_storage_buffer
 is supported) *PhysicalStorageBufferEXT*. +
  +
-'Object' is the object to store. Its type must be an
+_Object_ is the object to store. Its type must be an
 *OpTypeCooperativeMatrixNV*. +
  +
-'Stride' is the number of elements in the array in memory between the first
+_Stride_ is the number of elements in the array in memory between the first
 component of consecutive rows (or columns) in the result. It must be a 32-bit scalar
-'integer type'. +
+_integer type_. +
  +
-'ColumnMajor' indicates whether the values stored to memory are arranged in
+_ColumnMajor_ indicates whether the values stored to memory are arranged in
 column-major or row-major order. It must be a boolean constant instruction, with
 false indicating row major and true indicating column major. +
  +
-'Memory Access' must be a +Memory Access+ literal. If not present, it is the
+_Memory Access_ must be a `Memory Access` literal. If not present, it is the
 same as specifying *None*. +
  +
-If 'ColumnMajor' is false, then elements (row,$$*$$) of 'Object' are stored in
-order to contiguous locations starting at 'Pointer'[row*'Stride']. If
-'ColumnMajor' is true, then elements ($$*$$,col) of 'Object' are stored in order
-to contiguous locations starting from 'Pointer'[col*'Stride']. Any
-*ArrayStride* decoration 'Pointer' is ignored. +
+If _ColumnMajor_ is false, then elements (row,$$*$$) of _Object_ are stored in
+order to contiguous locations starting at _Pointer_[row*_Stride_]. If
+_ColumnMajor_ is true, then elements ($$*$$,col) of _Object_ are stored in order
+to contiguous locations starting from _Pointer_[col*_Stride_]. Any
+*ArrayStride* decoration _Pointer_ is ignored. +
  +
 For a given dynamic instance of this instruction, all operands of this
 instruction must be the same for all invocations in a given scope instance
@@ -271,12 +254,12 @@ All invocations in a given scope instance must be active or all must be
 inactive.
 1+|Capability: +
 *CooperativeMatrixNV*
-1+| 5+variable | 5360 | '<id>' +
-'Pointer' | '<id>' +
-'Object' | '<id>' +
-'Stride' | '<id>' +
-'ColumnMajor' | Optional +
-'Memory Access'
+1+| 5+variable | 5360 | _<id>_ +
+_Pointer_ | _<id>_ +
+_Object_ | _<id>_ +
+_Stride_ | _<id>_ +
+_ColumnMajor_ | Optional +
+_Memory Access_
 |=====
 
 [cols="1,1,3*3",width="100%"]
@@ -286,18 +269,17 @@ inactive.
 Number of components of a cooperative matrix type accessible to each
 invocation when treated as a composite. +
  +
-'Result Type' must be an *OpTypeInt* with 32-bit 'Width' and 0 'Signedness'. +
+_Result Type_ must be an *OpTypeInt* with 32-bit _Width_ and 0 _Signedness_. +
  +
-'Type' is a cooperative matrix type. +
+_Type_ is a cooperative matrix type. +
 1+|Capability: +
 *CooperativeMatrixNV*
-1+| 4 | 5362 | '<id>' +
-'Result Type' |'Result <id>' | '<id>' +
-'Type'
+1+| 4 | 5362 | _<id>_ +
+_Result Type_ |_Result <id>_ | _<id>_ +
+_Type_
 |=====
 
-3.32.11 Conversion Instructions
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+=== 3.32.11 Conversion Instructions
 
 Allow cooperative matrix types for the following conversion instructions (if
 the component types are appropriate): *OpConvertFToU*, *OpConvertFToS*,
@@ -305,45 +287,43 @@ the component types are appropriate): *OpConvertFToU*, *OpConvertFToS*,
 The result type and value type must have the same scope, number of rows, and
 number of columns.
 
-3.32.12 Composite Instructions
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+=== 3.32.12 Composite Instructions
 
 Modify *OpCompositeConstruct* to make an exception for cooperative matrix types:
-"If the 'Result Type' is a cooperative matrix type, then there must be only one
-'Constituent', with scalar type matching the cooperative matrix 'Component Type',
+"If the _Result Type_ is a cooperative matrix type, then there must be only one
+_Constituent_, with scalar type matching the cooperative matrix _Component Type_,
 and all components of the matrix are initialized to that value."
 
-3.32.13 Arithmetic Instructions
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+=== 3.32.13 Arithmetic Instructions
 
 [cols="1,1,5*3",width="100%"]
 |=====
 6+|[[OpCooperativeMatrixMulAddNV]]*OpCooperativeMatrixMulAddNV* +
  +
-Linear-algebraic matrix multiply of 'A' by 'B' and then component-wise
-add 'C'. The order of the operations is implementation-dependent. The
+Linear-algebraic matrix multiply of _A_ by _B_ and then component-wise
+add _C_. The order of the operations is implementation-dependent. The
 internal precision of floating-point operations is defined by the client
-API. Integer operations are performed at the precision of the 'Result Type'
+API. Integer operations are performed at the precision of the _Result Type_
 and are exact unless there is overflow or underflow, in which case the
 result is undefined. +
  +
-'Result Type' must be a cooperative matrix type with M rows and N columns. +
+_Result Type_ must be a cooperative matrix type with M rows and N columns. +
  +
-'A' is a cooperative matrix with M rows and K columns. +
+_A_ is a cooperative matrix with M rows and K columns. +
  +
-'B' is a cooperative matrix with K rows and N columns. +
+_B_ is a cooperative matrix with K rows and N columns. +
  +
-'C' is a cooperative matrix with M rows and N columns. +
+_C_ is a cooperative matrix with M rows and N columns. +
  +
 The values of M, N, and K must be consistent across the result and operands.
-This is referred to as an 'MxNxK' matrix multiply. +
+This is referred to as an _MxNxK_ matrix multiply. +
  +
-'A', 'B', 'C', and 'Result Type' must have the same scope, and this defines
-the scope of the operation. 'A', 'B', 'C', and 'Result Type' need not
+_A_, _B_, _C_, and _Result Type_ must have the same scope, and this defines
+the scope of the operation. _A_, _B_, _C_, and _Result Type_ need not
 necessarily have the same component type, this is defined by the client API. +
  +
-If the 'Component Type' of any matrix operand is an integer type, then its
-components are treated as signed if its 'Component Type' has 'Signedness' of 1
+If the _Component Type_ of any matrix operand is an integer type, then its
+components are treated as signed if its _Component Type_ has _Signedness_ of 1
 and are treated as unsigned otherwise. +
  +
 For a given dynamic instance of this instruction, all invocations in a given
@@ -351,11 +331,11 @@ scope instance must be active or all must be inactive (where the scope is the
 scope of the operation). +
 1+|Capability: +
 *CooperativeMatrixNV*
-1+| 6 | 5361 | '<id>' +
-'Result Type' |'Result <id>' | '<id>' +
-'A' | '<id>' +
-'B' | '<id>' +
-'C''
+1+| 6 | 5361 | _<id>_ +
+_Result Type_ |_Result <id>_ | _<id>_ +
+_A_ | _<id>_ +
+_B_ | _<id>_ +
+_C_'
 |=====
 
 Allow cooperative matrix types for the following instructions (if the
@@ -363,32 +343,29 @@ component type is appropriate): *OpSNegate*, *OpFNegate*, *OpIAdd*, *OpFAdd*,
 *OpISub*, *OpFSub*, *OpFDiv*, *OpSDiv*, and *OpUDiv*. Allow cooperative
 matrix types for *OpMatrixTimesScalar*.
 
-3.32.15 Relational and Logical Instructions
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+=== 3.32.15 Relational and Logical Instructions
 
 Add to the description of *OpSelect*:
 
-If the 'Result Type' is an *OpTypeCooperativeMatrixNV* type or a composite
+If the _Result Type_ is an *OpTypeCooperativeMatrixNV* type or a composite
 type that recursively contains an *OpTypeCooperativeMatrixNV* type,
-'Condition' must be a scalar Boolean.
+_Condition_ must be a scalar Boolean.
 
-If the 'Result Type' is an *OpTypeCooperativeMatrixNV* type or a composite
+If the _Result Type_ is an *OpTypeCooperativeMatrixNV* type or a composite
 type that recursively contains an *OpTypeCooperativeMatrixNV* type, and
-'Condition' is not dynamically uniform within the scope instance of a
+_Condition_ is not dynamically uniform within the scope instance of a
 cooperative matrix in the result, the result of the operation is poison.
 
-3.32.17 Control-Flow Instructions
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+=== 3.32.17 Control-Flow Instructions
 
 Add to the description of *OpPhi*:
 
-If the 'Result Type' is an *OpTypeCooperativeMatrixNV* type or a composite
+If the _Result Type_ is an *OpTypeCooperativeMatrixNV* type or a composite
 type that recursively contains an *OpTypeCooperativeMatrixNV* type, and
 all invocations in the cooperative matrix scope did not have the same dynamic
 predecessor, the result is poison.
 
-Issues
-------
+== Issues
 
 1) Should this functionality hardwire a scope (subgroup) or be more flexible?
 
@@ -467,8 +444,7 @@ shared memory, which can be declared to use a larger type (e.g. uvec4). The
 Stride parameter is interpreted in units of the pointed-to type, not in
 units of the matrix's component type.
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

@@ -33,7 +33,7 @@ ASCIIDOC_HTML_OPTIONS = --trace --failure-level ERROR \
   -a toc2 \
   -a toclevels=1
 
-SRC_ASCIIDOC = $(wildcard extensions/*/*.asciidoc) $(wildcard nonsemantic/*.asciidoc) $(wildcard extended/*.asciidoc)
+SRC_ASCIIDOC = $(wildcard extensions/*/[A-Za-z]*.asciidoc) $(wildcard nonsemantic/[A-Za-z]*.asciidoc) $(wildcard extended/[A-Za-z]*.asciidoc)
 DST_HTML = $(SRC_ASCIIDOC:.asciidoc=.html)
 
 all: $(DST_HTML)

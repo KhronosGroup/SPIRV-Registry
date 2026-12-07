@@ -1,19 +1,15 @@
-SPV_NV_cluster_acceleration_structure
-=====================================
+= SPV_NV_cluster_acceleration_structure
 
-Name Strings
-------------
+== Name Strings
 
 SPV_NV_cluster_acceleration_structure
 
-Contact
--------
+== Contact
 
 See *Issues* list in the Khronos SPIRV-Registry repository:
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Pyarelal Knowles, NVIDIA
 - Ashwin Lele, NVIDIA
@@ -21,13 +17,11 @@ Contributors
 - Vikram Kushwaha, NVIDIA
 - Diego Novillo, NVIDIA
 
-Status
-------
+== Status
 
 - Complete
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -35,8 +29,7 @@ Version
 | Revision           | 2
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.6 Revision 1.
@@ -46,15 +39,13 @@ This extension requires SPIR-V 1.4.
 This extension interacts with SPV_KHR_ray_tracing and SPV_KHR_ray_query.
 
 
-Overview
---------
+== Overview
 
 This extension adds new functionality to support the Vulkan
 VK_NV_cluster_acceleration_structure extension in SPIR-V.
 
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -65,8 +56,7 @@ OpExtension "SPV_NV_cluster_acceleration_structure"
 
 
 
-New Capabilities
-----------------
+== New Capabilities
 
 This extension introduces new capabilities:
 
@@ -75,8 +65,7 @@ RayTracingClusterAccelerationStructureNV
 ----
 
 
-New Builtins
-------------
+== New Builtins
 
 Builtins added under the *RayTracingClusterAccelerationStructureNV* capability
 
@@ -84,8 +73,7 @@ Builtins added under the *RayTracingClusterAccelerationStructureNV* capability
 ClusterIDNV
 ----
 
-New Instructions
-----------------
+== New Instructions
 
 Instructions added under the *RayTracingClusterAccelerationStructureNV* capability
 
@@ -94,8 +82,7 @@ OpRayQueryGetIntersectionClusterIdNV
 OpHitObjectGetClusterIdNV
 ----
 
-Modifications to the SPIR-V Specification, Version 1.1
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.1
 
 (Modify Section 3.21, Builtin, adding rows to the Builtin table) ::
 +
@@ -135,29 +122,29 @@ Allowed in *AnyHitKHR* and *ClosestHitKHR* ray tracing execution models.
  +
  Returns the triangle cluster ID corresponding to the current intersection of the ray if the intersection is with a cluster object. Returns -1 otherwise. +
  +
- 'Result' is the returned cluster ID. +
+ _Result_ is the returned cluster ID. +
  +
- 'Result Type' must be a 32-bit 'integer type' scalar. +
+ _Result Type_ must be a 32-bit _integer type_ scalar. +
  +
- 'Intersection' must be the <id> of a 'constant instruction' with a 32-bit scalar 'integer type'. +
+ _Intersection_ must be the <id> of a _constant instruction_ with a 32-bit scalar _integer type_. +
  +
- 'Intersection' identifies which intersection values should be returned for, either the current candidate or the
+ _Intersection_ identifies which intersection values should be returned for, either the current candidate or the
  closest recorded hit so far; see {RayQueryUrl}#ray_query_intersection[Ray Query Intersection]. +
  +
- 'Ray Query' is a pointer to the ray query object. +
+ _Ray Query_ is a pointer to the ray query object. +
  +
- If 'Intersection' is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
+ If _Intersection_ is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
  was not executed on the same ray query object, or if the last value returned by such an execution of *OpRayQueryProceedKHR* was not true.
  +
- If 'Intersection' is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
+ If _Intersection_ is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
  intersection (see *OpRayQueryCommittedTypeKHR*).
 1+|Capability: +
 *RayTracingClusterAccelerationStructureNV*
 | 5 | 5345
-| '<id>' 'Result Type'
-| '<id>' 'Result'
-| '<id>' 'Ray Query'
-| '<id>' 'Intersection'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Ray Query_
+| _<id>_ _Intersection_
 |======
 --
 
@@ -170,19 +157,19 @@ Allowed in *AnyHitKHR* and *ClosestHitKHR* ray tracing execution models.
  +
  Returns the cluster id encoded in the hit object, or -1 if the encoded hit is not with a cluster acceleration structure. +
  +
- 'Result' is the returned cluster ID or -1. +
+ _Result_ is the returned cluster ID or -1. +
  +
- 'Result Type' must be a 32-bit 'integer type' scalar. +
+ _Result Type_ must be a 32-bit _integer type_ scalar. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models.
 1+|Capability: +
 *RayTracingClusterAccelerationStructureNV*
 | 4 | 5346
-| '<id>' 'Result Type'
-| '<id>' 'Result'
-| '<id>' 'Hit Object'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Hit Object_
 |======
 --
 
@@ -201,8 +188,7 @@ to include:
 * <<OpRayQueryGetIntersectionClusterIdNV,*OpRayQueryGetIntersectionClusterIdNV*>>
 ====
 
-Validation Rules
-----------------
+== Validation Rules
 
 An OpExtension must be added to the SPIR-V for validation layers to check
 legal use of this extension:
@@ -211,28 +197,23 @@ legal use of this extension:
 OpExtension "SPV_NV_cluster_acceleration_structure"
 ----
 
-Interactions with SPV_KHR_ray_tracing
--------------------------------------
+== Interactions with SPV_KHR_ray_tracing
 
 Builtin *ClusterIDNV* is supported only if SPV_KHR_ray_tracing is supported.
 
-Interactions with SPV_KHR_ray_query
------------------------------------
+== Interactions with SPV_KHR_ray_query
 
 *OpRayQueryGetIntersectionClusterIdNV* is supported only if SPV_KHR_ray_query is supported.
 
-Interactions with SPV_NV_shader_invocation_reorder
---------------------------------------------------
+== Interactions with SPV_NV_shader_invocation_reorder
 
 *OpHitObjectGetClusterIdNV* is supported only if SPV_NV_shader_invocation_reorder is supported.
 
-Issues
-------
+== Issues
 
 None
 
-Revision History
-----------------
+== Revision History
 
 [cols="6,15,15,70"]
 [grid="rows"]

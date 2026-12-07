@@ -458,19 +458,19 @@ physical layout for composite types than specified.</p>
 </div>
 <div class="sect2">
 <h3 id="_terms"><a class="anchor" href="#_terms"></a>Terms</h3>
-<div class="paragraph">
-<p><a id="LexicalScope"></a><em>Lexical scope:</em> One of
+<div id="LexicalScope" class="paragraph">
+<p><em>Lexical scope:</em> One of
 <a href="#DebugCompilationUnit"><strong>DebugCompilationUnit</strong></a>,
 <a href="#DebugFunction"><strong>DebugFunction</strong></a>, <a href="#DebugLexicalBlock"><strong>DebugLexicalBlock</strong></a>, or
 <a href="#DebugTypeComposite"><strong>DebugTypeComposite</strong></a>.</p>
 </div>
-<div class="paragraph">
-<p><a id="LocalVariable"></a><em>Local variable:</em> A variable that is invisible in some
+<div id="LocalVariable" class="paragraph">
+<p><em>Local variable:</em> A variable that is invisible in some
 <a href="#LexicalScope"><em>lexical scopes</em></a>. It depends on the definition of a local
 variable in the high-level language.</p>
 </div>
-<div class="paragraph">
-<p><a id="DWARF"></a><em>DWARF:</em> The <a href="http://www.dwarfstd.org">DWARF Debugging Standard</a>,
+<div id="DWARF" class="paragraph">
+<p><em>DWARF:</em> The <a href="http://www.dwarfstd.org">DWARF Debugging Standard</a>,
 which is a debugging file format used by many compilers and debuggers to
 support source level debugging.</p>
 </div>
@@ -513,7 +513,7 @@ should be specified using the line and column values within those declarations.<
 after the logical layout section 9 "All type declarations (OpTypeXXX instructions),
 all constant instructions, and all global variable declarations &#8230;&#8203;" and before
 section 10 "All function declaration" in section 2.4
-<a href="https://www.khronos.org/registry/spir-v/specs/unified1/SPIRV.html#_a_id_logicallayout_a_logical_layout_of_a_module">Logical Layout of a Module</a>
+<a href="https://www.khronos.org/registry/spir-v/specs/unified1/SPIRV.html#LogicalLayout">Logical Layout of a Module</a>
 of the core SPIR-V specification.<br>
 <br>
 Debug info for source language opaque types is represented by
@@ -552,7 +552,7 @@ The value of 0 may be emitted in cases where an instruction cannot be attributed
 <div class="paragraph">
 <p>The <em>Column</em> is an unsigned integer indicating a column number within a source line.
 Columns are numbered beginning at 1.
-The value 0 is reserved to indicate that a statement begins at the "<code>left edge</code>" of the line.</p>
+The value 0 is reserved to indicate that a statement begins at the &#8220;left edge&#8221; of the line.</p>
 </div>
 </div>
 </div>
@@ -1385,30 +1385,22 @@ unknown, not available, or not applicable.<br>
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="6"><p class="tableblock"><a id="DebugTypeBasic"></a><strong>DebugTypeBasic</strong><br>
-<br>
- Describe a basic data type.<br>
-<br>
- <em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
- <em>Name</em> is an <strong>OpString</strong> representing the name of the type as it appears in the
-  source program. May be empty.<br>
-<br>
- <em>Size</em> is an <strong>OpConstant</strong> with 32-bit or 64-bit integer type and its value is
-  the number of bits required to hold an instance of the type.<br>
-<br>
- <a href="#BaseTypeAttributeEncoding"><em>Encoding</em></a> is a 32-bit integer <strong>OpConstant</strong> describing how the base type is
- encoded.<br>
-<br>
-<em>Flags</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> formed by the bitwise-OR of values from the <a href="#DebugFlags"><strong>Debug Info Flags</strong></a> table.<br>
-<br>
- <em>FPEncoding</em> (<strong>version 101</strong>) is an optional 32-bit integer <strong>OpConstant</strong> specifying the
- floating-point encoding from the SPIR-V <strong>FP Encoding</strong> enumeration. This parameter is only
- valid when the <em>Encoding</em> operand indicates a floating-point type.<br>
-<br>
- <strong>Note:</strong> If <em>flags</em> contains the <strong>FlagUnknownPhysicalLayout</strong> flag, the <em>Size</em>
- is a placeholder value based on an assumed memory layout and may not correspond
- to the exact size of the composite by the implementation.<br></p></td>
+<td class="tableblock halign-left valign-top" colspan="6"><p class="tableblock"><a id="DebugTypeBasic"></a><strong>DebugTypeBasic</strong></p>
+<p class="tableblock">Describe a basic data type.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Name</em> is an <strong>OpString</strong> representing the name of the type as it appears in the
+ source program. May be empty.</p>
+<p class="tableblock"><em>Size</em> is an <strong>OpConstant</strong> with 32-bit or 64-bit integer type and its value is
+ the number of bits required to hold an instance of the type.</p>
+<p class="tableblock"><a href="#BaseTypeAttributeEncoding"><em>Encoding</em></a> is a 32-bit integer <strong>OpConstant</strong> describing how the base type is
+encoded.</p>
+<p class="tableblock"><em>Flags</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> formed by the bitwise-OR of values from the <a href="#DebugFlags"><strong>Debug Info Flags</strong></a> table.</p>
+<p class="tableblock"><em>FPEncoding</em> (<strong>version 101</strong>) is an optional 32-bit integer <strong>OpConstant</strong> specifying the
+floating-point encoding from the SPIR-V <strong>FP Encoding</strong> enumeration. This parameter is only
+valid when the <em>Encoding</em> operand indicates a floating-point type.</p>
+<p class="tableblock"><strong>Note:</strong> If <em>flags</em> contains the <strong>FlagUnknownPhysicalLayout</strong> flag, the <em>Size</em>
+is a placeholder value based on an assumed memory layout and may not correspond
+to the exact size of the composite by the implementation.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
@@ -1429,20 +1421,15 @@ unknown, not available, or not applicable.<br>
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="DebugTypePointer"></a><strong>DebugTypePointer</strong><br>
-<br>
-Describe a pointer or reference data type.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>. <br>
-<br>
-<em>Base Type</em> is the <em>&lt;id&gt;</em> of a debugging instruction that represents the pointee
- type.<br>
-<br>
-<em>Storage Class</em> is a 32-bit integer <strong>OpConstant</strong> containing the class of the memory where
- the object pointed to is allocated.  Possible values of this operand are described in the
- <em>Storage Class</em> section of the core SPIR-V specification.<br>
-<br>
-<em>Flags</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> formed by the bitwise-OR of values from the <a href="#DebugFlags"><strong>Debug Info Flags</strong></a> table.<br></p></td>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="DebugTypePointer"></a><strong>DebugTypePointer</strong></p>
+<p class="tableblock">Describe a pointer or reference data type.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Base Type</em> is the <em>&lt;id&gt;</em> of a debugging instruction that represents the pointee
+type.</p>
+<p class="tableblock"><em>Storage Class</em> is a 32-bit integer <strong>OpConstant</strong> containing the class of the memory where
+the object pointed to is allocated.  Possible values of this operand are described in the
+<em>Storage Class</em> section of the core SPIR-V specification.</p>
+<p class="tableblock"><em>Flags</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> formed by the bitwise-OR of values from the <a href="#DebugFlags"><strong>Debug Info Flags</strong></a> table.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
@@ -1460,18 +1447,14 @@ Describe a pointer or reference data type.<br>
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><a id="DebugTypeQualifier"></a><strong>DebugTypeQualifier</strong><br>
-<br>
-Describe a <em>const</em>, <em>volatile</em>, or <em>restrict</em> qualified data type.
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><a id="DebugTypeQualifier"></a><strong>DebugTypeQualifier</strong></p>
+<p class="tableblock">Describe a <em>const</em>, <em>volatile</em>, or <em>restrict</em> qualified data type.
 A type with multiple qualifiers are represented as a sequence of
-<a href="#DebugTypeQualifier"><strong>DebugTypeQualifier</strong></a> instructions.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
-<em>Base Type</em> is debug instruction that represents the type being qualified.<br>
-<br>
- <em>Type Qualifier</em> is a 32-bit integer constant containing a value from the
-  <a href="#TypeQualifiers"><strong>TypeQualifiers</strong></a> table.<br></p></td>
+<a href="#DebugTypeQualifier"><strong>DebugTypeQualifier</strong></a> instructions.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Base Type</em> is debug instruction that represents the type being qualified.</p>
+<p class="tableblock"><em>Type Qualifier</em> is a 32-bit integer constant containing a value from the
+<a href="#TypeQualifiers"><strong>TypeQualifiers</strong></a> table.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
@@ -1488,26 +1471,22 @@ A type with multiple qualifiers are represented as a sequence of
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><a id="DebugTypeArray"></a><strong>DebugTypeArray</strong><br>
-<br>
- Describe a array data type.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
-<em>Base Type</em> is a debugging instruction that describes the element type of the
- array.<br>
-<br>
-<em>Component Count</em> is the number of elements in the corresponding dimension of
- the array. The number and order of <em>Component Count</em> operands must match with
- the number and order of array dimensions as they appear in the source program.
- <em>Component Count</em> must be a <em>Result &lt;id&gt;</em> of a constant instruction,
- <a href="#DebugGlobalVariable"><strong>DebugGlobalVariable</strong></a>, or
- <a href="#DebugLocalVariable"><strong>DebugLocalVariable</strong></a>. If it is a constant instruction, its type
- must be a 32-bit or 64-bit integer type. Otherwise its type must be
- a <a href="#DebugTypeBasic"><strong>DebugTypeBasic</strong></a> whose <em>Size</em> is 32 or 64 and whose
- <em>Encoding</em> is <strong>Unsigned</strong>. If the constant instruction&#8217;s value is set to 0, this indicates
- an array with an unknown size at compile time which is sized at runtime,
- corresponding to the SPIR-V <strong>OpTypeRuntimeArray</strong> type.<br></p></td>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><a id="DebugTypeArray"></a><strong>DebugTypeArray</strong></p>
+<p class="tableblock">Describe a array data type.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Base Type</em> is a debugging instruction that describes the element type of the
+array.</p>
+<p class="tableblock"><em>Component Count</em> is the number of elements in the corresponding dimension of
+the array. The number and order of <em>Component Count</em> operands must match with
+the number and order of array dimensions as they appear in the source program.
+<em>Component Count</em> must be a <em>Result &lt;id&gt;</em> of a constant instruction,
+<a href="#DebugGlobalVariable"><strong>DebugGlobalVariable</strong></a>, or
+<a href="#DebugLocalVariable"><strong>DebugLocalVariable</strong></a>. If it is a constant instruction, its type
+must be a 32-bit or 64-bit integer type. Otherwise its type must be
+a <a href="#DebugTypeBasic"><strong>DebugTypeBasic</strong></a> whose <em>Size</em> is 32 or 64 and whose
+<em>Encoding</em> is <strong>Unsigned</strong>. If the constant instruction&#8217;s value is set to 0, this indicates
+an array with an unknown size at compile time which is sized at runtime,
+corresponding to the SPIR-V <strong>OpTypeRuntimeArray</strong> type.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">5</p></td>
@@ -1524,17 +1503,13 @@ A type with multiple qualifiers are represented as a sequence of
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><a id="DebugTypeVector"></a><strong>DebugTypeVector</strong><br>
-<br>
-Describe a vector data type.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
-<em>Base Type</em> is the <em>&lt;id&gt;</em> of a debugging instruction that describes the type of
- element of the vector.<br>
-<br>
-<em>Component Count</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the number of
- elements in the vector.<br></p></td>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><a id="DebugTypeVector"></a><strong>DebugTypeVector</strong></p>
+<p class="tableblock">Describe a vector data type.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Base Type</em> is the <em>&lt;id&gt;</em> of a debugging instruction that describes the type of
+element of the vector.</p>
+<p class="tableblock"><em>Component Count</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the number of
+elements in the vector.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">6</p></td>
@@ -1553,22 +1528,17 @@ Describe a vector data type.<br>
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="DebugTypeMatrix"></a><strong>DebugTypeMatrix</strong><br>
-<br>
-Describe a matrix data type.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
-<em>Vector Type</em> is the <em>&lt;id&gt;</em> of a debugging instruction that describes the type of
- vector in the matrix.<br>
-<br>
-<em>Vector Count</em> is the <em>&lt;id&gt;</em> of a 32-bit integer constant instruction denoting the number of
- vectors in the matrix.<br>
-<br>
-<em>Column Major</em> is the <em>&lt;id&gt;</em> of a boolean <strong>OpConstant</strong> denoting whether the matrix is
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="DebugTypeMatrix"></a><strong>DebugTypeMatrix</strong></p>
+<p class="tableblock">Describe a matrix data type.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Vector Type</em> is the <em>&lt;id&gt;</em> of a debugging instruction that describes the type of
+vector in the matrix.</p>
+<p class="tableblock"><em>Vector Count</em> is the <em>&lt;id&gt;</em> of a 32-bit integer constant instruction denoting the number of
+vectors in the matrix.</p>
+<p class="tableblock"><em>Column Major</em> is the <em>&lt;id&gt;</em> of a boolean <strong>OpConstant</strong> denoting whether the matrix is
 column major. If it is <em>True</em> then the matrix is column major with each <em>Vector Type</em>
 representing a column and <em>Vector Count</em> giving the number of columns. If it is <em>False</em>
-then correspondingly the matrix is row major with each vector being a row.<br></p></td>
+then correspondingly the matrix is row major with each vector being a row.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">108</p></td>
@@ -1588,22 +1558,17 @@ then correspondingly the matrix is row major with each vector being a row.<br></
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><a id="DebugTypeVectorIdEXT"></a><strong>DebugTypeVectorIdEXT</strong><br>
-<br>
-(<strong>version 101</strong>)<br>
-<br>
-Describe a variable-length vector type declared by <strong>OpTypeVectorIdEXT</strong> or
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><a id="DebugTypeVectorIdEXT"></a><strong>DebugTypeVectorIdEXT</strong></p>
+<p class="tableblock">(<strong>version 101</strong>)</p>
+<p class="tableblock">Describe a variable-length vector type declared by <strong>OpTypeVectorIdEXT</strong> or
 <strong>OpTypeCooperativeVectorNV</strong>. Both instructions share the same opcode and operand
-structure; generators must emit this debug instruction for either.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
-<em>Component Type</em> is the <em>&lt;id&gt;</em> of a debugging instruction that describes the type of
-element of the vector.<br>
-<br>
-<em>Component Count</em> is the <em>&lt;id&gt;</em> of a constant instruction with scalar integer type denoting the number of
+structure; generators must emit this debug instruction for either.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Component Type</em> is the <em>&lt;id&gt;</em> of a debugging instruction that describes the type of
+element of the vector.</p>
+<p class="tableblock"><em>Component Count</em> is the <em>&lt;id&gt;</em> of a constant instruction with scalar integer type denoting the number of
 elements in the vector. This includes <strong>OpSpecConstant</strong>, which must be used when the corresponding
-SPIR-V type uses a specialization constant for its component count.<br></p></td>
+SPIR-V type uses a specialization constant for its component count.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">109</p></td>
@@ -1623,30 +1588,22 @@ SPIR-V type uses a specialization constant for its component count.<br></p></td>
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="6"><p class="tableblock"><a id="DebugTypeCooperativeMatrixKHR"></a><strong>DebugTypeCooperativeMatrixKHR</strong><br>
-<br>
-(<strong>version 101</strong>)<br>
-<br>
-Describe a cooperative matrix data type <strong>OpTypeCooperativeMatrixKHR</strong>.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
-<em>Component Type</em> is the <em>&lt;id&gt;</em> of a debugging instruction that describes the type of
-element in the matrix.<br>
-<br>
-<em>Scope</em> is the <em>&lt;id&gt;</em> of a constant instruction with scalar integer type denoting the scope of
-cooperative operations. This includes <strong>OpSpecConstant</strong>.<br>
-<br>
-<em>Rows</em> is the <em>&lt;id&gt;</em> of a constant instruction with scalar integer type denoting the number of
+<td class="tableblock halign-left valign-top" colspan="6"><p class="tableblock"><a id="DebugTypeCooperativeMatrixKHR"></a><strong>DebugTypeCooperativeMatrixKHR</strong></p>
+<p class="tableblock">(<strong>version 101</strong>)</p>
+<p class="tableblock">Describe a cooperative matrix data type <strong>OpTypeCooperativeMatrixKHR</strong>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Component Type</em> is the <em>&lt;id&gt;</em> of a debugging instruction that describes the type of
+element in the matrix.</p>
+<p class="tableblock"><em>Scope</em> is the <em>&lt;id&gt;</em> of a constant instruction with scalar integer type denoting the scope of
+cooperative operations. This includes <strong>OpSpecConstant</strong>.</p>
+<p class="tableblock"><em>Rows</em> is the <em>&lt;id&gt;</em> of a constant instruction with scalar integer type denoting the number of
 rows in the matrix. This includes <strong>OpSpecConstant</strong>, which must be used when the corresponding
-<strong>OpTypeCooperativeMatrixKHR</strong> uses a specialization constant for its row count.<br>
-<br>
-<em>Columns</em> is the <em>&lt;id&gt;</em> of a constant instruction with scalar integer type denoting the number of
+<strong>OpTypeCooperativeMatrixKHR</strong> uses a specialization constant for its row count.</p>
+<p class="tableblock"><em>Columns</em> is the <em>&lt;id&gt;</em> of a constant instruction with scalar integer type denoting the number of
 columns in the matrix. This includes <strong>OpSpecConstant</strong>, which must be used when the corresponding
-<strong>OpTypeCooperativeMatrixKHR</strong> uses a specialization constant for its column count.<br>
-<br>
-<em>Use</em> is the <em>&lt;id&gt;</em> of a constant instruction with scalar integer type denoting the use
-(<em>MatrixAKHR</em>, <em>MatrixBKHR</em> or <em>MatrixAccumulatorKHR</em>). This includes <strong>OpSpecConstant</strong>.<br></p></td>
+<strong>OpTypeCooperativeMatrixKHR</strong> uses a specialization constant for its column count.</p>
+<p class="tableblock"><em>Use</em> is the <em>&lt;id&gt;</em> of a constant instruction with scalar integer type denoting the use
+(<em>MatrixAKHR</em>, <em>MatrixBKHR</em> or <em>MatrixAccumulatorKHR</em>). This includes <strong>OpSpecConstant</strong>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">110</p></td>
@@ -1670,27 +1627,19 @@ columns in the matrix. This includes <strong>OpSpecConstant</strong>, which must
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="7"><p class="tableblock"><a id="DebugTypedef"></a><strong>DebugTypedef</strong><br>
-<br>
-Describe a C/C++ <em>typedef declaration</em>.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
-<em>Name</em> is an <strong>OpString</strong> that represents a new name for the <em>Base Type</em>.<br>
-<br>
-<em>Base Type</em> is a debugging instruction representing the type for which a new
- name is being declared.<br>
-<br>
-<em>Source</em> is a <strong>DebugSource</strong> instruction representing the text of the source program containing the typedef declaration.<br>
-<br>
-<em>Line</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source line number at
- which the declaration appears in the <em>Source</em>.<br>
-<br>
-<em>Column</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the column number at
- which the first character of the declaration appears.<br>
-<br>
-<em>Parent</em> is the <em>&lt;id&gt;</em> of a debug instruction that represents the
- <a href="#LexicalScope">lexical scope</a> that contains the typedef declaration.<br></p></td>
+<td class="tableblock halign-left valign-top" colspan="7"><p class="tableblock"><a id="DebugTypedef"></a><strong>DebugTypedef</strong></p>
+<p class="tableblock">Describe a C/C++ <em>typedef declaration</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Name</em> is an <strong>OpString</strong> that represents a new name for the <em>Base Type</em>.</p>
+<p class="tableblock"><em>Base Type</em> is a debugging instruction representing the type for which a new
+name is being declared.</p>
+<p class="tableblock"><em>Source</em> is a <strong>DebugSource</strong> instruction representing the text of the source program containing the typedef declaration.</p>
+<p class="tableblock"><em>Line</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source line number at
+which the declaration appears in the <em>Source</em>.</p>
+<p class="tableblock"><em>Column</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the column number at
+which the first character of the declaration appears.</p>
+<p class="tableblock"><em>Parent</em> is the <em>&lt;id&gt;</em> of a debug instruction that represents the
+<a href="#LexicalScope">lexical scope</a> that contains the typedef declaration.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">7</p></td>
@@ -1712,20 +1661,15 @@ Describe a C/C++ <em>typedef declaration</em>.<br>
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="DebugTypeFunction"></a><strong>DebugTypeFunction</strong><br>
-<br>
-Describe a function type.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
- <em>Flags</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> formed by the bitwise-OR of values from the <a href="#DebugFlags"><strong>Debug Info Flags</strong></a> table.<br>
-<br>
-<em>Return Type</em> is a debug instruction that represents the type of return value of
- the function. If the function has no return value, this operand is
- <strong>OpTypeVoid</strong>.<br>
-<br>
- <em>Parameter Types</em> are debug instructions that describe the type of parameters of
- the function.<br></p></td>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="DebugTypeFunction"></a><strong>DebugTypeFunction</strong></p>
+<p class="tableblock">Describe a function type.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Flags</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> formed by the bitwise-OR of values from the <a href="#DebugFlags"><strong>Debug Info Flags</strong></a> table.</p>
+<p class="tableblock"><em>Return Type</em> is a debug instruction that represents the type of return value of
+the function. If the function has no return value, this operand is
+<strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Parameter Types</em> are debug instructions that describe the type of parameters of
+the function.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">8</p></td>
@@ -1750,39 +1694,28 @@ Describe a function type.<br>
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="10"><p class="tableblock"><a id="DebugTypeEnum"></a><strong>DebugTypeEnum</strong><br>
-<br>
-Describe an enumeration type.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
-<em>Name</em> is an <strong>OpString</strong> holding the name of the enumeration as it appears in the
- source program.<br>
-<br>
-<em>Underlying Type</em> is a debugging instruction that describes the underlying type
- of the enum in the source program. If the underlying type is not specified in
- the source program, this operand must refer to
- <a href="#DebugInfoNone"><strong>DebugInfoNone</strong></a>.<br>
- <br>
-<em>Source</em> is a <strong>DebugSource</strong> instruction representing the text of the source program containing the <em>enum</em> declaration.<br>
-<br>
-<em>Line</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source line number at
- which the enumeration declaration appears in the <em>Source</em>.<br>
-<br>
-<em>Column</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the column number at
- which the first character of the enumeration declaration appears.<br>
-<br>
-<em>Parent</em> is the <em>&lt;id&gt;</em> of a debug instruction that represents the
- <a href="#LexicalScope">lexical scope</a> that contains the enumeration type.<br>
-<br>
-<em>Size</em> is an <strong>OpConstant</strong> with 32-bit or 64-bit integer type and its value is
- the number of bits required to hold an instance of the enumeration type.<br>
-<br>
-<em>Flags</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> formed by the bitwise-OR of values from the <a href="#DebugFlags"><strong>Debug Info Flags</strong></a> table.<br>
-<br>
-Enumerators are encoded as trailing pairs of <em>Value</em> and corresponding <em>Name</em>.
+<td class="tableblock halign-left valign-top" colspan="10"><p class="tableblock"><a id="DebugTypeEnum"></a><strong>DebugTypeEnum</strong></p>
+<p class="tableblock">Describe an enumeration type.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Name</em> is an <strong>OpString</strong> holding the name of the enumeration as it appears in the
+source program.</p>
+<p class="tableblock"><em>Underlying Type</em> is a debugging instruction that describes the underlying type
+of the enum in the source program. If the underlying type is not specified in
+the source program, this operand must refer to
+<a href="#DebugInfoNone"><strong>DebugInfoNone</strong></a>.</p>
+<p class="tableblock"><em>Source</em> is a <strong>DebugSource</strong> instruction representing the text of the source program containing the <em>enum</em> declaration.</p>
+<p class="tableblock"><em>Line</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source line number at
+which the enumeration declaration appears in the <em>Source</em>.</p>
+<p class="tableblock"><em>Column</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the column number at
+which the first character of the enumeration declaration appears.</p>
+<p class="tableblock"><em>Parent</em> is the <em>&lt;id&gt;</em> of a debug instruction that represents the
+<a href="#LexicalScope">lexical scope</a> that contains the enumeration type.</p>
+<p class="tableblock"><em>Size</em> is an <strong>OpConstant</strong> with 32-bit or 64-bit integer type and its value is
+the number of bits required to hold an instance of the enumeration type.</p>
+<p class="tableblock"><em>Flags</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> formed by the bitwise-OR of values from the <a href="#DebugFlags"><strong>Debug Info Flags</strong></a> table.</p>
+<p class="tableblock">Enumerators are encoded as trailing pairs of <em>Value</em> and corresponding <em>Name</em>.
 <em>Values</em> must be the <em>&lt;id&gt;</em> of <strong>OpConstant</strong> instructions, with a 32-bit integer result
-type. <em>Name</em> must be the <em>&lt;id&gt;</em> of an <strong>OpString</strong> instruction.<br></p></td>
+type. <em>Name</em> must be the <em>&lt;id&gt;</em> of an <strong>OpString</strong> instruction.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">9</p></td>
@@ -1817,58 +1750,44 @@ type. <em>Name</em> must be the <em>&lt;id&gt;</em> of an <strong>OpString</stro
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="11"><p class="tableblock"><a id="DebugTypeComposite"></a><strong>DebugTypeComposite</strong><br>
-<br>
-Describe a <em>structure</em>, <em>class</em>, or <em>union</em> data type. The <em>Result &lt;id&gt;</em> of this
- instruction represents a <a href="#LexicalScope">lexical scope</a>.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
-<em>Tag</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> with a value from the
- <a href="#CompositeTypes">Composite Types</a> table that specifies the kind of the composite type.<br>
-<br>
-<em>Name</em> is an <strong>OpString</strong> holding the name of the type as it appears in the source
- program.<br>
-<br>
-<em>Source</em> is a <strong>DebugSource</strong> instruction representing the text of the source program containing the type declaration.<br>
-<br>
-<em>Line</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source line number at
- which the type declaration appears in the <em>Source</em>.<br>
-<br>
-<em>Column</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the column number at
- which the first character of the type declaration appears.<br>
-<br>
-<em>Parent</em> is the <em>&lt;id&gt;</em> of a debug instruction that represents the
- <a href="#LexicalScope">lexical scope</a> that contains the composite type. It must be
- one of the following: <a href="#DebugCompilationUnit"><strong>DebugCompilationUnit</strong></a>,
- <a href="#DebugFunction"><strong>DebugFunction</strong></a>,
- <a href="#DebugLexicalBlock"><strong>DebugLexicalBlock</strong></a>, or
- <a href="#DebugTypeComposite"><strong>DebugTypeComposite</strong></a>.<br>
-<br>
-<em>Linkage Name</em> is an <strong>OpString</strong>, holding the linkage name or mangled name of the
- composite.<br>
-<br>
-<em>Size</em> is a constant instruction with 32-bit or 64-bit integer type and its value is
- the number of bits required to hold an instance of the composite type.<br>
-<br>
-<em>Flags</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> formed by the bitwise-OR of values from the <a href="#DebugFlags"><strong>Debug Info Flags</strong></a> table.<br>
-<br>
-<em>Members</em> must be the <em>&lt;id&gt;s</em> of <a href="#DebugTypeMember"><strong>DebugTypeMember</strong></a>,
- <a href="#DebugFunction"><strong>DebugFunction</strong></a>,
- or <a href="#DebugTypeInheritance"><strong>DebugTypeInheritance</strong></a>. This could be a forward
- reference.<br>
-<br>
- <strong>Note:</strong> If <em>flags</em> contains the <strong>FlagUnknownPhysicalLayout</strong> flag, the <em>Size</em>
- is a placeholder value based on an assumed memory layout and may not correspond
- to the exact size of the composite by the implementation. <em>Size</em> will be at
- least greater than or equal to the highest <em>Offset</em> of any element in <em>Members</em>
- plus that members <em>Size</em>. The order of members in memory can be determined by
- the order of their <em>Offset</em> parameter.<br>
-<br>
-<strong>Note:</strong> To represent a source language opaque type, this instruction must have no
+<td class="tableblock halign-left valign-top" colspan="11"><p class="tableblock"><a id="DebugTypeComposite"></a><strong>DebugTypeComposite</strong></p>
+<p class="tableblock">Describe a <em>structure</em>, <em>class</em>, or <em>union</em> data type. The <em>Result &lt;id&gt;</em> of this
+instruction represents a <a href="#LexicalScope">lexical scope</a>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Tag</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> with a value from the
+<a href="#CompositeTypes">Composite Types</a> table that specifies the kind of the composite type.</p>
+<p class="tableblock"><em>Name</em> is an <strong>OpString</strong> holding the name of the type as it appears in the source
+program.</p>
+<p class="tableblock"><em>Source</em> is a <strong>DebugSource</strong> instruction representing the text of the source program containing the type declaration.</p>
+<p class="tableblock"><em>Line</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source line number at
+which the type declaration appears in the <em>Source</em>.</p>
+<p class="tableblock"><em>Column</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the column number at
+which the first character of the type declaration appears.</p>
+<p class="tableblock"><em>Parent</em> is the <em>&lt;id&gt;</em> of a debug instruction that represents the
+<a href="#LexicalScope">lexical scope</a> that contains the composite type. It must be
+one of the following: <a href="#DebugCompilationUnit"><strong>DebugCompilationUnit</strong></a>,
+<a href="#DebugFunction"><strong>DebugFunction</strong></a>,
+<a href="#DebugLexicalBlock"><strong>DebugLexicalBlock</strong></a>, or
+<a href="#DebugTypeComposite"><strong>DebugTypeComposite</strong></a>.</p>
+<p class="tableblock"><em>Linkage Name</em> is an <strong>OpString</strong>, holding the linkage name or mangled name of the
+composite.</p>
+<p class="tableblock"><em>Size</em> is a constant instruction with 32-bit or 64-bit integer type and its value is
+the number of bits required to hold an instance of the composite type.</p>
+<p class="tableblock"><em>Flags</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> formed by the bitwise-OR of values from the <a href="#DebugFlags"><strong>Debug Info Flags</strong></a> table.</p>
+<p class="tableblock"><em>Members</em> must be the <em>&lt;id&gt;</em>s of <a href="#DebugTypeMember"><strong>DebugTypeMember</strong></a>,
+<a href="#DebugFunction"><strong>DebugFunction</strong></a>,
+or <a href="#DebugTypeInheritance"><strong>DebugTypeInheritance</strong></a>. This could be a forward
+reference.</p>
+<p class="tableblock"><strong>Note:</strong> If <em>flags</em> contains the <strong>FlagUnknownPhysicalLayout</strong> flag, the <em>Size</em>
+is a placeholder value based on an assumed memory layout and may not correspond
+to the exact size of the composite by the implementation. <em>Size</em> will be at
+least greater than or equal to the highest <em>Offset</em> of any element in <em>Members</em>
+plus that members <em>Size</em>. The order of members in memory can be determined by
+the order of their <em>Offset</em> parameter.</p>
+<p class="tableblock"><strong>Note:</strong> To represent a source language opaque type, this instruction must have no
 <em>Members</em> operands, <em>Size</em> operand must be <a href="#DebugInfoNone"><strong>DebugInfoNone</strong></a>,
- and <em>Name</em> should be mangled in an implementation-defined manner to avoid
- clashes with user-defined names.</p></td>
+and <em>Name</em> should be mangled in an implementation-defined manner to avoid
+clashes with user-defined names.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">10</p></td>
@@ -1900,40 +1819,28 @@ Describe a <em>structure</em>, <em>class</em>, or <em>union</em> data type. The 
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="10"><p class="tableblock"><a id="DebugTypeMember"></a><strong>DebugTypeMember</strong><br>
-<br>
-Describe a data member of a <em>structure</em>, <em>class</em>, or <em>union</em>.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
-<em>Name</em> is an <strong>OpString</strong> holding the name of the member as it appears in the
- source program.<br>
-<br>
-<em>Type</em> is a debug type instruction that represents the type of the member.<br>
-<br>
-<em>Source</em> is a <strong>DebugSource</strong> instruction representing the text of the source program containing the member declaration.<br>
-<br>
-<em>Line</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source line number at
- which the member declaration appears in the <em>Source</em>.<br>
-<br>
-<em>Column</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the column number at
- which the first character of the member declaration appears.<br>
-<br>
-<em>Offset</em> is a constant instruction with integral type, and its value is the memory
- offset in bits from the beginning of the <em>Scope</em> type.<br>
-<br>
-<em>Size</em> is a constant instruction with 32-bit or 64-bit integer type and its value is
- the number of bits the member occupies within the <em>Scope</em> type.<br>
-<br>
-<em>Flags</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> formed by the bitwise-OR of values from the <a href="#DebugFlags"><strong>Debug Info Flags</strong></a> table.<br>
-<br>
-<em>Value</em> is a constant instruction representing initialization value in case of
- <em>const static</em> qualified member in <em>C++</em>.<br>
-<br>
- <strong>Note:</strong> If <em>flags</em> contains the <strong>FlagUnknownPhysicalLayout</strong> flag, the <em>Size</em>
- and <em>Offset</em> are placeholder values based on an assumed memory layout and may
- not correspond to the exact size of the composite by the implementation. <em>Size</em>
- will be greater than zero.<br></p></td>
+<td class="tableblock halign-left valign-top" colspan="10"><p class="tableblock"><a id="DebugTypeMember"></a><strong>DebugTypeMember</strong></p>
+<p class="tableblock">Describe a data member of a <em>structure</em>, <em>class</em>, or <em>union</em>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Name</em> is an <strong>OpString</strong> holding the name of the member as it appears in the
+source program.</p>
+<p class="tableblock"><em>Type</em> is a debug type instruction that represents the type of the member.</p>
+<p class="tableblock"><em>Source</em> is a <strong>DebugSource</strong> instruction representing the text of the source program containing the member declaration.</p>
+<p class="tableblock"><em>Line</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source line number at
+which the member declaration appears in the <em>Source</em>.</p>
+<p class="tableblock"><em>Column</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the column number at
+which the first character of the member declaration appears.</p>
+<p class="tableblock"><em>Offset</em> is a constant instruction with integral type, and its value is the memory
+offset in bits from the beginning of the <em>Scope</em> type.</p>
+<p class="tableblock"><em>Size</em> is a constant instruction with 32-bit or 64-bit integer type and its value is
+the number of bits the member occupies within the <em>Scope</em> type.</p>
+<p class="tableblock"><em>Flags</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> formed by the bitwise-OR of values from the <a href="#DebugFlags"><strong>Debug Info Flags</strong></a> table.</p>
+<p class="tableblock"><em>Value</em> is a constant instruction representing initialization value in case of
+<em>const static</em> qualified member in <em>C++</em>.</p>
+<p class="tableblock"><strong>Note:</strong> If <em>flags</em> contains the <strong>FlagUnknownPhysicalLayout</strong> flag, the <em>Size</em>
+and <em>Offset</em> are placeholder values based on an assumed memory layout and may
+not correspond to the exact size of the composite by the implementation. <em>Size</em>
+will be greater than zero.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">11</p></td>
@@ -1959,23 +1866,17 @@ Describe a data member of a <em>structure</em>, <em>class</em>, or <em>union</em
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="5"><p class="tableblock"><a id="DebugTypeInheritance"></a><strong>DebugTypeInheritance</strong><br>
-<br>
-Describe the inheritance relationship with a parent <em>class</em> or <em>structure</em>.
-The Result of this instruction can be used as a member of a composite type.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
-<em>Parent</em> is a debug instruction representing a class or structure the
- <em>Child Type</em> is derived from.<br>
-<br>
-<em>Offset</em> is a constant instruction with integral type and its value is the offset of the
- <em>Parent Type</em> in bits in layout of the <em>Child Type</em>.<br>
-<br>
-<em>Size</em> is a constant instruction with 32-bit or 64-bit integer type and its value is
- the number of bits the <em>Parent type</em> occupies within the <em>Child Type</em>.<br>
-<br>
-<em>Flags</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> formed by the bitwise-OR of values from the <a href="#DebugFlags"><strong>Debug Info Flags</strong></a> table.<br></p></td>
+<td class="tableblock halign-left valign-top" colspan="5"><p class="tableblock"><a id="DebugTypeInheritance"></a><strong>DebugTypeInheritance</strong></p>
+<p class="tableblock">Describe the inheritance relationship with a parent <em>class</em> or <em>structure</em>.
+The Result of this instruction can be used as a member of a composite type.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Parent</em> is a debug instruction representing a class or structure the
+ <em>Child Type</em> is derived from.</p>
+<p class="tableblock"><em>Offset</em> is a constant instruction with integral type and its value is the offset of the
+ <em>Parent Type</em> in bits in layout of the <em>Child Type</em>.</p>
+<p class="tableblock"><em>Size</em> is a constant instruction with 32-bit or 64-bit integer type and its value is
+ the number of bits the <em>Parent type</em> occupies within the <em>Child Type</em>.</p>
+<p class="tableblock"><em>Flags</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> formed by the bitwise-OR of values from the <a href="#DebugFlags"><strong>Debug Info Flags</strong></a> table.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">12</p></td>
@@ -1994,15 +1895,11 @@ The Result of this instruction can be used as a member of a composite type.<br>
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><a id="DebugTypePtrToMember"></a><strong>DebugTypePtrToMember</strong><br>
-<br>
-Describe the type of an object that is a pointer to a structure or class member.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
-<em>Member Type</em> is a debug instruction representing the type of the member.<br>
-<br>
-<em>Parent</em> is a debug instruction, representing a structure or class type.<br></p></td>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><a id="DebugTypePtrToMember"></a><strong>DebugTypePtrToMember</strong></p>
+<p class="tableblock">Describe the type of an object that is a pointer to a structure or class member.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Member Type</em> is a debug instruction representing the type of the member.</p>
+<p class="tableblock"><em>Parent</em> is a debug instruction, representing a structure or class type.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">13</p></td>
@@ -2022,18 +1919,13 @@ Describe the type of an object that is a pointer to a structure or class member.
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><a id="DebugTypeTemplate"></a><strong>DebugTypeTemplate</strong><br>
-<br>
-Describe an instantiated template of <em>class</em>, <em>struct</em>, or <em>function</em> in C++.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
-<em>Target</em> is a debug instruction representing the class, struct, or function that has
- template parameter(s).<br>
-<br>
-<em>Parameters</em> are debug instructions representing the template parameters for
- this particular instantiation.<br>
-<br></p></td>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><a id="DebugTypeTemplate"></a><strong>DebugTypeTemplate</strong></p>
+<p class="tableblock">Describe an instantiated template of <em>class</em>, <em>struct</em>, or <em>function</em> in C++.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Target</em> is a debug instruction representing the class, struct, or function that has
+ template parameter(s).</p>
+<p class="tableblock"><em>Parameters</em> are debug instructions representing the template parameters for
+ this particular instantiation.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">14</p></td>
@@ -2054,29 +1946,21 @@ Describe an instantiated template of <em>class</em>, <em>struct</em>, or <em>fun
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="7"><p class="tableblock"><a id="DebugTypeTemplateParameter"></a><strong>DebugTypeTemplateParameter</strong><br>
-<br>
-Describe a formal parameter of a C++ template instantiation.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
-<em>Name</em> is an <strong>OpString</strong> holding the name of the template parameter.<br>
-<br>
-<em>Actual Type</em> is a debug instruction representing the actual type of the formal
- parameter for this particular instantiation.<br>
-<br>
- If this instruction describes a template value parameter, the <em>Value</em> is
+<td class="tableblock halign-left valign-top" colspan="7"><p class="tableblock"><a id="DebugTypeTemplateParameter"></a><strong>DebugTypeTemplateParameter</strong></p>
+<p class="tableblock">Describe a formal parameter of a C++ template instantiation.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Name</em> is an <strong>OpString</strong> holding the name of the template parameter.</p>
+<p class="tableblock"><em>Actual Type</em> is a debug instruction representing the actual type of the formal
+ parameter for this particular instantiation.</p>
+<p class="tableblock"> If this instruction describes a template value parameter, the <em>Value</em> is
  represented by a constant instruction with an integer result type. For a template type
  parameter, the <em>Value</em> operand must be the <em>Result &lt;id&gt;</em> of
- <a href="#DebugInfoNone"><strong>DebugInfoNone</strong></a>.<br>
-<br>
-<em>Source</em> is a <strong>DebugSource</strong> instruction representing the text of the source program containing the template instantiation.<br>
-<br>
-<em>Line</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source line number at
- which the template parameter declaration appears in the <em>Source</em>.<br>
-<br>
-<em>Column</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the column number at
- which the first character of the template parameter declaration appears.<br></p></td>
+ <a href="#DebugInfoNone"><strong>DebugInfoNone</strong></a>.</p>
+<p class="tableblock"><em>Source</em> is a <strong>DebugSource</strong> instruction representing the text of the source program containing the template instantiation.</p>
+<p class="tableblock"><em>Line</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source line number at
+ which the template parameter declaration appears in the <em>Source</em>.</p>
+<p class="tableblock"><em>Column</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the column number at
+ which the first character of the template parameter declaration appears.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">15</p></td>
@@ -2100,24 +1984,17 @@ Describe a formal parameter of a C++ template instantiation.<br>
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="6"><p class="tableblock"><a id="DebugTypeTemplateTemplateParameter"></a><strong>DebugTypeTemplateTemplateParameter</strong><br>
-<br>
- Describe a template template parameter of a C++ template instantiation.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
-<em>Name</em> is an <strong>OpString</strong> holding the name of the template template parameter<br>
-<br>
-<em>Template Name</em> is an <strong>OpString</strong> holding the name of the template used as
- template parameter in this particular instantiation.<br>
-<br>
-<em>Source</em> is a <strong>DebugSource</strong> instruction representing the text of the source program containing the template instantiation.<br>
-<br>
-<em>Line</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source line number at
- which the template template parameter declaration appears in the <em>Source</em>.<br>
-<br>
-<em>Column</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the column number at
- which the first character of the template template parameter declaration appears.<br></p></td>
+<td class="tableblock halign-left valign-top" colspan="6"><p class="tableblock"><a id="DebugTypeTemplateTemplateParameter"></a><strong>DebugTypeTemplateTemplateParameter</strong></p>
+<p class="tableblock"> Describe a template template parameter of a C++ template instantiation.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Name</em> is an <strong>OpString</strong> holding the name of the template template parameter</p>
+<p class="tableblock"><em>Template Name</em> is an <strong>OpString</strong> holding the name of the template used as
+ template parameter in this particular instantiation.</p>
+<p class="tableblock"><em>Source</em> is a <strong>DebugSource</strong> instruction representing the text of the source program containing the template instantiation.</p>
+<p class="tableblock"><em>Line</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source line number at
+ which the template template parameter declaration appears in the <em>Source</em>.</p>
+<p class="tableblock"><em>Column</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the column number at
+ which the first character of the template template parameter declaration appears.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">16</p></td>
@@ -2140,27 +2017,19 @@ Describe a formal parameter of a C++ template instantiation.<br>
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="6"><p class="tableblock"><a id="DebugTypeTemplateParameterPack"></a><strong>DebugTypeTemplateParameterPack</strong><br>
-<br>
-Describe the expanded template parameter pack in a variadic template instantiation
- in C++.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
-<em>Name</em> is an <strong>OpString</strong> holding the name of the template parameter pack.<br>
-<br>
-<em>Source</em> is a <strong>DebugSource</strong> instruction representing the text of the source program containing the template instantiation.<br>
-<br>
-<em>Line</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source line number at
- which the template parameter pack declaration appears in the <em>Source</em>.<br>
-<br>
-<em>Column</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the column number at
- which the first character of the template parameter pack declaration appears.<br>
-<br>
-<em>Template parameters</em> are
+<td class="tableblock halign-left valign-top" colspan="6"><p class="tableblock"><a id="DebugTypeTemplateParameterPack"></a><strong>DebugTypeTemplateParameterPack</strong></p>
+<p class="tableblock">Describe the expanded template parameter pack in a variadic template instantiation
+ in C++.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Name</em> is an <strong>OpString</strong> holding the name of the template parameter pack.</p>
+<p class="tableblock"><em>Source</em> is a <strong>DebugSource</strong> instruction representing the text of the source program containing the template instantiation.</p>
+<p class="tableblock"><em>Line</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source line number at
+ which the template parameter pack declaration appears in the <em>Source</em>.</p>
+<p class="tableblock"><em>Column</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the column number at
+ which the first character of the template parameter pack declaration appears.</p>
+<p class="tableblock"><em>Template parameters</em> are
  <a href="#DebugTypeTemplateParameter"><strong>DebugTypeTemplateParameter</strong></a>s describing the
- expanded parameter pack in the variadic template instantiation.<br>
-<br></p></td>
+ expanded parameter pack in the variadic template instantiation.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">17</p></td>
@@ -2191,48 +2060,36 @@ Describe the expanded template parameter pack in a variadic template instantiati
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="11"><p class="tableblock"><a id="DebugGlobalVariable"></a><strong>DebugGlobalVariable</strong><br>
-<br>
- Describe a source global variable.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
-<em>Name</em> is an <strong>OpString</strong>, holding the name of the variable as it appears in the
- source program.<br>
-<br>
-<em>Type</em> is a debug instruction that represents the type of the variable.<br>
-<br>
-<em>Source</em> is a <strong>DebugSource</strong> instruction representing the text of the source program containing the source global variable declaration.<br>
-<br>
-<em>Line</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source line number at
- which the source global variable declaration appears in the <em>Source</em>.<br>
-<br>
-<em>Column</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the column number at
- which the first character of the source global variable declaration appears.<br>
-<br>
-<em>Parent</em> is the <em>&lt;id&gt;</em> of a debug instruction that represents the
+<td class="tableblock halign-left valign-top" colspan="11"><p class="tableblock"><a id="DebugGlobalVariable"></a><strong>DebugGlobalVariable</strong></p>
+<p class="tableblock"> Describe a source global variable.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Name</em> is an <strong>OpString</strong>, holding the name of the variable as it appears in the
+ source program.</p>
+<p class="tableblock"><em>Type</em> is a debug instruction that represents the type of the variable.</p>
+<p class="tableblock"><em>Source</em> is a <strong>DebugSource</strong> instruction representing the text of the source program containing the source global variable declaration.</p>
+<p class="tableblock"><em>Line</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source line number at
+ which the source global variable declaration appears in the <em>Source</em>.</p>
+<p class="tableblock"><em>Column</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the column number at
+ which the first character of the source global variable declaration appears.</p>
+<p class="tableblock"><em>Parent</em> is the <em>&lt;id&gt;</em> of a debug instruction that represents the
  <a href="#LexicalScope">lexical scope</a> that contains the source global variable
  declaration. It must be one of the following:
  <a href="#DebugCompilationUnit"><strong>DebugCompilationUnit</strong></a>,
  <a href="#DebugFunction"><strong>DebugFunction</strong></a>,
  <a href="#DebugLexicalBlock"><strong>DebugLexicalBlock</strong></a>, or
- <a href="#DebugTypeComposite"><strong>DebugTypeComposite</strong></a>.<br>
-<br>
-<em>Linkage Name</em> is an <strong>OpString</strong>, holding the linkage name of the variable.<br>
-<br>
-<em>Variable</em> can hold two kinds of values.  First it can hold the <em>&lt;id&gt;</em> of the
+ <a href="#DebugTypeComposite"><strong>DebugTypeComposite</strong></a>.</p>
+<p class="tableblock"><em>Linkage Name</em> is an <strong>OpString</strong>, holding the linkage name of the variable.</p>
+<p class="tableblock"><em>Variable</em> can hold two kinds of values.  First it can hold the <em>&lt;id&gt;</em> of the
  source global variable or constant that is described by this instruction. If
  the variable is optimized out, this operand can be the <em>&lt;id&gt;</em> of a
  <a href="#DebugExpression"><strong>DebugExpression</strong></a> instruction that contains the constant
  value of the variable that was optimized out. Otherwise this operand must be
- <a href="#DebugInfoNone"><strong>DebugInfoNone</strong></a>.<br>
-<br>
-<em>Flags</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> formed by the bitwise-OR of values from the <a href="#DebugFlags"><strong>Debug Info Flags</strong></a> table.<br>
-<br>
-If the source global variable represents a defining declaration
+ <a href="#DebugInfoNone"><strong>DebugInfoNone</strong></a>.</p>
+<p class="tableblock"><em>Flags</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> formed by the bitwise-OR of values from the <a href="#DebugFlags"><strong>Debug Info Flags</strong></a> table.</p>
+<p class="tableblock">If the source global variable represents a defining declaration
  for a C++ static data member of a structure, class, or union, the optional
  <em>Static Member Declaration</em> operand refers to the debugging type of the
- previously declared variable, i.e.  <a href="#DebugTypeMember"><strong>DebugTypeMember</strong></a>.<br></p></td>
+ previously declared variable, i.e.  <a href="#DebugTypeMember"><strong>DebugTypeMember</strong></a>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">18</p></td>
@@ -2266,33 +2123,22 @@ If the source global variable represents a defining declaration
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><a id="DebugFunctionDeclaration"></a><strong>DebugFunctionDeclaration</strong><br>
-<br>
-Describe a function or method declaration.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
-<em>Name</em> is an <strong>OpString</strong>, holding the name of the function as it appears in the
- source program.<br>
-<br>
-<em>Type</em> is an <a href="#DebugTypeFunction"><strong>DebugTypeFunction</strong></a> instruction that
- represents the type of the function.<br>
-<br>
-<em>Source</em> is a <strong>DebugSource</strong> instruction representing the text of the source program containing the function declaration.<br>
-<br>
-<em>Line</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source line number at
- which the function declaration appears in the <em>Source</em>.<br>
-<br>
-<em>Column</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the column number at
- which the first character of the function declaration appears.<br>
-<br>
-<em>Parent</em> is the <em>&lt;id&gt;</em> of a debug instruction that represents the
- <a href="#LexicalScope">lexical scope</a> that contains the function declaration.<br>
-<br>
-<em>Linkage Name</em> is an <strong>OpString</strong>, holding the linkage name of the function.<br>
-<br>
- <em>Flags</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> formed by the bitwise-OR of values from the <a href="#DebugFlags"><strong>Debug Info Flags</strong></a> table.<br>
- <br></p></td>
+<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><a id="DebugFunctionDeclaration"></a><strong>DebugFunctionDeclaration</strong></p>
+<p class="tableblock">Describe a function or method declaration.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Name</em> is an <strong>OpString</strong>, holding the name of the function as it appears in the
+ source program.</p>
+<p class="tableblock"><em>Type</em> is an <a href="#DebugTypeFunction"><strong>DebugTypeFunction</strong></a> instruction that
+ represents the type of the function.</p>
+<p class="tableblock"><em>Source</em> is a <strong>DebugSource</strong> instruction representing the text of the source program containing the function declaration.</p>
+<p class="tableblock"><em>Line</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source line number at
+ which the function declaration appears in the <em>Source</em>.</p>
+<p class="tableblock"><em>Column</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the column number at
+ which the first character of the function declaration appears.</p>
+<p class="tableblock"><em>Parent</em> is the <em>&lt;id&gt;</em> of a debug instruction that represents the
+ <a href="#LexicalScope">lexical scope</a> that contains the function declaration.</p>
+<p class="tableblock"><em>Linkage Name</em> is an <strong>OpString</strong>, holding the linkage name of the function.</p>
+<p class="tableblock"> <em>Flags</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> formed by the bitwise-OR of values from the <a href="#DebugFlags"><strong>Debug Info Flags</strong></a> table.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">19</p></td>
@@ -2303,7 +2149,7 @@ Describe a function or method declaration.<br>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt; Column</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt; Parent</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt; Linkage Name</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <a href="#DebugFlags"><em>Flags</em></a><br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <a href="#DebugFlags"><em>Flags</em></a></p></td>
 </tr>
 </tbody>
 </table>
@@ -2323,39 +2169,27 @@ Describe a function or method declaration.<br>
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="11"><p class="tableblock"><a id="DebugFunction"></a><strong>DebugFunction</strong><br>
-<br>
-Describe a function or method definition. The <em>Result &lt;id&gt;</em> of this instruction
- represents a <a href="#LexicalScope">lexical scope</a>.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
-<em>Name</em> is an <strong>OpString</strong>, holding the name of the function as it appears in the
- source program.<br>
-<br>
-<em>Type</em> is an <a href="#DebugTypeFunction"><strong>DebugTypeFunction</strong></a> instruction that
- represents the type of the function.<br>
-<br>
-<em>Source</em> is a <strong>DebugSource</strong> instruction representing the text of the source program containing the function definition.<br>
-<br>
-<em>Line</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source line number at
- which the function declaration appears in the <em>Source</em>.<br>
-<br>
-<em>Column</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the column number at
- which the first character of the function declaration appears.<br>
-<br>
-<em>Parent</em> is the <em>&lt;id&gt;</em> of a debug instruction that represents the
- <a href="#LexicalScope">lexical scope</a> that contains the function definition.<br>
-<br>
-<em>Linkage Name</em> is an <strong>OpString</strong>, holding the linkage name of the function.<br>
-<br>
- <em>Flags</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> formed by the bitwise-OR of values from the <a href="#DebugFlags"><strong>Debug Info Flags</strong></a> table.<br>
- <br>
-<em>Scope Line</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the line number in
- the source program at which the function lexical scope begins.<br>
-<br>
-<em>Declaration</em> is <a href="#DebugFunctionDeclaration"><strong>DebugFunctionDeclaration</strong></a>
- that represents non-defining declaration of the function.<br></p></td>
+<td class="tableblock halign-left valign-top" colspan="11"><p class="tableblock"><a id="DebugFunction"></a><strong>DebugFunction</strong></p>
+<p class="tableblock">Describe a function or method definition. The <em>Result &lt;id&gt;</em> of this instruction
+ represents a <a href="#LexicalScope">lexical scope</a>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Name</em> is an <strong>OpString</strong>, holding the name of the function as it appears in the
+ source program.</p>
+<p class="tableblock"><em>Type</em> is an <a href="#DebugTypeFunction"><strong>DebugTypeFunction</strong></a> instruction that
+ represents the type of the function.</p>
+<p class="tableblock"><em>Source</em> is a <strong>DebugSource</strong> instruction representing the text of the source program containing the function definition.</p>
+<p class="tableblock"><em>Line</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source line number at
+ which the function declaration appears in the <em>Source</em>.</p>
+<p class="tableblock"><em>Column</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the column number at
+ which the first character of the function declaration appears.</p>
+<p class="tableblock"><em>Parent</em> is the <em>&lt;id&gt;</em> of a debug instruction that represents the
+ <a href="#LexicalScope">lexical scope</a> that contains the function definition.</p>
+<p class="tableblock"><em>Linkage Name</em> is an <strong>OpString</strong>, holding the linkage name of the function.</p>
+<p class="tableblock"> <em>Flags</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> formed by the bitwise-OR of values from the <a href="#DebugFlags"><strong>Debug Info Flags</strong></a> table.</p>
+<p class="tableblock"><em>Scope Line</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the line number in
+ the source program at which the function lexical scope begins.</p>
+<p class="tableblock"><em>Declaration</em> is <a href="#DebugFunctionDeclaration"><strong>DebugFunctionDeclaration</strong></a>
+ that represents non-defining declaration of the function.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">20</p></td>
@@ -2380,19 +2214,14 @@ Describe a function or method definition. The <em>Result &lt;id&gt;</em> of this
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><a id="DebugFunctionDefinition"></a><strong>DebugFunctionDefinition</strong><br>
-<br>
-Describe a function definition. This instruction must appear in the entry basic block of
-an <strong>OpFunction</strong> and there must be at most one such instruction.<br>
-<br>
- The referenced <strong>DebugFunction</strong> must not be referenced by any other
- <strong>DebugFunctionDefinition</strong>.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
-<em>Function</em> is the <em>&lt;id&gt;</em> of a <strong>DebugFunction</strong> instruction that describes this function.<br>
-<br>
-<em>Definition</em> is the <em>&lt;id&gt;</em> of the <strong>OpFunction</strong> that this instruction is inside.<br></p></td>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><a id="DebugFunctionDefinition"></a><strong>DebugFunctionDefinition</strong></p>
+<p class="tableblock">Describe a function definition. This instruction must appear in the entry basic block of
+an <strong>OpFunction</strong> and there must be at most one such instruction.</p>
+<p class="tableblock"> The referenced <strong>DebugFunction</strong> must not be referenced by any other
+ <strong>DebugFunctionDefinition</strong>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Function</em> is the <em>&lt;id&gt;</em> of a <strong>DebugFunction</strong> instruction that describes this function.</p>
+<p class="tableblock"><em>Definition</em> is the <em>&lt;id&gt;</em> of the <strong>OpFunction</strong> that this instruction is inside.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">101</p></td>
@@ -2415,29 +2244,22 @@ an <strong>OpFunction</strong> and there must be at most one such instruction.<b
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="6"><p class="tableblock"><a id="DebugLexicalBlock"></a><strong>DebugLexicalBlock</strong><br>
-<br>
-Describe a lexical block in the source program. The <em>Result &lt;id&gt;</em> of this
- instruction represents a <a href="#LexicalScope">lexical scope</a>.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
-<em>Source</em> is a <strong>DebugSource</strong> instruction representing the text of the source program containing the lexical block.<br>
-<br>
-<em>Line</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source line number at
- which the lexical block begins in the <em>Source</em>.<br>
-<br>
-<em>Column</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the column number at
- which the lexical block begins.<br>
-<br>
-<em>Parent</em> is the <em>&lt;id&gt;</em> of a debug instruction that represents the
+<td class="tableblock halign-left valign-top" colspan="6"><p class="tableblock"><a id="DebugLexicalBlock"></a><strong>DebugLexicalBlock</strong></p>
+<p class="tableblock">Describe a lexical block in the source program. The <em>Result &lt;id&gt;</em> of this
+ instruction represents a <a href="#LexicalScope">lexical scope</a>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Source</em> is a <strong>DebugSource</strong> instruction representing the text of the source program containing the lexical block.</p>
+<p class="tableblock"><em>Line</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source line number at
+ which the lexical block begins in the <em>Source</em>.</p>
+<p class="tableblock"><em>Column</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the column number at
+ which the lexical block begins.</p>
+<p class="tableblock"><em>Parent</em> is the <em>&lt;id&gt;</em> of a debug instruction that represents the
  <a href="#LexicalScope">lexical scope</a> containing the lexical block. Entities
  in the global lexical scope should have <em>Parent</em> referring to a
- <a href="#DebugCompilationUnit"><strong>DebugCompilationUnit</strong></a>.<br>
-<br>
- The presence of the <em>Name</em> operand indicates that this instruction represents a
+ <a href="#DebugCompilationUnit"><strong>DebugCompilationUnit</strong></a>.</p>
+<p class="tableblock"> The presence of the <em>Name</em> operand indicates that this instruction represents a
  C++ namespace. This operand refers to an <strong>OpString</strong> holding the name of the
- namespace. For anonymous C++ namespaces, the name must be an empty string.<br></p></td>
+ namespace. For anonymous C++ namespaces, the name must be an empty string.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">21</p></td>
@@ -2458,19 +2280,14 @@ Describe a lexical block in the source program. The <em>Result &lt;id&gt;</em> o
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="DebugLexicalBlockDiscriminator"></a><strong>DebugLexicalBlockDiscriminator</strong><br>
-<br>
-Distinguish lexical blocks on a single line in the source program.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
-<em>Source</em> is a <strong>DebugSource</strong> instruction representing the text of the source program containing the lexical block.<br>
-<br>
-<em>Parent</em> is the <em>&lt;id&gt;</em> of a debug instruction that represents the
- <a href="#LexicalScope">lexical scope</a> containing the lexical block.<br>
-<br>
-<em>Discriminator</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting a DWARF
- discriminator value for instructions in the lexical block.<br></p></td>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="DebugLexicalBlockDiscriminator"></a><strong>DebugLexicalBlockDiscriminator</strong></p>
+<p class="tableblock">Distinguish lexical blocks on a single line in the source program.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Source</em> is a <strong>DebugSource</strong> instruction representing the text of the source program containing the lexical block.</p>
+<p class="tableblock"><em>Parent</em> is the <em>&lt;id&gt;</em> of a debug instruction that represents the
+ <a href="#LexicalScope">lexical scope</a> containing the lexical block.</p>
+<p class="tableblock"><em>Discriminator</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting a DWARF
+ discriminator value for instructions in the lexical block.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">22</p></td>
@@ -2488,23 +2305,18 @@ Distinguish lexical blocks on a single line in the source program.<br>
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><a id="DebugScope"></a><strong>DebugScope</strong><br>
-<br>
-Provide information about a previously declared
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><a id="DebugScope"></a><strong>DebugScope</strong></p>
+<p class="tableblock">Provide information about a previously declared
  <a href="#LexicalScope">lexical scope</a>. This instruction delimits the start of a
  contiguous group of instructions, to be ended by any of the following: the next
  end of block, the next <strong>DebugScope</strong> instruction, or the next <strong>DebugNoScope</strong>
- instruction.<br>
-<br>
- This instruction must only appear within a block.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
- <em>Scope</em> is a previously declared <a href="#LexicalScope">lexical scope</a>.<br>
-<br>
- <em>Inlined</em> is a <a href="#DebugInlinedAt"><strong>DebugInlinedAt</strong></a> instruction that represents
+ instruction.</p>
+<p class="tableblock"> This instruction must only appear within a block.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"> <em>Scope</em> is a previously declared <a href="#LexicalScope">lexical scope</a>.</p>
+<p class="tableblock"> <em>Inlined</em> is a <a href="#DebugInlinedAt"><strong>DebugInlinedAt</strong></a> instruction that represents
  the <a href="#LexicalScope">lexical scope</a> and location to where <em>Scope</em> instructions
- were inlined.<br></p></td>
+ were inlined.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">23</p></td>
@@ -2520,14 +2332,11 @@ Provide information about a previously declared
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="DebugNoScope"></a><strong>DebugNoScope</strong><br>
-<br>
-Delimit the end of a contiguous group of instructions started by the
- previous <strong>DebugScope</strong>.<br>
-<br>
- This instruction must only appear within a block.<br>
-<br>
- <em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="DebugNoScope"></a><strong>DebugNoScope</strong></p>
+<p class="tableblock">Delimit the end of a contiguous group of instructions started by the
+ previous <strong>DebugScope</strong>.</p>
+<p class="tableblock"> This instruction must only appear within a block.</p>
+<p class="tableblock"> <em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">24</p></td>
@@ -2582,32 +2391,24 @@ Declare to where instructions grouped together by a <a href="#DebugScope"><stron
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="6"><p class="tableblock"><a id="DebugLine"></a><strong>DebugLine</strong><br>
-<br>
-Specify source-level line and column information. This information applies to all
+<td class="tableblock halign-left valign-top" colspan="6"><p class="tableblock"><a id="DebugLine"></a><strong>DebugLine</strong></p>
+<p class="tableblock">Specify source-level line and column information. This information applies to all
 following instructions, up to the first occurrence of any of the following: the
 next end of block, the next <strong>DebugLine</strong> instruction, or the next <strong>DebugNoLine</strong>
-instruction.<br>
-<br>
- This instruction must only appear within a block.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
- <em>Source</em> is a previously declared <a href="#DebugSource"><strong>DebugSource</strong></a> indicating the file
- containing the location.<br>
-<br>
- <em>Line Start</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source
- line number where the location begins.<br>
-<br>
- <em>Line End</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source
- line number where the location ends. This must be greater than or equal to <em>Line End</em>.<br>
-<br>
- <em>Column Start</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source
- column number where the location begins.<br>
-<br>
- <em>Column End</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source
+instruction.</p>
+<p class="tableblock"> This instruction must only appear within a block.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"> <em>Source</em> is a previously declared <a href="#DebugSource"><strong>DebugSource</strong></a> indicating the file
+ containing the location.</p>
+<p class="tableblock"> <em>Line Start</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source
+ line number where the location begins.</p>
+<p class="tableblock"> <em>Line End</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source
+ line number where the location ends. This must be greater than or equal to <em>Line End</em>.</p>
+<p class="tableblock"> <em>Column Start</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source
+ column number where the location begins.</p>
+<p class="tableblock"> <em>Column End</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source
  column number where the location ends. This must be greater than or equal to <em>Column Start</em>
- if <em>Line Start</em> equals <em>Line End</em>.<br></p></td>
+ if <em>Line Start</em> equals <em>Line End</em>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">103</p></td>
@@ -2625,14 +2426,11 @@ instruction.<br>
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="DebugNoLine"></a><strong>DebugNoLine</strong><br>
-<br>
-Discontinue any source-level line and column information specified by any previous
-<strong>DebugLine</strong> instruction.<br>
-<br>
- This instruction must only appear within a block.<br>
-<br>
- <em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="DebugNoLine"></a><strong>DebugNoLine</strong></p>
+<p class="tableblock">Discontinue any source-level line and column information specified by any previous
+<strong>DebugLine</strong> instruction.</p>
+<p class="tableblock"> This instruction must only appear within a block.</p>
+<p class="tableblock"> <em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">104</p></td>
@@ -2656,34 +2454,24 @@ Discontinue any source-level line and column information specified by any previo
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><a id="DebugLocalVariable"></a><strong>DebugLocalVariable</strong><br>
-<br>
- Describe a <a href="#LocalVariable">local variable</a>.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
-<em>Name</em> is an <strong>OpString</strong>, holding the name of the variable as it appears in the
- source program.<br>
-<br>
-<em>Type</em> is a debugging instruction that represents the type of the
- <a href="#LocalVariable">local variable</a>.<br>
-<br>
-<em>Source</em> is a <strong>DebugSource</strong> instruction representing the text of the source program containing the <a href="#LocalVariable">local variable</a> declaration.<br>
-<br>
-<em>Line</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source line number at
- which the <a href="#LocalVariable">local variable</a> declaration appears in the <em>Source</em>.<br>
-<br>
-<em>Column</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the column number at
- which the first character of the <a href="#LocalVariable">local variable</a> declaration appears.<br>
-<br>
-<em>Parent</em> is the <em>&lt;id&gt;</em> of a debug instruction that represents the
+<td class="tableblock halign-left valign-top" colspan="9"><p class="tableblock"><a id="DebugLocalVariable"></a><strong>DebugLocalVariable</strong></p>
+<p class="tableblock"> Describe a <a href="#LocalVariable">local variable</a>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Name</em> is an <strong>OpString</strong>, holding the name of the variable as it appears in the
+ source program.</p>
+<p class="tableblock"><em>Type</em> is a debugging instruction that represents the type of the
+ <a href="#LocalVariable">local variable</a>.</p>
+<p class="tableblock"><em>Source</em> is a <strong>DebugSource</strong> instruction representing the text of the source program containing the <a href="#LocalVariable">local variable</a> declaration.</p>
+<p class="tableblock"><em>Line</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source line number at
+ which the <a href="#LocalVariable">local variable</a> declaration appears in the <em>Source</em>.</p>
+<p class="tableblock"><em>Column</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the column number at
+ which the first character of the <a href="#LocalVariable">local variable</a> declaration appears.</p>
+<p class="tableblock"><em>Parent</em> is the <em>&lt;id&gt;</em> of a debug instruction that represents the
  <a href="#LexicalScope">lexical scope</a> that contains the the
- <a href="#LocalVariable">local variable</a> declaration.<br>
-<br>
- <em>Flags</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> formed by the bitwise-OR of values from the <a href="#DebugFlags"><strong>Debug Info Flags</strong></a> table.<br>
-<br>
-If <em>ArgNumber</em> operand is present, this instruction represents a function formal
- parameter. The argument is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong>.<br></p></td>
+ <a href="#LocalVariable">local variable</a> declaration.</p>
+<p class="tableblock"> <em>Flags</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> formed by the bitwise-OR of values from the <a href="#DebugFlags"><strong>Debug Info Flags</strong></a> table.</p>
+<p class="tableblock">If <em>ArgNumber</em> operand is present, this instruction represents a function formal
+ parameter. The argument is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">26</p></td>
@@ -2707,17 +2495,13 @@ If <em>ArgNumber</em> operand is present, this instruction represents a function
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><a id="DebugInlinedVariable"></a><strong>DebugInlinedVariable</strong><br>
-<br>
- Describe an inlined <a href="#LocalVariable">local variable</a>.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
-<em>Variable</em> is a debug instruction representing a
- <a href="#LocalVariable">local variable</a> that is inlined.<br>
-<br>
-<em>Inlined</em> is an <a href="#DebugInlinedAt"><strong>DebugInlinedAt</strong></a> instruction representing
- the inline location.<br></p></td>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><a id="DebugInlinedVariable"></a><strong>DebugInlinedVariable</strong></p>
+<p class="tableblock"> Describe an inlined <a href="#LocalVariable">local variable</a>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Variable</em> is a debug instruction representing a
+ <a href="#LocalVariable">local variable</a> that is inlined.</p>
+<p class="tableblock"><em>Inlined</em> is an <a href="#DebugInlinedAt"><strong>DebugInlinedAt</strong></a> instruction representing
+ the inline location.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">27</p></td>
@@ -2736,22 +2520,16 @@ If <em>ArgNumber</em> operand is present, this instruction represents a function
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="5"><p class="tableblock"><a id="DebugDeclare"></a><strong>DebugDeclare</strong><br>
-<br>
-Define point of declaration of a <a href="#LocalVariable">local variable</a>.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
-<em>Local Variable</em> must be an <em>&lt;id&gt;</em> of <a href="#DebugLocalVariable"><strong>DebugLocalVariable</strong></a>.<br>
-<br>
-<em>Variable</em> must be the <em>&lt;id&gt;</em> of an <strong>OpVariable</strong> instruction that defines the local
- variable.<br>
-<br>
-<em>Expression</em> must be an <em>&lt;id&gt;</em> of a <a href="#DebugExpression"><strong>DebugExpression</strong></a>
- instruction.<br>
-<br>
-<em>Indexes</em> have the same semantics as the corresponding operand(s) of
- <strong>OpAccessChain</strong>, applied to the <em>Local Variable</em>.<br></p></td>
+<td class="tableblock halign-left valign-top" colspan="5"><p class="tableblock"><a id="DebugDeclare"></a><strong>DebugDeclare</strong></p>
+<p class="tableblock">Define point of declaration of a <a href="#LocalVariable">local variable</a>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Local Variable</em> must be an <em>&lt;id&gt;</em> of <a href="#DebugLocalVariable"><strong>DebugLocalVariable</strong></a>.</p>
+<p class="tableblock"><em>Variable</em> must be the <em>&lt;id&gt;</em> of an <strong>OpVariable</strong> instruction that defines the local
+ variable.</p>
+<p class="tableblock"><em>Expression</em> must be an <em>&lt;id&gt;</em> of a <a href="#DebugExpression"><strong>DebugExpression</strong></a>
+ instruction.</p>
+<p class="tableblock"><em>Indexes</em> have the same semantics as the corresponding operand(s) of
+ <strong>OpAccessChain</strong>, applied to the <em>Local Variable</em>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">28</p></td>
@@ -2772,23 +2550,17 @@ Define point of declaration of a <a href="#LocalVariable">local variable</a>.<br
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="5"><p class="tableblock"><a id="DebugValue"></a><strong>DebugValue</strong><br>
-<br>
-Represent a changing of value of a <a href="#LocalVariable">local variable</a>.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
-<em>Local Variable</em> must be an <em>&lt;id&gt;</em> of a
- <a href="#DebugLocalVariable"><strong>DebugLocalVariable</strong></a>.<br>
-<br>
-<em>Value</em> is a <em>Result &lt;id&gt;</em> of a non-debug instruction. The new value of
- <em>Local Variable</em> is the result of the evaluation of <em>Expression</em> to <em>Value</em>.<br>
-<br>
-<em>Expression</em> is the <em>&lt;id&gt;</em> of a <a href="#DebugExpression"><strong>DebugExpression</strong></a>
- instruction.<br>
-<br>
-<em>Indexes</em> have the same semantics as the corresponding operand(s) of
- <strong>OpAccessChain</strong>, applied to the <em>Local Variable</em>.<br></p></td>
+<td class="tableblock halign-left valign-top" colspan="5"><p class="tableblock"><a id="DebugValue"></a><strong>DebugValue</strong></p>
+<p class="tableblock">Represent a changing of value of a <a href="#LocalVariable">local variable</a>.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Local Variable</em> must be an <em>&lt;id&gt;</em> of a
+ <a href="#DebugLocalVariable"><strong>DebugLocalVariable</strong></a>.</p>
+<p class="tableblock"><em>Value</em> is a <em>Result &lt;id&gt;</em> of a non-debug instruction. The new value of
+ <em>Local Variable</em> is the result of the evaluation of <em>Expression</em> to <em>Value</em>.</p>
+<p class="tableblock"><em>Expression</em> is the <em>&lt;id&gt;</em> of a <a href="#DebugExpression"><strong>DebugExpression</strong></a>
+ instruction.</p>
+<p class="tableblock"><em>Indexes</em> have the same semantics as the corresponding operand(s) of
+ <strong>OpAccessChain</strong>, applied to the <em>Local Variable</em>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">29</p></td>
@@ -2807,16 +2579,12 @@ Represent a changing of value of a <a href="#LocalVariable">local variable</a>.<
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><a id="DebugOperation"></a><strong>DebugOperation</strong><br>
-<br>
-Represent a DWARF operation that operates on a stack of values.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
-<em>Operation</em> is a 32-bit <strong>OpConstant</strong> specifying the DWARF operation from the
- <a href="#Operation">Debug Operations</a> table.<br>
-<br>
-<em>Operands</em> are zero or more 32-bit integer constant instruction <em>&lt;id&gt;s</em>.</p></td>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><a id="DebugOperation"></a><strong>DebugOperation</strong></p>
+<p class="tableblock">Represent a DWARF operation that operates on a stack of values.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Operation</em> is a 32-bit <strong>OpConstant</strong> specifying the DWARF operation from the
+ <a href="#Operation">Debug Operations</a> table.</p>
+<p class="tableblock"><em>Operands</em> are zero or more 32-bit integer constant instruction <em>&lt;id&gt;</em>s.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">30</p></td>
@@ -2833,15 +2601,12 @@ Represent a DWARF operation that operates on a stack of values.<br>
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a id="DebugExpression"></a><strong>DebugExpression</strong><br>
-<br>
- Represent a DWARF expression, which describe how to compute a value or name
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a id="DebugExpression"></a><strong>DebugExpression</strong></p>
+<p class="tableblock"> Represent a DWARF expression, which describe how to compute a value or name
  location during debugging of a program. This is expressed in terms of DWARF
- operations that operate on a stack of values.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
-<em>Operation</em> is zero or more ids of <a href="#DebugOperation"><strong>DebugOperation</strong></a>.<br></p></td>
+ operations that operate on a stack of values.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Operation</em> is zero or more ids of <a href="#DebugOperation"><strong>DebugOperation</strong></a>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">31</p></td>
@@ -2862,26 +2627,20 @@ Represent a DWARF operation that operates on a stack of values.<br>
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="5"><p class="tableblock"><a id="DebugMacroDef"></a><strong>DebugMacroDef</strong><br>
-<br>
- Represents a macro definition.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
- <em>Source</em> is the <em>&lt;id&gt;</em> of an <strong>OpString</strong>, which contains the name of the file that
- contains definition of the macro.<br>
-<br>
- <em>Line</em> is <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the line number in the source
+<td class="tableblock halign-left valign-top" colspan="5"><p class="tableblock"><a id="DebugMacroDef"></a><strong>DebugMacroDef</strong></p>
+<p class="tableblock"> Represents a macro definition.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"> <em>Source</em> is the <em>&lt;id&gt;</em> of an <strong>OpString</strong>, which contains the name of the file that
+ contains definition of the macro.</p>
+<p class="tableblock"> <em>Line</em> is <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the line number in the source
  file at which the macro is defined. If <em>Line</em> is zero, the macro definition is provided
- by compiler&#8217;s command line argument.<br>
-<br>
- <em>Name</em> is the <em>&lt;id&gt;</em> of an <strong>OpString</strong>, which contains the name of the macro as it appears
+ by compiler&#8217;s command line argument.</p>
+<p class="tableblock"> <em>Name</em> is the <em>&lt;id&gt;</em> of an <strong>OpString</strong>, which contains the name of the macro as it appears
  in the source program. In the case of a function-like macro definition, no
  whitespace characters appear between the name of the defined macro and the
  following left parenthesis. Formal parameters are separated by a comma without
- any whitespace. A right parenthesis terminates the formal parameter list.<br>
-<br>
-<em>Value</em> is the <em>&lt;id&gt;</em> of an <strong>OpString</strong>, which contains text with definition of the macro.<br></p></td>
+ any whitespace. A right parenthesis terminates the formal parameter list.</p>
+<p class="tableblock"><em>Value</em> is the <em>&lt;id&gt;</em> of an <strong>OpString</strong>, which contains text with definition of the macro.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">32</p></td>
@@ -2901,20 +2660,15 @@ Represent a DWARF operation that operates on a stack of values.<br>
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="DebugMacroUndef"></a><strong>DebugMacroUndef</strong><br>
-<br>
- Discontinue previous macro definition.<br>
-<br>
-<em>Result Type</em> must be <strong>OpTypeVoid</strong>.<br>
-<br>
-<em>Source</em> is the <em>&lt;id&gt;</em> of an <strong>OpString</strong>, which contains the name of the file in which the
- macro is undefined.<br>
-<br>
-<em>Line</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the line number in the
- source program at which the macro is rendered as undefined.<br>
-<br>
-<em>Macro</em> is the <em>&lt;id&gt;</em> of <a href="#DebugMacroDef"><strong>DebugMacroDef</strong></a> which represent the macro
- to be undefined.<br></p></td>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock"><a id="DebugMacroUndef"></a><strong>DebugMacroUndef</strong></p>
+<p class="tableblock"> Discontinue previous macro definition.</p>
+<p class="tableblock"><em>Result Type</em> must be <strong>OpTypeVoid</strong>.</p>
+<p class="tableblock"><em>Source</em> is the <em>&lt;id&gt;</em> of an <strong>OpString</strong>, which contains the name of the file in which the
+ macro is undefined.</p>
+<p class="tableblock"><em>Line</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the line number in the
+ source program at which the macro is rendered as undefined.</p>
+<p class="tableblock"><em>Macro</em> is the <em>&lt;id&gt;</em> of <a href="#DebugMacroDef"><strong>DebugMacroDef</strong></a> which represent the macro
+ to be undefined.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">33</p></td>
@@ -2940,30 +2694,22 @@ Represent a DWARF operation that operates on a stack of values.<br>
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="8"><p class="tableblock"><a id="DebugImportedEntity"></a><strong>DebugImportedEntity</strong><br>
-<br>
- Represents a C++ namespace <em>using-directive</em>, namespace alias, or
- <em>using-declaration</em>.<br>
-<br>
- <em>Name</em> is an <strong>OpString</strong>, holding the name or alias for the imported entity.<br>
-<br>
- <em>Tag</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> with a value from the
+<td class="tableblock halign-left valign-top" colspan="8"><p class="tableblock"><a id="DebugImportedEntity"></a><strong>DebugImportedEntity</strong></p>
+<p class="tableblock"> Represents a C++ namespace <em>using-directive</em>, namespace alias, or
+ <em>using-declaration</em>.</p>
+<p class="tableblock"> <em>Name</em> is an <strong>OpString</strong>, holding the name or alias for the imported entity.</p>
+<p class="tableblock"> <em>Tag</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> with a value from the
  <a href="#ImportedEntity"><strong>Imported Entities</strong></a> table which specifies the kind of the imported
- entity.<br>
-<br>
- <em>Source</em> is a <strong>DebugSource</strong> instruction representing the text of the source program the <em>Entity</em> is being imported from.<br>
-<br>
- <em>Entity</em> is a debug instruction representing a namespace or declaration that is
-  being imported.<br>
-<br>
- <em>Line</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source line number at
- which the <em>using</em> declaration appears in the <em>Source</em>.<br>
-<br>
- <em>Column</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the column number at
- which the first character of the <em>using</em> declaration appears.<br>
-<br>
- <em>Parent</em> is the <em>&lt;id&gt;</em> of a debug instruction that represents the
- <a href="#LexicalScope">lexical scope</a> that contains the namespace or declaration.<br></p></td>
+ entity.</p>
+<p class="tableblock"> <em>Source</em> is a <strong>DebugSource</strong> instruction representing the text of the source program the <em>Entity</em> is being imported from.</p>
+<p class="tableblock"> <em>Entity</em> is a debug instruction representing a namespace or declaration that is
+  being imported.</p>
+<p class="tableblock"> <em>Line</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the source line number at
+ which the <em>using</em> declaration appears in the <em>Source</em>.</p>
+<p class="tableblock"> <em>Column</em> is the <em>&lt;id&gt;</em> of a 32-bit integer <strong>OpConstant</strong> denoting the column number at
+ which the first character of the <em>using</em> declaration appears.</p>
+<p class="tableblock"> <em>Parent</em> is the <em>&lt;id&gt;</em> of a debug instruction that represents the
+ <a href="#LexicalScope">lexical scope</a> that contains the namespace or declaration.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">34</p></td>
@@ -3036,7 +2782,7 @@ specification with changes, or duplicate it in its entirety?</p>
 </li>
 <li>
 <p>Should <strong>DebugSourceContinued</strong> exist or should <strong>DebugSource</strong> take an optional list of
-<em>&lt;id&gt;s</em> instead of just a single optional <em>&lt;id&gt;</em>?</p>
+<em>&lt;id&gt;</em>s instead of just a single optional <em>&lt;id&gt;</em>?</p>
 <div class="openblock">
 <div class="content">
 <div class="paragraph">

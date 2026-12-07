@@ -1,37 +1,30 @@
-SPV_QCOM_multiple_wait_queues
-=============================
+= SPV_QCOM_multiple_wait_queues
 
-Name Strings
-------------
+== Name Strings
 
 SPV_QCOM_multiple_wait_queues
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
-- Wooyoung Kim, Qualcomm (wooykim 'at' qti.qualcomm.com)
+- Wooyoung Kim, Qualcomm (wooykim _at_ qti.qualcomm.com)
 
 
-Notice
-------
+== Notice
 
 Copyright (c) 2025 The Khronos Group Inc. Copyright terms at
 http://www.khronos.org/registry/speccopyright.html
 
-Status
-------
+== Status
 
 - Final
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -39,23 +32,20 @@ Version
 | Revision           | 1
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the Unified SPIR-V Specification,
 Version 1.6 Revision 6.
 
 This extension requires SPIR-V 1.0.
 
-Overview
---------
+== Overview
 
 This extension adds a compiler hint that the compiler
 may take advantage of multiple wait queues to optimize a loop
 if a target supports them.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following *OpExtension* must
 be present in the module:
@@ -64,8 +54,7 @@ be present in the module:
 OpExtension "SPV_QCOM_multiple_wait_queues"
 ----
 
-New Capabilities
-----------------
+== New Capabilities
 
 This extension introduces a new capability:
 
@@ -74,8 +63,7 @@ MultipleWaitQueuesQCOM
 ----
 
 
-New Loop Control
-----------------
+== New Loop Control
 
 Loop Control added under the *MultipleWaitQueuesQCOM* capability:
 
@@ -83,11 +71,9 @@ Loop Control added under the *MultipleWaitQueuesQCOM* capability:
 MultipleWaitQueuesQCOM
 ----
 
-Modifications to the SPIR-V Specification, Version 1.6
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.6
 
-Capabilities
-~~~~~~~~~~~~
+=== Capabilities
 
 Modify Section 3.2.30. "Capability", adding the following row to the Capability table after TextureBlockMatch2QCOM:
 
@@ -102,8 +88,7 @@ to optimize a loop if a target supports them.
 |====
 
 
-Loop Control
-~~~~~~~~~~~~
+=== Loop Control
 
 Modify Section 3.2.22. "Loop Control", adding the following row after MaxReinvocationDelayINTEL
 
@@ -120,8 +105,7 @@ The max queue count of 0 means the compiler may use all of the available wait qu
 |====
 --
 
-Validation Rules
-----------------
+== Validation Rules
 
 An OpExtension must be added to the SPIR-V for validation layers
 to check legal use of this extension:
@@ -130,11 +114,9 @@ to check legal use of this extension:
 OpExtension "SPV_QCOM_multiple_wait_queues"
 ----
 
-Issues
-------
+== Issues
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

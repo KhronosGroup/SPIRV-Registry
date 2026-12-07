@@ -1,19 +1,15 @@
-SPV_KHR_shader_clock
-====================
+= SPV_KHR_shader_clock
 
-Name Strings
-------------
+== Name Strings
 
 SPV_KHR_shader_clock
 
-Contact
--------
+== Contact
 
 See *Issues* list in the Khronos SPIRV-Registry repository:
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Aaron Hagan, AMD
 - Neil Henning, AMD
@@ -21,15 +17,13 @@ Contributors
 - David Neto, Google
 - Daniel Koch, NVIDIA
 
-Status
-------
+== Status
 
 - Complete
 - Approved by the SPIR Working Group: 2019-03-06
 - Ratified by Khronos on 2019-05-03
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -37,16 +31,14 @@ Version
 | Revision           | 3
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.3 Revision 1.
 
 This extension requires SPIR-V 1.0.
 
-Overview
---------
+== Overview
 
 This extension adds new capabilities to support the
 https://www.khronos.org/registry/OpenGL/extensions/ARB/ARB_shader_clock.txt[*GL_ARB_shader_clock*]
@@ -54,8 +46,7 @@ and
 https://github.com/KhronosGroup/GLSL/blob/master/extensions/ext/GL_EXT_shader_realtime_clock.txt[*GL_EXT_shader_realtime_clock*]
 GLSL extensions in SPIR-V.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -64,8 +55,7 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_KHR_shader_clock"
 ----
 
-New Capabilities
-----------------
+== New Capabilities
 
 This extension introduces a new capability:
 
@@ -73,8 +63,7 @@ This extension introduces a new capability:
 ShaderClockKHR
 ----
 
-New Instructions
-----------------
+== New Instructions
 
 Instructions added under the *ShaderClockKHR* capability:
 
@@ -82,8 +71,7 @@ Instructions added under the *ShaderClockKHR* capability:
 OpReadClockKHR
 ----
 
-Token Number Assignments
-------------------------
+== Token Number Assignments
 
 [width="40%"]
 [cols="70%,30%"]
@@ -92,8 +80,7 @@ Token Number Assignments
 |OpReadClockKHR|5056
 |====
 
-Modifications to the SPIR-V Specification, Version 1.3
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.3
 === Capabilities
 
 Modify Section 3.31, Capability, adding rows to the Capability table:
@@ -128,16 +115,16 @@ the least significant bits of the idealized clock's tick count at the
 time the instruction was executed. In particular, an observer may see
 sampled values wrap around zero. +
  +
-'Result Type' must be a 64-bit unsigned integer type or a vector of
+_Result Type_ must be a 64-bit unsigned integer type or a vector of
 two-components of 32-bit unsigned integer type with the first component
 containing the 32 least significant bits and the second component containing
 the 32 most significant bits. +
  +
-All invocations within the 'Scope' read from the same source clock.
+All invocations within the _Scope_ read from the same source clock.
 _Scope_ must be a valid _Scope <id>_ (Section 3.27).
 1+|Capability: +
 *ShaderClockKHR*
-| 4 | 5055 | '<id>' 'Result Type' | '<id>' 'Result' | 'Scope <id>' 'Scope'
+| 4 | 5055 | _<id>_ _Result Type_ | _<id>_ _Result_ | _Scope <id>_ _Scope_
 |=====
 
 --
@@ -147,8 +134,7 @@ _Scope_ must be a valid _Scope <id>_ (Section 3.27).
 OpReadClockKHR
 ----
 
-Validation Rules
-----------------
+== Validation Rules
 
 An OpExtension must be added to SPIR-V for validation layers to check
 legal use of this extension:
@@ -157,11 +143,10 @@ legal use of this extension:
 OpExtension "SPV_KHR_shader_clock"
 ----
 
-The 'Scope' operand of the *OpReadClockKHR* instruction must be a valid
+The _Scope_ operand of the *OpReadClockKHR* instruction must be a valid
 _Scope <id>_.
 
-Issues
-------
+== Issues
 
 . How does this extension interact with *ARB_shader_clock* ?
 +
@@ -178,8 +163,7 @@ instruction, do both invocations get exactly the same value ?
 the same value.
 --
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

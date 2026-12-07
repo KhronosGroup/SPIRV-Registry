@@ -1,31 +1,25 @@
-SPV_EXT_shader_atomic_float16_add
-=================================
+= SPV_EXT_shader_atomic_float16_add
 
-Name Strings
-------------
+== Name Strings
 
 SPV_EXT_shader_atomic_float16_add
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
 - Faith Ekstrand, Intel
 - Ben Ashbaugh, Intel
 
-Status
-------
+== Status
 
 - Complete
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -33,8 +27,7 @@ Version
 | Revision           | 1
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification, Version 1.5 Revision 5.
 
@@ -42,14 +35,12 @@ This extension requires SPIR-V 1.0.
 
 This extension depends on and extends the *SPV_EXT_shader_atomic_float_add* extension.
 
-Overview
---------
+== Overview
 
 This extension extends the *SPV_EXT_shader_atomic_float_add* extension to support atomically adding to 16-bit floating-point numbers in memory.
 
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -64,8 +55,7 @@ Because this extension extends the *SPV_EXT_shader_atomic_float_add* extension, 
 OpExtension "SPV_EXT_shader_atomic_float_add"
 ----
 
-New Capabilities
-----------------
+== New Capabilities
 
 This extension introduces the new capability:
 
@@ -74,8 +64,7 @@ AtomicFloat16AddEXT
 ----
 
 
-Modifications to the SPIR-V Specification, Version 1.5
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.5
 
 Modify Section 3.31, "Capability", adding this row to the Capability table:
 
@@ -101,8 +90,7 @@ Add the *AtomicFloat16AddEXT* capability to the *OpAtomicFAddEXT* instruction ad
 | 7 | 6035 | _<id> Result type_ | _Result <id>_ | _<id>_ Pointer  | _Scope <id> Memory_ | Memory Semantics <id> Semantics | <id> Value
 |======
 
-Validation Rules
-----------------
+== Validation Rules
 
 An *OpExtension* must be added to the SPIR-V for validation layers to check
 legal use of this extension:
@@ -121,13 +109,11 @@ OpExtension "SPV_EXT_shader_atomic_float_add"
  * If *OpAtomicFAddEXT* is used with 16-bit floating-point values, the *AtomicFloat16AddEXT*
    capability must be declared.
 
-Issues
-------
+== Issues
 
 None yet.
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

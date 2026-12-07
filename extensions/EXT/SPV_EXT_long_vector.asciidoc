@@ -1,38 +1,31 @@
-SPV_EXT_long_vector
-===================
+= SPV_EXT_long_vector
 
-Name Strings
-------------
+== Name Strings
 
 SPV_EXT_long_vector
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
 - Jeff Bolz, NVIDIA
 
-Notice
-------
+== Notice
 
 Copyright (c) 2025 The Khronos Group Inc. Copyright terms at
 http://www.khronos.org/registry/speccopyright.html
 
-Status
-------
+== Status
 
 - Approved by the SPIR-V Working Group: 2025-10-29
 - Approved by the Khronos Board of Promoters: 2025-12-12
 
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -40,8 +33,7 @@ Version
 | Revision           | 2
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.6, Revision 5, Unified.
@@ -50,8 +42,7 @@ This extension requires SPIR-V 1.3.
 
 This extension interacts with SPV_KHR_physical_storage_buffer.
 
-Overview
---------
+== Overview
 
 This extension adds support for vector types with an arbitrary positive number
 of components, and for a number of components taken from a specialization
@@ -65,8 +56,7 @@ for GL_EXT_long_vector (GLSL) and
 https://github.com/microsoft/hlsl-specs/blob/main/proposals/0026-hlsl-long-vector-type.md
 (HLSL).
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -75,11 +65,9 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_EXT_long_vector"
 ----
 
-Modifications to the SPIR-V Specification, Version 1.6
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.6
 
-2.16 Validation Rules
-~~~~~~~~~~~~~~~~~~~~~
+=== 2.16 Validation Rules
 
 ==== Modify section 2.16.1. Universal Validation Rules:
 
@@ -91,8 +79,7 @@ only be allocated in *Function*, *Private*, *UniformConstant*, *Uniform*,
 * Matrix types must be parameterized only with *OpTypeVector* having 2, 3, or 4
 components.
 
-3.31 Capabilities
-~~~~~~~~~~~~~~~~~
+=== 3.31 Capabilities
 
 Modify Section 3.31, "Capability", adding these rows to the Capability table:
 
@@ -107,32 +94,30 @@ Enables vector types with more than four components, one component, and
 |====
 --
 
-3.56.6 Type-Declaration Instructions
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+=== 3.56.6 Type-Declaration Instructions
 
-Modify *OpTypeVector* to allow a 'Component Count' of 1.
+Modify *OpTypeVector* to allow a _Component Count_ of 1.
 
 [cols="1,1,3*3",width="100%"]
 |=====
 4+|[[OpTypeVectorIdEXT]]*OpTypeVectorIdEXT* +
  +
-Declare a new vector type with 'Component Count' components of the requested scalar type. +
+Declare a new vector type with _Component Count_ components of the requested scalar type. +
  +
-'Component Type' is the type of each component in the resulting type. It must be a 'scalar type'.
+_Component Type_ is the type of each component in the resulting type. It must be a _scalar type_.
  +
-'Component Count' is the number of components in the resulting type.
-'Component Count' must be a 'constant instruction' with scalar 32-bit 'integer type'.
+_Component Count_ is the number of components in the resulting type.
+_Component Count_ must be a _constant instruction_ with scalar 32-bit _integer type_.
 It is treated as an unsigned value and must be greater than zero. +
  +
 1+|Capability: +
 *LongVectorEXT*
-1+| 4 | 5288 | 'Result <id>' | '<id>' +
-'Component Type' | '<id>' +
-'Component Count'
+1+| 4 | 5288 | _Result <id>_ | _<id>_ +
+_Component Type_ | _<id>_ +
+_Component Count_
 |=====
 
-3.56.12 Composite Instructions
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+=== 3.56.12 Composite Instructions
 
 Modify *OpCompositeConstruct* to remove the following sentence:
 
@@ -142,8 +127,7 @@ Modify *OpVectorExtractDynamic*, *OpVectorInsertDynamic*, *OpVectorShuffle*,
 to change restrictions from "must be an *OpTypeVector*" or "must have a type *OpTypeVector*"
 to "must be/have a vector type".
 
-Issues
-------
+== Issues
 
 . How can a shader construct a vector with number of components defined by
 a specialization constant?
@@ -184,8 +168,7 @@ storage classes?
 restriction will apply to spec-constant-sized vectors.
 --
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

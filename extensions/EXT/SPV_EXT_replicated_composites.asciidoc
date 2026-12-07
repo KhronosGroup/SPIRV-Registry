@@ -1,40 +1,33 @@
-SPV_EXT_replicated_composites
-=============================
+= SPV_EXT_replicated_composites
 
-Name Strings
-------------
+== Name Strings
 
 SPV_EXT_replicated_composites
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
 - Kevin Petit, Arm Ltd.
 - Jeff Bolz, NVIDIA
 - Alan Baker, Google
 - Yuehang Wu, Arm Ltd.
 
-Notice
-------
+== Notice
 
 Copyright (c) 2024 The Khronos Group Inc. Copyright terms at
 http://www.khronos.org/registry/speccopyright.html
 
-Status
-------
+== Status
 
 - Approved by the SPIR-V Working Group: 2024-04-03
 - Approved by the Khronos Board of Promoters: 2024-05-17
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -42,23 +35,20 @@ Version
 | Revision           | 1
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 version 1.6 Revision 3.
 
 This extension requires SPIR-V 1.0.
 
-Overview
---------
+== Overview
 
 This extension adds instructions to create composite objects whose
 constituents all have the same value without requiring the value to be
 provided for each constituent.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -67,11 +57,9 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_EXT_replicated_composites"
 ----
 
-Modifications to the SPIR-V Specification, Version 1.6
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.6
 
-Capabilities
-~~~~~~~~~~~~
+=== Capabilities
 
 Modify Section 3.31, "Capability", adding these rows to the Capability table:
 
@@ -84,8 +72,7 @@ Uses **OpConstantCompositeReplicateEXT**, **OpSpecConstantCompositeReplicateEXT*
 |====
 --
 
-Instructions
-~~~~~~~~~~~~
+=== Instructions
 
 Modify Section 3.42.7, "Constant-Creation Instructions", adding two new instructions:
 
@@ -95,18 +82,18 @@ Modify Section 3.42.7, "Constant-Creation Instructions", adding two new instruct
  +
 Declare a new composite constant whose constituents all have the same value. +
  +
-'Result Type' must be a homegeneous composite type. +
+_Result Type_ must be a homegeneous composite type. +
  +
-'Value' is the value to use for all constituents. 'Value' must have the
-same type as the constituents of the result. 'Value' must be the
+_Value_ is the value to use for all constituents. _Value_ must have the
+same type as the constituents of the result. _Value_ must be the
 <id> of a non-specialization constant-instruction declarations or an **OpUndef**.
  +
 1+|Capability: +
 *ReplicatedCompositesEXT*
 | 4 | 4461
-| '<id> Result Type'
-| 'Result <id>'
-| '<id> Value'
+| _<id> Result Type_
+| _Result <id>_
+| _<id> Value_
 |======
 
 [cols="5*1"]
@@ -115,10 +102,10 @@ same type as the constituents of the result. 'Value' must be the
  +
 Declare a new composite specialization constant whose constituents all have the same value. +
  +
-'Result Type' must be a homogeneous composite type.
+_Result Type_ must be a homogeneous composite type.
  +
-'Value' is the value to use for all constituents. 'Value' must have the
-same type as the constituents of the result. 'Value' must be the
+_Value_ is the value to use for all constituents. _Value_ must have the
+same type as the constituents of the result. _Value_ must be the
 <id> of a specialization constant, constant declaration, or an **OpUndef**. +
  +
 This instruction will be specialized to an **OpConstantCompositeReplicateEXT**
@@ -129,9 +116,9 @@ See Section 1.9, Specialization.
 1+|Capability: +
 *ReplicatedCompositesEXT*
 | 4 | 4462
-| '<id> Result Type'
-| 'Result <id>'
-| '<id> Value'
+| _<id> Result Type_
+| _Result <id>_
+| _<id> Value_
 |======
 
 Modify Section 3.42.12, "Composite Instructions", adding one new instruction:
@@ -142,26 +129,24 @@ Modify Section 3.42.12, "Composite Instructions", adding one new instruction:
  +
 Construct a new composite object whose constituents all have the same value. +
  +
-'Result Type' must be a homogeneous composite type. +
+_Result Type_ must be a homogeneous composite type. +
  +
-'Value' is the value to use for all constituents. 'Value' must have the
+_Value_ is the value to use for all constituents. _Value_ must have the
 same type as the constituents of the result.
  +
 1+|Capability: +
 *ReplicatedCompositesEXT*
 | 4 | 4463
-| '<id> Result Type'
-| 'Result <id>'
-| '<id> Value'
+| _<id> Result Type_
+| _Result <id>_
+| _<id> Value_
 |======
 
-Issues
-------
+== Issues
 
 None, for now.
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

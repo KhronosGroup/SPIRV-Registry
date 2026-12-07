@@ -1,39 +1,32 @@
-SPV_KHR_shader_atomic_counter_ops
-=================================
+= SPV_KHR_shader_atomic_counter_ops
 
-Name Strings
-------------
+== Name Strings
 
 SPV_KHR_shader_atomic_counter_ops
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Daniel Koch, NVIDIA
 
-Notice
-------
+== Notice
 
 Copyright (c) 2017 The Khronos Group Inc. Copyright terms at
 http://www.khronos.org/registry/speccopyright.html
 
 
-Status
-------
+== Status
 
 - Complete
 - Approved by the SPIR Working Group: 2017-05-10
 - Approved by the Khronos Board of Promoters: 2017-06-30
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -41,16 +34,14 @@ Version
 | Revision           | 3
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.1 Revision 7.
 
 This extension requires SPIR-V 1.0.
 
-Overview
---------
+== Overview
 
 This extension provides new capability to allow additional Atomic Instructions
 on the *AtomicCounter* Storage Class in order to support the
@@ -59,8 +50,7 @@ https://www.khronos.org/registry/OpenGL/extensions/ARB/ARB_shader_atomic_counter
 The new functionality is enabled under the *AtomicStorageOps*
 capability.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -69,8 +59,7 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_KHR_shader_atomic_counter_ops"
 ----
 
-New Capabilities
-----------------
+== New Capabilities
 
 This extension introduces a new capability:
 
@@ -78,18 +67,15 @@ This extension introduces a new capability:
 AtomicStorageOps
 ----
 
-New Builtins
-------------
+== New Builtins
 
 None.
 
-New Instructions
-----------------
+== New Instructions
 
 None.
 
-Token Number Assignments
-------------------------
+== Token Number Assignments
 
 [width="40%"]
 [cols="70%,30%"]
@@ -97,8 +83,7 @@ Token Number Assignments
 |AtomicStorageOps|4445
 |====
 
-Modifications to the SPIR-V Specification, Version 1.1
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.1
 
 (Modify Section 3.31, Capability, adding a row to the Capability table) ::
 +
@@ -115,8 +100,7 @@ Uses atomic instructions: *OpAtomicIAdd*, *OpAtomicISub*, *OpAtomicUMin,*
 
 --
 
-Validation Rules
-----------------
+== Validation Rules
 
 An *OpExtension* must be added to the SPIR-V for validation layers to check
 legal use of this extension:
@@ -126,8 +110,7 @@ OpExtension "SPV_KHR_shader_atomic_counter_ops"
 ----
 
 
-Issues
-------
+== Issues
 
 . What should we call the capability?
 +
@@ -165,8 +148,7 @@ Starting with SPIR-V 1.0 version 11 (1.1 version 7) this was moved from a
 universal validation rule into the AtomicStorage capability.
 --
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

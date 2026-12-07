@@ -1,32 +1,26 @@
-SPV_GOOGLE_decorate_string
-==========================
+= SPV_GOOGLE_decorate_string
 
-Name Strings
-------------
+== Name Strings
 
 SPV_GOOGLE_decorate_string
 
-Contact
--------
+== Contact
 
 See *Issues* list in the Khronos SPIRV-Registry repository:
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Hai Nguyen, Google
 - David Neto, Google
 - John Kessenich, Google
 - Lei Zhang, Google
 
-Status
-------
+== Status
 
 - Complete
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -34,22 +28,19 @@ Version
 | Revision           | 4
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.0 Revision 12.
 
 This extension requires SPIR-V 1.0.
 
-Overview
---------
+== Overview
 
 This extension provides two new instructions to decorate a variable or a struct
 member with a string.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -58,8 +49,7 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_GOOGLE_decorate_string"
 ----
 
-Token Number Assignments
-------------------------
+== Token Number Assignments
 
 [width="40%"]
 [cols="70%,30%"]
@@ -69,8 +59,7 @@ Token Number Assignments
 |OpMemberDecorateStringGOOGLE | 5633
 |====
 
-Modifications to the SPIR-V Specification, Version 1.0
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.0
 (Modify Section 2.4, Logical Layout of a Module) ::
 
 Add *OpDecorateStringGOOGLE* and *OpMemberDecorateStringGOOGLE* to the list
@@ -88,16 +77,16 @@ Add *OpDecorateStringGOOGLE* and *OpMemberDecorateStringGOOGLE*:
  +
 Add a string decoration to another <id>. +
  +
-'Target' is the '<id>' to decorate.  It can potentially be any '<id>' that is a
+_Target_ is the _<id>_ to decorate.  It can potentially be any _<id>_ that is a
 forward reference, except it must not be the <id> of an OpDecorationGroup. +
  +
-'Decoration' is a decoration that takes at least one 'Literal String' operand,
-and has only 'Literal String' operands.
+_Decoration_ is a decoration that takes at least one _Literal String_ operand,
+and has only _Literal String_ operands.
 | 4 + variable | 5632
- | '<id>' +
-'Target' | <<Decoration,'Decoration'>> +
- | 'Literal String, Literal String, ...' +
-See <<Decoration,'Decoration'>>.
+ | _<id>_ +
+_Target_ | <<Decoration,_Decoration_>> +
+ | _Literal String, Literal String, ..._ +
+See <<Decoration,_Decoration_>>.
 |=====
 
 [cols="2*1,4*3",width="85%"]
@@ -106,25 +95,24 @@ See <<Decoration,'Decoration'>>.
  +
 Add a string decoration to a member of a structure type. +
  +
-'Structure type' is the '<id>' of a type from <<OpTypeStruct,*OpTypeStruct*>>. +
+_Structure type_ is the _<id>_ of a type from <<OpTypeStruct,*OpTypeStruct*>>. +
  +
-'Member' is the number of the member to decorate in the type. The first member is member 0, the next is member 1, ... +
+_Member_ is the number of the member to decorate in the type. The first member is member 0, the next is member 1, ... +
  +
-'Decoration' is a decoration that takes at least one 'Literal String' operand,
-and has only 'Literal String' operands.
+_Decoration_ is a decoration that takes at least one _Literal String_ operand,
+and has only _Literal String_ operands.
 | 5 + variable | 5633
- | '<id>' +
-'Structure Type' | <<Literal Number,'Literal Number'>> +
-'Member' | <<Decoration,'Decoration'>> +
- | 'Literal String' +
-See <<Decoration,'Decoration'>>.
+ | _<id>_ +
+_Structure Type_ | <<Literal Number,_Literal Number_>> +
+_Member_ | <<Decoration,_Decoration_>> +
+ | _Literal String_ +
+See <<Decoration,_Decoration_>>.
 |=====
 
 --
 
 
-Validation Rules
-----------------
+== Validation Rules
 
 To use this extension within a SPIR-V module the following *OpExtension* instruction
 must be present in the module:
@@ -134,8 +122,7 @@ OpExtension "SPV_GOOGLE_decorate_string"
 ----
 
 
-Issues
-------
+== Issues
 
 . Do we need *OpMemberDecorateStringGOOGLE*?
 +
@@ -153,8 +140,7 @@ Issues
   No. String decorations are intended to only decorate variables or members of a structure type.
 --
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

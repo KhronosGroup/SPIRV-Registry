@@ -1,38 +1,31 @@
-SPV_EXT_shader_tile_image
-=========================
+= SPV_EXT_shader_tile_image
 
-Name Strings
-------------
+== Name Strings
 
 SPV_EXT_shader_tile_image
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
 - Sandeep Kakarlapudi, Arm
 - Jan-Harald Fredriksen, Arm
 - Alan Baker, Google
 
-Notice
-------
+== Notice
 
 Copyright (c) 2021-2023 The Khronos Group Inc. Copyright terms at
 http://www.khronos.org/registry/speccopyright.html
 
-Status
-------
+== Status
 
 - Complete
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -40,22 +33,19 @@ Version
 | Revision           | 1
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the Unified SPIR-V Specification,
 Version 1.5 Revision 5.
 
 This extension requires SPIR-V 1.0.
 
-Overview
---------
+== Overview
 
 This extension adds functionality to enable fragment shaders to read color,
 depth or stencil data from the framebuffer.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following *OpExtension* must
 be present in the module:
@@ -64,8 +54,7 @@ be present in the module:
 OpExtension "SPV_EXT_shader_tile_image"
 ----
 
-New Capabilities
-----------------
+== New Capabilities
 
 This extension introduces new capabilities:
 
@@ -75,8 +64,7 @@ TileImageDepthReadAccessEXT
 TileImageStencilReadAccessEXT
 ----
 
-New Instructions
-----------------
+== New Instructions
 
 Instructions added under the *TileImageColorReadAccessEXT* capability:
 
@@ -96,8 +84,7 @@ Instructions added under the *TileImageStencilReadAccessEXT* capability:
 OpStencilAttachmentReadEXT
 ----
 
-New Execution Modes
--------------------
+== New Execution Modes
 
 Execution modes added under the *TileImageColorReadAccessEXT* capability:
 
@@ -117,11 +104,9 @@ Execution modes added under the *TileImageStencilReadAccessEXT* capability:
 NonCoherentStencilAttachmentReadEXT
 ----
 
-Modifications to the SPIR-V Specification, Version 1.5
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.5
 
-Validation Rules
-~~~~~~~~~~~~~~~~
+=== Validation Rules
 
 In section 2.16.1 Universal Validation Rules, add *TileImageEXT* to the list of
 storage classes following this sentence:
@@ -137,8 +122,7 @@ under Decorations:
    *TileImageEXT* storage class if the *NonCoherentColorAttachmentReadEXT*
    execution mode is declared.
 
-Execution Modes
-~~~~~~~~~~~~~~~
+=== Execution Modes
 
 In section 3.6 "Execution Mode", add the following rows to the Execution Mode
 table:
@@ -162,8 +146,7 @@ valid in the *Fragment* execution model.
 |====
 
 
-Storage Classes
-~~~~~~~~~~~~~~~
+=== Storage Classes
 
 In section 3.7 "Storage Class", add the following rows to the Storage Class
 table:
@@ -192,8 +175,7 @@ In section 3.8 "Dim", add the following row to the Dim table:
 | 4173 | *TileImageDataEXT* | *TileImageColorReadAccessEXT*
 |====
 
-Decorations
-~~~~~~~~~~~
+=== Decorations
 
 In section 3.20 "Decoration", modify the description for "Location" replace the
 last sentence:
@@ -208,8 +190,7 @@ with:
 Only valid for the *Input*, *Output*, *UniformConstant*, *TileImageEXT* Storage Classes.
 ====
 
-Capabilities
-~~~~~~~~~~~~
+=== Capabilities
 
 Modify Section 3.31, "Capability", adding these rows to the Capability table:
 
@@ -231,16 +212,15 @@ Uses *OpStencilAttachmentReadEXT* |
 |====
 --
 
-Instructions
-~~~~~~~~~~~~
+=== Instructions
 
 In section 3.37.6 ("Type-Declaration Instructions"), modify the definition of
 *OpTypeImage* to include:
 
 ====
-If 'Dim' is *TileImageDataEXT*, 'Sampled Type' must not be *OpTypeVoid*,
-'Sampled' must be 2, 'Image Format' must be *Unknown*, 'Depth' must be 0,
-'Arrayed' must be 0 and the Execution Model must be *Fragment*.
+If _Dim_ is *TileImageDataEXT*, _Sampled Type_ must not be *OpTypeVoid*,
+_Sampled_ must be 2, _Image Format_ must be *Unknown*, _Depth_ must be 0,
+_Arrayed_ must be 0 and the Execution Model must be *Fragment*.
 ====
 
 Modify the definition of *OpTypeSampledImage* to read:
@@ -254,7 +234,7 @@ type of the image in the combined sampler and image type. Starting with version
 In section 3.42.8 ("Memory Instructions"), modify the definition of *OpImageTexelPointer* to read:
 
 ====
-The 'Dim' operand of Type must not be *SubpassData* or *TileImageDataEXT*.
+The _Dim_ operand of Type must not be *SubpassData* or *TileImageDataEXT*.
 ====
 
 In section 3.42.10 ("Image Instructions"), modify the definition of the instructions as shown:
@@ -262,32 +242,32 @@ In section 3.42.10 ("Image Instructions"), modify the definition of the instruct
 *OpImageRead*
 
 ====
-'Image' must be an object whose type is *OpTypeImage* with a 'Sampled' operand of 0 or 2, and 'Dim' operand is not *TileImageDataEXT*.
+_Image_ must be an object whose type is *OpTypeImage* with a _Sampled_ operand of 0 or 2, and _Dim_ operand is not *TileImageDataEXT*.
 ====
 
 
 *OpImageWrite*
 
 ====
-'Image' must be an object whose type is *OpTypeImage* with a 'Sampled' operand of 0 or 2, and 'Dim' operand is not *TileImageDataEXT*.
+_Image_ must be an object whose type is *OpTypeImage* with a _Sampled_ operand of 0 or 2, and _Dim_ operand is not *TileImageDataEXT*.
 ====
 
 *OpImageQueryFormat*
 
 ====
-'Image' must be an object whose type is *OpTypeImage* with a 'Dim' operand which is not *TileImageDataEXT*.
+_Image_ must be an object whose type is *OpTypeImage* with a _Dim_ operand which is not *TileImageDataEXT*.
 ====
 
 *OpImageQueryOrder*
 
 ====
-'Image' must be an object whose type is *OpTypeImage* with a 'Dim' operand which is not *TileImageDataEXT*.
+_Image_ must be an object whose type is *OpTypeImage* with a _Dim_ operand which is not *TileImageDataEXT*.
 ====
 
 *OpImageSparseRead*
 
 ====
-The 'Image Dim' operand must not be *SubpassData* or *TileImageDataEXT*.
+The _Image Dim_ operand must not be *SubpassData* or *TileImageDataEXT*.
 ====
 
 Add the new instructions:
@@ -302,18 +282,18 @@ Add the new instructions:
  by the client API specification unless the *NonCoherentColorAttachmentReadEXT*
  execution mode is set. +
  +
- 'Result' is the returned value. +
+ _Result_ is the returned value. +
  +
- 'Result Type' must be a scalar or vector of 'floating-point type' or 'integer
- type'. It must be a scalar or vector with component type the same as 'Sampled
- Type' of the *OpTypeImage*. +
+ _Result Type_ must be a scalar or vector of _floating-point type_ or _integer
+ type_. It must be a scalar or vector with component type the same as _Sampled
+ Type_ of the *OpTypeImage*. +
  +
- 'Attachment' must be an object whose type is *OpTypeImage* with a 'Dim' of
+ _Attachment_ must be an object whose type is *OpTypeImage* with a _Dim_ of
  *TileImageDataEXT* +
  +
- 'Sample' is the sample number of the sample to read at the current fragment
- location.  It must be an 'integer type' scalar. If 'Sample' is not specified,
- it is as if 'Sample' has the value 0. The sample numbering is identical to that
+ _Sample_ is the sample number of the sample to read at the current fragment
+ location.  It must be an _integer type_ scalar. If _Sample_ is not specified,
+ it is as if _Sample_ has the value 0. The sample numbering is identical to that
  used for SampleId. +
  +
  This instruction is only valid in the *Fragment* Execution Model. +
@@ -321,10 +301,10 @@ Add the new instructions:
 |Capability: +
 *TileImageColorReadAccessEXT*
 | 4 + variable | 4160
-| '<id> Result Type'
-| 'Result <id>'
-| '<id> Attachment'
-| Optional '<id> Sample'
+| _<id> Result Type_
+| _Result <id>_
+| _<id> Attachment_
+| Optional _<id> Sample_
 |====
 
 [cols="5*1"]
@@ -337,13 +317,13 @@ Add the new instructions:
  specification unless the *NonCoherentDepthAttachmentReadEXT* execution mode
  is set. +
  +
- 'Result' is the returned depth value. +
+ _Result_ is the returned depth value. +
  +
- 'Result Type' must be a 32-bit 'floating-point type' scalar. +
+ _Result Type_ must be a 32-bit _floating-point type_ scalar. +
  +
- 'Sample' is the sample number of the sample to read at the current fragment
- location.  It must be an 'integer type' scalar. If 'Sample' is not specified,
- it is as if 'Sample' has the value 0. The sample numbering is identical to that
+ _Sample_ is the sample number of the sample to read at the current fragment
+ location.  It must be an _integer type_ scalar. If _Sample_ is not specified,
+ it is as if _Sample_ has the value 0. The sample numbering is identical to that
  used for SampleId. +
  +
  This instruction is only valid in the *Fragment* Execution Model. +
@@ -351,9 +331,9 @@ Add the new instructions:
 |Capability: +
 *TileImageDepthReadAccessEXT*
 | 3 + variable | 4161
-| '<id> Result Type'
-| 'Result <id>'
-| Optional '<id> Sample'
+| _<id> Result Type_
+| _Result <id>_
+| Optional _<id> Sample_
 |====
 
 [cols="5*1"]
@@ -366,13 +346,13 @@ Add the new instructions:
  specification unless the *NonCoherentStencilAttachmentReadEXT* execution
  mode is set. +
  +
- 'Result' is the returned stencil value. +
+ _Result_ is the returned stencil value. +
  +
- 'Result Type' must be a 32-bit 'integer type' scalar. +
+ _Result Type_ must be a 32-bit _integer type_ scalar. +
  +
- 'Sample' is the sample number of the sample to read at the current fragment
- location.  It must be an 'integer type' scalar. If 'Sample' is not specified,
- it is as if 'Sample' has the value 0. The sample numbering is identical to that
+ _Sample_ is the sample number of the sample to read at the current fragment
+ location.  It must be an _integer type_ scalar. If _Sample_ is not specified,
+ it is as if _Sample_ has the value 0. The sample numbering is identical to that
  used for SampleId. +
  +
  This instruction is only valid in the *Fragment* Execution Model. +
@@ -380,13 +360,12 @@ Add the new instructions:
 |Capability: +
 *TileImageStencilReadAccessEXT*
 | 3 + variable | 4162
-| '<id> Result Type'
-| 'Result <id>'
-| Optional '<id> Sample'
+| _<id> Result Type_
+| _Result <id>_
+| Optional _<id> Sample_
 |====
 
-Issues
-------
+== Issues
 
 Issues 1 to 4 have been copied from VK_EXT_shader_tile_image for easy reference.
 
@@ -450,8 +429,7 @@ We use a new Dim so we can easily distinguish whether an image is an input
 attachment or a tile image.
 --
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

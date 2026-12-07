@@ -1,19 +1,15 @@
-SPV_KHR_ray_tracing
-===================
+= SPV_KHR_ray_tracing
 
-Name Strings
-------------
+== Name Strings
 
 SPV_KHR_ray_tracing
 
-Contact
--------
+== Contact
 
 See *Issues* list in the Khronos SPIRV-Registry repository:
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Eric Werness, NVIDIA
 - Ashwin Lele, NVIDIA
@@ -27,14 +23,12 @@ Contributors
 - Faith Ekstrand, Intel
 - Hans-Kristian Arntzen, Valve
 
-Status
-------
+== Status
 
 - Complete
 - Ratified by the Khronos Board 2020-11-20
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -42,8 +36,7 @@ Version
 | Revision           | 25
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.5 Revision 1.
@@ -52,14 +45,12 @@ This extension requires SPIR-V 1.4.
 
 This extension interacts with SPV_KHR_ray_query.
 
-Overview
---------
+== Overview
 
 This extension adds new functionality to support the Vulkan
 VK_KHR_ray_tracing_pipeline extension in SPIR-V.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -68,8 +59,7 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_KHR_ray_tracing"
 ----
 
-New Execution Models
---------------------
+== New Execution Models
 
 This extension introduces new execution models:
 
@@ -85,8 +75,7 @@ CallableKHR
 these depend on the *RayTracingKHR* capability.
 
 
-New Capabilities
-----------------
+== New Capabilities
 
 This extension introduces new capabilities:
 
@@ -95,8 +84,7 @@ RayTracingKHR
 RayTraversalPrimitiveCullingKHR
 ----
 
-New Storage Classes
--------------------
+== New Storage Classes
 
 Storage classes added under the *RayTracingKHR* capability
 
@@ -109,8 +97,7 @@ IncomingCallableDataKHR
 ShaderRecordBufferKHR
 ----
 
-New Builtins
-------------
+== New Builtins
 
 Builtins added under the *RayTracingKHR* capability
 
@@ -131,8 +118,7 @@ HitKindKHR
 IncomingRayFlagsKHR
 ----
 
-New Instructions
-----------------
+== New Instructions
 
 Instructions added under the *RayTracingKHR* capability
 
@@ -146,8 +132,7 @@ OpExecuteCallableKHR
 OpConvertUToAccelerationStructureKHR
 ----
 
-Modifications to the SPIR-V Specification
------------------------------------------
+== Modifications to the SPIR-V Specification
 
 (Modify Section 2.2.1, Instructions ) ::
 +
@@ -534,32 +519,32 @@ include::ray_common/opconvertutoaccelerationstructure_table.txt[]
  +
  Trace a ray into the acceleration structure. +
  +
- 'Acceleration Structure' is the descriptor for the acceleration structure to trace into. +
+ _Acceleration Structure_ is the descriptor for the acceleration structure to trace into. +
  +
- 'Ray Flags' contains one or more of the <<ray_flags, Ray Flag>> values. +
+ _Ray Flags_ contains one or more of the <<ray_flags, Ray Flag>> values. +
  +
- 'Cull Mask' is the mask to test against the instance mask. +
+ _Cull Mask_ is the mask to test against the instance mask. +
  +
- 'SBT Offset' and 'SBT Stride' control indexing into the SBT for hit shaders called from this trace.
- 'SBT' stands for Shader Binding Table. Refer to the client API specification for details. +
+ _SBT Offset_ and _SBT Stride_ control indexing into the SBT for hit shaders called from this trace.
+ _SBT_ stands for Shader Binding Table. Refer to the client API specification for details. +
  +
- 'Miss Index' is the index of the miss shader to be called from this trace call. +
+ _Miss Index_ is the index of the miss shader to be called from this trace call. +
  +
- 'Ray Origin', 'Ray Tmin', 'Ray Direction', and 'Ray Tmax' control the basic parameters of the ray to be traced. +
+ _Ray Origin_, _Ray Tmin_, _Ray Direction_, and _Ray Tmax_ control the basic parameters of the ray to be traced. +
  +
- 'Payload' is a pointer to the ray payload structure to use for this trace. 'Payload' must be the result of an *OpVariable* with a storage class of *RayPayloadKHR* or **IncomingRayPayloadKHR**. +
+ _Payload_ is a pointer to the ray payload structure to use for this trace. _Payload_ must be the result of an *OpVariable* with a storage class of *RayPayloadKHR* or **IncomingRayPayloadKHR**. +
  +
- 'Ray Flags', 'Cull Mask', 'SBT Offset', 'SBT Stride', and 'Miss Index' must be a 32-bit 'integer type' scalar. +
+ _Ray Flags_, _Cull Mask_, _SBT Offset_, _SBT Stride_, and _Miss Index_ must be a 32-bit _integer type_ scalar. +
  +
- Only the 8 least-significant bits of 'Cull Mask' are used by this instruction - other bits are ignored.
+ Only the 8 least-significant bits of _Cull Mask_ are used by this instruction - other bits are ignored.
  +
- Only the 4 least-significant bits of 'SBT Offset' and 'SBT Stride' are used by this instruction - other bits are ignored.
+ Only the 4 least-significant bits of _SBT Offset_ and _SBT Stride_ are used by this instruction - other bits are ignored.
  +
- Only the 16 least-significant bits of 'Miss Index' are used by this instruction - other bits are ignored.
+ Only the 16 least-significant bits of _Miss Index_ are used by this instruction - other bits are ignored.
  +
- 'Ray Origin' and 'Ray Direction' must be a 32-bit 'float type' 3-component vector. +
+ _Ray Origin_ and _Ray Direction_ must be a 32-bit _float type_ 3-component vector. +
  +
- 'Ray Tmin' and 'Ray Tmax' must be a 32-bit 'float type' scalar. +
+ _Ray Tmin_ and _Ray Tmax_ must be a 32-bit _float type_ scalar. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
  +
@@ -569,17 +554,17 @@ include::ray_common/opconvertutoaccelerationstructure_table.txt[]
 1+|Capability: +
 *RayTracingKHR*
 | 12 | 4445
-| '<id> Acceleration Structure'
-| '<id> Ray Flags'
-| '<id>' 'Cull Mask'
-| '<id>' 'SBT Offset'
-| '<id>' 'SBT Stride'
-| '<id>' 'Miss Index'
-| '<id>' 'Ray Origin'
-| '<id>' 'Ray Tmin'
-| '<id>' 'Ray Direction'
-| '<id>' 'Ray Tmax'
-| '<id>' 'Payload'
+| _<id> Acceleration Structure_
+| _<id> Ray Flags_
+| _<id>_ _Cull Mask_
+| _<id>_ _SBT Offset_
+| _<id>_ _SBT Stride_
+| _<id>_ _Miss Index_
+| _<id>_ _Ray Origin_
+| _<id>_ _Ray Tmin_
+| _<id>_ _Ray Direction_
+| _<id>_ _Ray Tmax_
+| _<id>_ _Payload_
 |======
 
 [cols="1,1,4*3",width="100%"]
@@ -590,20 +575,20 @@ Reports an intersection back to the traversal infrastructure.
 
 If the intersection occurred within the current ray interval, the intersection confirmation is
 performed (see the API specification for more details).
-If the value of 'Hit' falls outside the current ray interval, the hit is rejected.
+If the value of _Hit_ falls outside the current ray interval, the hit is rejected.
 
 Returns *True* if the hit was accepted by the ray interval and the intersection was confirmed.
 Returns *False* otherwise.
 
-'Hit' is the floating point parametric value along ray for the intersection.
+_Hit_ is the floating point parametric value along ray for the intersection.
 
-'Hit Kind' is the integer hit kind reported back to other shaders and accessible by the hit kind builtin.
+_Hit Kind_ is the integer hit kind reported back to other shaders and accessible by the hit kind builtin.
 
-'Result Type' must be a scalar boolean.
+_Result Type_ must be a scalar boolean.
 
-'Hit' must be a 32-bit 'float type' scalar.
+_Hit_ must be a 32-bit _float type_ scalar.
 
-'Hit Kind' must be a 32-bit 'unsigned integer type' scalar.
+_Hit Kind_ must be a 32-bit _unsigned integer type_ scalar.
 
 This instruction is allowed only in *IntersectionKHR* execution model.
 
@@ -612,7 +597,7 @@ This instruction is a _shader call instruction_ which may invoke shaders with th
 
 1+|Capability: +
 *RayTracingKHR*
-| 5 | 5334 | '<id>' 'Result Type' | '<id>' 'Result' |  '<id>' 'Hit' | '<id>' 'Hit Kind'
+| 5 | 5334 | _<id>_ _Result Type_ | _<id>_ _Result_ |  _<id>_ _Hit_ | _<id>_ _Hit Kind_
 |=====
 
 [cols="1,1,0*3",width="100%"]
@@ -653,11 +638,11 @@ This instruction is allowed only in *AnyHitKHR* execution model.
  +
 Invoke a callable shader
 
-'SBT Index' is the index into the SBT table to select callable shader to execute
+_SBT Index_ is the index into the SBT table to select callable shader to execute
 
-'Callable Data' is a pointer to the callable data to pass into the called shader. 'Callable Data' must be the result of an *OpVariable* with a storage class of *CallableDataKHR* or *IncomingCallableDataKHR*.
+_Callable Data_ is a pointer to the callable data to pass into the called shader. _Callable Data_ must be the result of an *OpVariable* with a storage class of *CallableDataKHR* or *IncomingCallableDataKHR*.
 
-'SBT Index' must be a 32-bit 'unsigned integer type' scalar.
+_SBT Index_ must be a 32-bit _unsigned integer type_ scalar.
 
 This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR*, *MissKHR* and *CallableKHR* execution models.
 
@@ -666,13 +651,12 @@ This instruction is a _shader call instruction_ which will invoke a shader with 
 
 1+|Capability: +
 *RayTracingKHR*
-| 3 | 4446 | '<id>' 'SBT Index' | '<id>' 'Callable Data'
+| 3 | 4446 | _<id>_ _SBT Index_ | _<id>_ _Callable Data_
 |=====
 --
 
 
-Validation Rules
-----------------
+== Validation Rules
 
 An OpExtension must be added to the SPIR-V for validation layers to check
 legal use of this extension:
@@ -681,8 +665,7 @@ legal use of this extension:
 OpExtension "SPV_KHR_ray_tracing"
 ----
 
-Interactions with SPV_KHR_ray_query
------------------------------------
+== Interactions with SPV_KHR_ray_query
 
 *OpTypeAccelerationStructureKHR*, *RayTraversalPrimitiveCullingKHR*,
 *OpConvertUToAccelerationStructureKHR* and the `Ray Flags` are added by both
@@ -693,8 +676,7 @@ capability.
 If `SPV_KHR_ray_query` is not supported, ignore any references to
 *OpRayQueryInitializeKHR*.
 
-Issues
-------
+== Issues
 
 1) Should the global variables be listed in the entrypoint interface?
 
@@ -730,8 +712,7 @@ Resolved: They are meant to unambiguously end execution similarly to
 OpTerminateInvocation. We are trying to avoid the mess caused by OpKill.
 
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

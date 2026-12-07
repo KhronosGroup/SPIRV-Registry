@@ -1,31 +1,25 @@
-SPV_NV_sample_mask_override_coverage
-====================================
+= SPV_NV_sample_mask_override_coverage
 
-Name Strings
-------------
+== Name Strings
 
 SPV_NV_sample_mask_override_coverage
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Kerch Holt, NVIDIA
 - Daniel Koch, NVIDIA
 
-Status
-------
+== Status
 
 Complete.
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -33,16 +27,14 @@ Version
 | Revision           | 3
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.1 Revision 4.
 
 This extension requires SPIR-V 1.0.
 
-Overview
---------
+== Overview
 
 This extension provides a new builtin variable decoration
 to support the OpenGL GL_NV_sample_mask_override_coverage and
@@ -51,8 +43,7 @@ Vulkan VK_NV_sample_mask_override_coverage extensions in SPIR-V.
 The *OverrideCoverageNV* decoration corresponds to the *override_coverage* layout
 qualifier annotation.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -61,8 +52,7 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_NV_sample_mask_override_coverage"
 ----
 
-New Capabilities
-----------------
+== New Capabilities
 
 This extension introduces a new capability:
 
@@ -72,8 +62,7 @@ SampleMaskOverrideCoverageNV
 
 that depends on the *SampleRateShading* capability.
 
-New Decorations
----------------
+== New Decorations
 
 Decorations added under the *SampleMaskOverrideCoverageNV* capability
 
@@ -81,18 +70,15 @@ Decorations added under the *SampleMaskOverrideCoverageNV* capability
 OverrideCoverageNV
 ----
 
-New Builtins
-------------
+== New Builtins
 
 None.
 
-New Instructions
-----------------
+== New Instructions
 
 None.
 
-Token Number Assignments
-------------------------
+== Token Number Assignments
 
 [width="40%"]
 [cols="70%,30%"]
@@ -103,8 +89,7 @@ Token Number Assignments
 |====
 
 
-Modifications to the SPIR-V Specification, Version 1.1
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.1
 (Modify Section 3.20, Decoration, adding a row to the Decoration table) ::
 +
 --
@@ -130,8 +115,7 @@ by the original primitive, or that failed the early depth/stencil tests.
 --
 
 
-Validation Rules
-----------------
+== Validation Rules
 
 An OpExtension must be added to the SPIR-V for validation layers to check
 legal use of this extension:
@@ -140,13 +124,11 @@ legal use of this extension:
 OpExtension "SPV_NV_sample_mask_override_coverage"
 ----
 
-Issues
-------
+== Issues
 
 None.
 
-Revision History
-----------------
+== Revision History
 
 [cols="5%,12%,13%,70%"]
 [options="header"]

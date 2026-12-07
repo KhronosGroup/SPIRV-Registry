@@ -201,7 +201,7 @@ This adds the instruction <a href="#OpRawAccessChainNV"><strong>OpRawAccessChain
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>"All indexes in &lt;&lt;OpAccessChain,*OpAccessChain*&gt;&gt; and &lt;&lt;OpInBoundsAccessChain,*OpInBoundsAccessChain*&gt;&gt; that are &lt;&lt;OpConstant,*OpConstant*&gt;&gt; with type of &lt;&lt;OpTypeInt,*OpTypeInt*&gt;&gt; with a 'signedness' of 1 must not have their sign bit set."</pre>
+<pre>"All indexes in &lt;&lt;OpAccessChain,*OpAccessChain*&gt;&gt; and &lt;&lt;OpInBoundsAccessChain,*OpInBoundsAccessChain*&gt;&gt; that are &lt;&lt;OpConstant,*OpConstant*&gt;&gt; with type of &lt;&lt;OpTypeInt,*OpTypeInt*&gt;&gt; with a _signedness_ of 1 must not have their sign bit set."</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -209,7 +209,7 @@ This adds the instruction <a href="#OpRawAccessChainNV"><strong>OpRawAccessChain
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>"All indexes in &lt;&lt;OpAccessChain,*OpAccessChain*&gt;&gt;, &lt;&lt;OpInBoundsAccessChain,*OpInBoundsAccessChain*&gt;&gt;, and &lt;&lt;OpRawAccessChainNV,*OpRawAccessChainNV*&gt;&gt; that are &lt;&lt;OpConstant,*OpConstant*&gt;&gt; with type of &lt;&lt;OpTypeInt,*OpTypeInt*&gt;&gt; with a 'signedness' of 1 must not have their sign bit set."</pre>
+<pre>"All indexes in &lt;&lt;OpAccessChain,*OpAccessChain*&gt;&gt;, &lt;&lt;OpInBoundsAccessChain,*OpInBoundsAccessChain*&gt;&gt;, and &lt;&lt;OpRawAccessChainNV,*OpRawAccessChainNV*&gt;&gt; that are &lt;&lt;OpConstant,*OpConstant*&gt;&gt; with type of &lt;&lt;OpTypeInt,*OpTypeInt*&gt;&gt; with a _signedness_ of 1 must not have their sign bit set."</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -313,7 +313,7 @@ If <strong>Uniform</strong>, they must be decorated with <strong>BufferBlock</st
 <em>Index</em> and <em>Offset</em> must be a scalar <a href="#Integer"><em>integer type</em></a> with a 32-bit width. They are treated as unsigned values.<br>
 If the product of <em>Stride</em> and <em>Index</em> would overflow, or the addition of <em>Offset</em> to that result would overflow, the behavior is implementation defined but it is not allowed to fault.
 If <em>Stride</em> is not zero, <em>Offset</em> plus the size of the pointee type must be less than or equal to <em>Stride</em>.<br>
-The returned pointer is calculated using <em>Base&#8217;s</em> byte address, adding <em>Offset</em>, and the product of <em>Stride</em> and <em>Index</em>.<br>
+The returned pointer is calculated using <em>Base</em>'s byte address, adding <em>Offset</em>, and the product of <em>Stride</em> and <em>Index</em>.<br>
 If the optional operand <em>Raw Access Chain Operands</em> is not provided, the default value of <strong>None</strong> is used.<br>
 The result must only be consumed by <a href="#OpLoad"><strong>OpLoad</strong></a> and <a href="#OpStore"><strong>OpStore</strong></a>.</p></td>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a href="#Capability">Capability</a>:<br>

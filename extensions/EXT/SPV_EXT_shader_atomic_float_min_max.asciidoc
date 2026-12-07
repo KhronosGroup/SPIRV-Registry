@@ -1,31 +1,25 @@
-SPV_EXT_shader_atomic_float_min_max
-===================================
+= SPV_EXT_shader_atomic_float_min_max
 
-Name Strings
-------------
+== Name Strings
 
 SPV_EXT_shader_atomic_float_min_max
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
 - Faith Ekstrand, Intel
 - Ben Ashbaugh, Intel
 
-Status
-------
+== Status
 
 - Draft
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -33,21 +27,18 @@ Version
 | Revision           | 2
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification, Version 1.5 Revision 2.
 
 This extension requires SPIR-V 1.0.
 
-Overview
---------
+== Overview
 
 This extension adds atomic min and max instruction on floating-point numbers.
 
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -56,8 +47,7 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_EXT_shader_atomic_float_min_max"
 ----
 
-New Capabilities
-----------------
+== New Capabilities
 
 This extension introduces new capabilities:
 
@@ -68,8 +58,7 @@ AtomicFloat64MinMaxEXT
 ----
 
 
-Modifications to the SPIR-V Specification, Version 1.5
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.5
 
 Modify Section 3.31, "Capability", adding this row to the Capability table:
 
@@ -170,8 +159,7 @@ _Memory_ must be a valid memory _Scope_.
 |======
 
 
-New Instructions
-----------------
+== New Instructions
 
 Instructions added under *AtomicFloat16MinMaxEXT*, *AtomicFloat32MinMaxEXT*, or *AtomicFloat64MinMaxEXT* capability:
 
@@ -180,8 +168,7 @@ OpAtomicFMinEXT
 OpAtomicFMaxEXT
 ----
 
-Validation Rules
-----------------
+== Validation Rules
 
 An OpExtension must be added to the SPIR-V for validation layers to check
 legal use of this extension:
@@ -198,13 +185,11 @@ OpExtension "SPV_EXT_shader_atomic_float_min_max"
  * If *OpAtomicFMinEXT* or *OpAtomicFMaxEXT* is used with 64-bit floating-point values,
    the *AtomicFloat64MinMaxEXT* capability must be declared.
 
-Issues
-------
+== Issues
 
 None yet.
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

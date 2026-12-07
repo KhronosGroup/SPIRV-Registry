@@ -1,20 +1,16 @@
-SPV_KHR_terminate_invocation
-============================
+= SPV_KHR_terminate_invocation
 
-Name Strings
-------------
+== Name Strings
 
 SPV_KHR_terminate_invocation
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
 - Alan Baker, Google LLC
 - Jeff Bolz, NVIDIA
@@ -22,21 +18,18 @@ Contributors
 - David Neto, Google LLC
 - Kevin Petit, ARM
 
-Notice
-------
+== Notice
 
 Copyright (c) 2020 The Khronos Group Inc. Copyright terms at
 http://www.khronos.org/registry/speccopyright.html
 
-Status
-------
+== Status
 
 - Complete
 - Approved by the SPIR Working Group: 2020-05-13
 - Approved by the Khrono Board of Promoters: 2020-06-26
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -44,22 +37,19 @@ Version
 | Revision           | 2
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.5 Revision 2.
 
 This extension requires SPIR-V 1.0.
 
-Overview
---------
+== Overview
 
 This extension adds a new instruction *OpTerminateInvocation* to provide a disambiguated
 functionality compared to *OpKill*. 
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -68,8 +58,7 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_KHR_terminate_invocation"
 ----
 
-Modifications to the SPIR-V Specification, Version 1.5
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.5
 
 Terms
 ~~~~~
@@ -77,8 +66,7 @@ Terms
 In section 2.2.5 "Control Flow", add *OpTerminateInvocation* to the
 *Termination Instruction* list.
 
-Instructions
-~~~~~~~~~~~~
+=== Instructions
 
 
 In section 3.22.17 "Control-Flow Instructions", add the new instruction:
@@ -102,8 +90,7 @@ This instruction is only valid in the *Fragment* Execution Model.
 --
 
 
-Issues
-------
+== Issues
 
 1) Why not just continue to use *OpKill*?
 
@@ -117,8 +104,7 @@ either semantics. Introducing *OpTerminateInvocation* allows for better
 disambiguation of the desired behavior by an application and more rigorous
 testing of effects.
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

@@ -1,30 +1,24 @@
-SPV_NV_stereo_view_rendering
-============================
+= SPV_NV_stereo_view_rendering
 
-Name Strings
-------------
+== Name Strings
 
 SPV_NV_stereo_view_rendering
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Daniel Koch, NVIDIA
 
-Status
-------
+== Status
 
 - Complete
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -32,8 +26,7 @@ Version
 | Revision           | 2
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.1 Revision 4.
@@ -42,8 +35,7 @@ This extension requires SPIR-V 1.0.
 
 This extension requires SVP_NV_viewport_array2.
 
-Overview
---------
+== Overview
 
 This extension adds a new capability to support the OpenGL
 GL_NV_stereo_view_rendering extension in SPIR-V.
@@ -66,8 +58,7 @@ decoration that corresponds to the *secondary_view_offset* layout
 qualifier that can be applied to the *gl_Layer* geometry shader output
 variable in GLSL.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -76,8 +67,7 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_NV_stereo_view_rendering"
 ----
 
-New Capabilities
-----------------
+== New Capabilities
 
 This extension introduces a new capability:
 
@@ -85,8 +75,7 @@ This extension introduces a new capability:
 ShaderStereoViewNV
 ----
 
-New Decorations
----------------
+== New Decorations
 
 Decoration added under the *ShaderStereoViewNV* capability:
 
@@ -94,8 +83,7 @@ Decoration added under the *ShaderStereoViewNV* capability:
 SecondaryViewportRelativeNV
 ----
 
-New Builtins
-------------
+== New Builtins
 
 Two new builtins are added as outputs for the *Vertex*, *Tessellation*
 and *Geometry* Execution Models under the *ShaderStereoViewNV* capability:
@@ -108,13 +96,11 @@ SecondaryViewportMaskNV
 *SecondaryPositionNV* can also be used as an input for the *Tesselation* and
 *Geometry* Execution Models.
 
-New Instructions
-----------------
+== New Instructions
 
 None.
 
-Token Number Assignments
-------------------------
+== Token Number Assignments
 
 [width="40%"]
 [cols="70%,30%"]
@@ -126,8 +112,7 @@ Token Number Assignments
 |ShaderStereoViewNV          | 5259
 |====
 
-Modifications to the SPIR-V Specification, Version 1.1
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.1
 (Modify Section 3.20, Decoration, adding a row to the Decoration table) ::
 +
 --
@@ -140,7 +125,7 @@ view. If used with *ViewportRelativeNV*, the layer used for rendering
 primitives of the second view is computed by adding the value of the
 variable decorated with *ViewportIndex* to the value specified by
 *SecondaryViewportRelativeNV* Only valid for the *Output* Storage Class.
-|*ShaderStereoViewNV* 2+| 'Literal Number' Offset
+|*ShaderStereoViewNV* 2+| _Literal Number_ Offset
 |====
 --
 
@@ -179,8 +164,7 @@ Execution Model. See Vulkan or OpenGL API specifications for more detail.
 --
 
 
-Validation Rules
-----------------
+== Validation Rules
 
 An OpExtension must be added to the SPIR-V for validation layers to check
 legal use of this extension:
@@ -189,13 +173,11 @@ legal use of this extension:
 OpExtension "SPV_NV_stereo_view_rendering"
 ----
 
-Issues
-------
+== Issues
 
 None yet!
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

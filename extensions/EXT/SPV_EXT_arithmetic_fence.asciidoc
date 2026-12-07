@@ -1,22 +1,18 @@
 :llvm_intrinsic_link: https://llvm.org/docs/LangRef.html#llvm-arithmetic-fence-intrinsic
 
-SPV_EXT_arithmetic_fence
-========================
+= SPV_EXT_arithmetic_fence
 
-Name Strings
-------------
+== Name Strings
 
 SPV_EXT_arithmetic_fence
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
 - Dmitry Sidorov, Intel
 - Joe Garvey, Intel
@@ -26,18 +22,15 @@ Contributors
 - Greg Lueck, Intel
 - Kévin Petit, ARM
 
-Notice
-------
+== Notice
 
 Copyright (c) 2024 The Khronos Group Inc. Copyright terms at http://www.khronos.org/registry/speccopyright.html
 
-Status
-------
+== Status
 
 * Complete
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -45,16 +38,14 @@ Version
 | Revision           | 2
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.6 Revision 3.
 
 This extension requires SPIR-V 1.0.
 
-Overview
---------
+== Overview
 
 The extension adds *OpArithmeticFenceEXT* instruction that prevents fast-math
 optimizations between its argument and the expression that contains it.
@@ -86,8 +77,7 @@ but not into:
 
 This instruction is an equivalent of {llvm_intrinsic_link}[llvm.arithmetic.fence] intrinsic function.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following *OpExtension* must
 be present in the module:
@@ -96,35 +86,30 @@ be present in the module:
 OpExtension "SPV_EXT_arithmetic_fence"
 ----
 
-New Capabilities
-----------------
+== New Capabilities
 This extension introduces a new capability:
 
 ----
 ArithmeticFenceEXT
 ----
 
-New Instructions
-----------------
+== New Instructions
 Instructions added under the *ArithmeticFenceEXT* capability:
 
 ----
 OpArithmeticFenceEXT
 ----
 
-Token Number Assignments
-------------------------
+== Token Number Assignments
 [width="45%",cols="30,15"]
 |===============================
 | ArithmeticFenceEXT | 6144
 | OpArithmeticFenceEXT | 6145
 |===============================
 
-Modifications to the SPIR-V Specification, Version 1.5
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.5
 
-Capabilities
-~~~~~~~~~~~~
+=== Capabilities
 
 Modify Section 3.31, "Capability", adding these rows to the Capability table:
 
@@ -137,8 +122,7 @@ Allow to use *OpArithmeticFenceEXT* instruction |
 |====
 --
 
-Instructions
-~~~~~~~~~~~~
+=== Instructions
 
 In section 3.49.1. Miscellaneous Instructions, add a new instruction:
 
@@ -158,11 +142,9 @@ _Result Type_ must be the same as the return type of the _Target_ instruction. +
 | 4 | 6145 | _Result Type_ <id> | _Result_ <id> | _Target_ <id>
 |=====
 
-Issues
-------
+== Issues
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

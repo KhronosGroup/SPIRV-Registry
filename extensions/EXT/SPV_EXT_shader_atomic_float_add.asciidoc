@@ -1,20 +1,16 @@
-SPV_EXT_shader_atomic_float_add
-===============================
+= SPV_EXT_shader_atomic_float_add
 
-Name Strings
-------------
+== Name Strings
 
 SPV_EXT_shader_atomic_float_add
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
 - Vikram Kushwaha, NVIDIA
 - Daniel Koch, NVIDIA
@@ -26,13 +22,11 @@ Contributors
 - Faith Ekstrand, Intel
 - Graeme Leese, Broadcom
 
-Status
-------
+== Status
 
 - Complete
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -40,21 +34,18 @@ Version
 | Revision           | 2
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification, Version 1.5 Revision 2.
 
 This extension requires SPIR-V 1.0.
 
-Overview
---------
+== Overview
 
 This extension adds atomic add instruction on floating-point numbers.
 
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -63,8 +54,7 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_EXT_shader_atomic_float_add"
 ----
 
-New Capabilities
-----------------
+== New Capabilities
 
 This extension introduces new capabilities:
 
@@ -74,8 +64,7 @@ AtomicFloat64AddEXT
 ----
 
 
-Modifications to the SPIR-V Specification, Version 1.5
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.5
 
 Modify Section 3.31, "Capability", adding this row to the Capability table:
 
@@ -117,8 +106,7 @@ _Memory_ must be a valid memory _Scope_.
 |======
 
 
-New Instructions
-----------------
+== New Instructions
 
 Instructions added under *AtomicFloat32AddEXT* or *AtomicFloat64AddEXT* capability:
 
@@ -126,8 +114,7 @@ Instructions added under *AtomicFloat32AddEXT* or *AtomicFloat64AddEXT* capabili
 OpAtomicFAddEXT
 ----
 
-Validation Rules
-----------------
+== Validation Rules
 
 An OpExtension must be added to the SPIR-V for validation layers to check
 legal use of this extension:
@@ -142,13 +129,11 @@ OpExtension "SPV_EXT_shader_atomic_float_add"
  * If *OpAtomicFAddEXT* is used with 64-bit floating-point values, the *AtomicFloat64AddEXT*
    capability must be declared.
 
-Issues
-------
+== Issues
 
 None yet.
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

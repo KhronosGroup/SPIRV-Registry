@@ -1,34 +1,28 @@
-SPV_KHR_opacity_micromap
-========================
+= SPV_KHR_opacity_micromap
 
-Name Strings
-------------
+== Name Strings
 
 SPV_KHR_opacity_micromap
 
-Contact
--------
+== Contact
 
 See *Issues* list in the Khronos SPIRV-Headers repository:
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
 - Daniel Koch, NVIDIA
 - Eric Werness, NVIDIA
 - Joshua Barczak, Intel
 - Matt Netsch, Qualcomm
 
-Status
-------
+== Status
 
 - Approved by the SPIR-V Working Group: 2026-01-07
 
 - Ratified by the Khronos Board: 2026-02-20
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -36,8 +30,7 @@ Version
 | Revision           | 5
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.6 Revision 6.
@@ -46,14 +39,12 @@ This extension requires SPIR-V 1.4.
 
 This extension requires SPV_KHR_ray_query or SPV_KHR_ray_tracing.
 
-Overview
---------
+== Overview
 
 This extension adds new functionality to support the Vulkan
 VK_KHR_opacity_micromap extension in SPIR-V.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, at least one of the following
 *OpExtension* strings must be present in the module:
@@ -63,8 +54,7 @@ OpExtension "SPV_KHR_opacity_micromap"
 OpExtension "SPV_EXT_opacity_micromap"
 ----
 
-Modifications to the SPIR-V Specification
------------------------------------------
+== Modifications to the SPIR-V Specification
 
 (Modify Section 3.2.5, Execution Mode, adding to the existing table) ::
 +
@@ -118,8 +108,7 @@ Uses the *OpacityMicromapIdKHR* execution mode.
 |====
 --
 
-Validation Rules
-----------------
+== Validation Rules
 
 An OpExtension must be added to the SPIR-V for validation layers to check
 legal use of this extension:
@@ -134,8 +123,7 @@ Either OpExtension string is accepted, it's not necessary to include both.
 If a shader uses execution mode *OpacityMicromapIdKHR*, it must have the SPV_KHR_opacity_micromap extension string.
 
 
-Issues
-------
+== Issues
 
 (1) Why are there two OpExtension strings?
 
@@ -189,8 +177,7 @@ Specifically:
   VK_KHR_opacity_micromap `micromap` feature enabled is invalid.
 
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,30,55"]
 [grid="rows"]

@@ -1,31 +1,25 @@
-SPV_NV_shader_atomic_fp16_vector
-================================
+= SPV_NV_shader_atomic_fp16_vector
 
-Name Strings
-------------
+== Name Strings
 
 SPV_NV_shader_atomic_fp16_vector
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
 - Pankaj Mistry, NVIDIA
 - Jeff Bolz, NVIDIA
 
-Status
-------
+== Status
 
 - Complete
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -33,8 +27,7 @@ Version
 | Revision           | 3
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification, Version 1.6 Revision 3.
 
@@ -45,15 +38,13 @@ This extension reuses instructions from extensions
 but does not require them to be supported or enabled.
 
 
-Overview
---------
+== Overview
 
 This extension adds support for atomic add, min, max and exchange instructions
 on float16 vectors with 2 or 4 components.
 
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -62,8 +53,7 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_NV_shader_atomic_fp16_vector"
 ----
 
-New Capabilities
-----------------
+== New Capabilities
 
 This extension introduces the new capability:
 
@@ -72,8 +62,7 @@ AtomicFloat16VectorNV
 ----
 
 
-Modifications to the SPIR-V Specification, Version 1.5
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.5
 
 Modify Section 3.31, "Capability", adding this row to the Capability table:
 
@@ -95,12 +84,11 @@ Add the *AtomicFloat16VectorNV* capability to the *OpAtomicFAddEXT*,
 
 Modify each of the instructions *OpAtomicFAddEXT*,
 *OpAtomicFMinEXT*, *OpAtomicFMaxEXT*, and *OpAtomicExchange* to allow the
-'Result Type' to be a vector of float16 with two or four components.
+_Result Type_ to be a vector of float16 with two or four components.
 Atomic operations on vectors only guarantee atomicity of each component.
 
 
-Validation Rules
-----------------
+== Validation Rules
 
 An *OpExtension* must be added to the SPIR-V for validation layers to check
 legal use of this extension:
@@ -113,13 +101,11 @@ OpExtension "SPV_NV_shader_atomic_fp16_vector"
  * If *OpAtomicFAddEXT*, *OpAtomicExchange*, *OpAtomicFMinEXT* or *OpAtomicFMaxEXT* is used with float16 vector with 2 or 4 components, the *AtomicFloat16VectorNV*
    capability must be declared.
 
-Issues
-------
+== Issues
 
 None.
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

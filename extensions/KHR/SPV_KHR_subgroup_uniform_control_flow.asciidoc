@@ -1,40 +1,33 @@
-SPV_KHR_subgroup_uniform_control_flow
-=====================================
+= SPV_KHR_subgroup_uniform_control_flow
 
-Name Strings
-------------
+== Name Strings
 
 SPV_KHR_subgroup_uniform_control_flow
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
 - Alan Baker, Google
 - John Kessenich, Google
 - David Neto, Google
 
-Notice
-------
+== Notice
 
 Copyright (c) 2020 The Khronos Group Inc. Copyright terms at
 http://www.khronos.org/registry/speccopyright.html
 
-Status
-------
+== Status
 
 - Complete
 - Approved by the SPIR Working Group: 2020-05-13
 - Approved by the Khronos Board of Promoters: 2020-06-26
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -42,16 +35,14 @@ Version
 | Revision           | 2
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.5, Revision 3, Unified.
 
 This extension requires SPIR-V 1.3.
 
-Overview
---------
+== Overview
 
 This extension adds a new execution mode *SubgroupUniformControlFlowKHR* to
 extend the guarantees provided by the definition of *Uniform Control Flow* in
@@ -60,8 +51,7 @@ requires that all invocations in each subgroup scope instance must reconverge
 if they were uniform for that subgroup instance upon entry into a structured
 loop or selection and they all exit via the loop's or selection's merge block.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following *OpExtension*
 must be present in the module:
@@ -70,11 +60,9 @@ must be present in the module:
 OpExtension "SPV_KHR_subgroup_uniform_control_flow"
 ----
 
-Modifications to the SPIR-V Specification, Version 1.5
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.5
 
-Execution Mode
-~~~~~~~~~~~~~~
+=== Execution Mode
 
 In section 3.6 "Execution Mode", add the following row to the table:
 --
@@ -86,16 +74,14 @@ Extends the definition of *Uniform Control Flow* to apply to each *Subgroup* sco
 |====
 --
 
-Issues
-------
+== Issues
 
 1) Should this wait for the resolution of memory model issue #125?
 
 RESOLVED: That issue has been resolved and does not materially impact this
 extension's changes.
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

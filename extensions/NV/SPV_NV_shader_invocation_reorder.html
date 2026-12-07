@@ -40,6 +40,10 @@ em, b, strong {
 <li><a href="#_new_decorations">New Decorations</a></li>
 <li><a href="#_new_instructions">New Instructions</a></li>
 <li><a href="#_modifications_to_the_spir_v_specification">Modifications to the SPIR-V Specification</a></li>
+<li><a href="#_validation_rules">Validation Rules</a></li>
+<li><a href="#_interactions_with_spv_nv_ray_tracing_motion_blur">Interactions with SPV_NV_ray_tracing_motion_blur</a></li>
+<li><a href="#_issues">Issues</a></li>
+<li><a href="#_revision_history">Revision History</a></li>
 </ul>
 </div>
 </div>
@@ -480,8 +484,8 @@ Only allowed in <strong>RayGenerationKHR</strong>, <strong>ClosestHitKHR</strong
 <div class="paragraph">
 <p>The semantics of the arguments of <strong>OpHitObjectTraceRayNV</strong> and <strong>OpHitObjectTraceRayMotionNV</strong>
 are same as those with the same names of <a href="#OpTraceRayKHR"><strong>OpTraceRayKHR</strong></a> and
-<a href="#OpTraceRayMotioNV"><strong>OpTraceRayMotionNV</strong></a> as defined in the <em>SPV_KHR_ray_tracing</em> and
-<em>SPV_NV_ray_tracing_motion_blur</em> extensions, respectively.</p>
+<a href="#OpTraceRayMotioNV"><strong>OpTraceRayMotionNV</strong></a> as defined in the <code>SPV_KHR_ray_tracing</code> and
+<code>SPV_NV_ray_tracing_motion_blur</code> extensions, respectively.</p>
 </div>
 </dd>
 </dl>
@@ -1233,7 +1237,7 @@ are same as those with the same names of <a href="#OpTraceRayKHR"><strong>OpTrac
  <em>Result</em> is 0xFE if hit encoded in the hit object is with front facing primitive else
  is 0xFF if it is back facing primitive.<br>
 <br>
- <em>Result Type</em> must be a <em>32bit integer type</em> scalar.<br>
+ <em>Result Type</em> must be a <em>32-bit integer type</em> scalar.<br>
 <br>
  <em>Hit Object</em> is a pointer to the hit object.<br>
 <br>
@@ -1961,38 +1965,47 @@ bit pattern.</p></td>
 </div>
 </div>
 </div>
-<div class="paragraph">
-<p>Validation Rules</p>
-</div>
 </dd>
 </dl>
 </div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_validation_rules"><a class="anchor" href="#_validation_rules"></a>Validation Rules</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>An OpExtension must be added to the SPIR-V for validation layers to check
+legal use of this extension:</p>
+</div>
 <div class="listingblock">
 <div class="content">
-<pre>An OpExtension must be added to the SPIR-V for validation layers to check
-legal use of this extension:
-
-----
-OpExtension "SPV_NV_shader_invocation_reorder"
-----
-
-Interactions with SPV_NV_ray_tracing_motion_blur
-------------------------------------------------
-
-If the 'SPV_NV_ray_tracing_motion_blur' extension is not supported, the
-*OpHitObjectTraceRayMotionNV*, *OpHitObjectRecordHitMotionNV*,
-*OpHitObjectRecordHitWithIndexMotionNV*, *OpHitObjectRecordMissMotionNV*, and
-*OpHitObjectGetCurrentTimeNV* instructions are not supported.
-
-
-Issues
-------
-
-None
-
-Revision History</pre>
+<pre>OpExtension "SPV_NV_shader_invocation_reorder"</pre>
 </div>
 </div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_interactions_with_spv_nv_ray_tracing_motion_blur"><a class="anchor" href="#_interactions_with_spv_nv_ray_tracing_motion_blur"></a>Interactions with SPV_NV_ray_tracing_motion_blur</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>If the <code>SPV_NV_ray_tracing_motion_blur</code> extension is not supported, the
+<strong>OpHitObjectTraceRayMotionNV</strong>, <strong>OpHitObjectRecordHitMotionNV</strong>,
+<strong>OpHitObjectRecordHitWithIndexMotionNV</strong>, <strong>OpHitObjectRecordMissMotionNV</strong>, and
+<strong>OpHitObjectGetCurrentTimeNV</strong> instructions are not supported.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_issues"><a class="anchor" href="#_issues"></a>Issues</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>None</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_revision_history"><a class="anchor" href="#_revision_history"></a>Revision History</h2>
+<div class="sectionbody">
 <table class="tableblock frame-all grid-rows stripes-even stretch">
 <colgroup>
 <col style="width: 4.7619%;">

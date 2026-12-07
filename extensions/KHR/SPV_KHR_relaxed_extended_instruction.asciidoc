@@ -1,39 +1,32 @@
-SPV_KHR_relaxed_extended_instruction
-====================================
+= SPV_KHR_relaxed_extended_instruction
 
-Name Strings
-------------
+== Name Strings
 
 SPV_KHR_relaxed_extended_instruction
 
-Contact
--------
+== Contact
 
 To report a problem with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Alan Baker, Google LLC
 - Nathan Gauër, Google LLC
 
-Notice
-------
+== Notice
 
 Copyright (c) 2024 The Khronos Group Inc. Copyright terms at
 http://www.khronos.org/registry/speccopyright.html
 
-Status
-------
+== Status
 
 - Complete
 - Approved by the SPIR-V Working Group: 2024-04-03
 - Ratified by the Khronos Group: 2024-05-17
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -42,8 +35,7 @@ Version
 |========================================
 
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification, Version 1.6
 Revision 3.
@@ -53,18 +45,15 @@ This extension requires SPIR-V 1.0 or later and "SPV_KHR_non_semantic_info".
 This extension interacts with "NonSemantic.Shader.DebugInfo.100" extended
 instruction set and "SPV_KHR_non_semantic_info".
 
-Overview
---------
+== Overview
 
 This extension adds the ability to have forward declaration in some specific
 non-semantic instructions. It modifies similarly both the core SPIR-V
 specification and the SPV_KHR_non_semantic_info extension specification.
 
-Modifications to the SPIR-V Specification, Version 1.6
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.6
 
-Logical Layout of a Module
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+=== Logical Layout of a Module
 
 Modify section 9, modifying:
 
@@ -92,8 +81,7 @@ the following cases:
 
  - OpExtInstWithForwardRefsKHR can contain forward references.
 
-Instructions
-~~~~~~~~~~~~
+=== Instructions
 
 Modify Section 3.49.4, "Extension Instructions",
 adding one new instruction:
@@ -121,11 +109,9 @@ _Instruction_
 _Operand 1, Operand 2, ..._
 |======
 
-Modifications to the NonSemantic.Shader.DebugInfo.100 extended instruction set, Version 1.0
--------------------------------------------------------------------------------------------
+== Modifications to the NonSemantic.Shader.DebugInfo.100 extended instruction set, Version 1.0
 
-Introduction
-~~~~~~~~~~~~
+=== Introduction
 
 (Replace the following sentence):
 
@@ -136,8 +122,7 @@ Introduction
 - Forward references in any instruction are disallowed, except as operands in
   *OpExtInstWithForwardRefsKHR*.
 
-Binary Form
-~~~~~~~~~~~
+=== Binary Form
 
 Modify the *Forward references* section:
 
@@ -150,8 +135,7 @@ Forward references are not allowed, to be compliant with SPV_KHR_non_semantic_in
 Forward references are not allowed, except when the instruction allows it,
 and when the instruction is used with *OpExtInstWithForwardRefsKHR*.
 
-Validation Rules
-----------------
+== Validation Rules
 
 To use this extension within a SPIR-V module, the following OpExtension must
 be present in the module:
@@ -166,11 +150,9 @@ as operand.
 Each extended opcode used with **OpExtInstWithForwardRefsKHR** must belong to a
 non-semantic instruction set.
 
-Issues
-------
+== Issues
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

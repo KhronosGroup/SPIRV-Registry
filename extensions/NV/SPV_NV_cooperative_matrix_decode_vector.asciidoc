@@ -1,35 +1,28 @@
-SPV_NV_cooperative_matrix_decode_vector
-=======================================
+= SPV_NV_cooperative_matrix_decode_vector
 
-Name Strings
-------------
+== Name Strings
 
 SPV_NV_cooperative_matrix_decode_vector
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
 - Jeff Bolz, NVIDIA
 
-Notice
-------
+== Notice
 
 Copyright (c) 2026 NVIDIA Corp.
 
-Status
-------
+== Status
 
 - Complete
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -37,8 +30,7 @@ Version
 | Revision           | 1
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.6, Revision 3, Unified.
@@ -47,8 +39,7 @@ This extension requires SPIR-V 1.6.
 
 This extension requires SPV_NV_cooperative_matrix2.
 
-Overview
---------
+== Overview
 
 This extension adds an optional *DecodeVectorFunc* tensor addressing
 operand to *OpCooperativeMatrixLoadTensorNV* (added by
@@ -76,8 +67,7 @@ type. Larger V matches the natural pack unit of formats like 1-bit
 (8 elements per byte) and 4-bit (8 elements per dword) quantized
 weights, and amortizes per-invocation overhead over more outputs.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -86,11 +76,9 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_NV_cooperative_matrix_decode_vector"
 ----
 
-Modifications to the SPIR-V Specification, Version 1.6
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.6
 
-3.31 Capabilities
-~~~~~~~~~~~~~~~~~
+=== 3.31 Capabilities
 
 Modify Section 3.31, "Capability", adding this row to the Capability table:
 
@@ -106,23 +94,22 @@ elements per invocation.
 |====
 --
 
-3.49.8 Memory Instructions
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+=== 3.49.8 Memory Instructions
 
 Modify the description of *OpCooperativeMatrixLoadTensorNV* by appending
 the following text to the paragraph beginning "For
 *OpCooperativeMatrixLoadTensorNV* instructions with a *DecodeFunc*
 operand...":
 
-An *OpCooperativeMatrixLoadTensorNV* instruction whose 'Tensor
-Addressing Operands' include *DecodeVectorFunc* must satisfy the
+An *OpCooperativeMatrixLoadTensorNV* instruction whose _Tensor
+Addressing Operands_ include *DecodeVectorFunc* must satisfy the
 following:
 
-* *DecodeFunc* must also be present in the same 'Tensor Addressing
-Operands'.
+* *DecodeFunc* must also be present in the same _Tensor Addressing
+Operands_.
 
-* The 'Result Type' of *DecodeVectorFunc*'s function must be a vector
-of the 'Component Type' of 'Result Type' with 2, 4, or 8 components.
+* The _Result Type_ of *DecodeVectorFunc*'s function must be a vector
+of the _Component Type_ of _Result Type_ with 2, 4, or 8 components.
 
 *DecodeVectorFunc*'s function is subject to the same parameter type requirements as
 *DecodeFunc* (first parameter a pointer in the
@@ -131,7 +118,7 @@ of 32-bit integers whose length equals the tensor layout dimension), but
 the two functions can use different pointer parameter types.
 
 Let V be the number of components of *DecodeVectorFunc*'s return type.
-For each matrix element of 'Result Type', at least one decode function
+For each matrix element of _Result Type_, at least one decode function
 invocation is performed that decodes that element: either an invocation
 of *DecodeFunc* for that element, or an invocation of *DecodeVectorFunc*
 for a group of V matrix elements that contains it. The implementation
@@ -142,31 +129,30 @@ the same value.
 When *DecodeVectorFunc* is invoked, the V matrix elements covered by
 the invocation are V matrix elements whose tensor coordinates, as
 computed by matrixCoordToTensorElement(WithView), share the same
-'blockCoord' and the same 'coordInBlock' values in every dimension
-except LDim-1, and whose 'coordInBlock[LDim-1]' values are V
+_blockCoord_ and the same _coordInBlock_ values in every dimension
+except LDim-1, and whose _coordInBlock[LDim-1]_ values are V
 consecutive integers starting at a multiple of V. The blockCoord,
 coordInBlock, and pointer arguments passed to the invocation are
 those for the element of the group with the lowest
-'coordInBlock[LDim-1]'. For each 'i' in the range 0 to V-1, component
-'i' of the returned vector is stored to the matrix element whose
-'coordInBlock[LDim-1]' is the group's lowest value plus 'i'.
+_coordInBlock[LDim-1]_. For each _i_ in the range 0 to V-1, component
+_i_ of the returned vector is stored to the matrix element whose
+_coordInBlock[LDim-1]_ is the group's lowest value plus _i_.
 
 The behavior of *OpCooperativeMatrixLoadTensorNV* is undefined when
 *DecodeVectorFunc* is invoked if the following requirement is not
 satisfied:
 
-* 'blockSize[LDim-1]' must be a multiple of V.
+* _blockSize[LDim-1]_ must be a multiple of V.
 
 This condition, together with the requirement above that
-'coordInBlock[LDim-1]' for the invocation is a multiple of V, ensures
+_coordInBlock[LDim-1]_ for the invocation is a multiple of V, ensures
 that the V matrix elements covered by the invocation always lie
-within a single block and share a common 'blockCoord'.
+within a single block and share a common _blockCoord_.
 
-3.49.8.1 Tensor Addressing Operands
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+=== 3.49.8.1 Tensor Addressing Operands
 
 Modify Section 3.49.8 of SPV_NV_cooperative_matrix2 by adding the
-following row to the 'Tensor Addressing Operands' table:
+following row to the _Tensor Addressing Operands_ table:
 
 --
 [options="header"]
@@ -177,14 +163,13 @@ following row to the 'Tensor Addressing Operands' table:
 |====
 --
 
-Issues
-------
+== Issues
 
 1) Why an optional second decode function instead of changing the existing *DecodeFunc*?
 
 Discussion:: An alternate design could make *DecodeFunc* itself vector-returning and
-couple it to static restrictions on the matrix's 'Use' and *TensorView* and to
-dynamic alignment requirements on the load's 'span', 'offset', and 'layoutDimension'.
+couple it to static restrictions on the matrix's _Use_ and *TensorView* and to
+dynamic alignment requirements on the load's _span_, _offset_, and _layoutDimension_.
 That approach gets intricate and still misses important cases: for example, loading a
 *UseB* matrix from row-major memory can require an effective transpose relative to tensor storage, so
 vector decode aligned to the blocking layout can be harmful when values are
@@ -197,8 +182,8 @@ further special cases.
 Resolution:: RESOLVED. Keep *DecodeFunc* as the required scalar decode function
 (unchanged from SPV_NV_cooperative_matrix2) and add an optional *DecodeVectorFunc*.
 The implementation may invoke either at any call site. The shader supplies both;
-the implementation chooses per site. 'Use' and *TensorView* stay independent of
-decode shape; the only structural rule is that 'blockSize[LDim-1]' is a
+the implementation chooses per site. _Use_ and *TensorView* stay independent of
+decode shape; the only structural rule is that _blockSize[LDim-1]_ is a
 multiple of V. One load covers both paths without an up-front shader choice.
 
 2) When may an implementation invoke *DecodeFunc* per element instead of *DecodeVectorFunc* at a call site?
@@ -210,7 +195,7 @@ sites where the implementation might do so include:
 * The V return components do not naturally map to adjacent registers at
 that site.
 
-* A V-group would straddle a 'span' or clip boundary.
+* A V-group would straddle a _span_ or clip boundary.
 
 This lets a single load instruction serve both vector-friendly and
 vector-unfriendly call sites without forcing the shader to pick one
@@ -238,8 +223,7 @@ Resolution:: RESOLVED. *OpCooperativeMatrixLoadTensorNV* accepts at most one
 per call site whether to invoke *DecodeVectorFunc* or fall back to *DecodeFunc*.
 
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

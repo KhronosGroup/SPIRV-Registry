@@ -1,32 +1,26 @@
-SPV_NV_displacement_micromap
-============================
+= SPV_NV_displacement_micromap
 
-Name Strings
-------------
+== Name Strings
 
 SPV_NV_displacement_micromap
 
-Contact
--------
+== Contact
 
 See *Issues* list in the Khronos SPIRV-Registry repository:
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Eric Werness, NVIDIA
 - Ashwin Lele, NVIDIA
 - Pyarelal Knowles, NVIDIA
 - Christoph Kubisch, NVIDIA
 
-Status
-------
+== Status
 
 - Provisional
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -34,8 +28,7 @@ Version
 | Revision           | 1
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.5 Revision 1.
@@ -46,15 +39,13 @@ This extension interacts with SPV_KHR_ray_tracing, SPV_NV_mesh_shader,
 SPV_EXT_mesh_shader.
 
 
-Overview
---------
+== Overview
 
 This extension adds new functionality to support the Vulkan
 VK_NV_displacement_micromap extension in SPIR-V.
 
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -65,8 +56,7 @@ OpExtension "SPV_NV_displacement_micromap"
 
 
 
-New Capabilities
-----------------
+== New Capabilities
 
 This extension introduces new capabilities:
 
@@ -76,8 +66,7 @@ RayTracingDisplacementMicromapNV
 ----
 
 
-New Builtins
-------------
+== New Builtins
 
 Builtins added under the *RayTracingDisplacementMicromapNV* capability
 
@@ -88,8 +77,7 @@ HitKindFrontFacingMicroTriangleNV
 HitKindBackFacingMicroTriangleNV
 ----
 
-New Instructions
-----------------
+== New Instructions
 
 Instructions added under the *DisplacementMicromapNV* capability
 
@@ -98,8 +86,7 @@ OpFetchMicroTriangleVertexPositionNV
 OpFetchMicroTriangleVertexBarycentricNV
 ----
 
-Modifications to the SPIR-V Specification, Version 1.1
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.1
 
 (Modify Section 2.2.2, Types ) ::
 +
@@ -197,12 +184,11 @@ bit pattern.
 
 1+|Capability: +
 *DisplacementMicromapNV*
-| 2 | 5341 | '<id>' 'Result'
+| 2 | 5341 | _<id>_ _Result_
 |=====
 --
 
-Instructions
-------------
+== Instructions
 
 
 (Add the new instruction) ::
@@ -214,29 +200,29 @@ Instructions
  Returns the vertex position of a micro triangle in object space.
  +
 
- 'Result Type' must 3 component vector of 32-bit 'floating point' type +
+ _Result Type_ must 3 component vector of 32-bit _floating point_ type +
  +
- 'Acceleration Structure' is the descriptor for the acceleration structure to trace into. +
+ _Acceleration Structure_ is the descriptor for the acceleration structure to trace into. +
  +
- 'Instance Id' must be an <id> of 32-bit scalar 'integer type'. +
+ _Instance Id_ must be an <id> of 32-bit scalar _integer type_. +
  +
- 'Geometry Index' must be an <id> of 32-bit scalar 'integer type'. +
+ _Geometry Index_ must be an <id> of 32-bit scalar _integer type_. +
  +
- 'Primitive Index' must be an <id> of 32-bit scalar 'integer type'. +
+ _Primitive Index_ must be an <id> of 32-bit scalar _integer type_. +
  +
- 'Barycentrics' must be an <id> of 2 component vector of 'integer type'. +
+ _Barycentrics_ must be an <id> of 2 component vector of _integer type_. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *MeshNV* and *GLCompute* execution models. +
 1+|Capability: +
 *DisplacementMicromapNV*
 | 7 | 5300
-| '<id>' 'Result Type'
-| 'Result' '<id>'
-| '<id> Acceleration Structure'
-| '<id> Instance Id'
-| '<id> Geometry Index'
-| '<id> Primitive Index'
-| '<id> Barycentrics'
+| _<id>_ _Result Type_
+| _Result_ _<id>_
+| _<id> Acceleration Structure_
+| _<id> Instance Id_
+| _<id> Geometry Index_
+| _<id> Primitive Index_
+| _<id> Barycentrics_
 |======
 
 [cols="9*2"]
@@ -247,33 +233,32 @@ Instructions
  triangle vertices.
  +
 
- 'Result Type' must 2 component vector of 32-bit 'floating point' type +
+ _Result Type_ must 2 component vector of 32-bit _floating point_ type +
  +
- 'Acceleration Structure' is the descriptor for the acceleration structure to trace into. +
+ _Acceleration Structure_ is the descriptor for the acceleration structure to trace into. +
  +
- 'Instance Id' must be an <id> of 32-bit scalar 'integer type'. +
+ _Instance Id_ must be an <id> of 32-bit scalar _integer type_. +
  +
- 'Geometry Index' must be an <id> of 32-bit scalar 'integer type'. +
+ _Geometry Index_ must be an <id> of 32-bit scalar _integer type_. +
  +
- 'Primitive Index' must be an <id> of 32-bit scalar 'integer type'. +
+ _Primitive Index_ must be an <id> of 32-bit scalar _integer type_. +
  +
- 'Barycentrics' must be an <id> of 2 component vector of 'integer type'. +
+ _Barycentrics_ must be an <id> of 2 component vector of _integer type_. +
  +
   This instruction is allowed only in *RayGenerationKHR*, *MeshNV* and *GLCompute* execution models. +
 1+|Capability: +
 *DisplacementMicromapNV*
 | 7 | 5301
-| '<id>' 'Result Type'
-| 'Result' '<id>'
-| '<id> Acceleration Structure'
-| '<id> Instance Id'
-| '<id> Geometry Index'
-| '<id> Primitive Index'
-| '<id> Barycentrics'
+| _<id>_ _Result Type_
+| _Result_ _<id>_
+| _<id> Acceleration Structure_
+| _<id> Instance Id_
+| _<id> Geometry Index_
+| _<id> Primitive Index_
+| _<id> Barycentrics_
 |======
 
-Validation Rules
-----------------
+== Validation Rules
 
 An OpExtension must be added to the SPIR-V for validation layers to check
 legal use of this extension:
@@ -282,13 +267,11 @@ legal use of this extension:
 OpExtension "SPV_NV_displacement_micromap"
 ----
 
-Issues
-------
+== Issues
 
 None yet!
 
-Revision History
-----------------
+== Revision History
 
 [cols="6,15,15,70"]
 [grid="rows"]

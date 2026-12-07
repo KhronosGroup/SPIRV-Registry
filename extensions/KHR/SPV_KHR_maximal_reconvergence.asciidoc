@@ -1,20 +1,16 @@
-SPV_KHR_maximal_reconvergence
-=============================
+= SPV_KHR_maximal_reconvergence
 
-Name Strings
-------------
+== Name Strings
 
 SPV_KHR_maximal_reconvergence
 
-Contact
--------
+== Contact
 
 To report a problem with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Alan Baker, Google LLC
 - David Neto, Google LLC
@@ -24,21 +20,18 @@ Contributors
 - Ruihao Zhang, Qualcomm
 - Tobias Hector, AMD
 
-Notice
-------
+== Notice
 
 Copyright (c) 2024 The Khronos Group Inc. Copyright terms at
 http://www.khronos.org/registry/speccopyright.html
 
-Status
-------
+== Status
 
 - Complete
 - Approved by the SPIR Working Group: 2023-12-06
 - Approved by the Khronos Board of Promoters: 2024-01-19
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -46,16 +39,14 @@ Version
 | Revision           | 2
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.6 Revision 1.
 
 This extension requires SPIR-V 1.0.
 
-Overview
---------
+== Overview
 
 This extension adds a new execution mode
 <<MaximallyReconvergesKHR,*MaximallyReconvergesKHR*>> which changes the
@@ -68,8 +59,7 @@ Maximal reconvergence provides guarantees that match shader author intuition
 concerning divergence and reconvergence. Divergence and reconvergence is
 understandable from the control flow graph of the IR.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -78,23 +68,22 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_KHR_maximal_reconvergence"
 ----
 
-Modifications to the SPIR-V Specification, Version 1.6
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.6
 
 Add the following new terms:
 
-[[Tangle]]'Tangle': The set of invocations that execute the same dynamic instance of an
+[[Tangle]]_Tangle_: The set of invocations that execute the same dynamic instance of an
 instruction. The rules describing the behavior of tangles are
 <<MaximalReconvergence,Maximal Reconvergence>>.
 
-[[Converged]]'Converged': If all invocations in a particular scope instance are part of the
+[[Converged]]_Converged_: If all invocations in a particular scope instance are part of the
 tangle, the tangle is said to be converged for that scope instance.
 
-[[DynamicSuccessor]]'Dynamic Successor': Given a dynamic instance, 'A', of an instruction 'a', and
-a dynamic instance, 'B', of instruction 'b', where 'a' differs from 'b', 'B' is
-a dynamic successor of 'A' if 'B' is executed immediately after 'A' for a given
-invocation. Similarly, if 'B' is a dynamic successor of 'A', then 'A' is
-[[DynamicPredecessor]]'dynamic predecessor' of 'B'.
+[[DynamicSuccessor]]_Dynamic Successor_: Given a dynamic instance, _A_, of an instruction _a_, and
+a dynamic instance, _B_, of instruction _b_, where _a_ differs from _b_, _B_ is
+a dynamic successor of _A_ if _B_ is executed immediately after _A_ for a given
+invocation. Similarly, if _B_ is a dynamic successor of _A_, then _A_ is
+[[DynamicPredecessor]]_dynamic predecessor_ of _B_.
 
 Changes to Section *2.11 Structured Control Flow*
 
@@ -110,9 +99,9 @@ satisfy the following requirements:
 
 ** Any declared *Merge Block*
 
-** Any declared 'Continue Target'
+** Any declared _Continue Target_
 
-** Any 'Target' or 'Default' of an *OpSwitch* instruction
+** Any _Target_ or _Default_ of an *OpSwitch* instruction
 
 Changes to Section *3 Binary Form*
 
@@ -130,63 +119,59 @@ Modify the description of *OpBranchConditional*:
 
 Change:
 ****
-Starting with *version 1.6*, 'True Label' and 'False Label' *must not* be the same '<id>'.
+Starting with *version 1.6*, _True Label_ and _False Label_ *must not* be the same _<id>_.
 ****
 
 To:
 ****
 Starting with *version 1.6*, or in any function reachable from an entry
 point with the execution mode
-<<MaximallyReconvergesKHR,*MaximallyReconvergesKHR*>>, 'True Label' and 'False
-Label' *must not* be the same '<id>'.
+<<MaximallyReconvergesKHR,*MaximallyReconvergesKHR*>>, _True Label_ and _False
+Label_ *must not* be the same _<id>_.
 ****
 
 Add a new section to the end of Section *2 Specification* titled
 
 [[MaximalReconvergence]]
-Maximal Reconvergence
----------------------
+== Maximal Reconvergence
 
-Notation
-~~~~~~~~
+=== Notation
 
-If 'I' is a dynamic instance of an instruction, let the tangle that executes 'I' be 'T(I)'.
+If _I_ is a dynamic instance of an instruction, let the tangle that executes _I_ be _T(I)_.
 
-Initial State
-~~~~~~~~~~~~~
+=== Initial State
 
-Let 'F' be the first dynamically executed instruction in an entry point. 'T(F)'
+Let _F_ be the first dynamically executed instruction in an entry point. _T(F)_
 will be <<Converged,converged>>.
 
 Note: This is a restatement of the initial conditions in *Uniform Control Flow*.
 
-Divergence
-~~~~~~~~~~
+=== Divergence
 
-A [[Divergence]]'divergence' occurs when executing 'I' if the invocations in
-'T(I)' do not all have the same <<DynamicSuccessor,dynamic successor>>.
+A [[Divergence]]_divergence_ occurs when executing _I_ if the invocations in
+_T(I)_ do not all have the same <<DynamicSuccessor,dynamic successor>>.
 
 The <<Tangle,tangles>> that execute the dynamic successors of a dynamic
-instruction instance 'I' form a partition of those invocations in 'T(I)' that
+instruction instance _I_ form a partition of those invocations in _T(I)_ that
 have a dynamic successor. The tangles of the dynamic successors may include
-invocations not in 'T(I)' if that dynamic successor <<Reconverge,reconverges>>.
+invocations not in _T(I)_ if that dynamic successor <<Reconverge,reconverges>>.
 
 The only instructions that can produce a divergence are:
 
 * An *OpBranchConditional*.
 
-  ** 'T(I)' is partitioned into up to two tangles.
-     All the invocations in 'T(I)' for whom 'Condition' evaluates to *true* are
-     members of the tangle that executes 'True Label' and the rest are in the
-     tangle that executes 'False Label'.
+  ** _T(I)_ is partitioned into up to two tangles.
+     All the invocations in _T(I)_ for whom _Condition_ evaluates to *true* are
+     members of the tangle that executes _True Label_ and the rest are in the
+     tangle that executes _False Label_.
 
 * An *OpSwitch*.
 
-  ** 'T(I)' is partitioned into at least one tangle per 'case construct',
-     and at most one tangle per unique 'Selector' value. Invocations in 'T(I)'
-     with the same 'Selector' value will be partitioned into the same tangle,
-     executing the associated 'case construct'. Invocations with different
-     'Selector' values executing the same 'case construct' *may* be partitioned
+  ** _T(I)_ is partitioned into at least one tangle per _case construct_,
+     and at most one tangle per unique _Selector_ value. Invocations in _T(I)_
+     with the same _Selector_ value will be partitioned into the same tangle,
+     executing the associated _case construct_. Invocations with different
+     _Selector_ values executing the same _case construct_ *may* be partitioned
      into the same tangle. This behavior is deterministic for a given
      compilation of a shader.
 
@@ -210,19 +195,18 @@ divergence of some tangles. The invocations that were already helper
 invocations might be in vastly different points in the program execution.
 
 [[Reconvergence]]
-Reconvergence
-~~~~~~~~~~~~~
+=== Reconvergence
 
 Invocations that diverged from each other are said to [[Reconverge]]*reconverge*
 when they rejoin a common tangle. Reconvergence occurs at certain _related dynamic instances_.
-A dynamic instruction instance, 'L', is [[Related]]*related* to another
-dynamic instruction instance, 'I', if 'I' executed before 'L' and the
-invocations in 'T(I)' are candiates for inclusion in 'T(L)'. The subset of
-'T(I)' required to reconverge depends on the instructions executed as detailed
+A dynamic instruction instance, _L_, is [[Related]]*related* to another
+dynamic instruction instance, _I_, if _I_ executed before _L_ and the
+invocations in _T(I)_ are candiates for inclusion in _T(L)_. The subset of
+_T(I)_ required to reconverge depends on the instructions executed as detailed
 below.
 
-With 'L' related to 'I' as above, an invocation [[EscapeReconvergence]]*escapes
-reconvergence* when that invocation is in 'T(I)', but not in 'T(L)'. This only
+With _L_ related to _I_ as above, an invocation [[EscapeReconvergence]]*escapes
+reconvergence* when that invocation is in _T(I)_, but not in _T(L)_. This only
 occurs when:
 
 * The invocation executes *OpTerminateInvocation* or *OpKill*.
@@ -235,8 +219,8 @@ occurs when:
   affects <<Related,relations>> in the current function.
 
 * Executing *OpBranch* or *OpBranchConditional* causes an invocation
-  to branch to the *Merge Block* or 'Continue Target' for a merge instruction
-  instance that strictly dominates 'I'.
+  to branch to the *Merge Block* or _Continue Target_ for a merge instruction
+  instance that strictly dominates _I_.
 
 Note: The common cases an invocation would escape reconvergence are breaking
 from a switch or loop, or continuing in a loop.
@@ -249,54 +233,53 @@ produce more predictable behavior.
 
 The only related instances introduced during execution are the following:
 
-* Given dynamic instances 'L' of an *OpLabel* and 'M' of an *OpSelectionMerge*, where:
+* Given dynamic instances _L_ of an *OpLabel* and _M_ of an *OpSelectionMerge*, where:
   ** The *OpLabel* is the declared *Merge Block* of the *OpSelectionMerge*, and
-  ** An invocation 'i' executes both 'L' and 'M', and
-  ** 'M' is the last execution of the *OpSelectionMerge* before executing 'L' for 'i', then
-  ** 'L' is related to 'M', and
-  ** 'T(L)' will include all non-escaping invocations in 'T(M)'
+  ** An invocation _i_ executes both _L_ and _M_, and
+  ** _M_ is the last execution of the *OpSelectionMerge* before executing _L_ for _i_, then
+  ** _L_ is related to _M_, and
+  ** _T(L)_ will include all non-escaping invocations in _T(M)_
 
-* Given dynamic instances 'L' of an *OpLabel* and 'S' of an *OpSwitch*, where:
-  ** The *OpLabel* is a declared 'Target' or 'Default' of the *OpSwitch*, and
-  ** An invocation 'i' executes both 'L' and 'S', and
-  ** 'S' is the last execution of the *OpSwitch* before executing 'L' for 'i', then
-  ** 'L' is related to 'S', and
-  ** 'T(L)' *may* include a subset of non-escaping invocations in 'T(S)'
+* Given dynamic instances _L_ of an *OpLabel* and _S_ of an *OpSwitch*, where:
+  ** The *OpLabel* is a declared _Target_ or _Default_ of the *OpSwitch*, and
+  ** An invocation _i_ executes both _L_ and _S_, and
+  ** _S_ is the last execution of the *OpSwitch* before executing _L_ for _i_, then
+  ** _L_ is related to _S_, and
+  ** _T(L)_ *may* include a subset of non-escaping invocations in _T(S)_
 
-* Given dynamic instances 'L' of an *OpLabel* and 'M' of an *OpLoopMerge*, where:
+* Given dynamic instances _L_ of an *OpLabel* and _M_ of an *OpLoopMerge*, where:
   ** The *OpLabel* is the declared *Merge Block* of the *OpLoopMerge*, and
-  ** An invocation 'i' executes both 'L' and 'M', and
-  ** 'M' is the last execution of the *OpLoopMerge* where 'i' did not enter the basic block
-     via the loop backedge before executing 'L' for 'i', then
-  ** 'L' is related to 'M', and
-  ** 'T(L)' will include all non-escaping invocations in 'T(M)'
+  ** An invocation _i_ executes both _L_ and _M_, and
+  ** _M_ is the last execution of the *OpLoopMerge* where _i_ did not enter the basic block
+     via the loop backedge before executing _L_ for _i_, then
+  ** _L_ is related to _M_, and
+  ** _T(L)_ will include all non-escaping invocations in _T(M)_
 
-* Given dynamic instances 'L' of an *OpLabel* and 'M' of an *OpLoopMerge*, where:
-  ** The *OpLabel* is the declared 'Continue Target' of the *OpLoopMerge*, and
-  ** An invocation 'i' executes both 'L' and 'M', and
-  ** 'M' is the last execution of the *OpLoopMerge* before executing 'L' for 'i', then
-  ** 'L' is related to 'M', and
-  ** 'T(L)' will include all non-escaping invocations in 'T(M)'
-  ** Note: this requires that invocations reconverge at the 'Continue Target' of a loop.
+* Given dynamic instances _L_ of an *OpLabel* and _M_ of an *OpLoopMerge*, where:
+  ** The *OpLabel* is the declared _Continue Target_ of the *OpLoopMerge*, and
+  ** An invocation _i_ executes both _L_ and _M_, and
+  ** _M_ is the last execution of the *OpLoopMerge* before executing _L_ for _i_, then
+  ** _L_ is related to _M_, and
+  ** _T(L)_ will include all non-escaping invocations in _T(M)_
+  ** Note: this requires that invocations reconverge at the _Continue Target_ of a loop.
      Therefore, at the beginning of each iteration of the loop, invocations that entered
      the loop together and are continuing to the execute the loop will be converged.
 
-* Given dynamic instances 'I' of an instruction and 'FC' of an *OpFunctionCall*, where:
-  ** The instruction of 'I' immediately succeeds the *OpFunctionCall* in binary order, and
-  ** An invocation 'i' executes both 'I' and 'FC', and
-  ** 'FC' is the last execution of the *OpFunctionCall* before executing 'I' for 'i', then
-  ** 'I' is related to 'FC', and
-  ** 'T(I)' will include all non-escaping invocations in 'T(FC)'
+* Given dynamic instances _I_ of an instruction and _FC_ of an *OpFunctionCall*, where:
+  ** The instruction of _I_ immediately succeeds the *OpFunctionCall* in binary order, and
+  ** An invocation _i_ executes both _I_ and _FC_, and
+  ** _FC_ is the last execution of the *OpFunctionCall* before executing _I_ for _i_, then
+  ** _I_ is related to _FC_, and
+  ** _T(I)_ will include all non-escaping invocations in _T(FC)_
 
-Non-reconvergence
-~~~~~~~~~~~~~~~~~
+=== Non-reconvergence
 
 Invocations will not <<Reconvergence,reconverge>> except at *Merge Blocks*,
-'Continue Targets', and 'case constructs' or after *OpFunctionCall* is
+_Continue Targets_, and _case constructs_ or after *OpFunctionCall* is
 executed.
 
-A <<Tangle,tangle>> that executes an instance of a merge instruction, 'M',
-represents the maximal tangle for all of the invocations in 'T(M)'. That is,
+A <<Tangle,tangle>> that executes an instance of a merge instruction, _M_,
+represents the maximal tangle for all of the invocations in _T(M)_. That is,
 implementations will not merge tangles during execution except through
 reconvergence.
 
@@ -307,8 +290,7 @@ shader author expectations. Similarly, instructions in the loop construct
 cannot be moved into the continue construct unless it can be proven that
 invocations are always <<Converged,converged>>.
 
-Issues
-------
+== Issues
 
 . What should be the behavior of an *OpSwitch* with multiple labels for a single case construct?
 +
@@ -349,8 +331,7 @@ being terminated may look like unexpected divergence, but the behavior is
 reasonable when viewed as a whole.
 --
 
-Revision History
-----------------
+== Revision History
 
 [cols="4"]
 |===

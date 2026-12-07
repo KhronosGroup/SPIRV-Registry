@@ -1,20 +1,16 @@
-SPV_EXT_optnone
-===============
+= SPV_EXT_optnone
 
-Name Strings
-------------
+== Name Strings
 
 SPV_EXT_optnone
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
 - Mariya Podchishchaeva, Intel
 - Ben Ashbaugh, Intel
@@ -22,17 +18,14 @@ Contributors
 - Joe Garvey, Intel
 - Dmitry Sidorov, Intel
 
-Notice
-------
+== Notice
 
 Copyright (c) 2024 The Khronos Group Inc. Copyright terms at http://www.khronos.org/registry/speccopyright.html
 
-Status
-------
+== Status
 * Complete
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -40,16 +33,14 @@ Version
 | Revision           | 2
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.6 Revision 3, Unified
 
 This extension requires SPIR-V 1.0.
 
-Overview
---------
+== Overview
 
 This extension adds new possible value for Function Control mask - *OptNoneEXT*,
 which represents a strong request to not optimize the function. It is useful in cases
@@ -57,8 +48,7 @@ where the user wants to debug a particular function without sacrificing performa
 the entire application, and this is accomplished by disabling optimizations solely
 for that particular function instead of the entire module.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -67,11 +57,9 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_EXT_optnone"
 ----
 
-Modifications to the SPIR-V Specification, Version 1.6, Revision 3, Unified
----------------------------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.6, Revision 3, Unified
 
-Capabilities
-~~~~~~~~~~~~
+=== Capabilities
 
 Modify Section 3.31, "Capability", adding these rows to the Capability table:
 
@@ -85,8 +73,7 @@ Allow to use *OptNoneEXT* Function Control mask value |
 --
 
 
-Function Control
-~~~~~~~~~~~~~~~~
+=== Function Control
 
 In section 3.24 "Function Control" add the following row to the Function Control
 table:
@@ -103,8 +90,7 @@ It must not be used together with *Inline* bit. +
 |====
 
 
-Issues
-------
+== Issues
 
 
 Discussion:
@@ -112,8 +98,7 @@ Discussion:
 ...
 
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

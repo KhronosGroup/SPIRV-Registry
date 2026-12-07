@@ -1,20 +1,16 @@
-SPV_KHR_bfloat16
-================
+= SPV_KHR_bfloat16
 
-Name Strings
-------------
+== Name Strings
 
 SPV_KHR_bfloat16
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Tobias Hector, AMD
 - Stu Smith, AMD
@@ -29,20 +25,17 @@ Contributors
 - Victor Mustya, Intel
 - Alan Baker, Google
 
-Notice
-------
+== Notice
 
 Copyright (c) 2023-2025 The Khronos Group Inc. Copyright terms at
 http://www.khronos.org/registry/speccopyright.html
 
-Status
-------
+== Status
 
 - Approved by the SPIR-V Working Group: 2025-01-29
 - Approved by the Khronos Board of Promoters: 2025-03-14
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -50,8 +43,7 @@ Version
 | Revision           | 1
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.6 Revision 4.
@@ -61,14 +53,12 @@ This extension requires SPIR-V 1.0.
 This extension interacts with SPV_KHR_cooperative_matrix.
 
 
-Overview
---------
+== Overview
 
 This extension extends the *OpTypeFloat* instruction to enable the use of bfloat16 types with cooperative matrices and dot products, and enabling conversions between other types.
 
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -78,11 +68,9 @@ OpExtension "SPV_KHR_bfloat16"
 ----
 
 
-Modifications to the SPIR-V Specification, Version 1.6
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.6
 
-FP Encoding
-~~~~~~~~~~~
+=== FP Encoding
 
 Add a new enum:
 
@@ -114,15 +102,13 @@ It is implementation-defined whether intermediate values are rounded.
 |====
 --
 
-Type-Declaration Instructions
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+=== Type-Declaration Instructions
 
 Add the following requirement to *OpTypeCooperativeMatrixKHR*:
 
     If Component Type has a *BFloat16KHR* encoding then *BFloat16CooperativeMatrixKHR* must be declared.
 
-Conversion Instructions
-~~~~~~~~~~~~~~~~~~~~~~~
+=== Conversion Instructions
 
 Add the following paragraph to *OpFConvert*, *OpConvertFToU*, *OpConvertFToS*, *OpConvertSToF*, and *OpConvertUToF*:
 
@@ -131,16 +117,14 @@ Add the following paragraph to *OpFConvert*, *OpConvertFToU*, *OpConvertFToS*, *
     When converting from IEEE754 binary32 to `BFloat16KHR`, the rounding mode is defined by the client API.
 
 
-Arithmetic Instructions
-~~~~~~~~~~~~~~~~~~~~~~~
+=== Arithmetic Instructions
 
 Add the following requirement to *OpDot*:
 
     If the Result Type (and the component types of Vector 1 and Vector 2) has a *BFloat16KHR* encoding then *BFloat16DotProductKHR* must be declared.
 
 
-Capabilities
-~~~~~~~~~~~~
+=== Capabilities
 
 Modify Section 3.31, Capability, adding this row to the Capability table:
 
@@ -161,8 +145,7 @@ Uses cooperative matrices with a *Component Type* of *OpTypeFloat* with the *BFl
 --
 
 
-Validation Rules
-~~~~~~~~~~~~~~~~
+=== Validation Rules
 
 Add the following bullets to section 2.16.1, Universal Validation Rules:
 
@@ -187,18 +170,15 @@ Add the following bullets to section 2.16.1, Universal Validation Rules:
   ** OpLifetimeStop
 
 
-Issues
-------
+== Issues
 
-What is the origin of the naming for bfloat16?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+=== What is the origin of the naming for bfloat16?
 
 The type was originally named "brain float" as it was developed by Google Brain, an artificial intelligence group at Google, and it is a 16-bit type.
 The name is generally shortened to bfloat16.
 
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

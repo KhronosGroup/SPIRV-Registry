@@ -1,38 +1,31 @@
-SPV_INTEL_long_composites
-=========================
+= SPV_INTEL_long_composites
 
-Name Strings
-------------
+== Name Strings
 
 SPV_INTEL_long_composites
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
 - Mariya Podchishchaeva, Intel
 - Alexey Sotkin, Intel
 - Ben Ashbaugh, Intel
 - Alexey Sachkov, Intel
 
-Notice
-------
+== Notice
 
 Copyright (c) 2023 Intel Corporation. All rights reserved.
 
-Status
-------
+== Status
 
 * Shipping.
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -40,23 +33,20 @@ Version
 | Revision           | 1
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.6 Revision 2, Unified
 
 This extension requires SPIR-V 1.0.
 
-Overview
---------
+== Overview
 
 This extension adds new capability and instructions to allow to represent
 composites with number of Constituents greater than the maximum
 possible WordCount.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -65,10 +55,8 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_INTEL_long_composites"
 ----
 
-Modifications to the SPIR-V Specification, Version 1.5
-------------------------------------------------------
-Capabilities
-~~~~~~~~~~~~
+== Modifications to the SPIR-V Specification, Version 1.5
+=== Capabilities
 
 Modify Section 3.31, "Capability", adding these rows to the Capability table:
 
@@ -82,8 +70,7 @@ Allow to use *OpTypeStructContinuedINTEL*, *OpConstantCompositeContinuedINTEL*,
 |====
 --
 
-Instructions
-~~~~~~~~~~~~
+=== Instructions
 In section 3.42.6. Type-Declaration Instructions add the new instruction
 [cols="3", width="100%"]
 |=====
@@ -202,8 +189,7 @@ elements of an array, or components of a vector, or columns of a matrix.
 | 2 + variable | 6096 | _<id>, <id>, ... Constituents_
 |=====
 
-Validation Rules
-~~~~~~~~~~~~~~~~
+=== Validation Rules
 
 Previous instruction to *OpTypeStructContinuedINTEL* must be *OpTypeStruct* or *OpTypeStructContinuedINTEL*. +
 Previous instruction to *OpConstantCompositeContinuedINTEL* must be *OpConstantComposite* or *OpConstantCompositeContinuedINTEL*. +
@@ -211,8 +197,7 @@ Previous instruction to *OpCompositeConstructContinuedINTEL* must be *OpComposit
 Previous instruction to *OpSpecConstantCompositeContinuedINTEL* must be *OpSpecConstantComposite* or *OpSpecConstantCompositeContinuedINTEL*. +
 
 
-Issues
-------
+== Issues
 
 1) Do we need to define additional validation rules?
 
@@ -237,8 +222,7 @@ Resolution:
 
 No. Already existing description of OpAccessChain in code SPIR-V spec is good enough.
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

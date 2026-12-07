@@ -1,37 +1,30 @@
-SPV_QCOM_bfloat16_muladd
-========================
+= SPV_QCOM_bfloat16_muladd
 
-Name Strings
-------------
+== Name Strings
 
 SPV_QCOM_bfloat16_muladd
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
 - Balaji Calidas, Qualcomm
 - Wooyoung Kim, Qualcomm
 
-Notice
-------
+== Notice
 
 Copyright (c) 2024 The Khronos Group Inc. Copyright terms at
 http://www.khronos.org/registry/speccopyright.html
 
-Status
-------
+== Status
 
 - Final
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -39,22 +32,19 @@ Version
 | Revision           | 1
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.6 Revision 6.
 
 This extension requires SPV_KHR_bfloat16.
 
-Overview
---------
+== Overview
 
 This extension adds a new instruction that multiplies two bfloat16 values
 and adds the product to a 32-bit float-point value.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -63,8 +53,7 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_QCOM_bfloat16_muladd"
 ----
 
-New Capabilities
-----------------
+== New Capabilities
 
 This extension introduces a new capability:
 
@@ -72,8 +61,7 @@ This extension introduces a new capability:
 BFloat16MulAddQCOM
 ----
 
-New Instruction
----------------
+== New Instruction
 
 The extension adds a new instruction.
 
@@ -82,11 +70,9 @@ OpBFloat16MulAddQCOM
 ----
 
 
-Modifications to the SPIR-V Specification, Version 1.6
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.6
 
-Capability
-~~~~~~~~~~
+=== Capability
 
 Modify Section 3.2.30, "Capability", adding the following row to the Capability table:
 
@@ -99,8 +85,7 @@ Add the QCOM BFloat16 MulAdd instruction support. |
 |====
 --
 
-Instruction
-~~~~~~~~~~~
+=== Instruction
 
 Modify Section 3.3.13  "Arithmetic Instructions", adding the following row to the table:
 
@@ -118,13 +103,12 @@ _Operand 3_ is a 32-bit floating-point value.
 
 2+|<<Capability,Capability>>: +
 *BFloat16MulAddQCOM*
-| 6 | 4505 | <id> _Result Type_ | <<ResultId,'<id> Result' >> | <id> _Operand 1_ | <id> _Operand 2_ | <id> _Operand 3_
+| 6 | 4505 | <id> _Result Type_ | <<ResultId,_<id> Result_ >> | <id> _Operand 1_ | <id> _Operand 2_ | <id> _Operand 3_
 |====
 --
 
 
-Validation Rules
-----------------
+== Validation Rules
 
 OpExtension must be added to the SPIR-V for validation layers to check
 legal use of this extension:
@@ -133,11 +117,9 @@ legal use of this extension:
 OpExtension "SPV_QCOM_bfloat16_muladd"
 ----
 
-Issues
-------
+== Issues
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

@@ -2,34 +2,28 @@
 //
 // SPDX-License-Identifier: CC-BY-4.0
 
-SPV_AMDX_multi_level_acceleration_structure
-===========================================
+= SPV_AMDX_multi_level_acceleration_structure
 
-Name Strings
-------------
+== Name Strings
 
 SPV_AMDX_multi_level_acceleration_structure
 
-Contact
--------
+== Contact
 
 See *Issues* list in the Khronos SPIRV-Registry repository:
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Stu Smith, AMD
 - Holger Gruen, AMD
 - Aaron Hagan, AMD
 
-Status
-------
+== Status
 
 - Provisional
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -37,8 +31,7 @@ Version
 | Revision           | 1
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the Unified SPIR-V Specification,
 Version 1.6, Revision 4.
@@ -49,8 +42,7 @@ This extension requires SPV_KHR_ray_tracing or SPV_KHR_ray_query.
 
 :RayQueryUrl: https://htmlpreview.github.io/?https://github.com/KhronosGroup/SPIRV-Registry/blob/main/extensions/KHR/SPV_KHR_ray_query.html
 
-Overview
---------
+== Overview
 
 This extension adds functionality to ray tracing pipelines and ray queries to
 allow querying properties of each individual instance in the chain of
@@ -62,8 +54,7 @@ which permits mid level acceleration structures to be placed between the top
 level acceleration structure and the bottom level acceleration structures,
 producing a chain of more than one instance per hit.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -72,8 +63,7 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_AMDX_multi_level_acceleration_structure"
 ----
 
-New Capabilities
-----------------
+== New Capabilities
 
 This extension introduces two new capabilities:
 
@@ -82,8 +72,7 @@ RayTracingMultiLevelAccelerationStructureAMDX
 RayQueryMultiLevelAccelerationStructureAMDX
 ----
 
-New Builtins
-------------
+== New Builtins
 
 Builtin added under the *RayTracingMultiLevelAccelerationStructureAMDX* capability
 
@@ -91,8 +80,7 @@ Builtin added under the *RayTracingMultiLevelAccelerationStructureAMDX* capabili
 HitInstanceLevelAMDX
 ----
 
-New Instructions
-----------------
+== New Instructions
 
 Instructions added under the *RayTracingMultiLevelAccelerationStructureAMDX* capability
 
@@ -113,8 +101,7 @@ OpRayQueryGetIntersectionObjectToWorldAtLevelAMDX
 OpRayQueryGetIntersectionWorldToObjectAtLevelAMDX
 ----
 
-Modifications to the SPIR-V Specification
------------------------------------------
+== Modifications to the SPIR-V Specification
 
 [[acceleration_structure_levels]]
 (Add a new sub-section 3.ML, Acceleration Structure Levels) ::
@@ -138,8 +125,8 @@ execution models, and from the
 instruction for ray queries. The level of the final instance is therefore that
 count minus one.
 
-Where an instruction in this extension takes a 'Level' operand, behavior is
-undefined if 'Level' is greater than or equal to the number of levels for the
+Where an instruction in this extension takes a _Level_ operand, behavior is
+undefined if _Level_ is greater than or equal to the number of levels for the
 hit or intersection being queried.
 
 Refer to the Ray Tracing chapter of the Vulkan API specification for more details.
@@ -187,20 +174,20 @@ Uses any of the per-level ray query instructions added by this extension.
  +
  Gets the application defined value of the instance at a given <<acceleration_structure_levels, acceleration structure level>> for the current hit. +
  +
- 'Result' is the returned value, taken from the lower 24 bits of the value specified for the instance at 'Level'. The upper 8 bits of 'Result' are zero. +
+ _Result_ is the returned value, taken from the lower 24 bits of the value specified for the instance at _Level_. The upper 8 bits of _Result_ are zero. +
  +
- 'Result Type' must be a 32-bit 'integer type' scalar. +
+ _Result Type_ must be a 32-bit _integer type_ scalar. +
  +
- 'Level' must be a 32-bit 'integer type' scalar. +
+ _Level_ must be a 32-bit _integer type_ scalar. +
  +
  This instruction is allowed only in *IntersectionKHR*, *AnyHitKHR*, and *ClosestHitKHR* execution models. +
  +
 1+|Capability: +
 *RayTracingMultiLevelAccelerationStructureAMDX*
 | 4 | 5193
-| '<id>' 'Result Type'
-| 'Result' '<id>'
-| '<id> Level'
+| _<id>_ _Result Type_
+| _Result_ _<id>_
+| _<id> Level_
 |======
 
 [cols="5*1"]
@@ -209,20 +196,20 @@ Uses any of the per-level ray query instructions added by this extension.
  +
  Gets the index of the instance at a given <<acceleration_structure_levels, acceleration structure level>> for the current hit, within the acceleration structure that contains it. +
  +
- 'Result' is the returned index. +
+ _Result_ is the returned index. +
  +
- 'Result Type' must be a 32-bit 'integer type' scalar. +
+ _Result Type_ must be a 32-bit _integer type_ scalar. +
  +
- 'Level' must be a 32-bit 'integer type' scalar. +
+ _Level_ must be a 32-bit _integer type_ scalar. +
  +
  This instruction is allowed only in *IntersectionKHR*, *AnyHitKHR*, and *ClosestHitKHR* execution models. +
  +
 1+|Capability: +
 *RayTracingMultiLevelAccelerationStructureAMDX*
 | 4 | 5194
-| '<id>' 'Result Type'
-| 'Result' '<id>'
-| '<id> Level'
+| _<id>_ _Result Type_
+| _Result_ _<id>_
+| _<id> Level_
 |======
 
 [cols="5*1"]
@@ -231,20 +218,20 @@ Uses any of the per-level ray query instructions added by this extension.
  +
  Gets the transformation matrix of the instance at a given <<acceleration_structure_levels, acceleration structure level>> for the current hit. +
  +
- 'Result' is the returned matrix. It is the transformation defined by the instance at 'Level' alone, and is not combined with the transformations of any other instance in the chain. The combined transformation from the coordinate system of the bottom level acceleration structure to world space is available from the *ObjectToWorldKHR* builtin. +
+ _Result_ is the returned matrix. It is the transformation defined by the instance at _Level_ alone, and is not combined with the transformations of any other instance in the chain. The combined transformation from the coordinate system of the bottom level acceleration structure to world space is available from the *ObjectToWorldKHR* builtin. +
  +
- 'Result Type' must be a matrix with a 'Column Count' of 4, and a 'Column Type' that is a vector type with a 'Component Type' that is a 32-bit 'floating-point type' and a 'Component Count' of 3. +
+ _Result Type_ must be a matrix with a _Column Count_ of 4, and a _Column Type_ that is a vector type with a _Component Type_ that is a 32-bit _floating-point type_ and a _Component Count_ of 3. +
  +
- 'Level' must be a 32-bit 'integer type' scalar. +
+ _Level_ must be a 32-bit _integer type_ scalar. +
  +
  This instruction is allowed only in *IntersectionKHR*, *AnyHitKHR*, and *ClosestHitKHR* execution models. +
  +
 1+|Capability: +
 *RayTracingMultiLevelAccelerationStructureAMDX*
 | 4 | 5195
-| '<id>' 'Result Type'
-| 'Result' '<id>'
-| '<id> Level'
+| _<id>_ _Result Type_
+| _Result_ _<id>_
+| _<id> Level_
 |======
 
 [cols="5*1"]
@@ -253,20 +240,20 @@ Uses any of the per-level ray query instructions added by this extension.
  +
  Gets the inverse of the transformation matrix of the instance at a given <<acceleration_structure_levels, acceleration structure level>> for the current hit. +
  +
- 'Result' is the returned matrix. It is the inverse of the transformation defined by the instance at 'Level' alone, and is not combined with the transformations of any other instance in the chain. The combined transformation from world space to the coordinate system of the bottom level acceleration structure is available from the *WorldToObjectKHR* builtin. +
+ _Result_ is the returned matrix. It is the inverse of the transformation defined by the instance at _Level_ alone, and is not combined with the transformations of any other instance in the chain. The combined transformation from world space to the coordinate system of the bottom level acceleration structure is available from the *WorldToObjectKHR* builtin. +
  +
- 'Result Type' must be a matrix with a 'Column Count' of 4, and a 'Column Type' that is a vector type with a 'Component Type' that is a 32-bit 'floating-point type' and a 'Component Count' of 3. +
+ _Result Type_ must be a matrix with a _Column Count_ of 4, and a _Column Type_ that is a vector type with a _Component Type_ that is a 32-bit _floating-point type_ and a _Component Count_ of 3. +
  +
- 'Level' must be a 32-bit 'integer type' scalar. +
+ _Level_ must be a 32-bit _integer type_ scalar. +
  +
  This instruction is allowed only in *IntersectionKHR*, *AnyHitKHR*, and *ClosestHitKHR* execution models. +
  +
 1+|Capability: +
 *RayTracingMultiLevelAccelerationStructureAMDX*
 | 4 | 5196
-| '<id>' 'Result Type'
-| 'Result' '<id>'
-| '<id> Level'
+| _<id>_ _Result Type_
+| _Result_ _<id>_
+| _<id> Level_
 |======
 
 --
@@ -281,30 +268,30 @@ Uses any of the per-level ray query instructions added by this extension.
  +
  Gets the number of <<acceleration_structure_levels, acceleration structure levels>> traversed to reach the intersection. +
  +
- 'Result' is the returned count. +
+ _Result_ is the returned count. +
  +
- 'Result Type' must be a 32-bit 'integer type' scalar. +
+ _Result Type_ must be a 32-bit _integer type_ scalar. +
  +
- 'Intersection' must be the <id> of a 'constant instruction' with a 32-bit scalar 'integer type'. +
+ _Intersection_ must be the <id> of a _constant instruction_ with a 32-bit scalar _integer type_. +
  +
- 'Intersection' identifies which intersection values should be returned for, either the current candidate or the
+ _Intersection_ identifies which intersection values should be returned for, either the current candidate or the
  closest recorded hit so far; see {RayQueryUrl}#ray_query_intersection[Ray Query Intersection]. +
  +
- 'Ray Query' is a pointer to the ray query object. +
+ _Ray Query_ is a pointer to the ray query object. +
  +
- If 'Intersection' is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
+ If _Intersection_ is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
  was not executed on the same ray query object, or if the last value returned by such an execution of *OpRayQueryProceedKHR* was not true. +
  +
- If 'Intersection' is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
+ If _Intersection_ is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
  intersection (see *OpRayQueryGetIntersectionTypeKHR*). +
  +
 1+|Capability: +
 *RayQueryMultiLevelAccelerationStructureAMDX*
 | 5 | 5197
-| '<id>' 'Result Type'
-| 'Result' '<id>'
-| '<id> Ray Query'
-| '<id> Intersection'
+| _<id>_ _Result Type_
+| _Result_ _<id>_
+| _<id> Ray Query_
+| _<id> Intersection_
 |======
 
 [cols="7*1"]
@@ -313,33 +300,33 @@ Uses any of the per-level ray query instructions added by this extension.
  +
  Gets the application defined value of the instance at a given <<acceleration_structure_levels, acceleration structure level>> for the intersection. +
  +
- 'Result' is the returned value, taken from the lower 24 bits of the value specified for the instance at 'Level'. The upper 8 bits of 'Result' are zero. +
+ _Result_ is the returned value, taken from the lower 24 bits of the value specified for the instance at _Level_. The upper 8 bits of _Result_ are zero. +
  +
- 'Result Type' must be a 32-bit 'integer type' scalar. +
+ _Result Type_ must be a 32-bit _integer type_ scalar. +
  +
- 'Level' must be a 32-bit 'integer type' scalar. +
+ _Level_ must be a 32-bit _integer type_ scalar. +
  +
- 'Intersection' must be the <id> of a 'constant instruction' with a 32-bit scalar 'integer type'. +
+ _Intersection_ must be the <id> of a _constant instruction_ with a 32-bit scalar _integer type_. +
  +
- 'Intersection' identifies which intersection values should be returned for, either the current candidate or the
+ _Intersection_ identifies which intersection values should be returned for, either the current candidate or the
  closest recorded hit so far; see {RayQueryUrl}#ray_query_intersection[Ray Query Intersection]. +
  +
- 'Ray Query' is a pointer to the ray query object. +
+ _Ray Query_ is a pointer to the ray query object. +
  +
- If 'Intersection' is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
+ If _Intersection_ is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
  was not executed on the same ray query object, or if the last value returned by such an execution of *OpRayQueryProceedKHR* was not true. +
  +
- If 'Intersection' is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
+ If _Intersection_ is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
  intersection (see *OpRayQueryGetIntersectionTypeKHR*). +
  +
 1+|Capability: +
 *RayQueryMultiLevelAccelerationStructureAMDX*
 | 6 | 5198
-| '<id>' 'Result Type'
-| 'Result' '<id>'
-| '<id> Ray Query'
-| '<id> Intersection'
-| '<id> Level'
+| _<id>_ _Result Type_
+| _Result_ _<id>_
+| _<id> Ray Query_
+| _<id> Intersection_
+| _<id> Level_
 |======
 
 [cols="7*1"]
@@ -348,33 +335,33 @@ Uses any of the per-level ray query instructions added by this extension.
  +
  Gets the index of the instance at a given <<acceleration_structure_levels, acceleration structure level>> for the intersection, within the acceleration structure that contains it. +
  +
- 'Result' is the returned index. +
+ _Result_ is the returned index. +
  +
- 'Result Type' must be a 32-bit 'integer type' scalar. +
+ _Result Type_ must be a 32-bit _integer type_ scalar. +
  +
- 'Level' must be a 32-bit 'integer type' scalar. +
+ _Level_ must be a 32-bit _integer type_ scalar. +
  +
- 'Intersection' must be the <id> of a 'constant instruction' with a 32-bit scalar 'integer type'. +
+ _Intersection_ must be the <id> of a _constant instruction_ with a 32-bit scalar _integer type_. +
  +
- 'Intersection' identifies which intersection values should be returned for, either the current candidate or the
+ _Intersection_ identifies which intersection values should be returned for, either the current candidate or the
  closest recorded hit so far; see {RayQueryUrl}#ray_query_intersection[Ray Query Intersection]. +
  +
- 'Ray Query' is a pointer to the ray query object. +
+ _Ray Query_ is a pointer to the ray query object. +
  +
- If 'Intersection' is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
+ If _Intersection_ is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
  was not executed on the same ray query object, or if the last value returned by such an execution of *OpRayQueryProceedKHR* was not true. +
  +
- If 'Intersection' is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
+ If _Intersection_ is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
  intersection (see *OpRayQueryGetIntersectionTypeKHR*). +
  +
 1+|Capability: +
 *RayQueryMultiLevelAccelerationStructureAMDX*
 | 6 | 5199
-| '<id>' 'Result Type'
-| 'Result' '<id>'
-| '<id> Ray Query'
-| '<id> Intersection'
-| '<id> Level'
+| _<id>_ _Result Type_
+| _Result_ _<id>_
+| _<id> Ray Query_
+| _<id> Intersection_
+| _<id> Level_
 |======
 
 [cols="7*1"]
@@ -383,33 +370,33 @@ Uses any of the per-level ray query instructions added by this extension.
  +
  Gets the transformation matrix of the instance at a given <<acceleration_structure_levels, acceleration structure level>> for the intersection. +
  +
- 'Result' is the returned matrix. It is the transformation defined by the instance at 'Level' alone, and is not combined with the transformations of any other instance in the chain. The combined transformation from the coordinate system of the bottom level acceleration structure to world space is available from *OpRayQueryGetIntersectionObjectToWorldKHR*. +
+ _Result_ is the returned matrix. It is the transformation defined by the instance at _Level_ alone, and is not combined with the transformations of any other instance in the chain. The combined transformation from the coordinate system of the bottom level acceleration structure to world space is available from *OpRayQueryGetIntersectionObjectToWorldKHR*. +
  +
- 'Result Type' must be a matrix with a 'Column Count' of 4, and a 'Column Type' that is a vector type with a 'Component Type' that is a 32-bit 'floating-point type' and a 'Component Count' of 3. +
+ _Result Type_ must be a matrix with a _Column Count_ of 4, and a _Column Type_ that is a vector type with a _Component Type_ that is a 32-bit _floating-point type_ and a _Component Count_ of 3. +
  +
- 'Level' must be a 32-bit 'integer type' scalar. +
+ _Level_ must be a 32-bit _integer type_ scalar. +
  +
- 'Intersection' must be the <id> of a 'constant instruction' with a 32-bit scalar 'integer type'. +
+ _Intersection_ must be the <id> of a _constant instruction_ with a 32-bit scalar _integer type_. +
  +
- 'Intersection' identifies which intersection values should be returned for, either the current candidate or the
+ _Intersection_ identifies which intersection values should be returned for, either the current candidate or the
  closest recorded hit so far; see {RayQueryUrl}#ray_query_intersection[Ray Query Intersection]. +
  +
- 'Ray Query' is a pointer to the ray query object. +
+ _Ray Query_ is a pointer to the ray query object. +
  +
- If 'Intersection' is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
+ If _Intersection_ is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
  was not executed on the same ray query object, or if the last value returned by such an execution of *OpRayQueryProceedKHR* was not true. +
  +
- If 'Intersection' is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
+ If _Intersection_ is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
  intersection (see *OpRayQueryGetIntersectionTypeKHR*). +
  +
 1+|Capability: +
 *RayQueryMultiLevelAccelerationStructureAMDX*
 | 6 | 5200
-| '<id>' 'Result Type'
-| 'Result' '<id>'
-| '<id> Ray Query'
-| '<id> Intersection'
-| '<id> Level'
+| _<id>_ _Result Type_
+| _Result_ _<id>_
+| _<id> Ray Query_
+| _<id> Intersection_
+| _<id> Level_
 |======
 
 [cols="7*1"]
@@ -418,39 +405,38 @@ Uses any of the per-level ray query instructions added by this extension.
  +
  Gets the inverse of the transformation matrix of the instance at a given <<acceleration_structure_levels, acceleration structure level>> for the intersection. +
  +
- 'Result' is the returned matrix. It is the inverse of the transformation defined by the instance at 'Level' alone, and is not combined with the transformations of any other instance in the chain. The combined transformation from world space to the coordinate system of the bottom level acceleration structure is available from *OpRayQueryGetIntersectionWorldToObjectKHR*. +
+ _Result_ is the returned matrix. It is the inverse of the transformation defined by the instance at _Level_ alone, and is not combined with the transformations of any other instance in the chain. The combined transformation from world space to the coordinate system of the bottom level acceleration structure is available from *OpRayQueryGetIntersectionWorldToObjectKHR*. +
  +
- 'Result Type' must be a matrix with a 'Column Count' of 4, and a 'Column Type' that is a vector type with a 'Component Type' that is a 32-bit 'floating-point type' and a 'Component Count' of 3. +
+ _Result Type_ must be a matrix with a _Column Count_ of 4, and a _Column Type_ that is a vector type with a _Component Type_ that is a 32-bit _floating-point type_ and a _Component Count_ of 3. +
  +
- 'Level' must be a 32-bit 'integer type' scalar. +
+ _Level_ must be a 32-bit _integer type_ scalar. +
  +
- 'Intersection' must be the <id> of a 'constant instruction' with a 32-bit scalar 'integer type'. +
+ _Intersection_ must be the <id> of a _constant instruction_ with a 32-bit scalar _integer type_. +
  +
- 'Intersection' identifies which intersection values should be returned for, either the current candidate or the
+ _Intersection_ identifies which intersection values should be returned for, either the current candidate or the
  closest recorded hit so far; see {RayQueryUrl}#ray_query_intersection[Ray Query Intersection]. +
  +
- 'Ray Query' is a pointer to the ray query object. +
+ _Ray Query_ is a pointer to the ray query object. +
  +
- If 'Intersection' is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
+ If _Intersection_ is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
  was not executed on the same ray query object, or if the last value returned by such an execution of *OpRayQueryProceedKHR* was not true. +
  +
- If 'Intersection' is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
+ If _Intersection_ is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
  intersection (see *OpRayQueryGetIntersectionTypeKHR*). +
  +
 1+|Capability: +
 *RayQueryMultiLevelAccelerationStructureAMDX*
 | 6 | 5201
-| '<id>' 'Result Type'
-| 'Result' '<id>'
-| '<id> Ray Query'
-| '<id> Intersection'
-| '<id> Level'
+| _<id>_ _Result Type_
+| _Result_ _<id>_
+| _<id> Ray Query_
+| _<id> Intersection_
+| _<id> Level_
 |======
 
 --
 
-Validation Rules
-----------------
+== Validation Rules
 
 An OpExtension must be added to the SPIR-V for validation layers to check
 legal use of this extension:
@@ -459,28 +445,24 @@ legal use of this extension:
 OpExtension "SPV_AMDX_multi_level_acceleration_structure"
 ----
 
-Interactions with SPV_KHR_ray_tracing
--------------------------------------
+== Interactions with SPV_KHR_ray_tracing
 
 The *RayTracingMultiLevelAccelerationStructureAMDX* capability, the
 *HitInstanceLevelAMDX* builtin, and the per-level ray tracing instructions are only
 supported if SPV_KHR_ray_tracing and the *RayTracingKHR* capability are
 supported.
 
-Interactions with SPV_KHR_ray_query
------------------------------------
+== Interactions with SPV_KHR_ray_query
 
 The *RayQueryMultiLevelAccelerationStructureAMDX* capability and the per-level
 ray query instructions are only supported if SPV_KHR_ray_query and the
 *RayQueryKHR* capability are supported.
 
-Issues
-------
+== Issues
 
 None.
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

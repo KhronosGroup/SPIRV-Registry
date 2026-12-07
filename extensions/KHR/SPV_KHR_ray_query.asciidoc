@@ -1,19 +1,15 @@
-SPV_KHR_ray_query
-=================
+= SPV_KHR_ray_query
 
-Name Strings
-------------
+== Name Strings
 
 SPV_KHR_ray_query
 
-Contact
--------
+== Contact
 
 See *Issues* list in the Khronos SPIRV-Registry repository:
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Contributors to SPV_KHR_ray_tracing
 - Tobias Hector, AMD
@@ -28,14 +24,12 @@ Contributors
 - Alan Baker, Google
 - Aleksandra Krstic, Qualcomm
 
-Status
-------
+== Status
 
 - Complete
 - Ratified by the Khronos Board 2020-11-20
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -43,8 +37,7 @@ Version
 | Revision           | 17
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the Unified SPIR-V Specification,
 Version 1.5, Revision 1.
@@ -53,13 +46,11 @@ This extension requires SPIR-V 1.0.
 
 This extension interacts with SPV_KHR_ray_tracing.
 
-Overview
---------
+== Overview
 
 This extension adds ray query objects to enable ray traversal in any shader stage.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -69,8 +60,7 @@ OpExtension "SPV_KHR_ray_query"
 ----
 
 
-New Capabilities
-----------------
+== New Capabilities
 
 This extension introduces new capabilities:
 
@@ -80,8 +70,7 @@ RayTraversalPrimitiveCullingKHR
 ----
 
 
-New Instructions
-----------------
+== New Instructions
 
 Instructions added under the *RayQueryKHR* capability
 
@@ -114,13 +103,12 @@ OpRayQueryGetIntersectionWorldToObjectKHR
 OpConvertUToAccelerationStructureKHR
 ----
 
-Modifications to the SPIR-V Specification
------------------------------------------
+== Modifications to the SPIR-V Specification
 
 (Add the following terminology to section 2.2.2, Types) ::
 +
 --
-'Ray query type': The type returned by *OpTypeRayQueryKHR*.
+_Ray query type_: The type returned by *OpTypeRayQueryKHR*.
 --
 
 (Add to the list of opaque types in section 2.2.2, Types) ::
@@ -184,10 +172,10 @@ Identifies which intersection should be returned from a ray query.
 |====
 2+^.^| Ray Query Intersection | Enabling Capabilities
 | 0 | *RayQueryCandidateIntersectionKHR* +
-Identifies the current candidate intersection being considered, valid when 'OpRayQueryProceedKHR' returns true.
+Identifies the current candidate intersection being considered, valid when _OpRayQueryProceedKHR_ returns true.
 | *RayQueryKHR*
 | 1 | *RayQueryCommittedIntersectionKHR* +
-Identifies the closest recorded hit so far, valid when 'OpRayQueryGetIntersectionTypeKHR' with 'Intersection' set to *RayQueryCommittedIntersectionKHR* does not return *RayQueryCommittedIntersectionNoneKHR*.
+Identifies the closest recorded hit so far, valid when _OpRayQueryGetIntersectionTypeKHR_ with _Intersection_ set to *RayQueryCommittedIntersectionKHR* does not return *RayQueryCommittedIntersectionNoneKHR*.
 | *RayQueryKHR*
 |====
 
@@ -264,28 +252,28 @@ This type is opaque: values of this type have no defined physical size or
 bit pattern.
 1+|Capability: +
 *RayQueryKHR*
-| 2 | 4472 | '<id>' 'Result'
+| 2 | 4472 | _<id>_ _Result_
 |=====
 --
 
 (Add the following line to the description of OpTypePointer, in Section 3.32.6, Type-Declaration Instructions) ::
 +
 --
-If 'Type' is *OpTypeRayQueryKHR*, 'Storage Class' must be 'Private' or 'Function'.
+If _Type_ is *OpTypeRayQueryKHR*, _Storage Class_ must be _Private_ or _Function_.
 --
 
 
 (Add the following line to the description of OpStore and OpLoad, in Section 3.32.8, Memory Instructions) ::
 +
 --
-The 'Type' operand to the *OpTypePointer* used for 'Pointer' must not be *OpTypeRayQueryKHR*.
+The _Type_ operand to the *OpTypePointer* used for _Pointer_ must not be *OpTypeRayQueryKHR*.
 --
 
 
 (Add the following line to the description of OpCopyMemory and OpCopyMemorySized, in Section 3.32.8, Memory Instructions) ::
 +
 --
-The 'Type' operand to the *OpTypePointer* used for 'Target' or 'Source' must not be *OpTypeRayQueryKHR*.
+The _Type_ operand to the *OpTypePointer* used for _Target_ or _Source_ must not be *OpTypeRayQueryKHR*.
 --
 
 (Modify Section 3.36.11, Conversion Instructions, adding a new table) ::
@@ -308,34 +296,34 @@ executed on the same ray query object.
  +
  Initialize a ray query object, defining parameters of traversal. After this call, a new ray trace can be performed with *OpRayQueryProceedKHR*. Any previous traversal state stored in the object is lost. +
  +
- 'Ray Query' is a pointer to the ray query to initialize. +
+ _Ray Query_ is a pointer to the ray query to initialize. +
  +
- 'Acceleration Structure' is the descriptor for the acceleration structure to trace into. +
+ _Acceleration Structure_ is the descriptor for the acceleration structure to trace into. +
  +
- 'Ray Flags' contains one or more of the <<ray_flags, Ray Flag>> values. +
+ _Ray Flags_ contains one or more of the <<ray_flags, Ray Flag>> values. +
  +
- 'Cull Mask' is the mask to test against the instance mask. +
+ _Cull Mask_ is the mask to test against the instance mask. +
  +
- 'Ray Origin', 'Ray Tmin', 'Ray Direction', and 'Ray Tmax' control the basic parameters of the ray to be traced. +
+ _Ray Origin_, _Ray Tmin_, _Ray Direction_, and _Ray Tmax_ control the basic parameters of the ray to be traced. +
  +
- 'Ray Flags' and 'Cull Mask' must be a 32-bit 'integer type' scalar. +
+ _Ray Flags_ and _Cull Mask_ must be a 32-bit _integer type_ scalar. +
  +
- Only the 8 least-significant bits of 'Cull Mask' are used by this instruction - other bits are ignored.
+ Only the 8 least-significant bits of _Cull Mask_ are used by this instruction - other bits are ignored.
  +
- 'Ray Origin' and 'Ray Direction' must be a 32-bit 'floating-point type' 3-component vector. +
+ _Ray Origin_ and _Ray Direction_ must be a 32-bit _floating-point type_ 3-component vector. +
  +
- 'Ray Tmin' and 'Ray Tmax' must be a 32-bit 'floating-point type' scalar.
+ _Ray Tmin_ and _Ray Tmax_ must be a 32-bit _floating-point type_ scalar.
 1+|Capability: +
 *RayQueryKHR*
 | 9 | 4473
-| '<id> Ray Query'
-| '<id> Acceleration Structure'
-| '<id> Ray Flags'
-| '<id>' 'Cull Mask'
-| '<id>' 'Ray Origin'
-| '<id>' 'Ray Tmin'
-| '<id>' 'Ray Direction'
-| '<id>' 'Ray Tmax'
+| _<id> Ray Query_
+| _<id> Acceleration Structure_
+| _<id> Ray Flags_
+| _<id>_ _Cull Mask_
+| _<id>_ _Ray Origin_
+| _<id>_ _Ray Tmin_
+| _<id>_ _Ray Direction_
+| _<id>_ _Ray Tmax_
 |======
 
 [cols="3*1"]
@@ -345,13 +333,13 @@ executed on the same ray query object.
  Terminates further execution of a ray query; further calls to OpRayQueryProceed will return false.
  Refer to the client API specification for more details. +
  +
- 'Ray Query' is a pointer to the ray query to terminate. +
+ _Ray Query_ is a pointer to the ray query to terminate. +
  +
  Behavior is undefined if the value returned by any prior execution of *OpRayQueryProceedKHR* with the same ray query object was not true.
 1+|Capability: +
 *RayQueryKHR*
 | 2 | 4474
-| '<id> Ray Query'
+| _<id> Ray Query_
 |======
 
 [cols="4*1"]
@@ -360,11 +348,11 @@ executed on the same ray query object.
  +
  Adds a candidate generated intersection to the ray query to be included in the determination of the closest hit for a ray query. +
  +
- 'Ray Query' is a pointer to the ray query to generate an intersection candidate for. +
+ _Ray Query_ is a pointer to the ray query to generate an intersection candidate for. +
  +
- 'Hit T' is the floating point parametric value along ray for the intersection. +
+ _Hit T_ is the floating point parametric value along ray for the intersection. +
  +
- 'Hit T' must be a 32-bit 'floating-point type' scalar. +
+ _Hit T_ must be a 32-bit _floating-point type_ scalar. +
  +
  Behavior is undefined if *OpRayQueryProceedKHR* was not executed on the same ray query object,
  or if the last value returned by such an execution of *OpRayQueryProceedKHR* was not true.
@@ -373,8 +361,8 @@ executed on the same ray query object.
 1+|Capability: +
 *RayQueryKHR*
 | 3 | 4475
-| '<id> Ray Query'
-| '<id> Hit T'
+| _<id> Ray Query_
+| _<id> Hit T_
 |======
 
 [cols="3*1"]
@@ -383,7 +371,7 @@ executed on the same ray query object.
  +
  Confirms a triangle intersection to be included in the determination of the closest hit for a ray query. +
  +
- 'Ray Query' is a pointer to the ray query to confirm the hit to. +
+ _Ray Query_ is a pointer to the ray query to confirm the hit to. +
  +
  Behavior is undefined if *OpRayQueryProceedKHR* was not executed on the same ray query object,
  or if the last value returned by such an execution of *OpRayQueryProceedKHR* was not true.
@@ -392,7 +380,7 @@ executed on the same ray query object.
 1+|Capability: +
 *RayQueryKHR*
 | 2 | 4476
-| '<id> Ray Query'
+| _<id> Ray Query_
 |======
 
 [cols="5*1"]
@@ -401,17 +389,17 @@ executed on the same ray query object.
  +
  Allow traversal to proceed. Returns true if traversal is incomplete, and false when it has completed. +
  +
- 'Ray Query' is a pointer to the ray query to continue traversal on. +
+ _Ray Query_ is a pointer to the ray query to continue traversal on. +
  +
- Behavior is undefined if a previous call to 'OpRayQueryProceedKHR' with the same ray query object returned false.
+ Behavior is undefined if a previous call to _OpRayQueryProceedKHR_ with the same ray query object returned false.
  +
- 'Result Type' must be a Boolean type. 
+ _Result Type_ must be a Boolean type. 
 1+|Capability: +
 *RayQueryKHR*
 | 4 | 4477
-| '<id> Result Type'
-| 'Result <id>'
-| '<id> Ray Query'
+| _<id> Result Type_
+| _Result <id>_
+| _<id> Ray Query_
 |======
 
 [cols="6*1"]
@@ -420,65 +408,65 @@ executed on the same ray query object.
  +
  Returns the type of the current candidate or committed intersection. +
  +
- 'Result' describes the type of the intersection in the ray query object. +
- If 'Intersection' is *RayQueryCandidateIntersectionKHR*, it returns one of the <<ray_query_candidate_intersection_type, Ray Query Candidate Intersection Types>>. +
- If 'Intersection' is *RayQueryCommittedIntersectionKHR*, it returns one of the <<ray_query_committed_intersection_type, Ray Query Committed Intersection Types>>. +
+ _Result_ describes the type of the intersection in the ray query object. +
+ If _Intersection_ is *RayQueryCandidateIntersectionKHR*, it returns one of the <<ray_query_candidate_intersection_type, Ray Query Candidate Intersection Types>>. +
+ If _Intersection_ is *RayQueryCommittedIntersectionKHR*, it returns one of the <<ray_query_committed_intersection_type, Ray Query Committed Intersection Types>>. +
  +
- 'Result Type' must be a 32-bit 'integer type' scalar. +
+ _Result Type_ must be a 32-bit _integer type_ scalar. +
  +
-  'Intersection' must be the <id> of a 'constant instruction' with a 32-bit scalar 'integer type'. +
+  _Intersection_ must be the <id> of a _constant instruction_ with a 32-bit scalar _integer type_. +
  +
- 'Intersection' identifies which intersection values should be returned for, either the current candidate or the closest recorded hit so far; see <<ray_query_intersection, Ray Query Intersection>>. +
+ _Intersection_ identifies which intersection values should be returned for, either the current candidate or the closest recorded hit so far; see <<ray_query_intersection, Ray Query Intersection>>. +
  +
- 'Ray Query' is a pointer to the ray query object. +
+ _Ray Query_ is a pointer to the ray query object. +
  +
- If 'Intersection' is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
+ If _Intersection_ is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
  was not executed on the same ray query object, or if the last value returned by such an execution of *OpRayQueryProceedKHR* was not true.
 1+|Capability: +
 *RayQueryKHR*
 | 5 | 4479
-| '<id>' 'Result Type'
-| 'Result' '<id>'
-| '<id> Ray Query'
-| '<id> Intersection'
+| _<id>_ _Result Type_
+| _Result_ _<id>_
+| _<id> Ray Query_
+| _<id> Intersection_
 |======
 
 [cols="5*1"]
 |======
 4+|[[OpRayQueryGetRayTMinKHR]]*OpRayQueryGetRayTMinKHR* +
  +
- Returns the 'Ray Tmin' value used by the ray query. +
+ Returns the _Ray Tmin_ value used by the ray query. +
  +
- 'Result' returns the Ray Tmin value used by the ray query. +
+ _Result_ returns the Ray Tmin value used by the ray query. +
  +
- 'Result Type' must be a 32-bit 'floating-point type' scalar. +
+ _Result Type_ must be a 32-bit _floating-point type_ scalar. +
  +
- 'Ray Query' is a pointer to the ray query object.
+ _Ray Query_ is a pointer to the ray query object.
 1+|Capability: +
 *RayQueryKHR*
 | 4 | 6016
-| '<id>' 'Result Type'
-| 'Result' '<id>'
-| '<id> Ray Query'
+| _<id>_ _Result Type_
+| _Result_ _<id>_
+| _<id> Ray Query_
 |======
 
 [cols="5*1"]
 |======
 4+|[[OpRayQueryGetRayFlagsKHR]]*OpRayQueryGetRayFlagsKHR* +
  +
- Returns the 'Ray Flags' used by the ray query. +
+ Returns the _Ray Flags_ used by the ray query. +
  +
- 'Result' returns the <<ray_flags, Ray Flag>> values used by the ray query. +
+ _Result_ returns the <<ray_flags, Ray Flag>> values used by the ray query. +
  +
- 'Result Type' must be a 32-bit 'integer type' scalar. +
+ _Result Type_ must be a 32-bit _integer type_ scalar. +
  +
- 'Ray Query' is a pointer to the ray query object.
+ _Ray Query_ is a pointer to the ray query object.
 1+|Capability: +
 *RayQueryKHR*
 | 4 | 6017
-| '<id>' 'Result Type'
-| 'Result' '<id>'
-| '<id> Ray Query'
+| _<id>_ _Result Type_
+| _Result_ _<id>_
+| _<id> Ray Query_
 |======
 
 [cols="6*1"]
@@ -487,28 +475,28 @@ executed on the same ray query object.
  +
  Gets the T value for the current or previous intersection considered in a ray query. +
  +
- 'Result' is the returned T value. +
+ _Result_ is the returned T value. +
  +
- 'Result Type' must be a 32-bit 'floating-point type' scalar. +
+ _Result Type_ must be a 32-bit _floating-point type_ scalar. +
  +
- 'Intersection' must be the <id> of a 'constant instruction' with a 32-bit scalar 'integer type'. +
+ _Intersection_ must be the <id> of a _constant instruction_ with a 32-bit scalar _integer type_. +
  +
- 'Intersection' identifies which intersection values should be returned for, either the current candidate or the closest recorded hit so far; see <<ray_query_intersection, Ray Query Intersection>>. +
+ _Intersection_ identifies which intersection values should be returned for, either the current candidate or the closest recorded hit so far; see <<ray_query_intersection, Ray Query Intersection>>. +
  +
- 'Ray Query' is a pointer to the ray query object. +
+ _Ray Query_ is a pointer to the ray query object. +
  +
- If 'Intersection' is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR* was not executed on
+ If _Intersection_ is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR* was not executed on
  the same ray query object, if the last value returned by such an execution of *OpRayQueryProceedKHR* was not true, or the
  current intersection candidate does not have a Ray Query Candidate Intersection Type of *RayQueryCandidateIntersectionTriangleKHR*.
- If 'Intersection' is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed intersection
+ If _Intersection_ is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed intersection
  (see *OpRayQueryGetIntersectionTypeKHR*).
 1+|Capability: +
 *RayQueryKHR*
 | 5 | 6018
-| '<id>' 'Result Type'
-| 'Result' '<id>'
-| '<id> Ray Query'
-| '<id> Intersection'
+| _<id>_ _Result Type_
+| _Result_ _<id>_
+| _<id> Ray Query_
+| _<id> Intersection_
 |======
 
 [cols="6*1"]
@@ -517,27 +505,27 @@ executed on the same ray query object.
  +
  Gets the custom index of the instance for the current intersection considered in a ray query. +
  +
- 'Result' is the returned custom instance index. +
+ _Result_ is the returned custom instance index. +
  +
- 'Result Type' must be a 32-bit 'integer type' scalar. +
+ _Result Type_ must be a 32-bit _integer type_ scalar. +
  +
- 'Intersection' must be the <id> of a 'constant instruction' with a 32-bit scalar 'integer type'. +
+ _Intersection_ must be the <id> of a _constant instruction_ with a 32-bit scalar _integer type_. +
  +
- 'Intersection' identifies which intersection values should be returned for, either the current candidate or the closest recorded hit so far; see <<ray_query_intersection, Ray Query Intersection>>. +
+ _Intersection_ identifies which intersection values should be returned for, either the current candidate or the closest recorded hit so far; see <<ray_query_intersection, Ray Query Intersection>>. +
  +
- 'Ray Query' is a pointer to the ray query object. +
+ _Ray Query_ is a pointer to the ray query object. +
  +
- If 'Intersection' is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
+ If _Intersection_ is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
  was not executed on the same ray query object, or if the last value returned by such an execution of *OpRayQueryProceedKHR* was not true.
- If 'Intersection' is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
+ If _Intersection_ is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
  intersection (see *OpRayQueryGetIntersectionTypeKHR*).
 1+|Capability: +
 *RayQueryKHR*
 | 5 | 6019
-| '<id>' 'Result Type'
-| 'Result' '<id>'
-| '<id> Ray Query'
-| '<id> Intersection'
+| _<id>_ _Result Type_
+| _Result_ _<id>_
+| _<id> Ray Query_
+| _<id> Intersection_
 |======
 
 
@@ -547,27 +535,27 @@ executed on the same ray query object.
  +
  Gets the id of the instance for the current intersection considered in a ray query. +
  +
- 'Result' is the returned instance id. +
+ _Result_ is the returned instance id. +
  +
- 'Result Type' must be a 32-bit 'integer type' scalar. +
+ _Result Type_ must be a 32-bit _integer type_ scalar. +
  +
- 'Intersection' must be the <id> of a 'constant instruction' with a 32-bit scalar 'integer type'. +
+ _Intersection_ must be the <id> of a _constant instruction_ with a 32-bit scalar _integer type_. +
  +
- 'Intersection' identifies which intersection values should be returned for, either the current candidate or the closest recorded hit so far; see <<ray_query_intersection, Ray Query Intersection>>. +
+ _Intersection_ identifies which intersection values should be returned for, either the current candidate or the closest recorded hit so far; see <<ray_query_intersection, Ray Query Intersection>>. +
  +
- 'Ray Query' is a pointer to the ray query object. +
+ _Ray Query_ is a pointer to the ray query object. +
  +
- If 'Intersection' is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
+ If _Intersection_ is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
  was not executed on the same ray query object, or if the last value returned by such an execution of *OpRayQueryProceedKHR* was not true.
- If 'Intersection' is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
+ If _Intersection_ is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
  intersection (see *OpRayQueryGetIntersectionTypeKHR*).
 1+|Capability: +
 *RayQueryKHR*
 | 5 | 6020
-| '<id>' 'Result Type'
-| 'Result' '<id>'
-| '<id> Ray Query'
-| '<id> Intersection'
+| _<id>_ _Result Type_
+| _Result_ _<id>_
+| _<id> Ray Query_
+| _<id> Intersection_
 |======
 
 
@@ -577,27 +565,27 @@ executed on the same ray query object.
  +
  Gets the shader binding table record offset for the current intersection considered in a ray query. +
  +
- 'Result' is the returned shader binding table record offset. +
+ _Result_ is the returned shader binding table record offset. +
  +
- 'Result Type' must be a 32-bit 'integer type' scalar. +
+ _Result Type_ must be a 32-bit _integer type_ scalar. +
  +
- 'Intersection' must be the <id> of a 'constant instruction' with a 32-bit scalar 'integer type'. +
+ _Intersection_ must be the <id> of a _constant instruction_ with a 32-bit scalar _integer type_. +
  +
- 'Intersection' identifies which intersection values should be returned for, either the current candidate or the closest recorded hit so far; see <<ray_query_intersection, Ray Query Intersection>>. +
+ _Intersection_ identifies which intersection values should be returned for, either the current candidate or the closest recorded hit so far; see <<ray_query_intersection, Ray Query Intersection>>. +
  +
- 'Ray Query' is a pointer to the ray query object. +
+ _Ray Query_ is a pointer to the ray query object. +
  +
- If 'Intersection' is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
+ If _Intersection_ is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
  was not executed on the same ray query object, or if the last value returned by such an execution of *OpRayQueryProceedKHR* was not true.
- If 'Intersection' is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
+ If _Intersection_ is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
  intersection (see *OpRayQueryGetIntersectionTypeKHR*).
 1+|Capability: +
 *RayQueryKHR*
 | 5 | 6021
-| '<id>' 'Result Type'
-| 'Result' '<id>'
-| '<id> Ray Query'
-| '<id> Intersection'
+| _<id>_ _Result Type_
+| _Result_ _<id>_
+| _<id> Ray Query_
+| _<id> Intersection_
 |======
 
 
@@ -607,27 +595,27 @@ executed on the same ray query object.
  +
  Gets the geometry index for the current intersection considered in a ray query. +
  +
- 'Result' is the returned geometry index. +
+ _Result_ is the returned geometry index. +
  +
- 'Result Type' must be a 32-bit 'integer type' scalar. +
+ _Result Type_ must be a 32-bit _integer type_ scalar. +
  +
- 'Intersection' must be the <id> of a 'constant instruction' with a 32-bit scalar 'integer type'. +
+ _Intersection_ must be the <id> of a _constant instruction_ with a 32-bit scalar _integer type_. +
  +
- 'Intersection' identifies which intersection values should be returned for, either the current candidate or the closest recorded hit so far; see <<ray_query_intersection, Ray Query Intersection>>. +
+ _Intersection_ identifies which intersection values should be returned for, either the current candidate or the closest recorded hit so far; see <<ray_query_intersection, Ray Query Intersection>>. +
  +
- 'Ray Query' is a pointer to the ray query object. +
+ _Ray Query_ is a pointer to the ray query object. +
  +
- If 'Intersection' is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
+ If _Intersection_ is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
  was not executed on the same ray query object, or if the last value returned by such an execution of *OpRayQueryProceedKHR* was not true.
- If 'Intersection' is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
+ If _Intersection_ is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
  intersection (see *OpRayQueryGetIntersectionTypeKHR*).
 1+|Capability: +
 *RayQueryKHR*
 | 5 | 6022
-| '<id>' 'Result Type'
-| 'Result' '<id>'
-| '<id> Ray Query'
-| '<id> Intersection'
+| _<id>_ _Result Type_
+| _Result_ _<id>_
+| _<id> Ray Query_
+| _<id> Intersection_
 |======
 
 [cols="6*1"]
@@ -636,27 +624,27 @@ executed on the same ray query object.
  +
  Gets the primitive index for the current intersection considered in a ray query. +
  +
- 'Result' is the returned primitive index. +
+ _Result_ is the returned primitive index. +
  +
- 'Result Type' must be a 32-bit 'integer type' scalar. +
+ _Result Type_ must be a 32-bit _integer type_ scalar. +
  +
- 'Intersection' must be the <id> of a 'constant instruction' with a 32-bit scalar 'integer type'. +
+ _Intersection_ must be the <id> of a _constant instruction_ with a 32-bit scalar _integer type_. +
  +
- 'Intersection' identifies which intersection values should be returned for, either the current candidate or the closest recorded hit so far; see <<ray_query_intersection, Ray Query Intersection>>. +
+ _Intersection_ identifies which intersection values should be returned for, either the current candidate or the closest recorded hit so far; see <<ray_query_intersection, Ray Query Intersection>>. +
  +
- 'Ray Query' is a pointer to the ray query object. +
+ _Ray Query_ is a pointer to the ray query object. +
  +
- If 'Intersection' is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
+ If _Intersection_ is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
  was not executed on the same ray query object, or if the last value returned by such an execution of *OpRayQueryProceedKHR* was not true.
- If 'Intersection' is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
+ If _Intersection_ is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
  intersection (see *OpRayQueryGetIntersectionTypeKHR*).
 1+|Capability: +
 *RayQueryKHR*
 | 5 | 6023
-| '<id>' 'Result Type'
-| 'Result' '<id>'
-| '<id> Ray Query'
-| '<id> Intersection'
+| _<id>_ _Result Type_
+| _Result_ _<id>_
+| _<id> Ray Query_
+| _<id> Intersection_
 |======
 
 
@@ -666,28 +654,28 @@ executed on the same ray query object.
  +
  Gets the second and third barycentric coordinates of the current intersection considered in a ray query against the primitive it hit. +
  +
- 'Result' is the returned barycentric coordinates. +
+ _Result_ is the returned barycentric coordinates. +
  +
- 'Result Type' must be a 32-bit 'floating-point type' 2-component vector. +
+ _Result Type_ must be a 32-bit _floating-point type_ 2-component vector. +
  +
- 'Intersection' must be the <id> of a 'constant instruction' with a 32-bit scalar 'integer type'. +
+ _Intersection_ must be the <id> of a _constant instruction_ with a 32-bit scalar _integer type_. +
  +
- 'Intersection' identifies which intersection values should be returned for, either the current candidate or the closest recorded hit so far; see <<ray_query_intersection, Ray Query Intersection>>. +
+ _Intersection_ identifies which intersection values should be returned for, either the current candidate or the closest recorded hit so far; see <<ray_query_intersection, Ray Query Intersection>>. +
  +
- 'Ray Query' is a pointer to the ray query object. +
+ _Ray Query_ is a pointer to the ray query object. +
  +
- If 'Intersection' is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR* was not executed on
+ If _Intersection_ is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR* was not executed on
  the same ray query object, if the last value returned by such an execution of *OpRayQueryProceedKHR* was not true, or the
  current intersection candidate does not have a Ray Query Candidate Intersection Type of *RayQueryCandidateIntersectionTriangleKHR*.
- If 'Intersection' is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed intersection
+ If _Intersection_ is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed intersection
  (see *OpRayQueryGetIntersectionTypeKHR*), or if the Ray Query Committed Intersection Type is not *RayQueryCommittedIntersectionTriangleKHR*.
 1+|Capability: +
 *RayQueryKHR*
 | 5 | 6024
-| '<id>' 'Result Type'
-| 'Result' '<id>'
-| '<id> Ray Query'
-| '<id> Intersection'
+| _<id>_ _Result Type_
+| _Result_ _<id>_
+| _<id> Ray Query_
+| _<id> Intersection_
 |======
 
 
@@ -697,28 +685,28 @@ executed on the same ray query object.
  +
  Gets a boolean indicating whether the current intersection considered in a ray query was with the front face or back face of a primitive. +
  +
- 'Result' is true if the intersection was with the front face of a primitive, or false otherwise. +
+ _Result_ is true if the intersection was with the front face of a primitive, or false otherwise. +
  +
- 'Result Type' must be a 'boolean type' scalar. +
+ _Result Type_ must be a _boolean type_ scalar. +
  +
- 'Intersection' must be the <id> of a 'constant instruction' with a 32-bit scalar 'integer type'. +
+ _Intersection_ must be the <id> of a _constant instruction_ with a 32-bit scalar _integer type_. +
  +
- 'Intersection' identifies which intersection values should be returned for, either the current candidate or the closest recorded hit so far; see <<ray_query_intersection, Ray Query Intersection>>. +
+ _Intersection_ identifies which intersection values should be returned for, either the current candidate or the closest recorded hit so far; see <<ray_query_intersection, Ray Query Intersection>>. +
  +
- 'Ray Query' is a pointer to the ray query object. +
+ _Ray Query_ is a pointer to the ray query object. +
  +
- If 'Intersection' is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR* was not executed on
+ If _Intersection_ is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR* was not executed on
  the same ray query object, if the last value returned by such an execution of *OpRayQueryProceedKHR* was not true, or the
  current intersection candidate does not have a Ray Query Candidate Intersection Type of *RayQueryCandidateIntersectionTriangleKHR*.
- If 'Intersection' is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed intersection
+ If _Intersection_ is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed intersection
  (see *OpRayQueryGetIntersectionTypeKHR*), or if the Ray Query Committed Intersection Type is not *RayQueryCommittedIntersectionTriangleKHR*.
 1+|Capability: +
 *RayQueryKHR*
 | 5 | 6025
-| '<id>' 'Result Type'
-| 'Result' '<id>'
-| '<id> Ray Query'
-| '<id> Intersection'
+| _<id>_ _Result Type_
+| _Result_ _<id>_
+| _<id> Ray Query_
+| _<id> Intersection_
 |======
 
 
@@ -728,11 +716,11 @@ executed on the same ray query object.
  +
  Gets a boolean indicating whether a candidate intersection considered in a ray query was with an opaque AABB or not. +
  +
- 'Result' is true if the intersection was with an opaque AABB, or false otherwise. +
+ _Result_ is true if the intersection was with an opaque AABB, or false otherwise. +
  +
- 'Result Type' must be a 'boolean type' scalar. +
+ _Result Type_ must be a _boolean type_ scalar. +
  +
- 'Ray Query' is a pointer to the ray query object. +
+ _Ray Query_ is a pointer to the ray query object. +
  +
  Behavior is undefined if *OpRayQueryProceedKHR* was not executed on the same ray query object,
  if the last value returned by such an execution of *OpRayQueryProceedKHR* was not true, or the
@@ -740,9 +728,9 @@ executed on the same ray query object.
 1+|Capability: +
 *RayQueryKHR*
 | 4 | 6026
-| '<id>' 'Result Type'
-| 'Result' '<id>'
-| '<id> Ray Query'
+| _<id>_ _Result Type_
+| _Result_ _<id>_
+| _<id> Ray Query_
 |======
 
 
@@ -752,27 +740,27 @@ executed on the same ray query object.
  +
  Gets the object-space ray direction for the current intersection considered in a ray query. +
  +
- 'Result' is the returned ray direction. +
+ _Result_ is the returned ray direction. +
  +
- 'Result Type' must be a 32-bit 'floating-point type' 3-component vector. +
+ _Result Type_ must be a 32-bit _floating-point type_ 3-component vector. +
  +
- 'Intersection' must be the <id> of a 'constant instruction' with a 32-bit scalar 'integer type'. +
+ _Intersection_ must be the <id> of a _constant instruction_ with a 32-bit scalar _integer type_. +
  +
- 'Intersection' identifies which intersection values should be returned for, either the current candidate or the closest recorded hit so far; see <<ray_query_intersection, Ray Query Intersection>>. +
+ _Intersection_ identifies which intersection values should be returned for, either the current candidate or the closest recorded hit so far; see <<ray_query_intersection, Ray Query Intersection>>. +
  +
- 'Ray Query' is a pointer to the ray query object. +
+ _Ray Query_ is a pointer to the ray query object. +
  +
- If 'Intersection' is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
+ If _Intersection_ is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
  was not executed on the same ray query object, or if the last value returned by such an execution of *OpRayQueryProceedKHR* was not true.
- If 'Intersection' is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
+ If _Intersection_ is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
  intersection (see *OpRayQueryGetIntersectionTypeKHR*).
 1+|Capability: +
 *RayQueryKHR*
 | 5 | 6027
-| '<id>' 'Result Type'
-| 'Result' '<id>'
-| '<id> Ray Query'
-| '<id> Intersection'
+| _<id>_ _Result Type_
+| _Result_ _<id>_
+| _<id> Ray Query_
+| _<id> Intersection_
 |======
 
 
@@ -782,27 +770,27 @@ executed on the same ray query object.
  +
  Gets the object-space ray origin for the current intersection considered in a ray query. +
  +
- 'Result' is the returned ray origin. +
+ _Result_ is the returned ray origin. +
  +
- 'Result Type' must be a 32-bit 'floating-point type' 3-component vector. +
+ _Result Type_ must be a 32-bit _floating-point type_ 3-component vector. +
  +
- 'Intersection' must be the <id> of a 'constant instruction' with a 32-bit scalar 'integer type'. +
+ _Intersection_ must be the <id> of a _constant instruction_ with a 32-bit scalar _integer type_. +
  +
- 'Intersection' identifies which intersection values should be returned for, either the current candidate or the closest recorded hit so far; see <<ray_query_intersection, Ray Query Intersection>>. +
+ _Intersection_ identifies which intersection values should be returned for, either the current candidate or the closest recorded hit so far; see <<ray_query_intersection, Ray Query Intersection>>. +
  +
- 'Ray Query' is a pointer to the ray query object. +
+ _Ray Query_ is a pointer to the ray query object. +
  +
- If 'Intersection' is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
+ If _Intersection_ is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
  was not executed on the same ray query object, or if the last value returned by such an execution of *OpRayQueryProceedKHR* was not true.
- If 'Intersection' is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
+ If _Intersection_ is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
  intersection (see *OpRayQueryGetIntersectionTypeKHR*).
 1+|Capability: +
 *RayQueryKHR*
 | 5 | 6028
-| '<id>' 'Result Type'
-| 'Result' '<id>'
-| '<id> Ray Query'
-| '<id> Intersection'
+| _<id>_ _Result Type_
+| _Result_ _<id>_
+| _<id> Ray Query_
+| _<id> Intersection_
 |======
 
 
@@ -812,17 +800,17 @@ executed on the same ray query object.
  +
  Gets the world-space direction for the ray traced in a ray query. +
  +
- 'Result' is the returned ray direction. +
+ _Result_ is the returned ray direction. +
  +
- 'Result Type' must be a 32-bit 'floating-point type' 3-component vector. +
+ _Result Type_ must be a 32-bit _floating-point type_ 3-component vector. +
  +
- 'Ray Query' is a pointer to the ray query object. +
+ _Ray Query_ is a pointer to the ray query object. +
 1+|Capability: +
 *RayQueryKHR*
 | 4 | 6029
-| '<id>' 'Result Type'
-| 'Result' '<id>'
-| '<id> Ray Query'
+| _<id>_ _Result Type_
+| _Result_ _<id>_
+| _<id> Ray Query_
 |======
 
 [cols="5*1"]
@@ -831,17 +819,17 @@ executed on the same ray query object.
  +
  Gets the world-space origin for the ray traced in a ray query. +
  +
- 'Result' is the returned ray origin. +
+ _Result_ is the returned ray origin. +
  +
- 'Result Type' must be a 32-bit 'floating-point type' 3-component vector. +
+ _Result Type_ must be a 32-bit _floating-point type_ 3-component vector. +
  +
- 'Ray Query' is a pointer to the ray query object. +
+ _Ray Query_ is a pointer to the ray query object. +
 1+|Capability: +
 *RayQueryKHR*
 | 4 | 6030
-| '<id>' 'Result Type'
-| 'Result' '<id>'
-| '<id> Ray Query'
+| _<id>_ _Result Type_
+| _Result_ _<id>_
+| _<id> Ray Query_
 |======
 
 [cols="6*1"]
@@ -850,27 +838,27 @@ executed on the same ray query object.
  +
  Gets a matrix that transforms values to world-space from the object-space of the current intersection considered in a ray query. +
  +
- 'Result' is the returned matrix. +
+ _Result_ is the returned matrix. +
  +
- 'Result Type' must be a matrix with a 'Column Count' of 4, and a 'Column Type' that is a vector type with a 'Component Type' that is a 32-bit 'floating-point type' and a 'Component Count' of 3. +
+ _Result Type_ must be a matrix with a _Column Count_ of 4, and a _Column Type_ that is a vector type with a _Component Type_ that is a 32-bit _floating-point type_ and a _Component Count_ of 3. +
  +
- 'Intersection' must be the <id> of a 'constant instruction' with a 32-bit scalar 'integer type'. +
+ _Intersection_ must be the <id> of a _constant instruction_ with a 32-bit scalar _integer type_. +
  +
- 'Intersection' identifies which intersection values should be returned for, either the current candidate or the closest recorded hit so far; see <<ray_query_intersection, Ray Query Intersection>>. +
+ _Intersection_ identifies which intersection values should be returned for, either the current candidate or the closest recorded hit so far; see <<ray_query_intersection, Ray Query Intersection>>. +
  +
- 'Ray Query' is a pointer to the ray query object. +
+ _Ray Query_ is a pointer to the ray query object. +
  +
- If 'Intersection' is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
+ If _Intersection_ is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
  was not executed on the same ray query object, or if the last value returned by such an execution of *OpRayQueryProceedKHR* was not true.
- If 'Intersection' is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
+ If _Intersection_ is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
  intersection (see *OpRayQueryGetIntersectionTypeKHR*).
 1+|Capability: +
 *RayQueryKHR*
 | 5 | 6031
-| '<id>' 'Result Type'
-| 'Result' '<id>'
-| '<id> Ray Query'
-| '<id> Intersection'
+| _<id>_ _Result Type_
+| _Result_ _<id>_
+| _<id> Ray Query_
+| _<id> Intersection_
 |======
 
 [cols="6*1"]
@@ -879,33 +867,32 @@ executed on the same ray query object.
  +
  Gets a matrix that transforms values from world-space to the object-space of the current intersection considered in a ray query. +
  +
- 'Result' is the returned matrix. +
+ _Result_ is the returned matrix. +
  +
- 'Result Type' must be a matrix with a 'Column Count' of 4, and a 'Column Type' that is a vector type with a 'Component Type' that is a 32-bit 'floating-point type' and a 'Component Count' of 3. +
+ _Result Type_ must be a matrix with a _Column Count_ of 4, and a _Column Type_ that is a vector type with a _Component Type_ that is a 32-bit _floating-point type_ and a _Component Count_ of 3. +
  +
- 'Intersection' must be the <id> of a 'constant instruction' with a 32-bit scalar 'integer type'. +
+ _Intersection_ must be the <id> of a _constant instruction_ with a 32-bit scalar _integer type_. +
  +
- 'Intersection' identifies which intersection values should be returned for, either the current candidate or the closest recorded hit so far; see <<ray_query_intersection, Ray Query Intersection>>. +
+ _Intersection_ identifies which intersection values should be returned for, either the current candidate or the closest recorded hit so far; see <<ray_query_intersection, Ray Query Intersection>>. +
  +
- 'Ray Query' is a pointer to the ray query object. +
+ _Ray Query_ is a pointer to the ray query object. +
  +
- If 'Intersection' is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
+ If _Intersection_ is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
  was not executed on the same ray query object, or if the last value returned by such an execution of *OpRayQueryProceedKHR* was not true.
- If 'Intersection' is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
+ If _Intersection_ is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
  intersection (see *OpRayQueryGetIntersectionTypeKHR*).
 1+|Capability: +
 *RayQueryKHR*
 | 5 | 6032
-| '<id>' 'Result Type'
-| 'Result' '<id>'
-| '<id> Ray Query'
-| '<id> Intersection'
+| _<id>_ _Result Type_
+| _Result_ _<id>_
+| _<id> Ray Query_
+| _<id> Intersection_
 |======
 
 --
 
-Validation Rules
-----------------
+== Validation Rules
 
 An OpExtension must be added to the SPIR-V for validation layers to check
 legal use of this extension:
@@ -914,8 +901,7 @@ legal use of this extension:
 OpExtension "SPV_KHR_ray_query"
 ----
 
-Interactions with SPV_KHR_ray_tracing
--------------------------------------
+== Interactions with SPV_KHR_ray_tracing
 
 *OpTypeAccelerationStructureKHR*, *RayTraversalPrimitiveCullingKHR*,
 *OpConvertUToAccelerationStructureKHR* and the `Ray Flags` are added by both
@@ -927,8 +913,7 @@ If `SPV_KHR_ray_tracing` is not supported, ignore any references to
 *OpTraceRayKHR*.
 
 
-Issues
-------
+== Issues
 
 1) What are the differences between provisional and final?
 
@@ -942,8 +927,7 @@ Discussion:
   * add OpConvertUToAccelerationStructureKHR (4447) instruction to convert
     64-bit integer to OpTypeAccelerationStructureKHR to enable query by handle
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

@@ -1,41 +1,34 @@
-SPV_KHR_workgroup_memory_explicit_layout
-========================================
+= SPV_KHR_workgroup_memory_explicit_layout
 
-Name Strings
-------------
+== Name Strings
 
 SPV_KHR_workgroup_memory_explicit_layout
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
 - Caio Marcelo de Oliveira Filho, Intel
 - Jeff Bolz, NVIDIA
 - Graeme Leese, Broadcom
 - Faith Ekstrand, Intel
 
-Notice
-------
+== Notice
 
 Copyright (c) 2020 The Khronos Group Inc. Copyright terms at
 http://www.khronos.org/registry/speccopyright.html
 
-Status
-------
+== Status
 
 - Complete
 - Approved by the SPIR Working Group: 2020-07-15
 - Ratified by Khronos on 2019-09-11
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -43,16 +36,14 @@ Version
 | Revision           | 1
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.5, Revision 2.
 
 This extension requires SPIR-V 1.4.
 
-Overview
---------
+== Overview
 
 This extension provides a way for the shader author to define the
 layout of *Workgroup* storage class memory.
@@ -68,8 +59,7 @@ author.
 
 Either all or none of the variables must be explicitly laid out.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -78,11 +68,9 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_KHR_workgroup_memory_explicit_layout"
 ----
 
-Modifications to the SPIR-V Specification, Version 1.5, Revision 2
-------------------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.5, Revision 2
 
-Validation Rules
-~~~~~~~~~~~~~~~~
+=== Validation Rules
 
 In Section 2.16.1 ("Universal Validation Rules"), modify the list in
 the item
@@ -139,8 +127,7 @@ Append following to the same section
      point interface point to a type decorated with *Block*, all of
      them must be decorated with *Aliased*.
 
-Memory Model
-~~~~~~~~~~~~
+=== Memory Model
 
 In Section 2.18.2 ("Aliasing"), modify
 
@@ -209,8 +196,7 @@ and the pointee types are structs decorated with *Block*.  In all other
 cases the decoration is ignored.
 ====
 
-Capabilities
-~~~~~~~~~~~~
+=== Capabilities
 
 In Section 3.31 ("Capability"), add
 
@@ -227,8 +213,7 @@ Uses 16-bit *OpTypeFloat* and *OpTypeInt* instructions for creating scalar, vect
 |====
 --
 
-Instructions
-~~~~~~~~~~~~
+=== Instructions
 
 In Section 3.32 ("Instructions"), modify the last sentence of the
 definition of *OpTypeBool* from
@@ -257,13 +242,11 @@ objects in *Workgroup* storage class that are explicitly laid out
 the element's address or location is also calculated using a stride.
 ====
 
-Issues
-------
+== Issues
 
 None yet.
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,10,20,70"]
 [grid="rows"]

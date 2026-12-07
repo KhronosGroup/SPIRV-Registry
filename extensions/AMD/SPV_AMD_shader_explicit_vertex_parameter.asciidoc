@@ -1,19 +1,15 @@
-SPIR-V Extension SPV_AMD_shader_explicit_vertex_parameter
-=========================================================
+= SPIR-V Extension SPV_AMD_shader_explicit_vertex_parameter
 
-Name Strings
-------------
+== Name Strings
 
 SPV_AMD_shader_explicit_vertex_parameter
 
-Contact
--------
+== Contact
 
 See *Issues* list in the Khronos SPIRV-Registry repository:
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Qun Lin, AMD
 - Graham Sellers, AMD
@@ -21,30 +17,25 @@ Contributors
 - Cai Zhi, AMD
 - Dominik Witczak, AMD
 
-Notice
-------
+== Notice
 
 Copyright (c) 2016 AMD.
 
-Status
-------
+== Status
 
 Released.
 
-Version
--------
+== Version
 
 Modified Date: October 13, 2016
 Revision:      4
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against Revision 1 of the version 1.1 of the
 SPIR-V Specification.
 
-Overview
---------
+== Overview
 
 This extension is written to provide the functionality of the
 GL_AMD_shader_explicit_vertex_parameter, OpenGL Shading Language Specification
@@ -55,15 +46,13 @@ shader.
 It adds a new extended instruction to access vertex parameter explicitly and
 adds 6 new built-in variables to get the barycentric coordinate of a fragment.
 
-Extension Name
---------------
+== Extension Name
 
 To enable SPV_AMD_shader_explicit_vertex_parameter extension in SPIR-V, use
 
     OpExtension "SPV_AMD_shader_explicit_vertex_parameter"
 
-New Builtins
-------------
+== New Builtins
 
 This extension adds the following builtins:
 
@@ -104,8 +93,7 @@ OpDecorate %BaryCoordPullModelAMD BuiltIn BaryCoordPullModelAMD
 %BaryCoordNoPerspAMD = OpVariable %vec3_ptr Input
 ----
 
-New Decorations
----------------
+== New Decorations
 
 This extension introduces the following new decorations:
 
@@ -118,8 +106,7 @@ It indicates that custom interpolation must be used. The object or member can
 only be accessed by the new extended instruction *InterpolateAtVertexAMD*. Only
 valid for Input and Output Storage Classes.
 
-New Instructions
-----------------
+== New Instructions
 
 This extension adds the extended instruction
 
@@ -133,8 +120,7 @@ To use the extended instructions described below, declare:
 OpExtInstImport %ext "SPV_AMD_shader_explicit_vertex_parameter"
 ----
 
-Modifications to the SPIR-V Specification, Version 1.1
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.1
 
 Modify Section 3.21, the BuiltIn list.
 
@@ -180,8 +166,7 @@ Modify Section 3.32.1, Miscellaneous Instructions
 (Add to the end of the section a list of instructions with "*InterpolationFunction*"
 capability)
 
-InterpolateAtVertexAMD
-~~~~~~~~~~~~~~~~~~~~~~
+=== InterpolateAtVertexAMD
 
 Returns the value of the input <interpolant> without any interpolation, i.e. the
 raw output value of previous shader stage.
@@ -219,18 +204,15 @@ or 2.
 3 | 1 | <id> interpolant | <id> vertexIdx
 ----
 
-Validation Rules
-----------------
+== Validation Rules
 
 None.
 
-Issues
-------
+== Issues
 
 None
 
-Revision History
-----------------
+== Revision History
 
 [cols="5%,10%,15%,70%"]
 [grid="rows"]

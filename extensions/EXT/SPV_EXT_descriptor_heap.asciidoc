@@ -1,20 +1,16 @@
-SPV_EXT_descriptor_heap
-=======================
+= SPV_EXT_descriptor_heap
 
-Name Strings
-------------
+== Name Strings
 
 SPV_EXT_descriptor_heap
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
 - Tobias Hector, AMD
 - Alan Baker, Google
@@ -33,14 +29,12 @@ Contributors
 - Kévin Petit, Arm
 - Jeff Bolz, Nvidia
 
-Status
-------
+== Status
 
 - Approved by the SPIR-V Working Group: 2025-10-08
 - Approved by the Khronos Board of Promoters: 2026-01-16
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -48,8 +42,7 @@ Version
 | Revision           | 3
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification, Version 1.6 Revision 5.
 
@@ -59,13 +52,11 @@ This extension requires SPV_KHR_untyped_pointers.
 
 This extension interacts with SPV_KHR_ray_tracing, SPV_KHR_ray_query, SPV_EXT_shader_64bit_indexing, and SPV_ARM_tensors.
 
-Overview
---------
+== Overview
 
 This extension adds new built-in variables, decorations, and instructions that can be used to access descriptors bound as descriptor heaps in a client API.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -74,8 +65,7 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_EXT_descriptor_heap"
 ----
 
-New Capabilities
-----------------
+== New Capabilities
 
 This extension introduces new capabilities:
 
@@ -83,8 +73,7 @@ This extension introduces new capabilities:
 DescriptorHeapEXT
 ----
 
-Modifications to the SPIR-V Specification, Version 1.6, Revision 5
-------------------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.6, Revision 5
 
 Modify Section 2.2.1, "Instructions":
 
@@ -270,7 +259,7 @@ _Buffer_ must be an untyped pointer into a variable declared with the _ResourceH
 |<<Capability,Capability>>: +
 *DescriptorHeapEXT*
 
-| 4 | 5119 | '<id>' 'Result Type' | 'Result <id>' | '<id>' 'Buffer'
+| 4 | 5119 | _<id>_ _Result Type_ | _Result <id>_ | _<id>_ _Buffer_
 |=====
 
 [cols="1,2,6*3",width="100%"]
@@ -308,7 +297,7 @@ _Sample_ must be an _integer type_ scalar. It specifies which sample to select a
 |<<Capability,Capability>>: +
 *DescriptorHeapEXT*
 
-| 7 | 5126 | '<id>' 'Result Type' | 'Result <id>' | '<id>' 'Image Type' | '<id>' 'Image' | '<id>' 'Coordinate' | '<id>' 'Sample'
+| 7 | 5126 | _<id>_ _Result Type_ | _Result <id>_ | _<id>_ _Image Type_ | _<id>_ _Image_ | _<id>_ _Coordinate_ | _<id>_ _Sample_
 |=====
 
 Change the following paragraph in *OpUntypedArrayLengthKHR* from:
@@ -335,18 +324,16 @@ Add:
 
 Under:
 
-    * It is invalid for a pointer to be the 'Result' of any instruction other than:
+    * It is invalid for a pointer to be the _Result_ of any instruction other than:
     
 Add:
 
     ** *OpBufferPointerEXT*
     ** *OpUntypedImageTexelPointerEXT*
 
-Examples
---------
+== Examples
 
-Heap declarations
-~~~~~~~~~~~~~~~~~
+=== Heap declarations
 
 Any shader using heaps will likely use the same declarations for each heap, roughly as follows:
 
@@ -363,8 +350,7 @@ Any shader using heaps will likely use the same declarations for each heap, roug
 Note that each heap is untyped; the resource types and placeholder types are only used when the heap is dereferenced, as noted in SPV_KHR_untyped_pointers.
 
 
-Buffer access
-~~~~~~~~~~~~~
+=== Buffer access
 
 This example gets a pointer to buffer data, which requires a little more work than an image or sampler, as there is no buffer type in core SPIR-V.
 This extension adds a buffer type that has a size defined by the client API.
@@ -386,8 +372,7 @@ This extension adds a buffer type that has a size defined by the client API.
 ----
 
 
-Issues
-------
+== Issues
 
 1. Is there a way to tag different images from the heap as aliases?
 
@@ -400,8 +385,7 @@ If aliasing is necessary to express, there is nothing to tag the decoration onto
 Also note that at the time of writing, there is no way to tag this kind of aliasing in HLSL, and as HLSL compilers are intended as the initial primary consumer of this extension, improving this situation is not a goal for this extension.
 
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

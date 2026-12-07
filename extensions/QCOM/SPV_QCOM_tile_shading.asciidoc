@@ -1,38 +1,31 @@
-SPV_QCOM_tile_shading
-=====================
+= SPV_QCOM_tile_shading
 
-Name Strings
-------------
+== Name Strings
 
 SPV_QCOM_tile_shading
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
 - Jeff Leger, Qualcomm
 - Ruihao Zhang, Qualcomm
 - Wooyoung Kim, Qualcomm
 
-Notice
-------
+== Notice
 
 Copyright (c) 2025 The Khronos Group Inc. Copyright terms at
 http://www.khronos.org/registry/speccopyright.html
 
-Status
-------
+== Status
 
 - Final
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -40,16 +33,14 @@ Version
 | Revision           | 1
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the Unified SPIR-V Specification,
 Version 1.6 Revision 2.
 
 This extension requires SPIR-V 1.0.
 
-Overview
---------
+== Overview
 
 This extension adds a new storage class and two new execution modes
 along with a new capability to support the Vulkan tile shading extension
@@ -62,8 +53,7 @@ With the new storage class, operations on 2D image/sampled image variables
 framebuffer content is still cached in high-bandwidth on-die tile memory.
 
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following *OpExtension* must
 be present in the module:
@@ -72,8 +62,7 @@ be present in the module:
 OpExtension "SPV_QCOM_tile_shading"
 ----
 
-New Capabilities
-----------------
+== New Capabilities
 
 This extension introduces a new capability:
 
@@ -81,8 +70,7 @@ This extension introduces a new capability:
 TileShadingQCOM
 ----
 
-New Storage Classes
--------------------
+== New Storage Classes
 
 Storage class added under the *TileShadingQCOM* capability:
 
@@ -90,8 +78,7 @@ Storage class added under the *TileShadingQCOM* capability:
 TileAttachmentQCOM
 ----
 
-New BuiltIns
-------------
+== New BuiltIns
 
 BuiltIn variables added under the *TileShadingQCOM* capability:
 
@@ -101,8 +88,7 @@ TileDimensionQCOM
 TileApronSizeQCOM
 ----
 
-New Execution Mode
-------------------
+== New Execution Mode
 
 Execution mode added under the *TileShadingQCOM* capability:
 
@@ -111,11 +97,9 @@ NonCoherentTileAttachmentReadQCOM
 TileShadingRateQCOM
 ----
 
-Modifications to the SPIR-V Specification, Version 1.6
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.6
 
-Execution Mode
-~~~~~~~~~~~~~~
+=== Execution Mode
 
 Modify Section 3.6, "Execution Mode", adding the following row before EarlyAndLateFragmentTestsAMD
 
@@ -140,8 +124,7 @@ integers. _x rate_ and _y rate_ are a power of 2.  Only valid with the *GLComput
 | *TileShadingQCOM*
 |====
 
-Storage Class
-~~~~~~~~~~~~~
+=== Storage Class
 
 Modify Section 3.7, "Storage Class", adding the following row before CallableDataNV:
 
@@ -153,8 +136,7 @@ Used to specify tile image attachment variables compatible with the *TileShading
 | *TileShadingQCOM* | SPV_QCOM_tile_shading
 |====
 
-Builtin
-~~~~~~~
+=== Builtin
 
 Modify Section 3.21, "BuiltIn", adding the following rows to the Builtin table before BaryCoordNoPerspAMD:
 
@@ -180,8 +162,7 @@ Available only in fragment and compute shaders.
 Also see extension: SPV_QCOM_tile_shading
 |====
 
-Capabilities
-~~~~~~~~~~~~
+=== Capabilities
 
 Modify Section 3.31, "Capability", adding the following rows to the Capability table after RayTracingKHR:
 
@@ -198,8 +179,7 @@ available to the shader.
 | *Shader*
 |====
 
-Validation Rules
-----------------
+== Validation Rules
 
 An OpExtension must be added to the SPIR-V for validation layers
 to check legal use of this extension:
@@ -210,11 +190,9 @@ OpExtension "SPV_QCOM_tile_shading"
 
  * The _x_ and _y_ rate values of the TileShadingRateQCOM execution mode must be powers of 2.
 
-Issues
-------
+== Issues
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

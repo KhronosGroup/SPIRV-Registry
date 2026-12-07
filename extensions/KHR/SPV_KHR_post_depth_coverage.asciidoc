@@ -1,39 +1,32 @@
-SPV_KHR_post_depth_coverage
-===========================
+= SPV_KHR_post_depth_coverage
 
-Name Strings
-------------
+== Name Strings
 
 SPV_KHR_post_depth_coverage
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Daniel Koch, NVIDIA
 
-Notice
-------
+== Notice
 
 Copyright (c) 2017 The Khronos Group Inc. Copyright terms at
 http://www.khronos.org/registry/speccopyright.html
 
 
-Status
-------
+== Status
 
 - Complete
 - Approved by the SPIR Working Group: 2017-05-10
 - Approved by the Khronos Board of Promoters: 2017-06-30
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -41,16 +34,14 @@ Version
 | Revision           | 3
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.1 Revision 6.
 
 This extension requires SPIR-V 1.0.
 
-Overview
---------
+== Overview
 
 This extension provides a capability to allow a new execution mode
 for post depth coverage to support the
@@ -61,8 +52,7 @@ extensions.
 The new functionality is enabled under the *PostDepthCoverageCapability*
 capability.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -71,8 +61,7 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_KHR_post_depth_coverage"
 ----
 
-New Execution Mode
-------------------
+== New Execution Mode
 
 This extension introduces a new execution mode:
 
@@ -80,8 +69,7 @@ This extension introduces a new execution mode:
 PostDepthCoverage
 ----
 
-New Capabilities
-----------------
+== New Capabilities
 
 This extension introduces a new capability:
 
@@ -89,18 +77,15 @@ This extension introduces a new capability:
 SampleMaskPostDepthCoverage
 ----
 
-New Builtins
-------------
+== New Builtins
 
 None.
 
-New Instructions
-----------------
+== New Instructions
 
 None.
 
-Token Number Assignments
-------------------------
+== Token Number Assignments
 
 [width="40%"]
 [cols="70%,30%"]
@@ -109,8 +94,7 @@ Token Number Assignments
 |SampleMaskPostDepthCoverage |4447
 |====
 
-Modifications to the SPIR-V Specification, Version 1.1
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.1
 
 (Modify Section 3.6, Execution Mode, adding a row to the Execution Mode table) ::
 
@@ -138,8 +122,7 @@ the *EarlyFragmentTests*.  Only valid with the *Fragment* Execution Model.
 |====
 --
 
-Validation Rules
-----------------
+== Validation Rules
 
 An *OpExtension* must be added to the SPIR-V for validation layers to check
 legal use of this extension:
@@ -154,8 +137,7 @@ An *OpEntryPoint* with the *PostDepthCoverage* Execution Model must also set
 the *EarlyFragmentTests* Execution Mode.
 
 
-Issues
-------
+== Issues
 
 . What should we call the capability?
 +
@@ -184,8 +166,7 @@ declared and the GLSL front-end can ensure that both modes are specified when
 either extension is used, and it should also be simpler for consumers.
 --
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

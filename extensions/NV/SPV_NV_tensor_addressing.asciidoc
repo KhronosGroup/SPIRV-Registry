@@ -1,36 +1,29 @@
-SPV_NV_tensor_addressing
-========================
+= SPV_NV_tensor_addressing
 
-Name Strings
-------------
+== Name Strings
 
 SPV_NV_tensor_addressing
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
 - Jeff Bolz, NVIDIA
 - Karthik Vaidyanathan, NVIDIA
 
-Notice
-------
+== Notice
 
 Copyright (c) 2024 NVIDIA Corp.
 
-Status
-------
+== Status
 
 - Complete
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -38,23 +31,20 @@ Version
 | Revision           | 1
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.6, Revision 3, Unified.
 
 This extension requires SPIR-V 1.6.
 
-Overview
---------
+== Overview
 
 This extension adds tensor layout and view types which initially can be be used
 with SPV_NV_cooperative_matrix2. It is written as a separate extension to allow
 it to potentially be used with other extensions in the future.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -63,26 +53,25 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_NV_tensor_addressing"
 ----
 
-Modifications to the SPIR-V Specification, Version 1.6
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.6
 
-2.2 Terms
-~~~~~~~~~
+=== 2.2 Terms
 
 Add new terms to section 2.2.2 Types:
 
-[[TensorLayout]]'Tensor Layout:' An opaque collection of values manipulated by
+[[TensorLayout]]
+_Tensor Layout:_ An opaque collection of values manipulated by
 OpTensorLayout instructions, and used for tensor addressing calculations when
 loading and storing cooperative matrices.
 
-[[TensorView]]'Tensor View:' An opaque collection of values manipulated by
+[[TensorView]]
+_Tensor View:_ An opaque collection of values manipulated by
 OpTensorView instructions, and used for tensor addressing calculations when
 loading and storing cooperative matrices.
 
-Add 'Tensor Layout' and 'Tensor View' to the list of Opaque Types.
+Add _Tensor Layout_ and _Tensor View_ to the list of Opaque Types.
 
-3.31 Capabilities
-~~~~~~~~~~~~~~~~~
+=== 3.31 Capabilities
 
 Modify Section 3.31, "Capability", adding these rows to the Capability table:
 
@@ -95,8 +84,7 @@ Enables tensor layout and view instructions. |
 |====
 --
 
-3.X Tensor Layout and View
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+=== 3.X Tensor Layout and View
 
 Tensor layout and tensor view types are representations of the mapping
 between matrix coordinates and tensor memory layout. They each have a
@@ -189,8 +177,7 @@ that as a new result. Some of these instructions initialize multiple
 related pieces of state, setting some to common default values, so
 the order of the operations matters.
 
-3.X Tensor Clamp Mode
-~~~~~~~~~~~~~~~~~~~~~
+=== 3.X Tensor Clamp Mode
 
 New section in 3 "Binary Form".
 
@@ -216,57 +203,55 @@ Out of bounds stores are discarded. |
 |====
 --
 
-3.49.6 Type-Declaration Instructions
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+=== 3.49.6 Type-Declaration Instructions
 
 [cols="1,1,3*3",width="100%"]
 |=====
 4+|[[OpTypeTensorLayoutNV]]*OpTypeTensorLayoutNV* +
  +
-'Dim' is the number of dimensions in the tensor layout, and must be a 
-'constant instruction' with scalar 32-bit 'integer type'. The value must
+_Dim_ is the number of dimensions in the tensor layout, and must be a
+_constant instruction_ with scalar 32-bit _integer type_. The value must
 be greater than zero and less than or equal to 5. +
  +
-'ClampMode' is a 'Tensor Clamp Mode' which controls how out of bounds
-coordinates are treated, and must be a  'constant instruction' with scalar
-32-bit 'integer type'.
+_ClampMode_ is a _Tensor Clamp Mode_ which controls how out of bounds
+coordinates are treated, and must be a  _constant instruction_ with scalar
+32-bit _integer type_.
  +
 1+|Capability: +
 *TensorAddressingNV*
-1+| 4 | 5370 |'Result <id>' | '<id>' +
-'Dim' | '<id>' +
-'ClampMode'
+1+| 4 | 5370 |_Result <id>_ | _<id>_ +
+_Dim_ | _<id>_ +
+_ClampMode_
 |=====
 
 [cols="1,1,4*3",width="100%"]
 |=====
 5+|[[OpTypeTensorViewNV]]*OpTypeTensorViewNV* +
  +
-'Dim' is the number of dimensions in the tensor view, and must be a 
-'constant instruction' with scalar 32-bit 'integer type'. The value must
+_Dim_ is the number of dimensions in the tensor view, and must be a
+_constant instruction_ with scalar 32-bit _integer type_. The value must
 be greater than zero and less than or equal to 5. +
  +
-'HasDimensions' is a boolean indicating whether the view has its own dimensions
+_HasDimensions_ is a boolean indicating whether the view has its own dimensions
 (reinterpreting those from the tensor layout) or if the tensor layout's
-dimensions are used. It must be a 'constant instruction' with scalar
-'boolean type'. +
+dimensions are used. It must be a _constant instruction_ with scalar
+_boolean type_. +
  +
-'p0' ... 'p<Dim-1>' are integer values indicating how the tensor's coordinates
-are permuted. They each must be a  'constant instruction' with scalar 32-bit
-'integer type', and they must form a valid permutation of the range [0,Dim). +
+_p0_ ... _p<Dim-1>_ are integer values indicating how the tensor's coordinates
+are permuted. They each must be a  _constant instruction_ with scalar 32-bit
+_integer type_, and they must form a valid permutation of the range [0,Dim). +
  +
 1+|Capability: +
 *TensorAddressingNV*
-1+| 5+variable | 5371 |'Result <id>' | '<id>' +
-'Dim' | '<id>' +
-'HasDimensions' | '<id>', '<id>', ... +
-'p0', +
+1+| 5+variable | 5371 |_Result <id>_ | _<id>_ +
+_Dim_ | _<id>_ +
+_HasDimensions_ | _<id>_, _<id>_, ... +
+_p0_, +
 ... +
-'p<Dim-1>'
+_p<Dim-1>_
 |=====
 
-3.X Tensor Layout and View Instructions
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+=== 3.X Tensor Layout and View Instructions
 
 New section in 3 "Binary Form".
 
@@ -278,127 +263,127 @@ Create a Tensor Layout of the requested type. The layoutDimension, stride,
 span, and offset elements are initialized to zero. The blockSize elements are
 initialized to one. clampValue is initialized to zero. +
  +
-'Result Type' must be *OpTypeTensorLayoutNV*. +
+_Result Type_ must be *OpTypeTensorLayoutNV*. +
  +
 1+|Capability: +
 *TensorAddressingNV*
-1+| 3 | 5372 | '<id>' +
-'Result Type' | 'Result <id>'
+1+| 3 | 5372 | _<id>_ +
+_Result Type_ | _Result <id>_
 |=====
 
 [cols="1,1,4*3",width="100%"]
 |=====
 5+|[[OpTensorLayoutSetBlockSizeNV]]*OpTensorLayoutSetBlockSizeNV* +
  +
-Create a copy of 'TensorLayout', setting the blockSize elements to
-'BlockSize<i>'. When the blockSize is not 1, the strides are considered to be
+Create a copy of _TensorLayout_, setting the blockSize elements to
+_BlockSize<i>_. When the blockSize is not 1, the strides are considered to be
 in blocks rather than in elements. +
  +
-The number of BlockSize operands must match the dimension of 'Result Type'. +
+The number of BlockSize operands must match the dimension of _Result Type_. +
  +
 The BlockSize operands must each be a scalar 32-bit integer type. +
  +
-The type of 'TensorLayout' must be 'Result Type'. +
+The type of _TensorLayout_ must be _Result Type_. +
  +
 1+|Capability: +
 *TensorAddressingNV*
-1+| 5+variable | 5384 | '<id>' +
-'Result Type' |'Result <id>' | '<id>' +
-'TensorLayout' | '<id>', '<id>', ... +
-'BlockSize0', +
+1+| 5+variable | 5384 | _<id>_ +
+_Result Type_ |_Result <id>_ | _<id>_ +
+_TensorLayout_ | _<id>_, _<id>_, ... +
+_BlockSize0_, +
 ... +
-'BlockSize<LDim-1>'
+_BlockSize<LDim-1>_
 |=====
 
 [cols="1,1,4*3",width="100%"]
 |=====
 5+|[[OpTensorLayoutSetDimensionNV]]*OpTensorLayoutSetDimensionNV* +
  +
-Create a copy of 'TensorLayout', setting the layoutDimension and span elements to 'Dim<i>'.
+Create a copy of _TensorLayout_, setting the layoutDimension and span elements to _Dim<i>_.
 Sets offset elements to zero. Sets stride[LDim-1] to 1 and sets stride[i] to
-stride[i+1] * ceiling('Dim<i+1>' / blockSize[i+1]). +
+stride[i+1] * ceiling(_Dim<i+1>_ / blockSize[i+1]). +
  +
-The number of Dim operands must match the dimension of 'Result Type'. +
+The number of Dim operands must match the dimension of _Result Type_. +
  +
 The Dim operands must each be a scalar 32-bit integer type. +
  +
-The type of 'TensorLayout' must be 'Result Type'. +
+The type of _TensorLayout_ must be _Result Type_. +
  +
 1+|Capability: +
 *TensorAddressingNV*
-1+| 5+variable | 5373 | '<id>' +
-'Result Type' |'Result <id>' | '<id>' +
-'TensorLayout' | '<id>', '<id>', ... +
-'Dim0', +
+1+| 5+variable | 5373 | _<id>_ +
+_Result Type_ |_Result <id>_ | _<id>_ +
+_TensorLayout_ | _<id>_, _<id>_, ... +
+_Dim0_, +
 ... +
-'Dim<LDim-1>'
+_Dim<LDim-1>_
 |=====
 
 [cols="1,1,4*3",width="100%"]
 |=====
 5+|[[OpTensorLayoutSetStrideNV]]*OpTensorLayoutSetStrideNV* +
  +
-Create a copy of 'TensorLayout', setting the stride elements to 'Stride<i>'. +
+Create a copy of _TensorLayout_, setting the stride elements to _Stride<i>_. +
  +
-'Stride<i>' must be at least 'Stride<i+1>' * ceiling(layoutDimension[i+1] / blockSize[i+1]). +
+_Stride<i>_ must be at least _Stride<i+1>_ * ceiling(layoutDimension[i+1] / blockSize[i+1]). +
  +
 The Stride operands must each be a scalar 32-bit integer type. +
  +
-The number of Stride operands must match the dimension of 'Result Type'. +
+The number of Stride operands must match the dimension of _Result Type_. +
  +
-The type of 'TensorLayout' must be 'Result Type'. +
+The type of _TensorLayout_ must be _Result Type_. +
  +
 1+|Capability: +
 *TensorAddressingNV*
-1+| 5+variable | 5374 | '<id>' +
-'Result Type' |'Result <id>' | '<id>' +
-'TensorLayout' | '<id>', '<id>', ... +
-'Stride0', +
+1+| 5+variable | 5374 | _<id>_ +
+_Result Type_ |_Result <id>_ | _<id>_ +
+_TensorLayout_ | _<id>_, _<id>_, ... +
+_Stride0_, +
 ... +
-'Stride<LDim-1>'
+_Stride<LDim-1>_
 |=====
 
 [cols="1,1,4*3",width="100%"]
 |=====
 5+|[[OpTensorLayoutSliceNV]]*OpTensorLayoutSliceNV* +
  +
-Create a copy of 'TensorLayout', adding 'Offset<i>' to offset[i], and span[i]
-is set to 'Span<i>'. +
+Create a copy of _TensorLayout_, adding _Offset<i>_ to offset[i], and span[i]
+is set to _Span<i>_. +
  +
-'Stride<i>' must be at least 'Stride<i+1>' times layoutDimension[i+1]. +
+_Stride<i>_ must be at least _Stride<i+1>_ times layoutDimension[i+1]. +
  +
 The Offset and Span operands must each be a scalar 32-bit integer type. +
  +
-The number of Offset and Span operands must each match the dimension of 'Result Type'. +
+The number of Offset and Span operands must each match the dimension of _Result Type_. +
  +
-The type of 'TensorLayout' must be 'Result Type'. +
+The type of _TensorLayout_ must be _Result Type_. +
  +
 1+|Capability: +
 *TensorAddressingNV*
-1+| 6+variable | 5375 | '<id>' +
-'Result Type' |'Result <id>' | '<id>' +
-'TensorLayout' | '<id>', '<id>', ... +
-'Offset0', 'Span0', +
+1+| 6+variable | 5375 | _<id>_ +
+_Result Type_ |_Result <id>_ | _<id>_ +
+_TensorLayout_ | _<id>_, _<id>_, ... +
+_Offset0_, _Span0_, +
 ... +
-'Offset<LDim-1>', 'Span<LDim-1>'
+_Offset<LDim-1>_, _Span<LDim-1>_
 |=====
 
 [cols="1,1,4*3",width="100%"]
 |=====
 5+|[[OpTensorLayoutSetClampValueNV]]*OpTensorLayoutSetClampValueNV* +
  +
-Create a copy of 'TensorLayout', setting the clampValue to 'Value'. +
+Create a copy of _TensorLayout_, setting the clampValue to _Value_. +
  +
-'Value' must be a scalar 32-bit integer type. +
+_Value_ must be a scalar 32-bit integer type. +
  +
-The type of 'TensorLayout' must be 'Result Type'. +
+The type of _TensorLayout_ must be _Result Type_. +
  +
 1+|Capability: +
 *TensorAddressingNV*
-1+| 5 | 5376 | '<id>' +
-'Result Type' |'Result <id>' | '<id>' +
-'TensorLayout' | '<id>' +
-'Value'
+1+| 5 | 5376 | _<id>_ +
+_Result Type_ |_Result <id>_ | _<id>_ +
+_TensorLayout_ | _<id>_ +
+_Value_
 |=====
 
 [cols="1,1,2*3",width="100%"]
@@ -409,86 +394,84 @@ Create a Tensor View of the requested type. The viewDimension and viewStride
 elements are initialized to zero. The clip values are initialized to offsets of
 0, spans of 0xFFFFFFFF. +
  +
-'Result Type' must be *OpTypeTensorViewNV*. +
+_Result Type_ must be *OpTypeTensorViewNV*. +
  +
 1+|Capability: +
 *TensorAddressingNV*
-1+| 3 | 5377 | '<id>' +
-'Result Type' | 'Result <id>'
+1+| 3 | 5377 | _<id>_ +
+_Result Type_ | _Result <id>_
 |=====
 
 [cols="1,1,4*3",width="100%"]
 |=====
 5+|[[OpTensorViewSetDimensionNV]]*OpTensorViewSetDimensionNV* +
  +
-Create a copy of 'TensorView', setting the viewDimension to 'Dim<i>'.
+Create a copy of _TensorView_, setting the viewDimension to _Dim<i>_.
 Sets viewStride[LDim-1] to 1 and sets viewStride[i] to the
-product of 'Dim<i+1>' to 'Dim<LDim-1>'. +
+product of _Dim<i+1>_ to _Dim<LDim-1>_. +
  +
-The number of Dim operands must match the dimension of 'Result Type'. +
+The number of Dim operands must match the dimension of _Result Type_. +
  +
 The Dim operands must each be a scalar 32-bit integer type. +
  +
-The type of 'TensorView' must be 'Result Type'. +
+The type of _TensorView_ must be _Result Type_. +
  +
 1+|Capability: +
 *TensorAddressingNV*
-1+| 5+variable | 5378 | '<id>' +
-'Result Type' |'Result <id>' | '<id>' +
-'TensorView' | '<id>', '<id>', ... +
-'Dim0', +
+1+| 5+variable | 5378 | _<id>_ +
+_Result Type_ |_Result <id>_ | _<id>_ +
+_TensorView_ | _<id>_, _<id>_, ... +
+_Dim0_, +
 ... +
-'Dim<N-1>'
+_Dim<N-1>_
 |=====
 
 [cols="1,1,4*3",width="100%"]
 |=====
 5+|[[OpTensorViewSetStrideNV]]*OpTensorViewSetStrideNV* +
  +
-Create a copy of 'TensorView', setting the viewStride to 'Stride<i>'. +
+Create a copy of _TensorView_, setting the viewStride to _Stride<i>_. +
  +
-The number of Stride operands must match the dimension of 'Result Type'. +
+The number of Stride operands must match the dimension of _Result Type_. +
  +
 The Stride operands must each be a scalar 32-bit integer type. +
  +
-The type of 'TensorView' must be 'Result Type'. +
+The type of _TensorView_ must be _Result Type_. +
  +
 1+|Capability: +
 *TensorAddressingNV*
-1+| 5+variable | 5379 | '<id>' +
-'Result Type' |'Result <id>' | '<id>' +
-'TensorView' | '<id>', '<id>', ... +
-'Stride0', +
+1+| 5+variable | 5379 | _<id>_ +
+_Result Type_ |_Result <id>_ | _<id>_ +
+_TensorView_ | _<id>_, _<id>_, ... +
+_Stride0_, +
 ... +
-'Stride<N-1>'
+_Stride<N-1>_
 |=====
 
 [cols="1,1,7*3",width="100%"]
 |=====
 8+|[[OpTensorViewSetClipNV]]*OpTensorViewSetClipNV* +
  +
-Create a copy of 'TensorView', setting the clip elements to the corresponding parameters. +
+Create a copy of _TensorView_, setting the clip elements to the corresponding parameters. +
  +
 The Clip operands must each be a scalar 32-bit integer type. +
  +
-The type of 'TensorView' must be 'Result Type'. +
+The type of _TensorView_ must be _Result Type_. +
  +
 1+|Capability: +
 *TensorAddressingNV*
-1+| 8 | 5382 | '<id>' +
-'Result Type' |'Result <id>' | '<id>' +
-'TensorView' | '<id>' +
-'ClipRowOffset' | '<id>' +
-'ClipRowSpan' | '<id>' +
-'ClipColOffset' | '<id>' +
-'ClipColSpan'
+1+| 8 | 5382 | _<id>_ +
+_Result Type_ |_Result <id>_ | _<id>_ +
+_TensorView_ | _<id>_ +
+_ClipRowOffset_ | _<id>_ +
+_ClipRowSpan_ | _<id>_ +
+_ClipColOffset_ | _<id>_ +
+_ClipColSpan_
 |=====
 
-Issues
-------
+== Issues
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

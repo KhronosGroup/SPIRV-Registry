@@ -1,20 +1,16 @@
-SPV_EXT_ocp_microscaling_types
-==============================
+= SPV_EXT_ocp_microscaling_types
 
-Name Strings
-------------
+== Name Strings
 
 SPV_EXT_ocp_microscaling_types
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
 - Kevin Petit, Arm Ltd.
 - Vikram Tarikere, Imagination Technologies
@@ -22,19 +18,16 @@ Contributors
 - Jeff Bolz, NVIDIA
 - Alan Baker, Google
 
-Notice
-------
+== Notice
 
 Copyright (c) 2024-2026 The Khronos Group Inc.
 
-Status
-------
+== Status
 
 - Approved by the SPIR-V Working Group: 2026-05-13
 - Approved by the Khronos Board of Promoters: 2026-06-26
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -42,8 +35,7 @@ Version
 | Revision           | 1
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.6 Revision 5.
@@ -52,8 +44,7 @@ This extension requires SPIR-V 1.0.
 
 This extension requires SPV_EXT_float8.
 
-Overview
---------
+== Overview
 
 This extension extends the *OpTypeFloat* instruction to enable the use of the
 following data types described in the "OCP Microscaling Formats v1.0"
@@ -67,8 +58,7 @@ specification:
 It also adds a new *OpBitcastExtractEXT* instruction to facilitate the loading
 of values whose bit width is smaller than a byte.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -77,11 +67,9 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_EXT_ocp_microscaling_types"
 ----
 
-Modifications to the SPIR-V Specification, Version 1.6
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.6
 
-Validation Rules
-~~~~~~~~~~~~~~~~
+=== Validation Rules
 
 Add the following bullets to section 2.16.11, "Universal Validation Rules":
 
@@ -112,8 +100,7 @@ must only be used with the following instructions:
 ** *OpLifetimeStart*
 ** *OpLifetimeStop*
 
-FP Encoding
-~~~~~~~~~~~
+=== FP Encoding
 
 Modify Section 3.55, adding these rows to the table of alternative floating
 point encodings:
@@ -142,8 +129,7 @@ The floating point type is encoded as an MXINT8 type, as specified in the
 The "OCP Microscaling Formats v1.0" specification can be found at
 https://www.opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf
 
-Capability
-~~~~~~~~~~
+=== Capability
 
 Modify Section 3.31, "Capability", adding these rows to the Capability table:
 
@@ -169,8 +155,7 @@ Uses *OpBicastExtractEXT* instruction.
 |====
 --
 
-Instructions
-~~~~~~~~~~~~
+=== Instructions
 
 Modify section 3.56.11 "Conversion Instruction", adding the following instruction:
 
@@ -181,21 +166,21 @@ Modify section 3.56.11 "Conversion Instruction", adding the following instructio
 Extract a bit field from an object and perform a bit pattern-preserving type
 conversion. +
  +
-The bits of 'Base' numbered in
-['Offset', 'Offset' + Bitwidth(ComponentsOf('Result Type')) - 1]
+The bits of _Base_ numbered in
+[_Offset_, _Offset_ + Bitwidth(ComponentsOf(_Result Type_)) - 1]
 (inclusive) become the bits of the result. Results are computed per component. +
  +
-'Result Type' must be a scalar or vector of numerical type with the same
-number of components as 'Base'. +
+_Result Type_ must be a scalar or vector of numerical type with the same
+number of components as _Base_. +
  +
-'Base' must be a scalar or vector of numerical type whose components must have
-a bit width greater than that of 'Result Type'. +
+_Base_ must be a scalar or vector of numerical type whose components must have
+a bit width greater than that of _Result Type_. +
  +
-'Offset' must be a scalar integer type. 'Offset' is the lowest-order bit of the
-bit field to extract from 'Base'. It is consumed as an unsigned value. +
+_Offset_ must be a scalar integer type. _Offset_ is the lowest-order bit of the
+bit field to extract from _Base_. It is consumed as an unsigned value. +
  +
-The resulting value is undefined if 'Offset' or the sum of 'Offset' and the bit
-width of 'Result Type' is greater than the number of bits in 'Base'. +
+The resulting value is undefined if _Offset_ or the sum of _Offset_ and the bit
+width of _Result Type_ is greater than the number of bits in _Base_. +
  +
 2+| Capability: +
 *BitcastExtractEXT*
@@ -207,8 +192,7 @@ Offset
 |====
 
 
-Issues
-------
+== Issues
 
 1) Should this extension add support for *OpDot*, likely enabled by a separate
 capability?
@@ -246,8 +230,7 @@ unduly defer the release of this extension. It was decided to defer such support
 to a future extension.
 --
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

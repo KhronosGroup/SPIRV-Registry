@@ -1,44 +1,36 @@
-SPV_AMD_shader_fragment_mask
-============================
+= SPV_AMD_shader_fragment_mask
 
-Name Strings
-------------
+== Name Strings
 
 SPV_AMD_shader_fragment_mask
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Aaron Hagan, AMD
 - Daniel Rakos, AMD
 - Rex Xu, AMD
 
-Notice
-------
+== Notice
 
 Copyright (c) 2017 The Khronos Group Inc. Copyright terms at
 http://www.khronos.org/registry/speccopyright.html
 
-Status
-------
+== Status
 
 Draft.
 
-Version
--------
+== Version
 
 Modified Date: August 16, 2017
 Revision:      1
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against Revision 1 of the version 1.12 of the
 SPIR-V Specification.
@@ -46,8 +38,7 @@ SPIR-V Specification.
 The extension is written against Revision 1 of the OpenGL extension
 AMD_shader_fragment_mask.
 
-Overview
---------
+== Overview
 
 This extension is written to provide the functionality of the
 AMD_shader_fragment_mask, OpenGL Shading Language Specification extension,
@@ -57,8 +48,7 @@ This extension introduces two core instructions to SPIR-V that enable fetching
 the fragment mask of compressed multisampled color surfaces, and an instruction
 for sampling the surface with the fragment mask.
 
-Extension Name
---------------
+== Extension Name
 To use this extension within a SPIR-V module, the following OpExtension must be
 present in the module:
 
@@ -66,16 +56,14 @@ present in the module:
 OpExtension "SPV_AMD_shader_fragment_mask"
 ----
 
-New Capabilities
-----------------
+== New Capabilities
 This extension introduces a new capability:
 
 ----
 FragmentMaskAMD = 5010
 ----
 
-New Instructions
-----------------
+== New Instructions
 
 This extension adds the following core instructions
 
@@ -84,15 +72,13 @@ OpFragmentMaskFetchAMD = 5011
 OpFragmentFetchAMD     = 5012
 ----
 
-Modifications to the SPIR-V Specification, Version 1.1
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.1
 
 Modify Section 3.32.10, Image Instructions
 
 Add the following items to the instruction sections.
 
-OpFragmentMaskFetchAMD
-~~~~~~~~~~~~~~~~~~~~~~
+=== OpFragmentMaskFetchAMD
 The fragment mask can be fetched from a compressed multisampled color surface with a
 call to fragmentMaskFetchAMD in the shader.  The returned value is a single unsigned
 integer where each subsequent 4 bit specifies the color fragment index corresponding
@@ -111,8 +97,7 @@ Coordinate is relative to the current fragment location. That is, the integer va
 | 5 | 5011 | <id> Result Type | Result <id> | <id> Image | <id> Coordinate
 |====
 
-OpFragmentFetchAMD
-~~~~~~~~~~~~~~~~~~
+=== OpFragmentFetchAMD
 The color fragment for a particular sample can be fetched using the coorespondng fragment
 mask index and calling fragmentFetchAMD.
 
@@ -133,18 +118,15 @@ _Fragment Index_ fragment mask index used to sample the color fragment
 | 6 | 5012 | <id> Result Type | Result <id> | <id> Image | <id> Coordinate | <id> Fragment Index
 |====
 
-Validation Rules
-----------------
+== Validation Rules
 
 None.
 
-Issues
-------
+== Issues
 
 None
 
-Revision History
-----------------
+== Revision History
 
 [cols="5%,10%,15%,70%"]
 [grid="rows"]

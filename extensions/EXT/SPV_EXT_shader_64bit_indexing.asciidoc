@@ -1,37 +1,30 @@
-SPV_EXT_shader_64bit_indexing
-=============================
+= SPV_EXT_shader_64bit_indexing
 
-Name Strings
-------------
+== Name Strings
 
 SPV_EXT_shader_64bit_indexing
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
 - Jeff Bolz, NVIDIA
 
-Notice
-------
+== Notice
 
 Copyright (c) 2025 The Khronos Group Inc. Copyright terms at
 http://www.khronos.org/registry/speccopyright.html
 
-Status
-------
+== Status
 
 - Approved by the SPIR-V Working Group: 2025-09-03
 - Approved by the Khronos Board of Promoters: 2025-10-17
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -39,8 +32,7 @@ Version
 | Revision           | 1
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.6, Revision 5, Unified.
@@ -51,14 +43,12 @@ This extension interacts with SPV_NV_cooperative_vector.
 
 This extension interacts with SPV_KHR_untyped_pointers.
 
-Overview
---------
+== Overview
 
 This extension allows shaders to request 64-bit addressing calculations, as
 defined in the VK_EXT_shader_64bit_indexing extension.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -67,11 +57,9 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_EXT_shader_64bit_indexing"
 ----
 
-Modifications to the SPIR-V Specification, Version 1.6
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.6
 
-3.6 Execution Mode
-~~~~~~~~~~~~~~~~~~
+=== 3.6 Execution Mode
 
 Modify Section 3.6, "Execution Mode", adding these rows to the Execution Mode table:
 
@@ -86,8 +74,7 @@ Requests the use of 64-bit indexing, as defined by the execution environment.
 |====
 --
 
-3.3.8. Memory Instructions
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+=== 3.3.8. Memory Instructions
 
 Modify *OpArrayLength* and *OpUntypedArrayLengthKHR*, to replace:
 
@@ -98,8 +85,7 @@ with:
 "Result Type must be an OpTypeInt with 32- or 64-bit Width and 0 Signedness."
 
 
-3.42.X Cooperative Vector Instructions
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+=== 3.42.X Cooperative Vector Instructions
 
 Modify *OpCooperativeVectorMatrixMulAddNV*, to replace:
 
@@ -120,8 +106,7 @@ with:
 "Offset must be a 32- or 64-bit integer."
 
 
-3.31 Capabilities
-~~~~~~~~~~~~~~~~~
+=== 3.31 Capabilities
 
 Modify Section 3.31, "Capability", adding these rows to the Capability table:
 
@@ -135,11 +120,9 @@ Enables the *Shader64BitIndexingEXT* execution mode.
 |====
 --
 
-Issues
-------
+== Issues
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

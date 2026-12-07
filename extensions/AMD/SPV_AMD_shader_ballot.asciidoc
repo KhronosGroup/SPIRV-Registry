@@ -1,19 +1,15 @@
-SPIR-V Extension SPV_AMD_shader_ballot
-======================================
+= SPIR-V Extension SPV_AMD_shader_ballot
 
-Name Strings
-------------
+== Name Strings
 
 SPV_AMD_shader_ballot
 
-Contact
--------
+== Contact
 
 See *Issues* list in the Khronos SPIRV-Registry repository:
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Qun Lin, AMD
 - Graham Sellers, AMD
@@ -22,25 +18,21 @@ Contributors
 - Dominik Witczak, AMD
 - Matthäus G. Chajdas, AMD
 
-Notice
-------
+== Notice
 
 Copyright (c) 2016 The Khronos Group Inc. Copyright terms at
 http://www.khronos.org/registry/speccopyright.html
 
-Status
-------
+== Status
 
 Released.
 
-Version
--------
+== Version
 
 Modified Date: March 28, 2018
 Revision:      6
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against Revision 1 of the version 1.10 of the
 SPIR-V Specification.
@@ -48,8 +40,7 @@ SPIR-V Specification.
 The extension is written against Revision 1 of the OpenGL extension
 AMD_shader_ballot.
 
-Overview
---------
+== Overview
 
 This extension is written to provide the functionality of the
 AMD_shader_ballot, OpenGL Shading Language Specification extension,
@@ -60,15 +51,13 @@ instructions to SPIR-V that enable additional subgroup operations in shaders.
 
 This extension adds 16-bit result type support to a number of core group operations.
 
-Extension Name
---------------
+== Extension Name
 
 To enable SPV_AMD_shader_ballot extension in SPIR-V, use
 
   OpExtension "SPV_AMD_shader_ballot"
 
-New Instructions
-----------------
+== New Instructions
 
 This extension adds the following core instructions
 
@@ -107,13 +96,11 @@ OpExtInstImport %ext "SPV_AMD_shader_ballot"
 ----
 
 
-Modifications to the SPIR-V Specification, Version 1.1
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.1
 
 Modify Section 3.32.21, Group Instructions
 
-OpGroupIAdd
-~~~~~~~~~~~
+=== OpGroupIAdd
 
 (Replace the following sentence):
 
@@ -124,8 +111,7 @@ OpGroupIAdd
 <Result Type> must be an <integer type> scalar.
 
 
-OpGroupUMin
-~~~~~~~~~~~
+=== OpGroupUMin
 (Replace the following sentence):
 
 <Result Type> must be a 32-bit or 64-bit <integer type> scalar.
@@ -135,8 +121,7 @@ OpGroupUMin
 <Result Type> must be an <integer type> scalar.
 
 
-OpGroupSMin
-~~~~~~~~~~~
+=== OpGroupSMin
 (Replace the following sentence):
 
 <Result Type> must be a 32-bit or 64-bit <integer type> scalar.
@@ -146,8 +131,7 @@ OpGroupSMin
 <Result Type> must be an <integer type> scalar.
 
 
-OpGroupUMax
-~~~~~~~~~~~
+=== OpGroupUMax
 (Replace the following sentence):
 
 <Result Type> must be a 32-bit or 64-bit <integer type> scalar.
@@ -157,8 +141,7 @@ OpGroupUMax
 <Result Type> must be an <integer type> scalar.
 
 
-OpGroupSMax
-~~~~~~~~~~~
+=== OpGroupSMax
 (Replace the following sentence):
 
 <Result Type> must be a 32-bit or 64-bit <integer type> scalar.
@@ -170,8 +153,7 @@ OpGroupSMax
 
 (Add to the end of the section)
 
-OpGroupIAddNonUniformAMD
-~~~~~~~~~~~~~~~~~~~~~~~~
+=== OpGroupIAddNonUniformAMD
 
 An integer add group operation specified for all values of <X>
 specified by invocations in the group.
@@ -194,8 +176,7 @@ The type of <X> must be the same as <Result Type>.
 ----
 
 
-OpGroupFAddNonUniformAMD
-~~~~~~~~~~~~~~~~~~~~~~~~
+=== OpGroupFAddNonUniformAMD
 
 A floating-point add group operation specified for all values of <X> specified
 by invocations in the group.
@@ -220,8 +201,7 @@ The type of <X> must be the same as <Result Type>.
 ----
 
 
-OpGroupFMinNonUniformAMD
-~~~~~~~~~~~~~~~~~~~~~~~~
+=== OpGroupFMinNonUniformAMD
 
 A floating-point minimum group operation specified for all values of <X> specified
 by invocations in the group.
@@ -245,8 +225,7 @@ The type of <X> must be the same as <Result Type>.
 ----
 
 
-OpGroupUMinNonUniformAMD
-~~~~~~~~~~~~~~~~~~~~~~~~
+=== OpGroupUMinNonUniformAMD
 
 An unsigned integer minimum group operation specified for all values of <X>
 specified by invocations in the group.
@@ -270,8 +249,7 @@ The type of <X> must be the same as <Result Type>.
 ----
 
 
-OpGroupSMinNonUniformAMD
-~~~~~~~~~~~~~~~~~~~~~~~~
+=== OpGroupSMinNonUniformAMD
 
 A signed integer minimum group operation specified for all values of <X> specified
 by invocations in the group.
@@ -296,8 +274,7 @@ The type of <X> must be the same as <Result Type>.
 ----
 
 
-OpGroupFMaxNonUniformAMD
-~~~~~~~~~~~~~~~~~~~~~~~~
+=== OpGroupFMaxNonUniformAMD
 
 A floating-point maximum group operation specified for all values of <X> specified
 by invocations in the group.
@@ -321,8 +298,7 @@ The type of <X> must be the same as <Result Type>.
 ----
 
 
-OpGroupUMaxNonUniformAMD
-~~~~~~~~~~~~~~~~~~~~~~~~
+=== OpGroupUMaxNonUniformAMD
 
 An unsigned integer maximum group operation specified for all values of <X>
 specified by invocations in the group.
@@ -345,8 +321,7 @@ The type of <X> must be the same as <Result Type>.
 ----
 
 
-OpGroupSMaxNonUniformAMD
-~~~~~~~~~~~~~~~~~~~~~~~~
+=== OpGroupSMaxNonUniformAMD
 
 A signed integer maximum group operation specified for all values of <X> specified
 by invocations in the group.
@@ -369,8 +344,7 @@ The type of <X> must be the same as <Result Type>.
 6 | 5007 | <id> Result Type | <id> Result | <id> Scope Execution | Group Operation | <id> X
 ----
 
-SwizzleInvocationsAMD
-~~~~~~~~~~~~~~~~~~~~~
+=== SwizzleInvocationsAMD
 
 Swizzles data within a group of 4 consecutive invocations of the subgroup based
 on <offset> as described below:
@@ -403,8 +377,7 @@ Result Type and the type of operand <data> must be the same type.
 ----
 
 
-SwizzleInvocationsMaskedAMD
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
+=== SwizzleInvocationsMaskedAMD
 
 Swizzles data within a group of 32 consecutive invocations with a
 limited mask as described below:
@@ -436,8 +409,7 @@ Result Type and the type of operand <data> must be the same type.
 ----
 
 
-WriteInvocationAMD
-~~~~~~~~~~~~~~~~~~
+=== WriteInvocationAMD
 
 Returns <inputValue> for all active invocations in the subgroup except for the
 invocation whose invocation index within the subgroup is <invocationIndex>.
@@ -466,8 +438,7 @@ otherwise the result of the operation is undefined.
 ----
 
 
-MbcntAMD
-~~~~~~~~
+=== MbcntAMD
 
 Returns the bit count of SubgroupLtMaskARB with <mask> as described below:
 
@@ -482,13 +453,11 @@ Result Type and mask must be 32-bit unsigned integers.
 4 | <id> mask
 ----
 
-Validation Rules
-----------------
+== Validation Rules
 
 None.
 
-Issues
-------
+== Issues
 
 1.
 
@@ -500,8 +469,7 @@ Due to the above, we have decided to relax the language restricting allowed resu
 group operation instructions so that it now mentions general integer type, instead of
 specialized integer types.
 
-Revision History
-----------------
+== Revision History
 
 [cols="5%,10%,15%,70%"]
 [grid="rows"]

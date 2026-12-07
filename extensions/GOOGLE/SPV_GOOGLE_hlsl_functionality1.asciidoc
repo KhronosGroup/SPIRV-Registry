@@ -1,31 +1,25 @@
-SPV_GOOGLE_hlsl_functionality1
-==============================
+= SPV_GOOGLE_hlsl_functionality1
 
-Name Strings
-------------
+== Name Strings
 
 SPV_GOOGLE_hlsl_functionality1
 
-Contact
--------
+== Contact
 
 See *Issues* list in the Khronos SPIRV-Registry repository:
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Hai Nguyen, Google
 - David Neto, Google
 - John Kessenich, Google
 - Lei Zhang, Google
 
-Status
-------
+== Status
 - Complete
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -33,8 +27,7 @@ Version
 | Initial            | 5
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.2 Revision 4, Unified.
@@ -43,8 +36,7 @@ This extension requires SPIR-V 1.0.
 
 This extension also subsumes the SPV_GOOGLE_decorate_string extension.
 
-Overview
---------
+== Overview
 
 This extension provides two new decorations to extend HLSL functionality:
 HlslCounterBuffer and HlslSemantic.
@@ -58,8 +50,7 @@ with a string representing semantic as defined in the HLSL source. The
 decoration HlslSemantic can also be used with future string decorations that
 may get added to SPIR-V.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -68,29 +59,24 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_GOOGLE_hlsl_functionality1"
 ----
 
-New Capabilities
-----------------
+== New Capabilities
 
 None.
 
-New Decorations
----------------
+== New Decorations
 
 ----
 HlslCounterBufferGOOGLE
 HlslSemanticGOOGLE
 ----
 
-New Builtins
-------------
+== New Builtins
 None.
 
-New Instructions
-----------------
+== New Instructions
 None.
 
-Token Number Assignments
-------------------------
+== Token Number Assignments
 
 [width="40%"]
 [cols="70%,30%"]
@@ -100,8 +86,7 @@ Token Number Assignments
 |HlslSemanticGOOGLE      | 5635
 |====
 
-Modifications to the SPIR-V Specification, Version 1.0
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.0
 (Modify Section 3.20, Decoration) ::
 
 [cols="1,10,5,2,2",options="header",width = "100%"]
@@ -130,8 +115,7 @@ change "All such <id> Extra Operands must be constant instructions." to
 "All such <id> Extra Operands must be constant instructions or the
 result <id> of OpVariable instructions."
 
-Validation Rules
-----------------
+== Validation Rules
 
 An OpExtension must be added to the SPIR-V for validation layers to check
 legal use of this extension:
@@ -146,13 +130,11 @@ class. The parameter should also be a variable in the Uniform storage class.
 HLSLSemantic can only be applied to a variable or a member of a struct type.
 If applied to a variable, it must be in the Input or Output storage class.
 
-Issues
-------
+== Issues
 
 None yet.
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

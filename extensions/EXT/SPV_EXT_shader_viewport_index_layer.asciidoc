@@ -1,32 +1,26 @@
-SPV_EXT_shader_viewport_index_layer
-===================================
+= SPV_EXT_shader_viewport_index_layer
 
-Name Strings
-------------
+== Name Strings
 
 SPV_EXT_shader_viewport_index_layer
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Daniel Koch, NVIDIA
 - Daniel Rakos, AMD
 - Slawomir Grajewski, Intel
 
-Status
-------
+== Status
 
 - Complete
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -34,8 +28,7 @@ Version
 | Revision           | 1
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.2 Revision 1.
@@ -44,8 +37,7 @@ This extension requires SPIR-V 1.0.
 
 This extension interacts with SPV_NV_viewport_array2.
 
-Overview
---------
+== Overview
 
 This extension adds new capabilities to support the OpenGL
 GL_ARB_shader_viewport_layer_array and the Vulkan
@@ -60,8 +52,7 @@ and separately by GL_AMD_vertex_shader_layer, and
 GL_AMD_vertex_shader_viewport_index.
 
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -70,8 +61,7 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_EXT_shader_viewport_index_layer"
 ----
 
-New Capabilities
-----------------
+== New Capabilities
 
 This extension introduces a new capability:
 
@@ -79,25 +69,21 @@ This extension introduces a new capability:
 ShaderViewportIndexLayerEXT
 ----
 
-New Decorations
----------------
+== New Decorations
 
 None.
 
-New Builtins
-------------
+== New Builtins
 
 The existing *Layer* and *ViewportIndex* builtins are extended and may
 also be used as outputs in the *Vertex* and *Tessellation* Execution
 Models under the *ShaderViewportIndexLayerEXT* capability.
 
-New Instructions
-----------------
+== New Instructions
 
 None.
 
-Token Number Assignments
-------------------------
+== Token Number Assignments
 
 [width="40%"]
 [cols="70%,30%"]
@@ -106,8 +92,7 @@ Token Number Assignments
 |ShaderViewportIndexLayerEXT | 5254
 |====
 
-Modifications to the SPIR-V Specification, Version 1.2
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.2
 (Modify Section 3.21, BuiltIn) ::
 +
 --
@@ -149,8 +134,7 @@ input to a *Fragment* Execution Model.
 --
 
 
-Validation Rules
-----------------
+== Validation Rules
 
 An OpExtension must be added to the SPIR-V for validation layers to check
 legal use of this extension:
@@ -159,8 +143,7 @@ legal use of this extension:
 OpExtension "SPV_EXT_shader_viewport_index_layer"
 ----
 
-Issues
-------
+== Issues
 
 . How does this extension relate to the similar functionality in
 SPV_NV_viewport_array2?
@@ -171,8 +154,7 @@ is an alias of ShaderViewportIndexLayerNV from SPV_NV_viewport_array2, and
 provides the same functionality.
 --
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

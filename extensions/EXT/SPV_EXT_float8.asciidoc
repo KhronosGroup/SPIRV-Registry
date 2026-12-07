@@ -1,20 +1,16 @@
-SPV_EXT_float8
-==============
+= SPV_EXT_float8
 
-Name Strings
-------------
+== Name Strings
 
 SPV_EXT_float8
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
 - Kevin Petit, Arm Ltd.
 - Jeff Bolz, NVIDIA
@@ -29,20 +25,17 @@ Contributors
 - Graeme Leese, Broadcom
 - Samuel Huang, Mediatek
 
-Notice
-------
+== Notice
 
 Copyright (c) 2024-2025 The Khronos Group Inc.
 
-Status
-------
+== Status
 
 - Complete
 - Approved by the SPIR Working Group: 2025-04-16
 - Approved by the Khronos Board of Promoters: 2025-05-30
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -50,8 +43,7 @@ Version
 | Revision           | 1
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.6 Revision 4.
@@ -60,15 +52,13 @@ This extension requires SPIR-V 1.0.
 
 This extension interacts with SPV_KHR_cooperative_matrix.
 
-Overview
---------
+== Overview
 
 This extension extends the *OpTypeFloat* instruction to enable the use of float8
 E4M3 and E5M2 types with cooperative matrices as well as conversions between
 them and other floating-point or integer types.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -77,11 +67,9 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_EXT_float8"
 ----
 
-Modifications to the SPIR-V Specification, Version 1.6
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.6
 
-Validation Rules
-~~~~~~~~~~~~~~~~
+=== Validation Rules
 
 Add the following bullets to section 2.16.11, "Universal Validation Rules":
 
@@ -105,8 +93,7 @@ instructions:
 ** *OpLifetimeStop*
 ** *OpCooperativeMatrixMulAddKHR*
 
-FP Encoding
-~~~~~~~~~~~
+=== FP Encoding
 
 Modify Section 3.51, adding these rows to the table of alternative floating
 point encodings:
@@ -123,8 +110,7 @@ The floating point type is encoded as an FP8 E5M2 type, as specified in the
 "FP8 Formats For Deep Learning" whitepaper (https://arxiv.org/abs/2209.05433). | 8 | *Float8EXT*
 |===
 
-Decoration
-~~~~~~~~~~
+=== Decoration
 
 Modify Section 3.20, "Decoration", adding these rows to the Decoration table:
 
@@ -145,8 +131,7 @@ or **OpConvertUToF** instructions with a _Result Type_ that uses an
 |====
 
 
-Capability
-~~~~~~~~~~
+=== Capability
 
 Modify Section 3.31, "Capability", adding these rows to the Capability table:
 
@@ -164,19 +149,16 @@ Uses cooperative matrix with a *Component Type* of *OpTypeFloat* with the *Float
 |====
 --
 
-Instructions
-~~~~~~~~~~~~
+=== Instructions
 
-Type-Declaration Instructions
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+=== Type-Declaration Instructions
 
 Add the following requirement to *OpTypeCooperativeMatrixKHR*:
 
-If 'Component Type' has a *Float8E4M3EXT* or *Float8E5M2EXT* encoding then
+If _Component Type_ has a *Float8E4M3EXT* or *Float8E5M2EXT* encoding then
 *Float8CooperativeMatrixEXT* must be declared.
 
-Conversion Instructions
-~~~~~~~~~~~~~~~~~~~~~~~
+=== Conversion Instructions
 
 Modify section 3.42.11, "Conversion Instructions" to add the following text to
 the description of the *OpFConvert*, *OpConvertSToF*, and *OpConvertUToF*
@@ -190,8 +172,7 @@ converted to NaN if the destination type uses the *Float8E4M3EXT* FP encoding or
 infinity with a matching sign if the destination type uses the *Float8E5M2EXT*
 FP encoding.
 
-Issues
-------
+== Issues
 
 1) Should this extension add support for *OpDot*, likely enabled by a separate
 capability?
@@ -206,8 +187,7 @@ with existing dot product operations on existing floating point types and
 the conversion operations introduced in this extension.
 --
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

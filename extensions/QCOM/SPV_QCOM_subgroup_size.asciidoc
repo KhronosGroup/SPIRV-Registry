@@ -1,39 +1,32 @@
-SPV_QCOM_subgroup_size
-======================
+= SPV_QCOM_subgroup_size
 
-Name Strings
-------------
+== Name Strings
 
 SPV_QCOM_subgroup_size
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
 - Balaji Calidas, Qualcomm
 - Po-Sheng Chen, Qualcomm
 - Victor Lomuller, Qualcomm
 - Wooyoung Kim, Qualcomm
 
-Notice
-------
+== Notice
 
 Copyright (c) 2024 The Khronos Group Inc. Copyright terms at
 http://www.khronos.org/registry/speccopyright.html
 
-Status
-------
+== Status
 
 - Final
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -41,16 +34,14 @@ Version
 | Revision           | 1
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.6 Revision 6.
 
 This extension requires SPIR-V 1.1.
 
-Overview
---------
+== Overview
 
 This extension adds two new execution modes with which an
 application executes subgroup operations in a shader or kernel.
@@ -62,8 +53,7 @@ enables the extension, but has neither of the execution modes,
 the implementation selects the either full or half the maximum
 subgroup size it supports.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -72,8 +62,7 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_QCOM_subgroup_size"
 ----
 
-New Capabilities
-----------------
+== New Capabilities
 
 This extension introduces the following new capability:
 
@@ -81,8 +70,7 @@ This extension introduces the following new capability:
 SubgroupSizeQCOM
 ----
 
-New Execution Modes
--------------------
+== New Execution Modes
 
 The extension adds the following new execution modes.
 
@@ -91,11 +79,9 @@ SubgroupSizeHalfQCOM
 SubgroupSizeFullQCOM
 ----
 
-Modifications to the SPIR-V Specification, Version 1.6
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.6
 
-Capabilities
-~~~~~~~~~~~~
+=== Capabilities
 
 Modify Section 3.2.30, "Capability", adding the row to the Capability table:
 
@@ -108,8 +94,7 @@ Enable the QCOM-extended full/half subgroup size execution modes. |
 |====
 --
 
-Execution Mode
-~~~~~~~~~~~~~~
+=== Execution Mode
 
 Modify Section 3.2.5. "Execution Mode", adding the following row
 to the Execution Mode table:
@@ -127,8 +112,7 @@ Run the shader or kernel with the maximum subgroup size the implementation suppo
 |====
 --
 
-Validation Rules
-----------------
+== Validation Rules
 
 An OpExtension must be added to the SPIR-V for validation layers to check
 legal use of this extension:
@@ -140,11 +124,9 @@ OpExtension "SPV_QCOM_subgroup_size"
 A shader or kernel must not specify both the *SubgroupSizeHalfQCOM* and *SubgroupSizeFullQCOM*
 execution modes.
 
-Issues
-------
+== Issues
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

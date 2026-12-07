@@ -1,49 +1,40 @@
-SPIR-V Extension SPV_AMD_gcn_shader
-===================================
+= SPIR-V Extension SPV_AMD_gcn_shader
 
-Name Strings
-------------
+== Name Strings
 
 SPV_AMD_gcn_shader
 
-Contact
--------
+== Contact
 
 See *Issues* list in the Khronos SPIRV-Registry repository:
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Dominik Witczak, AMD
 - Rex Xu, AMD
 - Daniel Rakos, AMD
 - Graham Sellers, AMD
 
-Notice
-------
+== Notice
 
 Copyright (c) 2016 AMD.
 
-Status
-------
+== Status
 
 Released.
 
-Version
--------
+== Version
 
 Modified Date: October 13, 2016
 Revision:      2
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against Revision 1 of the version 1.1 of the
 SPIR-V Specification.
 
-Overview
---------
+== Overview
 
 This extension is written to provide the functionality of the
 GL_AMD_gcn_shader OpenGL Shading Language Specification extension for SPIR-V.
@@ -52,15 +43,13 @@ This extension exposes miscellaneous features of the AMD "Graphics Core Next"
 shader architecture. This includes cube map query functions and functionality
 to query the elapsed shader core time.
 
-Extension Name
---------------
+== Extension Name
 
 To enable SPV_AMD_gcn_shader extension in SPIR-V, use
 
     OpExtension "SPV_AMD_gcn_shader"
 
-New Instructions
-----------------
+== New Instructions
 
 This extension adds the following extended instructions
 
@@ -76,15 +65,13 @@ To use the extended instructions described below, declare:
 OpExtInstImport %ext "SPV_AMD_gcn_shader"
 ----
 
-Modifications to the SPIR-V Specification, Version 1.1
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.1
 
 Modify Section 3.32.1, Miscellaneous Instructions
 
 (Add to the end of the section a list of instructions as described below)
 
-CubeFaceCoordAMD
-~~~~~~~~~~~~~~~~
+=== CubeFaceCoordAMD
 
 The function cubeFaceCoordAMD returns a two-component floating point vector that
 represents the 2D texture coordinates that would be used for accessing the selected
@@ -101,8 +88,7 @@ Result Type must be a 2-component 32-bit floating-point vector.
 3 | 2 | <id> Result Type | <id> P
 ----
 
-CubeFaceIndexAMD
-~~~~~~~~~~~~~~~~
+=== CubeFaceIndexAMD
 
 The function CubeFaceIndexAMD returns a single floating point value that represents
 the index of the cube map face that would be accessed by texture lookup functions
@@ -127,8 +113,7 @@ Result Type must be a 32-bit floating-point scalar.
 3 | 1 | <id> Result Type | <id> P
 ----
 
-TimeAMD
-~~~~~~~
+=== TimeAMD
 
 The _TimeAMD_ instruction returns a 64-bit value representing the current execution clock
 as seen by the shader processor. Time monotonically increments as the processor
@@ -151,18 +136,15 @@ Result Type must be a 64-bit unsigned integer scalar.
 2 | 3 | <id> Result Type
 ----
 
-Validation Rules
-----------------
+== Validation Rules
 
 None.
 
-Issues
-------
+== Issues
 
 None
 
-Revision History
-----------------
+== Revision History
 
 [cols="5%,10%,15%,70%"]
 [grid="rows"]

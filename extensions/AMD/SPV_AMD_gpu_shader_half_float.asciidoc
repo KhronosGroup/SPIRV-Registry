@@ -1,19 +1,15 @@
-SPIR-V Extension SPV_AMD_gpu_shader_half_float
-==============================================
+= SPIR-V Extension SPV_AMD_gpu_shader_half_float
 
-Name Strings
-------------
+== Name Strings
 
 SPV_AMD_gpu_shader_half_float
 
-Contact
--------
+== Contact
 
 See *Issues* list in the Khronos SPIRV-Registry repository:
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Dominik Witczak, AMD
 - Rex Xu, AMD
@@ -22,25 +18,21 @@ Contributors
 - Donglin Wei, AMD
 - Graham Sellers, AMD
 
-Notice
-------
+== Notice
 
 Copyright (c) 2016 The Khronos Group Inc. Copyright terms at
 http://www.khronos.org/registry/speccopyright.html
 
-Status
-------
+== Status
 
 Proposed.
 
-Version
--------
+== Version
 
 Modified Date: April 23, 2026
 Revision:      4
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against Revision 1 of the version 1.1 of the
 SPIR-V Specification.
@@ -48,8 +40,7 @@ SPIR-V Specification.
 The extension is written against Revision 1 of the OpenGL extension
 AMD_gpu_shader_half_float.
 
-Overview
---------
+== Overview
 
 This extension is written to provide the functionality of the
 AMD_gpu_shader_half_float, OpenGL Shading Language Specification extension,
@@ -59,15 +50,13 @@ This extension introduces 16-bit floating point support to extended instructions
 described in the GLSL.std.450 extended instruction set.
 
 
-Extension Name
---------------
+== Extension Name
 
 To enable SPV_AMD_gpu_shader_half_float extension in SPIR-V, use
 
   OpExtension "SPV_AMD_gpu_shader_half_float"
 
-Summary
--------
+== Summary
 
 This extension adds support for 16-bit floating-point component types for the
 following instructions described in the GLSL.std.450 extended instruction set:
@@ -79,61 +68,56 @@ InterpolateAtOffset
 ----
 
 
-Modifications to the OpenGL Shading Language 4.50 Extended Instruction Set Specification, Version 1.00
-------------------------------------------------------------------------------------------------------
+== Modifications to the OpenGL Shading Language 4.50 Extended Instruction Set Specification, Version 1.00
 
 Modify Section 2, Binary Form
 
-InterpolateAtCentroid
-~~~~~~~~~~~~~~~~~~~~~
+=== InterpolateAtCentroid
 
 (Replace the following sentence:) +
  +
-The operand 'interpolant' must be a pointer to a scalar or vector whose component type is 32-bit floating-point. +
+The operand _interpolant_ must be a pointer to a scalar or vector whose component type is 32-bit floating-point. +
  +
 (with:) +
  +
-The operand 'interpolant' must be a pointer to a scalar or vector whose component type is 16- or
+The operand _interpolant_ must be a pointer to a scalar or vector whose component type is 16- or
 32-bit floating-point. +
 
 
-InterpolateAtSample
-~~~~~~~~~~~~~~~~~~~
+=== InterpolateAtSample
 
 (Replace the following sentence:) +
  +
-The operand 'interpolant' must be a pointer to a scalar or vector whose component type is 32-bit floating-point. +
+The operand _interpolant_ must be a pointer to a scalar or vector whose component type is 32-bit floating-point. +
  +
 (with:) +
  +
-The operand 'interpolant' must be a pointer to a scalar or vector whose component type is 16- or
+The operand _interpolant_ must be a pointer to a scalar or vector whose component type is 16- or
 32-bit floating-point. +
 
 
-InterpolateAtOffset
-~~~~~~~~~~~~~~~~~~~
+=== InterpolateAtOffset
 
 (Replace the following sentence:) +
  +
-The operand 'interpolant' must be a pointer to a scalar or vector whose component type is 32-bit floating-point. +
+The operand _interpolant_ must be a pointer to a scalar or vector whose component type is 32-bit floating-point. +
  +
 (with:) +
  +
-The operand 'interpolant' must be a pointer to a scalar or vector whose component type is 16- or
+The operand _interpolant_ must be a pointer to a scalar or vector whose component type is 16- or
 32-bit floating-point. +
  +
  +
 (Replace the following sentence:) +
  +
-The 'offset' operand must be a vector of 2 components of 32-bit floating-point type. +
+The _offset_ operand must be a vector of 2 components of 32-bit floating-point type. +
  +
 (with:) +
  +
-The 'offset' operand must be a vector of 2 components of 16- or 32-bit floating-point type. +
+The _offset_ operand must be a vector of 2 components of 16- or 32-bit floating-point type. +
 
 
-OpDPdx
-~~~~~~
+=== OpDPdx
 
 (Replace the following sentence:) +
  +
@@ -144,8 +128,7 @@ The component width must be 32 bits.
 The component width must be 16 or 32 bits.
 
 
-OpDPdy
-~~~~~~
+=== OpDPdy
 
 (Replace the following sentence:) +
  +
@@ -156,8 +139,7 @@ The component width must be 32 bits.
 The component width must be 16 or 32 bits.
 
 
-OpFWidth
-~~~~~~~~
+=== OpFWidth
 
 (Replace the following sentence:) +
  +
@@ -168,8 +150,7 @@ The component width must be 32 bits.
 The component width must be 16 or 32 bits.
 
 
-OpDPdxFine
-~~~~~~~~~~
+=== OpDPdxFine
 
 (Replace the following sentence:) +
  +
@@ -180,8 +161,7 @@ The component width must be 32 bits.
 The component width must be 16 or 32 bits.
 
 
-OpDPdyFine
-~~~~~~~~~~
+=== OpDPdyFine
 
 (Replace the following sentence:) +
  +
@@ -192,8 +172,7 @@ The component width must be 32 bits.
 The component width must be 16 or 32 bits.
 
 
-OpFWidthFine
-~~~~~~~~~~~~
+=== OpFWidthFine
 
 (Replace the following sentence:) +
  +
@@ -204,8 +183,7 @@ The component width must be 32 bits.
 The component width must be 16 or 32 bits.
 
 
-OpDPdxCoarse
-~~~~~~~~~~~~
+=== OpDPdxCoarse
 
 (Replace the following sentence:) +
  +
@@ -216,8 +194,7 @@ The component width must be 32 bits.
 The component width must be 16 or 32 bits.
 
 
-OpDPdyCoarse
-~~~~~~~~~~~~
+=== OpDPdyCoarse
 
 (Replace the following sentence:) +
  +
@@ -228,8 +205,7 @@ The component width must be 32 bits.
 The component width must be 16 or 32 bits.
 
 
-OpFWidthCoarse
-~~~~~~~~~~~~~~
+=== OpFWidthCoarse
 
 (Replace the following sentence:) +
  +
@@ -240,18 +216,15 @@ The component width must be 32 bits.
 The component width must be 16 or 32 bits.
 
 
-Validation Rules
-----------------
+== Validation Rules
 
 None.
 
-Issues
-------
+== Issues
 
 None
 
-Revision History
-----------------
+== Revision History
 
 [cols="5%,10%,15%,70%"]
 [grid="rows"]

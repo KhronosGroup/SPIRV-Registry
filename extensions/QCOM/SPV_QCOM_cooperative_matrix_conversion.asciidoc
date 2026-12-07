@@ -1,39 +1,32 @@
-SPV_QCOM_cooperative_matrix_conversion
-======================================
+= SPV_QCOM_cooperative_matrix_conversion
 
-Name Strings
-------------
+== Name Strings
 
 SPV_QCOM_cooperative_matrix_conversion
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
-- Alex Bourd, Qualcomm (abourd 'at' qti.qualcomm.com)
-- Elina Kamenetskaya, Qualcomm (elinak 'at' qti.qualcomm.com)
-- Wooyoung Kim, Qualcomm (wooykim 'at' qti.qualcomm.com)
+- Alex Bourd, Qualcomm (abourd _at_ qti.qualcomm.com)
+- Elina Kamenetskaya, Qualcomm (elinak _at_ qti.qualcomm.com)
+- Wooyoung Kim, Qualcomm (wooykim _at_ qti.qualcomm.com)
 
 
-Notice
-------
+== Notice
 
 Copyright (c) 2025 The Khronos Group Inc. Copyright terms at
 http://www.khronos.org/registry/speccopyright.html
 
-Status
-------
+== Status
 
 - Final
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -41,8 +34,7 @@ Version
 | Revision           | 1
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the Unified SPIR-V Specification,
 Version 1.6 Revision 5.
@@ -50,8 +42,7 @@ Version 1.6 Revision 5.
 This extension requires SPIR-V 1.3.
 This extension requires SPV_KHR_cooperative_matrix.
 
-Overview
---------
+== Overview
 
 This extension adds support for three conversion operations:
 
@@ -67,8 +58,7 @@ In addition, it adds a utility instruction that extracts a subarray from
 the source array.
 
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following *OpExtension* must
 be present in the module:
@@ -77,8 +67,7 @@ be present in the module:
 OpExtension "SPV_QCOM_cooperative_matrix_conversion"
 ----
 
-New Capabilities
-----------------
+== New Capabilities
 
 This extension introduces a new capability:
 
@@ -87,8 +76,7 @@ CooperativeMatrixConversionQCOM
 ----
 
 
-New Instructions
-----------------
+== New Instructions
 
 Instructions added under the *CooperativeMatrixConversionQCOM* capability:
 
@@ -100,11 +88,9 @@ OpExtractSubArrayQCOM
 ----
 
 
-Modifications to the SPIR-V Specification, Version 1.6
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.6
 
-Capabilities
-~~~~~~~~~~~~
+=== Capabilities
 
 Modify Section 3.31, "Capability", adding the following row to the Capability table after TextureBlockMatchQCOM:
 
@@ -121,8 +107,7 @@ extract a sub-array from a larger array.
 |====
 
 
-Instructions
-~~~~~~~~~~~~
+=== Instructions
 
 Modify Section 3.56.11. "Conversion Instructions" adding the following row before OpCooperativeMatrixConvertNV:
 
@@ -143,7 +128,7 @@ The size of _Result Type_ must be equal to the size of the _Source Array_'s type
 
 1+|<<Capability,Capability>>: +
 *CooperativeMatrixConversionQCOM*
-| 4 | 4497 | <id> _Result Type_ | <<ResultId,'Result <id>' >> | <id> _Source Array_
+| 4 | 4497 | <id> _Result Type_ | <<ResultId,_Result <id>_ >> | <id> _Source Array_
 |====
 
 
@@ -207,7 +192,7 @@ must match the _Result Type_'s _Columns_ otherwise.
 
 1+|<<Capability,Capability>>: +
 *CooperativeMatrixConversionQCOM*
-| 4 | 4540 | <id> _Result Type_ | <<ResultId,'Result <id>' >> | <id> _Source Array_
+| 4 | 4540 | <id> _Result Type_ | <<ResultId,_Result <id>_ >> | <id> _Source Array_
 |====
 
 Modify Section 3.56.12. "Composite Instructions" adding the following row after OpCompositeExtract:
@@ -272,7 +257,7 @@ cooperative matrix row and column sizes, respectively, that are less than or equ
 
 1+|<<Capability,Capability>>: +
 *CooperativeMatrixConversionQCOM*
-| 4 | 4541 | <id> _Result Type_ | <<ResultId,'Result <id>' >> | <id> _Source CoopMat_
+| 4 | 4541 | <id> _Result Type_ | <<ResultId,_Result <id>_ >> | <id> _Source CoopMat_
 |====
 
 [cols="1,1,4*3",width="100%"]
@@ -298,11 +283,10 @@ or MatrixUseB cooperative matrices' rows (i.e., input channel K).
 
 1+|<<Capability,Capability>>: +
 *CooperativeMatrixConversionQCOM*
-| 5 | 4542 | <id> _Result Type_ | <<ResultId,'Result <id>' >> | <id> _Source Array_ | <id> _Start Index_
+| 5 | 4542 | <id> _Result Type_ | <<ResultId,_Result <id>_ >> | <id> _Source Array_ | <id> _Start Index_
 |====
 
-Validation Rules
-----------------
+== Validation Rules
 
 An OpExtension must be added to the SPIR-V for validation layers
 to check legal use of this extension:
@@ -311,11 +295,9 @@ to check legal use of this extension:
 OpExtension "SPV_QCOM_cooperative_matrix_conversion"
 ----
 
-Issues
-------
+== Issues
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

@@ -287,37 +287,65 @@ Add the extended Image Gather instruction along with the GatherDQCOM, GatherH2QC
 </colgroup>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" colspan="8"><p class="tableblock"><strong>OpImageGatherQCOM</strong><br>
+<td class="tableblock halign-left valign-top" colspan="8"><div class="content"><div class="paragraph">
+<p><strong>OpImageGatherQCOM</strong><br>
 <br>
 Gathers the requested component values from the four texels
 which are specified with the <em>Mode</em> operand.</p>
-<p class="tableblock">Assuming the (0,0) is at the upper-left corner and (1.0, 1.0) is at the lower-right corner
+</div>
+<div class="paragraph">
+<p>Assuming the (0,0) is at the upper-left corner and (1.0, 1.0) is at the lower-right corner
 in the diagram below, <strong>OpImageGatherQCOM</strong> gathers component values from the four texels</p>
-<p class="tableblock"><code>|.|.|d|c|.|.|.|.|</code><br>
-<code>|.|h|w|z|g|.|.|.|</code><br>
-<code>+-+-+-P-+-+-+-+-+</code><br>
-<code>|.|e|x|y|f|.|.|.|</code><br>
-<code>|.|.|a|b|.|.|.|.|</code><br>
-<code>|.|.|.|.|.|.|.|.|</code><br>
-<code>|.|N|.|.|.|.|.|.|</code><br>
-<code>|W|Q|E|.|R|S|T|U|</code><br>
-<code>|.|S|.|.|.|.|.|.|</code></p>
-<p class="tableblock">when <em>Mode</em> is <strong>GatherV2QCOM</strong>, given P, (a, b, c, d).</p>
-<p class="tableblock">when <em>Mode</em> is <strong>GatherH2QCOM</strong>, given P, (e, f, g, h).</p>
-<p class="tableblock">when <em>Mode</em> is <strong>GatherDQCOM</strong>, given Q, (S, E, N, W).</p>
-<p class="tableblock">when <em>Mode</em> is <strong>Gather4x1QCOM</strong>, given R, (R, S, T, U).</p>
-<p class="tableblock"><em>Result Type</em> must be a vector of four components of <em>floating-point type</em> or
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>|.|.|d|c|.|.|.|.|
+|.|h|w|z|g|.|.|.|
++-+-+-P-+-+-+-+-+
+|.|e|x|y|f|.|.|.|
+|.|.|a|b|.|.|.|.|
+|.|.|.|.|.|.|.|.|
+|.|N|.|.|.|.|.|.|
+|W|Q|E|.|R|S|T|U|
+|.|S|.|.|.|.|.|.|</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>when <em>Mode</em> is <strong>GatherV2QCOM</strong>, given P, (a, b, c, d).</p>
+</div>
+<div class="paragraph">
+<p>when <em>Mode</em> is <strong>GatherH2QCOM</strong>, given P, (e, f, g, h).</p>
+</div>
+<div class="paragraph">
+<p>when <em>Mode</em> is <strong>GatherDQCOM</strong>, given Q, (S, E, N, W).</p>
+</div>
+<div class="paragraph">
+<p>when <em>Mode</em> is <strong>Gather4x1QCOM</strong>, given R, (R, S, T, U).</p>
+</div>
+<div class="paragraph">
+<p><em>Result Type</em> must be a vector of four components of <em>floating-point type</em> or
 <em>integer type</em>. Its components must be the same as <em>Sampled Type</em> of the underlying <strong>OpTypeImage</strong>
 (unless that underlying <em>Sampled Type</em> is <strong>OpTypeVoid</strong>). It has one component per gathered texel.</p>
-<p class="tableblock"><em>Sampled Image</em> must be an object whose type is <strong>OpTypeSampledImage</strong>. Its <strong>OpTypeImage</strong> must
+</div>
+<div class="paragraph">
+<p><em>Sampled Image</em> must be an object whose type is <strong>OpTypeSampledImage</strong>. Its <strong>OpTypeImage</strong> must
 have a <em>Dim</em> of <strong>2D</strong> or <strong>Rect</strong>.  The <em>MS</em> operand of the underlying <strong>OpTypeImage</strong> must be 0.</p>
-<p class="tableblock"><em>Coordinate</em> must be a vector of <em>floating-point type</em>. It contains (<em>u</em>, <em>v</em> [, <em>array layer</em>])
+</div>
+<div class="paragraph">
+<p><em>Coordinate</em> must be a vector of <em>floating-point type</em>. It contains (<em>u</em>, <em>v</em> [, <em>array layer</em>])
 as needed by the definition of <em>Sampled Image</em>.</p>
-<p class="tableblock"><em>Component</em> is the component number gathered from all four texels. It must be a 32-bit <em>integer type</em>
+</div>
+<div class="paragraph">
+<p><em>Component</em> is the component number gathered from all four texels. It must be a 32-bit <em>integer type</em>
 scalar. Behavior is undefined if its value is not 0, 1, 2 or 3.</p>
-<p class="tableblock"><em>Mode</em> specifies four texels from which the component values are gathered. It must be a 32-bit <em>integer type</em>
+</div>
+<div class="paragraph">
+<p><em>Mode</em> specifies four texels from which the component values are gathered. It must be a 32-bit <em>integer type</em>
 scalar constant whose value corresponds to a <em>Gather Modes</em>. Behavior is undefined if its value is not 0, 1, 2 or 3.</p>
-<p class="tableblock">Image Operands encodes what operands follow, as per Image Operands.</p></td>
+</div>
+<div class="paragraph">
+<p>Image Operands encodes what operands follow, as per Image Operands.</p>
+</div></div></td>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><a href="#Capability">Capability</a>:<br>
 <strong>ImageGatherLinearQCOM</strong>, <strong>ImageGatherExtendedModesQCOM</strong></p></td>
 </tr>
@@ -325,7 +353,7 @@ scalar constant whose value corresponds to a <em>Gather Modes</em>. Behavior is 
 <td class="tableblock halign-left valign-top"><p class="tableblock">7 + variable</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">4545</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Result Type</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em><a href="#ResultId"><em>&lt;id&gt; Result</em> </a></em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em><a href="#ResultId">&lt;id&gt; Result</a></em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Sampled Image</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Coordinate</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><em>&lt;id&gt;</em> <em>Component</em></p></td>

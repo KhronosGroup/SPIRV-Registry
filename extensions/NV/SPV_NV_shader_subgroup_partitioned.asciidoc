@@ -1,30 +1,24 @@
-SPV_NV_shader_subgroup_partitioned
-==================================
+= SPV_NV_shader_subgroup_partitioned
 
-Name Strings
-------------
+== Name Strings
 
 SPV_NV_shader_subgroup_partitioned
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Jeff Bolz, NVIDIA
 
-Status
-------
+== Status
 
 - Complete
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -32,8 +26,7 @@ Version
 | Revision           | 1
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.3 Revision 1.
@@ -43,8 +36,7 @@ This extension requires SPIR-V 1.3.
 This extension provides SPIR-V support for the GL_NV_shader_subgroup_partitioned
 GLSL extension.
 
-Overview
---------
+== Overview
 
 This extension adds new subgroup functionality to support the Vulkan
 GL_NV_shader_subgroup_partitioned GLSL extension.
@@ -60,8 +52,7 @@ select the partitioned reduce/scan functionality.
 *GroupNonUniformPartitionedNV* is a capability that indicates a module
 uses these new features.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -70,8 +61,7 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_NV_shader_subgroup_partitioned"
 ----
 
-New Capabilities
-----------------
+== New Capabilities
 
 This extension introduces the following new capabilities:
 
@@ -79,25 +69,21 @@ This extension introduces the following new capabilities:
 GroupNonUniformPartitionedNV
 ----
 
-New Decorations
----------------
+== New Decorations
 
 None
 
-New Builtins
-------------
+== New Builtins
 
 None.
 
-New Instructions
-----------------
+== New Instructions
 
 ----
 OpGroupNonUniformPartitionNV
 ----
 
-Token Number Assignments
-------------------------
+== Token Number Assignments
 
 [options="header",width="75%"]
 [cols="50%,20%,30%"]
@@ -111,8 +97,7 @@ Token Number Assignments
 | *PartitionedExclusiveScanNV*                    |  8    | GroupOperation
 |====
 
-Modifications to the SPIR-V Specification, Version 1.3
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.3
 
 (Add to the table in 3.28, Group Operation):
 
@@ -165,17 +150,17 @@ either their values of _value_ must not be equal or one must be a floating
 point NaN
 . +
  +
-'Value' must be a scalar or vector type. +
+_Value_ must be a scalar or vector type. +
  +
-'Result Type' must be a 4 component vector of 32 bit integer types. +
+_Result Type_ must be a 4 component vector of 32 bit integer types. +
  +
-'Result' is a set of bitfields where the first invocation is represented
+_Result_ is a set of bitfields where the first invocation is represented
 in bit 0 of the first vector component and the last (up to *SubgroupSize*)
 is the higher bit number of the last bitmask needed to represent all
 bits of the subgroup invocations.
 1+|Capability: +
 *GroupNonUniformPartitionedNV*
-| 4 | 5296 | '<id>' 'Result Type' | '<id>' 'Result' |  '<id>' 'Value'
+| 4 | 5296 | _<id>_ _Result Type_ | _<id>_ _Result_ |  _<id>_ _Value_
 |=====
 --
 
@@ -201,8 +186,7 @@ Uses partitioned subgroup operations.
 |====
 --
 
-Validation Rules
-----------------
+== Validation Rules
 
 An OpExtension must be added to the SPIR-V for validation layers to check
 legal use of this extension:
@@ -212,13 +196,11 @@ OpExtension "SPV_NV_shader_subgroup_partitioned"
 ----
 
 
-Issues
-------
+== Issues
 
 None.
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

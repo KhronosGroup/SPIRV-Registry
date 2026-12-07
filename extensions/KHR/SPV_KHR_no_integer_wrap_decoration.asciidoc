@@ -1,20 +1,16 @@
-SPV_KHR_no_integer_wrap_decoration
-==================================
+= SPV_KHR_no_integer_wrap_decoration
 
-Name Strings
-------------
+== Name Strings
 
 SPV_KHR_no_integer_wrap_decoration
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Pawel Jurek, Intel
 - Mariusz Merecki, Intel
@@ -25,20 +21,17 @@ Contributors
 - Graeme Leese, Broadcom
 - Ruihao Zhang, Qualcomm
 
-Notice
-------
+== Notice
 
 Copyright (c) 2018 The Khronos Group Inc. Copyright terms at
 http://www.khronos.org/registry/speccopyright.html
 
-Status
-------
+== Status
 
 - Approved by the SPIR Working Group: 2018-10-03
 - Ratified by Khronos 2018-11-16
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -46,8 +39,7 @@ Version
 | Revision           | 4
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.3, Revision 3, Unified
@@ -60,14 +52,12 @@ Version 1.00, Revision 4
 
 This extension requires SPIR-V 1.0.
 
-Overview
---------
+== Overview
 
 This extension adds new decorations to indicate that a given instruction does not cause integer wrapping to occur, in the form of overflow or underflow.
 
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -76,8 +66,7 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_KHR_no_integer_wrap_decoration"
 ----
 
-New Decorations
----------------
+== New Decorations
 
 This extension introduces the following new decorations:
 
@@ -86,8 +75,7 @@ NoSignedWrap
 NoUnsignedWrap
 ----
 
-Token Number Assignments
-------------------------
+== Token Number Assignments
 
 [width="30%"]
 [cols="70%,30%"]
@@ -97,11 +85,9 @@ Token Number Assignments
 |====
 
 
-Modifications to the SPIR-V Specification, Version 1.3, Revision 3, Unified
----------------------------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.3, Revision 3, Unified
 
-Validation Rules
-~~~~~~~~~~~~~~~~
+=== Validation Rules
 
 An OpExtension must be added to the SPIR-V for validation layers to check
 legal use of this extension:
@@ -129,8 +115,7 @@ Modify Section 2.16.1, Universal Validation Rules, adding the following rules:
  * *OpShiftLeftLogical*
  * *OpExtInst* with instruction numbers specified in the extended instruction-set specifications as accepting the decoration.
 
-Decorations
-~~~~~~~~~~~
+=== Decorations
 
 Modify Section 3.20, "Decoration", adding these rows to the Decoration table:
 
@@ -152,24 +137,21 @@ If the instruction decorated with NoUnsignedWrap does overflow or underflow, the
 |====
 --
 
-Modifications to the SPIR-V Extended Instructions for GLSL, Version 1.00, Revision 7
-------------------------------------------------------------------------------------
+== Modifications to the SPIR-V Extended Instructions for GLSL, Version 1.00, Revision 7
 
 Modify Section 2, "Binary Form", adding the following text to the SAbs instruction description in the Extended instructions table:
  +
 
 This instruction can be decorated with NoSignedWrap decoration.
 
-Modifications to the OpenCL Extended Instruction Set Specification, Version 1.00, Revision 4
---------------------------------------------------------------------------------------------
+== Modifications to the OpenCL Extended Instruction Set Specification, Version 1.00, Revision 4
 
 Modify Section 2.2, "Integer Instructions", adding the following text to the s_abs instruction description:
  +
 
 This instruction can be decorated with NoSignedWrap decoration.
 
-Issues
-------
+== Issues
 
 1) Should we add a floating point version of the decoration?
 
@@ -177,8 +159,7 @@ Issues
 A new decoration would provide the same information as *FP Fast Math Mode*.
 
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

@@ -1,20 +1,16 @@
-SPV_NV_mesh_shader
-==================
+= SPV_NV_mesh_shader
 
-Name Strings
-------------
+== Name Strings
 
 SPV_NV_mesh_shader
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Daniel Koch, NVIDIA
 - Christoph Kubisch, NVIDIA
@@ -22,13 +18,11 @@ Contributors
 - John Kessenich, Google
 - Sahil Parmar, NVIDIA
 
-Status
-------
+== Status
 
 - Complete
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -36,8 +30,7 @@ Version
 | Revision           | 2
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.3, Revision 2, Unified.
@@ -55,8 +48,7 @@ This extension interacts with SPIR-V 1.2 (LocalSizeId).
 This extension interacts with SPIR-V 1.3 and
 SPV_KHR_shader_draw_parameters (DrawIndex).
 
-Overview
---------
+== Overview
 
 This extensions provides SPIR-V support for the GLSL *GL_NV_mesh_shader*
 extension which adds two new programmable shader types -- task and mesh
@@ -87,8 +79,7 @@ the new *MeshShadingNV* capability:
   - adds the *OpWritePackedPrimitiveIndices4x8NV* instruction
 
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -98,8 +89,7 @@ OpExtension "SPV_NV_mesh_shader"
 ----
 
 
-Modifications to the SPIR-V Specification, Version 1.3
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.3
 
 (Modify Section 2.16.2, Validation Rules for Shader Capabilities) ::
 
@@ -161,8 +151,8 @@ Only valid with the *MeshNV* Execution Model.
 For the mesh stage, the maximum number of primitives the shader will ever
 emit for the invocation group.
 Only valid with the *MeshNV* Execution Model.
-| *MeshShadingNV* | <<Literal_Number,'Literal Number'>> +
-'Primitive count'
+| *MeshShadingNV* | <<Literal_Number,_Literal Number_>> +
+_Primitive count_
 |====
 
 
@@ -173,15 +163,15 @@ Only valid with the *MeshNV* Execution Model.
 |====
 2+^.^| Execution Mode | <<Capability,Enabling Capabilities>> 3+<.^| Extra Operands
 | 17 | *LocalSize* +
-Indicates the work-group size in the 'x', 'y', and 'z' dimensions. Only valid with the *GLCompute*, *MeshNV*, *TaskNV* or *Kernel* <<Execution_Model,Execution Models>>.| | <<Literal_Number,'Literal Number'>> +
-'x size' | <<Literal_Number,'Literal Number'>> +
-'y size' | <<Literal_Number,'Literal Number'>> +
-'z size'
+Indicates the work-group size in the _x_, _y_, and _z_ dimensions. Only valid with the *GLCompute*, *MeshNV*, *TaskNV* or *Kernel* <<Execution_Model,Execution Models>>.| | <<Literal_Number,_Literal Number_>> +
+_x size_ | <<Literal_Number,_Literal Number_>> +
+_y size_ | <<Literal_Number,_Literal Number_>> +
+_z size_
 .4+| 26 | *OutputVertices* +
 Only valid with the *Geometry*, *TessellationControl*, *TessellationEvaluation*,
 or *MeshNV* <<Execution_Model,Execution Models>>. | 3+|
-<<Literal_Number,'Literal Number'>> +
-'Vertex count'
+<<Literal_Number,_Literal Number_>> +
+_Vertex count_
 | For a geometry stage, the maximum number of vertices the shader will
 ever emit in a single <<Invocation,invocation>>. | *Geometry* 3+|
 | For a tessellation-control stage, the number of vertices in the output
@@ -190,16 +180,16 @@ the number of times the tessellation control shader is invoked.| *Tessellation* 
 | For a mesh stage, the maximum number of vertices the shader will ever emit
 for the invocation group. | *MeshShadingNV* 3+|
 | 27 | *OutputPoints* +
-Stage output primitive is 'points'.
+Stage output primitive is _points_.
 Only valid with the *Geometry* and *MeshNV* <<Execution_Model,Execution Models>>.|*Geometry*, *MeshShadingNV* 3+|
 | 38 | *LocalSizeId* +
-Indicates the work-group size in the 'x', 'y', and 'z' dimensions. Only valid with the *GLCompute*, *MeshNV*, *TaskNV* or *Kernel* <<Execution_Model,Execution Models>>. +
+Indicates the work-group size in the _x_, _y_, and _z_ dimensions. Only valid with the *GLCompute*, *MeshNV*, *TaskNV* or *Kernel* <<Execution_Model,Execution Models>>. +
  +
  Specified as Ids.|<<Unified, Missing before>> *version 1.2*.
- | '<id>' +
-'x size' | '<id>' +
-'y size' | '<id>' +
-'z size'
+ | _<id>_ +
+_x size_ | _<id>_ +
+_y size_ | _<id>_ +
+_z size_
 |====
 
 
@@ -421,28 +411,27 @@ Uses the *TaskNV* or *MeshNV* Execution Models. | *Shader*
 |=====
 3+|[[OpWritePackedPrimitiveIndices4x8NV]]*OpWritePackedPrimitiveIndices4x8NV* +
  +
-Interprets 'Packed Indices' as four 8-bit unsigned integer values and
+Interprets _Packed Indices_ as four 8-bit unsigned integer values and
 stores them into the output variable decorated with the *PrimitiveIndicesNV* BuiltIn
-starting from the byte offset given by 'Index Offset'. The lower bytes of
-'Packed Indices' are stored at lower addresses in the output array variable. +
+starting from the byte offset given by _Index Offset_. The lower bytes of
+_Packed Indices_ are stored at lower addresses in the output array variable. +
  +
-'Index Offset' must be a scalar of 32-bit integer type, whose _Signedness_
+_Index Offset_ must be a scalar of 32-bit integer type, whose _Signedness_
 operand is 0, and must be a multiple of four. +
  +
-'Packed Indices' must be a scalar of 32-bit integer type, whose _Signedness_
+_Packed Indices_ must be a scalar of 32-bit integer type, whose _Signedness_
 operand is 0. +
 
 |<<Capability,Capability>>: +
 *MeshShadingNV*
-| 3 | 5299 | '<id>' +
-'Index Offset' | '<id>' +
-'Packed Indices'
+| 3 | 5299 | _<id>_ +
+_Index Offset_ | _<id>_ +
+_Packed Indices_
 |=====
 --
 
 
-Validation Rules
-----------------
+== Validation Rules
 
 An OpExtension must be added to the SPIR-V for validation layers to check
 legal use of this extension:
@@ -451,8 +440,7 @@ legal use of this extension:
 OpExtension "SPV_NV_mesh_shader"
 ----
 
-Issues
-------
+== Issues
 
 . Should writePackedPrimitiveIndices4x8NV be added as a new core instruction
   or should it be an extended instruction?
@@ -462,8 +450,7 @@ RESOLVED: adding it as a new core instruction as that's simpler (doesn't need
 a new grammar file) and that seems to be what the extension guide recommends.
 --
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

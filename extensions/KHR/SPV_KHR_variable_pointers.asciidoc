@@ -1,20 +1,16 @@
-SPV_KHR_variable_pointers
-=========================
+= SPV_KHR_variable_pointers
 
-Name Strings
-------------
+== Name Strings
 
 SPV_KHR_variable_pointers
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - John Kessenich, Google
 - Neil Henning, Codeplay
@@ -25,20 +21,17 @@ Contributors
 - Stephen Clarke, Imagination Technologies
 - Faith Ekstrand, Intel
 
-Notice
-------
+== Notice
 
 Copyright (c) 2017 The Khronos Group Inc. Copyright terms at
 http://www.khronos.org/registry/speccopyright.html
 
-Status
-------
+== Status
 
 - Approved by the SPIR-V Working group: 2017-02-08
 - Approved by the Khronos Board of Promoters: 2017-03-31
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -46,8 +39,7 @@ Version
 | Revision           | 13
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.1 Revision 1.
@@ -56,11 +48,10 @@ This extension requires SPIR-V 1.0.
 
 This extension requires SPV_KHR_storage_buffer_storage_class.
 
-Overview
---------
+== Overview
 
 This extension adds new pointer capabilities to the *Logical* addressing model
-that keep pointers as an abstract type while allowing a 'variable pointer' that has the
+that keep pointers as an abstract type while allowing a _variable pointer_ that has the
 following additional features:
 
 - A pointer is allowed to not know statically what object (or what part of a composite object)
@@ -80,8 +71,7 @@ Variable pointers still have no exposed physical bit pattern or size.
 
 This extension does not add any "generic" pointer ability, or modify existing aliasing rules.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -91,15 +81,15 @@ OpExtension "SPV_KHR_variable_pointers"
 ----
 
 
-Modifications to the SPIR-V Specification, Version 1.1
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.1
 
 Terms
 ~~~~~
 
 Add a new term to section 2.2.2 Types:
 
-[[VariablePointer]]'Variable pointer:' A pointer that results from one of the following instructions:
+[[VariablePointer]]
+_Variable pointer:_ A pointer that results from one of the following instructions:
 
  - *OpSelect*
  - *OpPhi*
@@ -115,13 +105,12 @@ Types
 In section 2.8 "Types and Variables", in type matching, add this after discussing aggregate matching rules
 under decoration:
 
-Pointer types are also allowed to have multiple '<id>s' for the same opcode and operands,
-to allow for differing *ArrayStride* 'Array Stride' decoration values.
+Pointer types are also allowed to have multiple __<id>__s for the same opcode and operands,
+to allow for differing *ArrayStride* _Array Stride_ decoration values.
 
 Also, in that paragraph, "non-aggregate types" will then generally be "non-aggregate non-pointer types."
 
-Validation Rules
-~~~~~~~~~~~~~~~~
+=== Validation Rules
 
 Modify the *Logical* Address Model list of rules, by changing:
 
@@ -141,47 +130,46 @@ Add another set of rules, after the above:
   what is allowed above by the *Logical* addressing model):
 
   * *OpVariable* can allocate an object whose type is a pointer type, if
-    the 'Storage Class' of the *OpVariable* is one of the following:
+    the _Storage Class_ of the *OpVariable* is one of the following:
     ** *Function*
     ** *Private*
 
-  * A pointer can be the 'Object' operand of *OpStore* or result of *OpLoad*, if the storage class
+  * A pointer can be the _Object_ operand of *OpStore* or result of *OpLoad*, if the storage class
     the pointer is stored to or loaded from is one of the following:
     ** *Function*
     ** *Private*
 
   * A pointer type can be the:
-    ** 'Result Type' of *OpFunction*
-    ** 'Result Type' of *OpFunctionCall*
-    ** 'Return Type' of *OpTypeFunction*
+    ** _Result Type_ of *OpFunction*
+    ** _Result Type_ of *OpFunctionCall*
+    ** _Return Type_ of *OpTypeFunction*
 
-  * A pointer can be a <<VariablePointer, 'variable pointer'>> or an operand to *OpPtrAccessChain*.
+  * A pointer can be a <<VariablePointer, _variable pointer_>> or an operand to *OpPtrAccessChain*.
 
   * If the *VariablePointers* capability is declared,
-    A <<VariablePointer, 'variable pointer'>> can be the 'Pointer' operand of *OpStore* or *OpLoad*,
+    A <<VariablePointer, _variable pointer_>> can be the _Pointer_ operand of *OpStore* or *OpLoad*,
     or result of *OpConstantNull*, if it points to one of the following storage classes:
     ** *StorageBuffer*
     ** *Workgroup*
 
   * If the *VariablePointers* capability is not declared,
-    A <<VariablePointer, 'variable pointer'>> can be the 'Pointer' operand of *OpStore* or *OpLoad*
+    A <<VariablePointer, _variable pointer_>> can be the _Pointer_ operand of *OpStore* or *OpLoad*
     only if:
     ** it points into the *StorageBuffer* storage classes
     ** it is selected from pointers pointing into the same structure, or is *OpConstantNull*
 
-- A <<VariablePointer, 'variable pointer'>> with the *Logical* addressing model cannot
+- A <<VariablePointer, _variable pointer_>> with the *Logical* addressing model cannot
   * be an operand to an *OpArrayLength* instruction
   * point to an object that is or contains any *OpTypeMatrix* types
 
 Add under the rules for "Composite objects in the *UniformConstant*, *Uniform*, and *PushConstant* ...":
 
-  * Each *OpPtrAccessChain* must have a 'Base' whose type is decorated with *ArrayStride*.
+  * Each *OpPtrAccessChain* must have a _Base_ whose type is decorated with *ArrayStride*.
   * When an array-element pointer is derived from an array (e.g., using *OpAccessChain*),
     and the resulting element-pointer type was decorated with *ArrayStride*,
-    its 'Array Stride' must match the 'Array Stride' of the originating array's type.
+    its _Array Stride_ must match the _Array Stride_ of the originating array's type.
 
-Memory Model
-~~~~~~~~~~~~
+=== Memory Model
 
 Add a new section:
 
@@ -192,8 +180,7 @@ The resulting pointer value is abstract, and will not equal the pointer value fo
 declared object or access chain into a declared object. Behavior is undefined when loading or storing
 through an *OpConstantNull* value.
 
-Decorations
-~~~~~~~~~~~
+=== Decorations
 
 In section 3.20 "Decoration", update the description of what *ArrayStride* applies to:
 
@@ -201,8 +188,7 @@ Apply to an array type to specify the stride, in bytes, of the array's elements.
 Can also apply to a pointer type to an array element, to specify the stride of the array that the element resides in.
 Must not be applied to any other type.
 
-Capabilities
-~~~~~~~~~~~~
+=== Capabilities
 
 Modify Section 3.31, Capability, adding these rows to the Capability table:
 
@@ -211,9 +197,9 @@ Modify Section 3.31, Capability, adding these rows to the Capability table:
 |====
 2+^| Capability ^| Implicitly Declares
 | 4441 | *VariablePointersStorageBuffer* +
-Allow <<VariablePointer, 'variable pointers'>>, each confined to a single *Block*-decorated struct in the *StorageBuffer* storage class. | *Shader*
+Allow <<VariablePointer, _variable pointers_>>, each confined to a single *Block*-decorated struct in the *StorageBuffer* storage class. | *Shader*
 | 4442 | *VariablePointers* +
-Allow <<VariablePointer, 'variable pointers'>> | *VariablePointersStorageBuffer*
+Allow <<VariablePointer, _variable pointers_>> | *VariablePointersStorageBuffer*
 |====
 --
 
@@ -224,28 +210,26 @@ Add these capabilities to the *OpPtrAccessChain* instruction:
 - *VariablePointers*
 - *VariablePointersStorageBuffer*
 
-Instructions
-~~~~~~~~~~~~
+=== Instructions
 
 Modify the *OpPtrAccessChain* instruction. Add to the paragraph explaining that Element does an array dereference:
 
-"When the type of 'Base' is decorated with *ArrayStride*,
-this array is dereferenced as an array whose stride is the 'Base'-type's 'Array Stride'."
+"When the type of _Base_ is decorated with *ArrayStride*,
+this array is dereferenced as an array whose stride is the _Base_-type's _Array Stride_."
 
 Modify the *OpSelect* instruction description by changing this existing text from:
 
 "Select between two objects.
 
-"'Result Type' must be a scalar or vector."
+"_Result Type_ must be a scalar or vector."
 
 To:
 
 "Select components from two objects.
 
-"'Result Type' must be a pointer, scalar, or vector."
+"_Result Type_ must be a pointer, scalar, or vector."
 
-Issues
-------
+== Issues
 
 1) Do we need a NULL value?
 
@@ -283,8 +267,7 @@ This is particularly useful when we look at things like debugger support
 
 Resolution: Don't have variable pointers into the *Private* storage class.
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

@@ -1,34 +1,28 @@
-SPIR-V NonSemantic DebugPrintf Instructions
-===========================================
+= SPIR-V NonSemantic DebugPrintf Instructions
 
 Version 1.00
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
 - Jeff Bolz, NVIDIA Corporation
 - Spencer Fricke, LunarG Inc
 
-Notice
-------
+== Notice
 
 Copyright (c) 2019-2026 The Khronos Group Inc. Copyright terms at
 http://www.khronos.org/registry/speccopyright.html
 
-Status
-------
+== Status
 
 - Not Yet Approved by the SPIR-V Working Group
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -36,16 +30,14 @@ Version
 | Revision           | 2
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.4 Revision 1.
 
 This instruction set requires SPIR-V 1.0.
 
-1. Introduction
----------------
+== 1. Introduction
 
 This specifies the NonSemantic.DebugPrintf extended instruction set. It
 provides a *DebugPrintf* instruction which is intercepted by the Vulkan
@@ -55,36 +47,33 @@ output log.
 Import this extended instruction set using an OpExtInstImport
 "NonSemantic.DebugPrintf" instruction.
 
-2. Binary Form
---------------
+== 2. Binary Form
 
 [cols="1,2*2",width="100%"]
 |=====
 3+|[[DebugPrintf]]*DebugPrintf* +
  +
 Writes output to an implementation-defined stream under control of the string
-pointed to by 'Format', which can include format specifiers that control how
+pointed to by _Format_, which can include format specifiers that control how
 subsequent arguments are converted for output. If there are insufficient
 arguments for the format specifiers, the behavior is undefined. If the format
 is exhausted while arguments remain, the excess arguments are ignored.
 Interpretation of the format specifiers is specified by the client API. +
  +
-'Return Type' must be *OpTypeVoid*. +
+_Return Type_ must be *OpTypeVoid*. +
  +
-'Format' must be an *OpString*.
+_Format_ must be an *OpString*.
 | 1
-| '<id>' 'Format'
-| Optional '<id>', '<id>', ...
+| _<id>_ _Format_
+| Optional _<id>_, _<id>_, ...
 |=====
 
 
-Issues
-------
+== Issues
 
 None.
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

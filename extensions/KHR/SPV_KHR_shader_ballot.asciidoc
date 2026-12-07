@@ -1,20 +1,16 @@
-SPV_KHR_shader_ballot
-=====================
+= SPV_KHR_shader_ballot
 
-Name Strings
-------------
+== Name Strings
 
 SPV_KHR_shader_ballot
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Neil Henning, Codeplay
 - Kerch Holt, NVIDIA
@@ -24,21 +20,18 @@ Contributors
 - Daniel Rakos, AMD
 - Rex Xu, AMD
 
-Notice
-------
+== Notice
 
 Copyright (c) 2016 The Khronos Group Inc. Copyright terms at
 http://www.khronos.org/registry/speccopyright.html
 
-Status
-------
+== Status
 
 - Complete
 - Approved by the SPIR Working Group: 2016-07-12
 - Ratified by the Khronos Board: 2016-09-02
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -47,16 +40,14 @@ Version
 |========================================
 
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.1 Revision 1.
 
 This extension requires SPIR-V 1.0.
 
-Overview
---------
+== Overview
 
 This extension provides new builtin variable decorations and instructions
 to support the OpenGL GL_ARB_shader_ballot extension in SPIR-V.
@@ -65,8 +56,7 @@ Unlike GL_ARB_shader_ballot the SPIR-V extension does not depend on
 GL_ARB_shader_gpu_int64 because the types representing subgroup IDs
 are held in a 4 component vector of integers.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, OpExtension
 "SPV_KHR_shader_ballot", must be present in the module:
@@ -75,8 +65,7 @@ To use this extension within a SPIR-V module, OpExtension
 OpExtension "SPV_KHR_shader_ballot"
 ----
 
-New Capabilities
-----------------
+== New Capabilities
 
 This extension introduces a new capability.
 
@@ -84,8 +73,7 @@ This extension introduces a new capability.
 SubgroupBallotKHR
 ----
 
-New Builtins
-------------
+== New Builtins
 
 Builtin variables provide a bitmask for invocations.
 
@@ -97,8 +85,7 @@ SubgroupLeMaskKHR
 SubgroupLtMaskKHR
 ----
 
-New Instructions
-----------------
+== New Instructions
 
 Instructions added under *SubgroupBallotKHR* capability.
 
@@ -108,8 +95,7 @@ OpSubgroupFirstInvocationKHR
 OpSubgroupReadInvocationKHR
 ----
 
-Token Number Assignments
-------------------------
+== Token Number Assignments
 
 [width="40%"]
 [cols="70%,30%"]
@@ -125,8 +111,7 @@ Token Number Assignments
 |OpSubgroupReadInvocationKHR|4432
 |====
 
-Modifications to the SPIR-V Specification, Version 1.1
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.1
 
 (Modify Section 3.21, *BuiltIn*) ::
 +
@@ -208,17 +193,17 @@ instance of this instruction. The bit is set to one if the corresponding
 invocation is active and the predicate is evaluated to true; otherwise,
 it is set to zero. +
  +
-'Predicate' must be a 'Boolean type'. +
+_Predicate_ must be a _Boolean type_. +
  +
-'Result Type' must be a 4 component vector of 32 bit integer types. +
+_Result Type_ must be a 4 component vector of 32 bit integer types. +
  +
-'Result' is a set of bitfields where the first invocation is represented
+_Result_ is a set of bitfields where the first invocation is represented
 in bit 0 of the first vector component and the last (up to *SubgroupSize*)
 is the higher bit number of the last bitmask needed to represent all
 bits of the subgroup invocations.
 1+|Capability: +
 *SubgroupBallotKHR*
-| 4 | 4421 | '<id>' 'Result Type' | '<id>' 'Result' |  '<id>' 'Predicate'
+| 4 | 4421 | _<id>_ _Result Type_ | _<id>_ _Result_ |  _<id>_ _Predicate_
 |=====
 
 [cols="1,1,3*3",width="100%"]
@@ -229,12 +214,12 @@ Return the _Value_ from the invocation in the current subgroup which has the
 lowest subgroup local invocation ID, and which executes the same dynamic
 instance of this instruction. +
  +
-The type of 'Value' must be the same as 'Result Type'. +
+The type of _Value_ must be the same as _Result Type_. +
  +
-'Result Type' must be a 32-bit integer type or a 32-bit float type scalar. +
+_Result Type_ must be a 32-bit integer type or a 32-bit float type scalar. +
 1+|Capability: +
 *SubgroupBallotKHR*
-| 4 | 4422 | '<id>' 'Result Type' | '<id>' 'Result' |  '<id>' 'Value'
+| 4 | 4422 | _<id>_ _Result Type_ | _<id>_ _Result_ |  _<id>_ _Value_
 |=====
 
 [cols="1,1,4*3",width="100%"]
@@ -245,22 +230,20 @@ Return the _Value_ from the invocation in the subgroup with an invocation ID
 equal to _Index_. The _Index_ must be the same for all active invocations in 
 the subgroup, otherwise the results are undefined. +
  +
-The type of 'Value' must be the same as 'Result Type'. +
+The type of _Value_ must be the same as _Result Type_. +
  +
-'Result Type' must be a 32-bit integer type or a 32-bit float type scalar. +
+_Result Type_ must be a 32-bit integer type or a 32-bit float type scalar. +
 1+|Capability: +
 *SubgroupBallotKHR*
-| 5 | 4432 | '<id>' 'Result Type' | '<id>' 'Result' |  '<id>' 'Value' | '<id>' 'Index'
+| 5 | 4432 | _<id>_ _Result Type_ | _<id>_ _Result_ |  _<id>_ _Value_ | _<id>_ _Index_
 |=====
 --
 
-Validation Rules
-----------------
+== Validation Rules
 
 None.
 
-Issues
-------
+== Issues
 
 . The subgroup mask is specified as a 64 bit integer type which
 may artificially limit the number of subgroups.
@@ -343,8 +326,7 @@ void foo() {
 ----
 --
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

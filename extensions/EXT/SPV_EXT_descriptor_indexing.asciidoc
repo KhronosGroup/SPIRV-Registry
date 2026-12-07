@@ -1,20 +1,16 @@
-SPV_EXT_descriptor_indexing
-===========================
+= SPV_EXT_descriptor_indexing
 
-Name Strings
-------------
+== Name Strings
 
 SPV_EXT_descriptor_indexing
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Daniel Koch, NVIDIA
 - Jeff Bolz, NVIDIA
@@ -22,13 +18,11 @@ Contributors
 - Matthaeus Chajdas, AMD
 - John Kessenich, Google
 
-Status
-------
+== Status
 
 - Complete
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -36,8 +30,7 @@ Version
 | Revision           | 5
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.3 Revision 1.
@@ -49,8 +42,7 @@ This extension interacts with SPV_KHR_storage_buffer_storage_class.
 This extension provides SPIR-V support for the GL_EXT_nonuniform_qualifier
 GLSL extension.
 
-Overview
---------
+== Overview
 
 This extension adds new capabilities to support the Vulkan
 VK_EXT_descriptor_indexing extension along with a new decoration
@@ -85,8 +77,7 @@ sampled images, *StorageBuffer*, non-sampled images, *InputAttachment*,
 non-uniform indexing.
 
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -95,8 +86,7 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_EXT_descriptor_indexing"
 ----
 
-New Capabilities
-----------------
+== New Capabilities
 
 This extension introduces the following new capabilities:
 
@@ -115,8 +105,7 @@ UniformTexelBufferArrayNonUniformIndexingEXT
 StorageTexelBufferArrayNonUniformIndexingEXT
 ----
 
-New Decorations
----------------
+== New Decorations
 
 Decoration added under the *ShaderNonUniformEXT* capability:
 
@@ -124,18 +113,15 @@ Decoration added under the *ShaderNonUniformEXT* capability:
 NonUniformEXT
 ----
 
-New Builtins
-------------
+== New Builtins
 
 None.
 
-New Instructions
-----------------
+== New Instructions
 
 None.
 
-Token Number Assignments
-------------------------
+== Token Number Assignments
 
 [options="header",width="75%"]
 [cols="50%,20%,30%"]
@@ -157,8 +143,7 @@ Token Number Assignments
 | StorageTexelBufferArrayNonUniformIndexingEXT  | 5312  | Capability
 |====
 
-Modifications to the SPIR-V Specification, Version 1.3
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.3
 
 (Add a new Section 2.X, Uniformity) ::
 +
@@ -250,8 +235,7 @@ Arrays of *ImageBuffer*-s use non-uniform indexing.
 
 
 
-Validation Rules
-----------------
+== Validation Rules
 
 An OpExtension must be added to the SPIR-V for validation layers to check
 legal use of this extension:
@@ -260,8 +244,7 @@ legal use of this extension:
 OpExtension "SPV_EXT_descriptor_indexing"
 ----
 
-Issues
-------
+== Issues
 
  . SPIR-V 1.3 Core spec says the following for OpTypeRuntimeArray
     "Objects of this type can only be created with OpVariable using the
@@ -290,8 +273,7 @@ which means it can apply to both variables declarations and specific
 instructions.
 --
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

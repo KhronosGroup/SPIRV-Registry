@@ -1,20 +1,16 @@
-SPV_KHR_untyped_pointers
-========================
+= SPV_KHR_untyped_pointers
 
-Name Strings
-------------
+== Name Strings
 
 SPV_KHR_untyped_pointers
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
 - Alan Baker, Google
 - David Neto, Google
@@ -30,14 +26,12 @@ Contributors
 - Ben Ashbaugh, Intel
 - Viktoria Maksimova, Intel
 
-Notice
-------
+== Notice
 
 Copyright (c) 2024 The Khronos Group Inc. Copyright terms at
 http://www.khronos.org/registry/speccopyright.html
 
-Status
-------
+== Status
 
 Provisional
 
@@ -49,8 +43,7 @@ Final
 - Approved by the SPIR-V Working Group: 2025-05-13
 - Approved by the Khronos Board of Promoters: 2025-06-27
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -58,8 +51,7 @@ Version
 | Revision           | 4
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification, Version 1.6
 Revision 5.
@@ -73,8 +65,7 @@ This extension modifies the following extensions:
 
 This extension modifies the https://registry.khronos.org/SPIR-V/specs/unified1/OpenCL.ExtendedInstructionSet.100.html[OpenCL.std extended instruction set].
 
-Overview
---------
+== Overview
 
 This extension introduces support for untyped pointers. It allows for the
 declaration and use of pointers that do not specify the type of data they point
@@ -96,8 +87,7 @@ This extension adds the following new instructions:
 * <<OpUntypedPrefetchKHR,*OpUntypedPrefetchKHR*>>
 * <<OpUntypedGroupAsyncCopyKHR,*OpUntypedGroupAsyncCopyKHR*>>
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following *OpExtension* must
 be present in the module:
@@ -106,31 +96,30 @@ be present in the module:
 OpExtension "SPV_KHR_untyped_pointers"
 ----
 
-Modifications to the SPIR-V Specification, Version 1.6
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.6
 
 Modify Section *2.2.1 Instructions*:
 
 Add the following new term:
 
-[[Variable]]'Variable': An *OpVariable* or <<OpUntypedVariableKHR,*OpUntypedVariableKHR*>>.
+[[Variable]]_Variable_: An *OpVariable* or <<OpUntypedVariableKHR,*OpUntypedVariableKHR*>>.
 
 Change the following existing terms:
 
-[[Object]]'Object': An instantiation of a non-void type, either as the 'Result
-<id>' of an operation, or created through a <<Variable,variable>>.
+[[Object]]_Object_: An instantiation of a non-void type, either as the _Result
+<id>_ of an operation, or created through a <<Variable,variable>>.
 
-[[MemoryObject]]'Memory Object': An object created through a
+[[MemoryObject]]_Memory Object_: An object created through a
 <<Variable,variable>>. Such an object exists only for the duration of a
 function if it is a function variable, and otherwise exists for the duration of
 the invocation.
 
-[[MemoryObjectDeclaration]]'Memory Object Declaration': A
+[[MemoryObjectDeclaration]]_Memory Object Declaration_: A
 <<Variable,variable>>, or an *OpFunctionParameter* of <<PointerType,pointer
 type>>, or the contents of a variable that holds either a pointer to the
 *PhysicalStorageBuffer* storage class or an array of such pointers.
 
-'Intermediate Object' or 'Intermediate Value' or 'Intermediate Result': An
+_Intermediate Object_ or _Intermediate Value_ or _Intermediate Result_: An
 object created by an operation (not memory allocated by a
 <<Variable,variable>>) and dying on its last consumption.
 
@@ -138,15 +127,15 @@ Modify Section *2.2.2 Types*:
 
 Add the following new term:
 
-[[PointerType]]'Pointer Type': An *OpTypePointer* or <<OpTypeUntypedPointerKHR,*OpTypeUntypedPointerKHR*>>.
+[[PointerType]]_Pointer Type_: An *OpTypePointer* or <<OpTypeUntypedPointerKHR,*OpTypeUntypedPointerKHR*>>.
 
 Changes the following existing terms:
 
-[[PhysicalPointerType]]'Physical Pointer Type': A <<PointerType,pointer type>>
-whose 'Storage Class' uses physical addressing according to the addressing
+[[PhysicalPointerType]]_Physical Pointer Type_: A <<PointerType,pointer type>>
+whose _Storage Class_ uses physical addressing according to the addressing
 model.
 
-[[VariablePointer]]'Variable Pointer': A pointer of logical
+[[VariablePointer]]_Variable Pointer_: A pointer of logical
 <<PointerType,pointer type>> that results from one of the following opcodes:
 
 * *OpSelect*
@@ -257,7 +246,7 @@ It is invalid for a pointer to be an operand to any instruction other than:
 Change:
 
 ****
-It is invalid for a pointer to be the 'Result <id>' of any instruction other than:
+It is invalid for a pointer to be the _Result <id>_ of any instruction other than:
 
  * *OpVariable*
 
@@ -275,7 +264,7 @@ It is invalid for a pointer to be the 'Result <id>' of any instruction other tha
 To:
 
 ****
-It is invalid for a pointer to be the 'Result <id>' of any instruction other than:
+It is invalid for a pointer to be the _Result <id>_ of any instruction other than:
 
  * *OpVariable*
 
@@ -324,7 +313,7 @@ Change:
 
 ****
 If *OpVariable* allocates an object whose type is or contains a logical pointer
-type, the 'Storage Class' operand of the *OpVariable* must be one of the
+type, the _Storage Class_ operand of the *OpVariable* must be one of the
 following:
 
  * *Function*
@@ -336,7 +325,7 @@ To:
 
 ****
 If a <<Variable,variable>> allocates an object whose type is or contains a logical pointer
-type, the 'Storage Class' operand of the <<Variable,variable>> must be one of the
+type, the _Storage Class_ operand of the <<Variable,variable>> must be one of the
 following:
 
  * *Function*
@@ -378,14 +367,14 @@ Change:
 
 ****
 The instructions *OpPtrEqual* and *OpPtrNotEqual* can be used only if the
-'Storage Class' of the operands *OpTypePointer* declaration:
+_Storage Class_ of the operands *OpTypePointer* declaration:
 ****
 
 To:
 
 ****
 The instructions *OpPtrEqual* and *OpPtrNotEqual* can be used only if the
-'Storage Class' of the operands <<PointerType,pointer type>> declaration:
+_Storage Class_ of the operands <<PointerType,pointer type>> declaration:
 ****
 
 Modify the list items under the following list item:
@@ -429,10 +418,10 @@ Change:
 ****
 Any pointer value whose storage class is *PhysicalStorageBuffer* and that points
 to a matrix, an array of matrices, or a row or element of a matrix must be the
-result of an *OpAccessChain* or *OpPtrAccessChain* instruction whose 'Base' operand
+result of an *OpAccessChain* or *OpPtrAccessChain* instruction whose _Base_ operand
 is a structure type (or recursively must be the result of a sequence of only
 access chains from a structure to the final value).
-Such a pointer must only be used as the 'Pointer' operand to *OpLoad* or *OpStore*.
+Such a pointer must only be used as the _Pointer_ operand to *OpLoad* or *OpStore*.
 ****
 
 To:
@@ -440,11 +429,11 @@ To:
 ****
 Any pointer value whose storage class is *PhysicalStorageBuffer* and that
 points to a matrix, an array of matrices, or a row or element of a matrix must
-be the result of an access chain instruction whose 'Base' (or 'Base Type' for
+be the result of an access chain instruction whose _Base_ (or _Base Type_ for
 untyped pointers) operand is a structure type (or recursively must be the
 result of a sequence of only access chains from a structure to the final
 value).
-Such a pointer must only be used as the 'Pointer' operand to *OpLoad* or *OpStore*.
+Such a pointer must only be used as the _Pointer_ operand to *OpLoad* or *OpStore*.
 ****
 
 Modify the list items under the following list item:
@@ -456,14 +445,14 @@ Global (Module Scope) Variables
 Change:
 
 ****
-A module-scope *OpVariable* with an 'Initializer' operand must not be decorated
+A module-scope *OpVariable* with an _Initializer_ operand must not be decorated
 with the *Import* *Linkage Type*.
 ****
 
 To:
 
 ****
-A module-scope <<Variable,variable>> with an 'Initializer' operand must not be decorated
+A module-scope <<Variable,variable>> with an _Initializer_ operand must not be decorated
 with the *Import* *Linkage Type*.
 ****
 
@@ -491,14 +480,14 @@ A structure containing a 16-bit member can be an operand to *OpArrayLength* or <
 Add the following list items:
 
 ****
-* The 'Data Type' of an <<OpUntypedVariableKHR,*OpUntypedVariableKHR*>> may
+* The _Data Type_ of an <<OpUntypedVariableKHR,*OpUntypedVariableKHR*>> may
 contain a 16-bit scalar, a 16-bit vector, or a composite containing 16-bit
 members.
-* The 'Base Type' of an <<OpUntypedAccessChainKHR,*OpUntypedAccessChainKHR*>>,
+* The _Base Type_ of an <<OpUntypedAccessChainKHR,*OpUntypedAccessChainKHR*>>,
 <<OpUntypedInBoundsAccessChainKHR,*OpUntypedInBoundsAccessChainKHR*>>, or
 <<OpUntypedPtrAccessChainKHR,*OpUntypedPtrAccessChainKHR*>> may contain a 16-bit
 scalar, a 16-bit vector, or a composite containing 16-bit members.
-* In *OpCopyMemorySized*, the runtime-value of 'Size' may be a multiple of two.
+* In *OpCopyMemorySized*, the runtime-value of _Size_ may be a multiple of two.
 ****
 
 Change list items under the following list item:
@@ -524,14 +513,14 @@ A structure containing a 8-bit member can be an operand to *OpArrayLength* or <<
 Add the following list items:
 
 ****
-* The 'Data Type' of an <<OpUntypedVariableKHR,*OpUntypedVariableKHR*>> may
+* The _Data Type_ of an <<OpUntypedVariableKHR,*OpUntypedVariableKHR*>> may
 contain a 8-bit scalar, a 8-bit vector, or a composite containing 8-bit
 members.
-* The 'Base Type' of an <<OpUntypedAccessChainKHR,*OpUntypedAccessChainKHR*>>,
+* The _Base Type_ of an <<OpUntypedAccessChainKHR,*OpUntypedAccessChainKHR*>>,
 <<OpUntypedInBoundsAccessChainKHR,*OpUntypedInBoundsAccessChainKHR*>>, or
 <<OpUntypedPtrAccessChainKHR,*OpUntypedPtrAccessChainKHR*>> may contain a 8-bit
 scalar, a 8-bit vector, or a composite containing 8-bit members.
-* In *OpCopyMemorySized*, the runtime-value of 'Size' may be any number of bytes.
+* In *OpCopyMemorySized*, the runtime-value of _Size_ may be any number of bytes.
 ****
 
 Modify Section *2.16.2 Validation Rules for Shader Capabilities*:
@@ -540,7 +529,7 @@ Add the following:
 
 ****
 * Untyped pointers
-** *Workgroup* 'Storage Class' must be explcitly laid out when used with
+** *Workgroup* _Storage Class_ must be explcitly laid out when used with
    <<UntypedPointers,untyped pointers>>.
 ** Any <<OpTypeUntypedPointerKHR,untyped pointer>> value that is accessed as a
    matrix, an array of matrices, or a row of a matrix must be the result of an
@@ -563,32 +552,32 @@ Change:
 
 ****
 All declared types are restricted to those types that are, or are contained
-within, valid types for an *OpVariable* 'Result Type' or an *OpTypeFunction* 'Return
-Type'.
+within, valid types for an *OpVariable* _Result Type_ or an *OpTypeFunction* _Return
+Type_.
 ****
 
 To:
 
 ****
 All declared types are restricted to those types that are, or are contained
-within, valid types for an *OpVariable* 'Result Type', an
-<<OpUntypedVariableKHR,*OpUntypedVariableKHR*>> 'Data Type',
-or an *OpTypeFunction* 'Return Type'.
+within, valid types for an *OpVariable* _Result Type_, an
+<<OpUntypedVariableKHR,*OpUntypedVariableKHR*>> _Data Type_,
+or an *OpTypeFunction* _Return Type_.
 ****
 
 Change:
 
 ****
 Aggregate types for intermediate objects are restricted to those types that are
-a valid Type of an *OpVariable* 'Result Type' in the global storage classes.
+a valid Type of an *OpVariable* _Result Type_ in the global storage classes.
 ****
 
 To:
 
 ****
 Aggregate types for intermediate objects are restricted to those types that are
-a valid Type of an *OpVariable* 'Result Type', or an
-<<OpUntypedVariableKHR,*OpUntypedVariableKHR*>> 'Data Type' in the global
+a valid Type of an *OpVariable* _Result Type_, or an
+<<OpUntypedVariableKHR,*OpUntypedVariableKHR*>> _Data Type_ in the global
 storage classes.
 ****
 
@@ -630,26 +619,26 @@ interpretation of the data type is left to instructions that utilize the
 pointer.
 
 Each untyped instruction (*OpUntyped...*) has an operand that specifies how the
-data should be interpreted (e.g. 'Base Type' in
+data should be interpreted (e.g. _Base Type_ in
 <<OpUntypedAccessChainKHR,*OpUntypedAccessChainKHR*>>). Also,
 <<OpUntypedAccessChainKHR,*OpUntypedAccessChainKHR*>>,
 <<OpUntypedInBoundsAccessChainKHR,*OpUntypedInBoundsAccessChainKHR*>>,
 <<OpUntypedPtrAccessChainKHR,*OpUntypedPtrAccessChainKHR*>>, and
 <<OpUntypedInBoundsPtrAccessChainKHR,*OpUntypedInBoundsPtrAccessChainKHR*>>
-may take either a typed or untyped pointer as the 'Base' operand. This
+may take either a typed or untyped pointer as the _Base_ operand. This
 facilitates translations from high-level languages as it can localize where
 untyped pointers appear in syntax evaluation.
 
 When memory accessed via instructions have a pointer operand with type
 <<OpTypeUntypedPointerKHR,*OpTypeUntypedPointerKHR*>> (e.g. *OpLoad* or atomic
-instructions), the interpreted data type is specified by the 'Result Type' if
-it exists. The intepreted data type for instructions without a 'Result Type'
+instructions), the interpreted data type is specified by the _Result Type_ if
+it exists. The intepreted data type for instructions without a _Result Type_
 (e.g. *OpStore*) comes from the type of the operand of the object being stored.
 *OpCopyMemorySized* interprets the data as an array of 8-bit integers.
 
 When an instruction accesses memory via an untyped pointer for storage class
-'S' and with interpreted data type 'T', the instruction behaves as if the
-pointer were of type *OpTypePointer* having Storage Class 'S' and Type 'T'.
+_S_ and with interpreted data type _T_, the instruction behaves as if the
+pointer were of type *OpTypePointer* having Storage Class _S_ and Type _T_.
 That is, the instruction will access exactly the same memory locations and
 interpret the data there as if using the corresponding strongly typed pointer.
 
@@ -699,138 +688,138 @@ Add the following opcodes that are valid with the *Kernel* capability in *OpSpec
 * <<OpUntypedPtrAccessChainKHR,*OpUntypedPtrAccessChainKHR*>>
 * <<OpUntypedInBoundsPtrAccessChainKHR,*OpUntypedInBoundsPtrAccessChainKHR*>>
 
-Change the description of 'Result Type' in *OpImageTexelPointer* to:
+Change the description of _Result Type_ in *OpImageTexelPointer* to:
 
 ****
-'Result Type' must be a <<PointerType,pointer type>> whose 'Storage Class' is *Image*. If it is an
-*OpTypePointer* type, its 'Type' operand must be a numerical scalar type or *OpTypeVoid*.
+_Result Type_ must be a <<PointerType,pointer type>> whose _Storage Class_ is *Image*. If it is an
+*OpTypePointer* type, its _Type_ operand must be a numerical scalar type or *OpTypeVoid*.
 ****
 
-Change the description of 'Image' in *OpImageTexelPointer* to:
+Change the description of _Image_ in *OpImageTexelPointer* to:
 ****
-The type of 'Image' must be a <<PointerType, pointer type>>.
-If the type of 'Image' is *OpTypePointer*:
+The type of _Image_ must be a <<PointerType, pointer type>>.
+If the type of _Image_ is *OpTypePointer*:
 
 * It must point to an *OpTypeImage*.
-* The 'Sampled Type' of the type of 'Image' must be the same as the 'Type' pointed to by 'Result Type'.
-* The 'Dim' operand of 'Type' must not be *SubpassData*.
+* The _Sampled Type_ of the type of _Image_ must be the same as the _Type_ pointed to by _Result Type_.
+* The _Dim_ operand of _Type_ must not be *SubpassData*.
 ****
 
-Change the description of 'Result Type' in *OpLoad* to:
+Change the description of _Result Type_ in *OpLoad* to:
 ****
-'Result Type' is the type of the loaded object.
+_Result Type_ is the type of the loaded object.
 It must be a type with fixed size; i.e., it must not be, nor include, any OpTypeRuntimeArray types.
-If 'Pointer' is required to be accessed with explicitly laid out types, then 'Result Type' must also be explicitly laid out.
+If _Pointer_ is required to be accessed with explicitly laid out types, then _Result Type_ must also be explicitly laid out.
 ****
 
-Change the description of 'Pointer' in *OpLoad* to:
+Change the description of _Pointer_ in *OpLoad* to:
 
 ****
-'Pointer' is the pointer to load through.
+_Pointer_ is the pointer to load through.
 Its type must be a <<PointerType,pointer type>>.
-If its type is *OpTypePointer*, the 'Type' operand must be the same as 'Result Type'.
+If its type is *OpTypePointer*, the _Type_ operand must be the same as _Result Type_.
 ****
 
-Change the description of 'Pointer' in *OpStore* to:
+Change the description of _Pointer_ in *OpStore* to:
 
 ****
-'Pointer' is the pointer to store through.
+_Pointer_ is the pointer to store through.
 Its type must be a <<PointerType,pointer type>>.
-If its type is *OpTypePointer*, the 'Type' operand must be the same as the type
-of 'Object'.
+If its type is *OpTypePointer*, the _Type_ operand must be the same as the type
+of _Object_.
 ****
 
-Change the description of 'Object' in *OpStore* to:
+Change the description of _Object_ in *OpStore* to:
 ****
-'Object' is the object to store. If 'Pointer' is required to be accessed with explicitly laid out types, then the type of 'Object' must be explicitly laid out.
+_Object_ is the object to store. If _Pointer_ is required to be accessed with explicitly laid out types, then the type of _Object_ must be explicitly laid out.
 ****
 
 Change the description of *OpCopyMemory* to:
 
 ****
-Copy from the memory pointed to by 'Source' to the memory pointed to by 'Target'.
+Copy from the memory pointed to by _Source_ to the memory pointed to by _Target_.
 Both operands must be pointers and at least one must be an *OpTypePointer* type.
-If either 'Source' or 'Target' has type of *OpTypePointer*, the '<id> Type'
+If either _Source_ or _Target_ has type of *OpTypePointer*, the _<id> Type_
 operand must be non-void.
-If both 'Source' and 'Target' have a type of *OpTypePointer*, they must have
-the '<id> Type' operand.
+If both _Source_ and _Target_ have a type of *OpTypePointer*, they must have
+the _<id> Type_ operand.
 Matching Storage Class is not required.
 The amount of memory copied is the size of the type pointed to by an operand
 with a type of *OpTypePointer*.
 The copied type must have a fixed size; i.e., it must not be, nor include, any
 *OpTypeRuntimeArray* types.
 
-If present, any 'Memory Operands' must begin with a memory operand literal. If
+If present, any _Memory Operands_ must begin with a memory operand literal. If
 not present, it is the same as specifying the memory operand *None*. Before
 *version 1.4*, at most one memory operands mask can be provided. Starting with
 *version 1.4* two masks can be provided, as described in *Memory Operands*. If no
-masks or only one mask is present, it applies to both 'Source' and 'Target'. If two
-masks are present, the first applies to 'Target' and must not include
-*MakePointerVisible*, and the second applies to 'Source' and must not include
+masks or only one mask is present, it applies to both _Source_ and _Target_. If two
+masks are present, the first applies to _Target_ and must not include
+*MakePointerVisible*, and the second applies to _Source_ and must not include
 *MakePointerAvailable*.
 ****
 
 Add the enabling capability *UntypedPointersKHR* to *OpCopyMemorySized*.
 
-Change the restrictions on 'Operand 1' and 'Operand 2' in *OpPtrEqual* and *OpPtrNotEqual* to:
+Change the restrictions on _Operand 1_ and _Operand 2_ in *OpPtrEqual* and *OpPtrNotEqual* to:
 
 ****
-The 'Storage Class' operand of the type of both 'Operand 1' and 'Operand 2' must match.
-If the types of 'Operand 1' and 'Operand 2' are *OpTypePointer*, they must be the same type.
+The _Storage Class_ operand of the type of both _Operand 1_ and _Operand 2_ must match.
+If the types of _Operand 1_ and _Operand 2_ are *OpTypePointer*, they must be the same type.
 ****
 
-Change the restriction on 'Operand 1' and 'Operand 2' in *OpPtrDiff* to:
+Change the restriction on _Operand 1_ and _Operand 2_ in *OpPtrDiff* to:
 
 ****
-The types of 'Operand 1' and 'Operand 2' must be the same *OpTypePointer* or
-*OpTypeUntypedPointerKHR*. If the types of 'Operand 1' and 'Operand 2' are
+The types of _Operand 1_ and _Operand 2_ must be the same *OpTypePointer* or
+*OpTypeUntypedPointerKHR*. If the types of _Operand 1_ and _Operand 2_ are
 *OpTypePointer*, they must point to a type that can be aggregated into an array.
-For an array of length 'L', 'Operand 1' and 'Operand 2' can point to any
-element in the range '[0, L]', where element 'L' is outside the array but has a
+For an array of length _L_, _Operand 1_ and _Operand 2_ can point to any
+element in the range _[0, L]_, where element _L_ is outside the array but has a
 representative address computed with the same stride as elements in the array.
-Additionally, 'Operand 1' must be a valid 'Base' operand of *OpPtrAccessChain*,
+Additionally, _Operand 1_ must be a valid _Base_ operand of *OpPtrAccessChain*,
 <<OpUntypedPtrAccessChainKHR,*OpUntypedPtrAccessChainKHR*>>,
 *OpInBoundsPtrAccessChain*, or
 <<OpUntypedInBoundsPtrAccessChainKHR,*OpUntypedInBoundsPtrAccessChainKHR*>>.
-Behavior is undefined if 'Operand 1' and 'Operand 2' are not pointers to
-element numbers in '[0, L]' in the same array. If 'Operand 1' and 'Operand 2' are
+Behavior is undefined if _Operand 1_ and _Operand 2_ are not pointers to
+element numbers in _[0, L]_ in the same array. If _Operand 1_ and _Operand 2_ are
 <<OpTypeUntypedPointerKHR,*OpTypeUntypedPointerKHR*>>, the array is interpreted as
 an array of 8-bit integers.
 ****
 
-Change the description of 'Result Type' in *OpPtrCastToGeneric* to:
+Change the description of _Result Type_ in *OpPtrCastToGeneric* to:
 
 ****
-'Result Type' must be a <<PointerType,pointer type>>. Its 'Storage Class' must be *Generic*.
+_Result Type_ must be a <<PointerType,pointer type>>. Its _Storage Class_ must be *Generic*.
 ****
 
 Change the description of *OpGenericCastToPtr* to:
 
 ****
-Convert a pointer's 'Storage Class' to a non-*Generic* class.
+Convert a pointer's _Storage Class_ to a non-*Generic* class.
 
-'Result Type' must be a <<PointerType,pointer type>>. Its 'Storage Class' must be
+_Result Type_ must be a <<PointerType,pointer type>>. Its _Storage Class_ must be
 *Workgroup*, *CrossWorkgroup*, or *Function*.
 
-'Pointer' must point to the *Generic* Storage Class.
+_Pointer_ must point to the *Generic* Storage Class.
 
-If 'Result Type' and the type of 'Pointer' are *OpTypePointer*, they must point to the same type.
+If _Result Type_ and the type of _Pointer_ are *OpTypePointer*, they must point to the same type.
 ****
 
 Change the description of *OpGenericCastToPtrExplicit* to:
 
 ****
-Attempts to explicitly convert 'Pointer' to 'Storage' storage-class pointer value.
+Attempts to explicitly convert _Pointer_ to _Storage_ storage-class pointer value.
 
-'Result Type' must be a <<PointerType,pointer type>>. Its 'Storage Class' must be 'Storage'.
+_Result Type_ must be a <<PointerType,pointer type>>. Its _Storage Class_ must be _Storage_.
 
-The type of 'Pointer' must be a <<PointerType,pointer type>>. 'Pointer' must point to the
+The type of _Pointer_ must be a <<PointerType,pointer type>>. _Pointer_ must point to the
 *Generic* Storage Class. If the cast fails, the instruction result is an
-*OpConstantNull* pointer in the 'Storage' Storage Class.
+*OpConstantNull* pointer in the _Storage_ Storage Class.
 
-If 'Result Type' and the type of 'Pointer' are *OpTypePointer*, they must point to the same type.
+If _Result Type_ and the type of _Pointer_ are *OpTypePointer*, they must point to the same type.
 
-'Storage' must be one of the following literal values from Storage Class:
+_Storage_ must be one of the following literal values from Storage Class:
 *Workgroup*, *CrossWorkgroup*, or *Function*.
 ****
 
@@ -839,95 +828,95 @@ Change the description of *OpBitcast* to:
 ****
 Bit pattern-preserving type conversion.
 
-'Result Type' must be a <<PointerType,pointer type>>, or a scalar or vector of numerical-type.
+_Result Type_ must be a <<PointerType,pointer type>>, or a scalar or vector of numerical-type.
 
-The type of 'Operand' must be a <<PointerType,pointer type>>, or a scalar or vector of
+The type of _Operand_ must be a <<PointerType,pointer type>>, or a scalar or vector of
 numerical-type.
-It must be a different type than 'Result Type'.
+It must be a different type than _Result Type_.
 
-Before *version 1.5*: If either 'Result Type' or 'Operand' is a pointer, the other
+Before *version 1.5*: If either _Result Type_ or _Operand_ is a pointer, the other
 must be a pointer or an integer scalar.
-Starting with *version 1.5*: If either 'Result Type' or 'Operand' is a pointer, the
+Starting with *version 1.5*: If either _Result Type_ or _Operand_ is a pointer, the
 other must be a pointer, an integer scalar, or an integer vector.
 
-If both 'Result Type' and the type of 'Operand' are pointers, they both must point into the same storage class.
+If both _Result Type_ and the type of _Operand_ are pointers, they both must point into the same storage class.
 
-Behaviour is undefined if the storage class of 'Result Type' does not match the
-used by the operation that produced the value of 'Operand'.
+Behaviour is undefined if the storage class of _Result Type_ does not match the
+used by the operation that produced the value of _Operand_.
 
-If 'Result Type' has the same number of components as 'Operand', they must also
+If _Result Type_ has the same number of components as _Operand_, they must also
 have the same component width, and results are computed per component.
 
-If 'Result Type' has a different number of components than 'Operand', the total
-number of bits in 'Result Type' must equal the total number of bits in 'Operand'.
-Let 'L' be the type, either 'Result Type' or _Operand_'s type, that has the larger
-number of components. Let 'S' be the other type, with the smaller number of
-components. The number of components in 'L' must be an integer multiple of the
-number of components in 'S'. The first component (that is, the only or
-lowest-numbered component) of 'S' maps to the first components of 'L', and so on,
-up to the last component of 'S' mapping to the last components of 'L'. Within this
-mapping, any single component of 'S' (mapping to multiple components of 'L') maps
-its lower-ordered bits to the lower-numbered components of 'L'.
+If _Result Type_ has a different number of components than _Operand_, the total
+number of bits in _Result Type_ must equal the total number of bits in _Operand_.
+Let _L_ be the type, either _Result Type_ or _Operand_'s type, that has the larger
+number of components. Let _S_ be the other type, with the smaller number of
+components. The number of components in _L_ must be an integer multiple of the
+number of components in _S_. The first component (that is, the only or
+lowest-numbered component) of _S_ maps to the first components of _L_, and so on,
+up to the last component of _S_ mapping to the last components of _L_. Within this
+mapping, any single component of _S_ (mapping to multiple components of _L_) maps
+its lower-ordered bits to the lower-numbered components of _L_.
 ****
 
-Change the description of 'Pointer' in *OpLifetimeStart* and *OpLifetimeStop* to:
+Change the description of _Pointer_ in *OpLifetimeStart* and *OpLifetimeStop* to:
 
 ****
-'Pointer' is a pointer to the object whose lifetime is starting/ending.
+_Pointer_ is a pointer to the object whose lifetime is starting/ending.
 Its type must be a <<PointerType,pointer type>> with Storage Class *Function*.
 ****
 
-Change the description of 'Pointer' in *OpAtomicLoad* to:
+Change the description of _Pointer_ in *OpAtomicLoad* to:
 
 ****
-'Pointer' is the pointer to the memory to read.
+_Pointer_ is the pointer to the memory to read.
 Its type must be a <<PointerType,pointer type>>.
 If its type is *OpTypePointer*, the type of the value pointed to by Pointer
-must be the same as 'Result Type'.
+must be the same as _Result Type_.
 ****
 
-Change the description of 'Pointer' in *OpAtomicStore* to:
+Change the description of _Pointer_ in *OpAtomicStore* to:
 
 ****
-'Pointer' is the pointer to the memory to write.
+_Pointer_ is the pointer to the memory to write.
 Its type must be a <<PointerType,pointer type>>.
 If its type is *OpTypePointer*, the type it points to must be a scalar of
 integer type or floating-point type.
 ****
 
-Change the description of 'Value' in *OpAtomicExchange* to:
+Change the description of _Value_ in *OpAtomicExchange* to:
 
 ****
-The type of 'Value' must be the same as 'Result Type'.
-The type of 'Pointer' must be a <<PointerType,pointer type>>.
-If it is *OpTypePointer*,  the type of the value pointed to by 'Pointer' must
-be the same as 'Result Type'.
+The type of _Value_ must be the same as _Result Type_.
+The type of _Pointer_ must be a <<PointerType,pointer type>>.
+If it is *OpTypePointer*,  the type of the value pointed to by _Pointer_ must
+be the same as _Result Type_.
 ****
 
-Change the description of 'Value' in *OpAtomicCompareExchange* to:
+Change the description of _Value_ in *OpAtomicCompareExchange* to:
 
 ****
-The type of 'Value' must be the same as 'Result Type'.
-The type of 'Pointer' must be a <<PointerType,pointer type>>.
-If its type is *OpTypePointer*, the type of the value pointed to by 'Pointer'
-must be the same as 'Result Type'.
-This type must also match the type of 'Comparator'.
+The type of _Value_ must be the same as _Result Type_.
+The type of _Pointer_ must be a <<PointerType,pointer type>>.
+If its type is *OpTypePointer*, the type of the value pointed to by _Pointer_
+must be the same as _Result Type_.
+This type must also match the type of _Comparator_.
 ****
 
-Change the description of 'Value' in *OpAtomicIIncrement*, *OpAtomicIDecrement*,
+Change the description of _Value_ in *OpAtomicIIncrement*, *OpAtomicIDecrement*,
 *OpAtomicIAdd*, *OpAtomicISub*, *OpAtomicSMin*, *OpAtomicUMin*, *OpAtomicSMax*,
 *OpAtomicUMax*, *OpAtomicAnd*, *OpAtomicOr*, and *OpAtomicXor* to:
 
 ****
-The type of 'Value' must be the same as 'Result Type'.
-The type of 'Pointer' must be a <<PointerType,pointer type>>.
-If its type is *OpTypePointer*, the type of the value pointed to by 'Pointer'
-must be the same as 'Result Type'.
+The type of _Value_ must be the same as _Result Type_.
+The type of _Pointer_ must be a <<PointerType,pointer type>>.
+If its type is *OpTypePointer*, the type of the value pointed to by _Pointer_
+must be the same as _Result Type_.
 ****
 
-Change the description of 'Pointer' in *OpAtomicFlagTestAndSet* and *OpAtomicFlagClear*:
+Change the description of _Pointer_ in *OpAtomicFlagTestAndSet* and *OpAtomicFlagClear*:
 ****
-The type of 'Pointer' must be a <<PointerType,pointer type>>.
+The type of _Pointer_ must be a <<PointerType,pointer type>>.
 If its type is *OpTypePointer*, it must point to a 32-bit integer type representing an atomic flag.
 ****
 
@@ -940,9 +929,9 @@ Add the following instruction to Section *3.37.6 Type-Declaration Instructions*:
 Declare a new pointer type.
 Similar to *OpTypePointer*, but does not require a pointee type. +
  +
-'Storage Class' is the Storage Class of the memory holding object pointed to. Refer to the client API for allowed storage classes. 1+| Capability: +
+_Storage Class_ is the Storage Class of the memory holding object pointed to. Refer to the client API for allowed storage classes. 1+| Capability: +
 *UntypedPointersKHR*
-| 3 | 4417 | 'Result <id>' | 'Storage Class'
+| 3 | 4417 | _Result <id>_ | _Storage Class_
 |===
 
 Add the following instructions to Section *3.37.8 Memory Instructions*:
@@ -952,23 +941,23 @@ Add the following instructions to Section *3.37.8 Memory Instructions*:
 5+| [[OpUntypedVariableKHR]]*OpUntypedVariableKHR* +
  +
 Allocate an object in memory, resulting in a pointer to it.
-Similar to *OpVariable*, but the allocated type is optionally provided via the 'Data Type' operand instead via the pointee type of the 'Result Type'. +
+Similar to *OpVariable*, but the allocated type is optionally provided via the _Data Type_ operand instead via the pointee type of the _Result Type_. +
  +
-'Result Type' must be an *OpTypeUntypedPointerKHR*. +
+_Result Type_ must be an *OpTypeUntypedPointerKHR*. +
  +
-'Storage Class' is the Storage Class of the memory holding the object.
+_Storage Class_ is the Storage Class of the memory holding the object.
 It must not be *Generic*.
-It must be the same storage class as the 'Storage Class' operand of the 'Result Type'. +
+It must be the same storage class as the _Storage Class_ operand of the _Result Type_. +
  +
-'Data Type' is optional. It is the type of the object in memory.
-'Data Type' must be specified if 'Storage Class' is *Function*, *Private*, or *Workgroup*.
+_Data Type_ is optional. It is the type of the object in memory.
+_Data Type_ must be specified if _Storage Class_ is *Function*, *Private*, or *Workgroup*.
 Refer to the client API for other storage classes.
-If 'Storage Class' is required to be explicitly laid out, then 'Data Type' must be explicitly laid out. +
+If _Storage Class_ is required to be explicitly laid out, then _Data Type_ must be explicitly laid out. +
  +
-'Initializer' is optional. If 'Initializer' is present, it will be the initial value of the variable's memory content.
-'Initializer' must be an '<id>' from a constant instruction or a global (module scope) <<Variable,variable>>. 'Initializer' must have the same type as 'Data Type'. 2+| Capability: +
+_Initializer_ is optional. If _Initializer_ is present, it will be the initial value of the variable's memory content.
+_Initializer_ must be an _<id>_ from a constant instruction or a global (module scope) <<Variable,variable>>. _Initializer_ must have the same type as _Data Type_. 2+| Capability: +
 *UntypedPointersKHR*
-| 5 + variable | 4418 | '<id> Result Type' | 'Result <id>' | 'Storage Class' | Optional '<id> Data Type' | Optional '<id> Initializer'
+| 5 + variable | 4418 | _<id> Result Type_ | _Result <id>_ | _Storage Class_ | Optional _<id> Data Type_ | Optional _<id> Initializer_
 |===
 
 [cols="7"]
@@ -976,16 +965,16 @@ If 'Storage Class' is required to be explicitly laid out, then 'Data Type' must 
 5+| [[OpUntypedAccessChainKHR]]*OpUntypedAccessChainKHR* +
  +
 Has the same semantics as *OpAccessChain*, with the following additions: +
-- 'Result Type' must be an <<OpTypeUntypedPointerKHR,*OpTypeUntypedPointerKHR*>>. Its 'Storage Class' operand must be the same Storage Class as 'Base'. +
-- a 'Base Type' operand. It must be a non-pointer type-declaration instruction.
-    If 'Base' is required to be accessed with explicitly laid out types, then 'Base Type' must also be explicitly laid out.
-   'Base Type' must not contain an array of structure type decorated with *Block* or *BufferBlock* unless 'Base' is a <<Variable,variable>> whose data type is that array type.
-   The data type of the 'Base' <<Variable,variable>> must not contain an array of structure type decorated with *Block* or *BufferBlock* unless 'Base Type' is that array type. +
-- the type of 'Base' must be a <<PointerType,pointer type>>. +
-- 'Indexes' walk the type hierarchy of 'Base Type' instead of 'Base'. 2+| Capability: +
+- _Result Type_ must be an <<OpTypeUntypedPointerKHR,*OpTypeUntypedPointerKHR*>>. Its _Storage Class_ operand must be the same Storage Class as _Base_. +
+- a _Base Type_ operand. It must be a non-pointer type-declaration instruction.
+    If _Base_ is required to be accessed with explicitly laid out types, then _Base Type_ must also be explicitly laid out.
+   _Base Type_ must not contain an array of structure type decorated with *Block* or *BufferBlock* unless _Base_ is a <<Variable,variable>> whose data type is that array type.
+   The data type of the _Base_ <<Variable,variable>> must not contain an array of structure type decorated with *Block* or *BufferBlock* unless _Base Type_ is that array type. +
+- the type of _Base_ must be a <<PointerType,pointer type>>. +
+- _Indexes_ walk the type hierarchy of _Base Type_ instead of _Base_. 2+| Capability: +
 *UntypedPointersKHR*
-| 5 + variable | 4419 | '<id> Result Type' | 'Result <id>' | '<id> Base Type' | '<id> Base' | '<id>, <id>, ...' +
-'Indexes'
+| 5 + variable | 4419 | _<id> Result Type_ | _Result <id>_ | _<id> Base Type_ | _<id> Base_ | _<id>, <id>, ..._ +
+_Indexes_
 |===
 
 [cols="7"]
@@ -994,8 +983,8 @@ Has the same semantics as *OpAccessChain*, with the following additions: +
  +
 Has the same semantics as <<OpUntypedAccessChainKHR,*OpUntypedAccessChainKHR*>>, with the addition that the resulting pointer is known to point within the base object. 2+| Capability: +
 *OpUntypedPointersKHR*
-| 5 + variable | 4420 | '<id> Result Type' | 'Result <id>' | '<id> Base Type' | '<id> Base' | '<id>, <id>, ...' +
-'Indexes'
+| 5 + variable | 4420 | _<id> Result Type_ | _Result <id>_ | _<id> Base Type_ | _<id> Base_ | _<id>, <id>, ..._ +
+_Indexes_
 |===
 
 [cols="8"]
@@ -1003,16 +992,16 @@ Has the same semantics as <<OpUntypedAccessChainKHR,*OpUntypedAccessChainKHR*>>,
 6+| [[OpUntypedPtrAccessChainKHR]]*OpUntypedPtrAccessChainKHR* +
  +
 Has the same semantics as *OpPtrAccessChain*, with the following additions: +
-- 'Result Type' must be an <<OpTypeUntypedPointerKHR,*OpTypeUntypedPointerKHR*>>. Its 'Storage Class' operand must be the same Storage Class as 'Base'. +
-- a 'Base Type' operand. It must be a type-declaration instruction. If 'Base' is required to be accessed with explicitly laid out types, then 'Base Type' must also be explicitly laid out. +
-- the type of 'Base' must be a <<PointerType,pointer type>>. If the 'Storage Class' is required to be explcitly laid out, then the type of 'Base' must be decorated with *ArrayStride*.  +
-- 'Element' is used to generate an <<OpUntypedAccessChainKHR,*OpUntypedAccessChainKHR*>> 'Base'. +
-- 'Indexes' walk the type hierarchy of 'Base Type' instead of 'Base'.
+- _Result Type_ must be an <<OpTypeUntypedPointerKHR,*OpTypeUntypedPointerKHR*>>. Its _Storage Class_ operand must be the same Storage Class as _Base_. +
+- a _Base Type_ operand. It must be a type-declaration instruction. If _Base_ is required to be accessed with explicitly laid out types, then _Base Type_ must also be explicitly laid out. +
+- the type of _Base_ must be a <<PointerType,pointer type>>. If the _Storage Class_ is required to be explcitly laid out, then the type of _Base_ must be decorated with *ArrayStride*.  +
+- _Element_ is used to generate an <<OpUntypedAccessChainKHR,*OpUntypedAccessChainKHR*>> _Base_. +
+- _Indexes_ walk the type hierarchy of _Base Type_ instead of _Base_.
 
-If 'Base Type' is a structure decorated with *Block* or *BufferBlock* and the value of 'Element' is not zero then behavior is undefined.
+If _Base Type_ is a structure decorated with *Block* or *BufferBlock* and the value of _Element_ is not zero then behavior is undefined.
 2+| Capability: *UntypedPointersKHR*
-| 6 + variable | 4423 | '<id> Result Type' | 'Result <id>' | '<id> Base Type' | '<id> Base' | '<id> Element' | '<id>, <id>, ...' +
-'Indexes'
+| 6 + variable | 4423 | _<id> Result Type_ | _Result <id>_ | _<id> Base Type_ | _<id> Base_ | _<id> Element_ | _<id>, <id>, ..._ +
+_Indexes_
 |===
 
 [cols="8"]
@@ -1021,8 +1010,8 @@ If 'Base Type' is a structure decorated with *Block* or *BufferBlock* and the va
  +
 Has the same semantics as <<OpUntypedPtrAccessChainKHR,*OpUntypedPtrAccessChainKHR*>>, with the addition that the resulting pointer is known to point within the base object. 2+| Capability: +
 *UntypedPointersKHR*
-| 6 + variable | 4424 | '<id> Result Type' | 'Result <id>' | '<id> Base Type' | '<id> Base' | '<id> Element' | '<id>, <id>, ...' +
-'Indexes'
+| 6 + variable | 4424 | _<id> Result Type_ | _Result <id>_ | _<id> Base Type_ | _<id> Base_ | _<id> Element_ | _<id>, <id>, ..._ +
+_Indexes_
 |===
 
 [cols="7"]
@@ -1031,17 +1020,17 @@ Has the same semantics as <<OpUntypedPtrAccessChainKHR,*OpUntypedPtrAccessChainK
  +
 Length of a run-time array. +
  +
-'Result Type' must be an *OpTypeInt* with 32-bit 'Width' and 0 'Signedness'. +
+_Result Type_ must be an *OpTypeInt* with 32-bit _Width_ and 0 _Signedness_. +
  +
-'Structure' must be an explcitly laid out *Block*-decorated *OpTypeStruct* whose last member is a run-time array. +
+_Structure_ must be an explcitly laid out *Block*-decorated *OpTypeStruct* whose last member is a run-time array. +
  +
-The type of 'Pointer' must be a <<PointerType,pointer type>>.
-'Pointer' must have the same value as a descriptor.
+The type of _Pointer_ must be a <<PointerType,pointer type>>.
+_Pointer_ must have the same value as a descriptor.
 That is, the value must be the same as a <<Variable,variable>> decorated with *DescriptorSet* and *Binding* or an element in such a variable when the data type is an array of *Block*-decorated structures. +
  +
-'Array member' is an unsigned 32-bit integer index of the last member of 'Structure'. That member's type must be from *OpTypeRuntimeArray*. 2+| Capability: +
+_Array member_ is an unsigned 32-bit integer index of the last member of _Structure_. That member's type must be from *OpTypeRuntimeArray*. 2+| Capability: +
 *UntypedPointersKHR*
-| 7 | 4425 | '<id> Result Type' | 'Result <id>' | '<id> Structure' | '<id> Pointer' | 'Literal Array member'
+| 7 | 4425 | _<id> Result Type_ | _Result <id>_ | _<id> Structure_ | _<id> Pointer_ | _Literal Array member_
 |===
 
 [cols="8"]
@@ -1051,79 +1040,78 @@ That is, the value must be the same as a <<Variable,variable>> decorated with *D
 Prefetch *Num Bytes* bytes of data from *Pointer* into the global cache.
 This instruction does not affect the functionality of the module. +
  +
-The type of 'Pointer' must be a <<PointerType,pointer>> whose 'Storage Class' is *CrossWorkgroup*. +
+The type of _Pointer_ must be a <<PointerType,pointer>> whose _Storage Class_ is *CrossWorkgroup*. +
  +
-'Num Bytes' is the number of bytes to prefetch. Its type must be an integer scalar. +
+_Num Bytes_ is the number of bytes to prefetch. Its type must be an integer scalar. +
  +
-'RW' is optional.
-If 'RW' is present, it specifies whether the fetch should be for a read or write.
+_RW_ is optional.
+If _RW_ is present, it specifies whether the fetch should be for a read or write.
 It must be a constant instruction with an integer scalar type.
 The value must be either 0 (for read) or 1 (for write). +
  +
-'Locality' is optional.
-If 'Locality' is present, it specifies the temporal locality for the caching.
+_Locality_ is optional.
+If _Locality_ is present, it specifies the temporal locality for the caching.
 It must be a constant instruction with an integer scalar type.
 The value must be between 0 (for no locality) and 3 (for extreme locality) inclusive. +
  +
-'Cache Type' is optional.
-If 'Cache Type' is present, it specifies the type of cache.
+_Cache Type_ is optional.
+If _Cache Type_ is present, it specifies the type of cache.
 It must be a constant instruction with an integer scalar type.
 The value must be either 0 (for instruction cache) or 1 (for data cache). +
  +
-The default values of all 'RW', 'Locality', and 'Cache Type' operands are implementation defined. +
+The default values of all _RW_, _Locality_, and _Cache Type_ operands are implementation defined. +
  +
-If 'memory operands' is specified, it must begin with a Memory Operand literal.
+If _memory operands_ is specified, it must begin with a Memory Operand literal.
 If not present, it is the same as specifying Memory Operand *None*. +
  +
 Either all optional operands must be specified or none must be specified. 2+| Capability: +
 *UntypedPointersKHR*
-| 4+ | 4426 | '<id> Pointer' | '<id> Num Bytes' | Optional '<id> RW' | Optional '<id> Locality' | Optional '<id> Cache Type' | Optional 'memory operands'
+| 4+ | 4426 | _<id> Pointer_ | _<id> Num Bytes_ | Optional _<id> RW_ | Optional _<id> Locality_ | Optional _<id> Cache Type_ | Optional _memory operands_
 |===
 
 [cols="13"]
 |===
 10+| [[OpUntypedGroupAsyncCopyKHR]]*OpUntypedGroupAsyncCopyKHR*
  +
-Perform an asynchronous group copy of 'Element Num Bytes' &times; 'Num Elements' bytes from 'Source' to 'Destination'.
+Perform an asynchronous group copy of _Element Num Bytes_ &times; _Num Elements_ bytes from _Source_ to _Destination_.
 The asynchronous copy is performed by all invocations in a group. +
  +
 This instruction results in an event object that can be used by *OpGroupWaitEvents* to wait for the async copy to finish. +
  +
-Behavior is undefined unless all invocations within 'Execution' execute the same dynamic instance of this instruction. +
+Behavior is undefined unless all invocations within _Execution_ execute the same dynamic instance of this instruction. +
  +
-'Result Type' must be an *OpTypeEvent* object. +
+_Result Type_ must be an *OpTypeEvent* object. +
  +
-'Destination' must be a pointer of type <<OpUntypedPointerKHR,*OpUntypedPointerKHR*>>. +
+_Destination_ must be a pointer of type <<OpUntypedPointerKHR,*OpUntypedPointerKHR*>>. +
  +
-'Destination' pointer 'Storage Class' must be *Workgroup* or *CrossWorkgroup*. +
+_Destination_ pointer _Storage Class_ must be *Workgroup* or *CrossWorkgroup*. +
  +
-'Source' must be a pointer of type <<OpUntypedPointerKHR,*OpUntypedPointerKHR*>>. +
+_Source_ must be a pointer of type <<OpUntypedPointerKHR,*OpUntypedPointerKHR*>>. +
  +
-If 'Destination' pointer 'Storage Class' is *Workgroup*, the 'Source' pointer 'Storage Class' must be *CrossWorkgroup*.
-In this case 'Stride' defines the stride in bytes when reading from 'Source' pointer. +
+If _Destination_ pointer _Storage Class_ is *Workgroup*, the _Source_ pointer _Storage Class_ must be *CrossWorkgroup*.
+In this case _Stride_ defines the stride in bytes when reading from _Source_ pointer. +
  +
-If 'Destination' pointer 'Storage Class' is *CrossWorkgroup*, the 'Source' pointer *Storage Class* must be *Workgroup*.
-In this case 'Stride' defines the stride in bytes when writing each element to 'Destination' pointer. +
+If _Destination_ pointer _Storage Class_ is *CrossWorkgroup*, the _Source_ pointer *Storage Class* must be *Workgroup*.
+In this case _Stride_ defines the stride in bytes when writing each element to _Destination_ pointer. +
  +
-'Stride', 'Num Bytes', and 'NumElements' must be a 32-bit integer type scalar if the addressing model is *Physical32* and 64 bit integer type scalar if the Addressing Model is *Physical64*. +
+_Stride_, _Num Bytes_, and _NumElements_ must be a 32-bit integer type scalar if the addressing model is *Physical32* and 64 bit integer type scalar if the Addressing Model is *Physical64*. +
  +
-'Event' must have a type of *OpTypeEvent*. +
+_Event_ must have a type of *OpTypeEvent*. +
  +
-'Event' can be used to associate the copy with a previous copy allowing an event to be shared by multiple copies.
-Otherwise 'Event' should be an *OpConstantNull*. +
+_Event_ can be used to associate the copy with a previous copy allowing an event to be shared by multiple copies.
+Otherwise _Event_ should be an *OpConstantNull*. +
  +
-If 'Event' is not *OpConstantNull*, the result is the event object supplied by the 'Event' operand. +
+If _Event_ is not *OpConstantNull*, the result is the event object supplied by the _Event_ operand. +
  +
-If present, 'Destination memory operands' and 'Source memory operands' must begin with a Memory Operand literal.
+If present, _Destination memory operands_ and _Source memory operands_ must begin with a Memory Operand literal.
 If not present, it is the same as specifying the Memory Operand *None*.
 Either both memory operands must be specified or neither must be specified. 3+| Capability: +
 *UntypedPointersKHR*
-| 10+ | 4434 | '<id> Result Type' | 'Result <id>' | 'Scope <id> Execution' | '<id> Destination' | '<id> Source' | '<id> Element Num Bytes' | '<id> Num Elements' | '<id> Stride' | '<id> Event' | Optional 'Destination memory operands' | Optional 'Source memory operands'
+| 10+ | 4434 | _<id> Result Type_ | _Result <id>_ | _Scope <id> Execution_ | _<id> Destination_ | _<id> Source_ | _<id> Element Num Bytes_ | _<id> Num Elements_ | _<id> Stride_ | _<id> Event_ | Optional _Destination memory operands_ | Optional _Source memory operands_
 |===
 
 
-Modifications to the extension SPV_KHR_workgroup_memory_explicit_layout
------------------------------------------------------------------------
+== Modifications to the extension SPV_KHR_workgroup_memory_explicit_layout
 
 Change:
 
@@ -1174,8 +1162,7 @@ are structs decorated with *Block* or the pointer has the type
 decoration is ignored.
 ****
 
-Modifications to the extension SPV_KHR_cooperative_matrix
----------------------------------------------------------
+== Modifications to the extension SPV_KHR_cooperative_matrix
 
 In the descriptions of *OpCooperativeMatrixLoadKHR* and
 *OpCooperativeMatrixStoreKHR* change:
@@ -1195,7 +1182,7 @@ _Pointer_ is a pointer.
 Its type must be a <<PointerType,pointer type>>.
 If it is an *OpTypePointer*, its _Type_ operand must be a scalar or vector
 type.
-If the *Shader* capability was declared and _Pointer's_ type is
+If the *Shader* capability was declared and _Pointer_'s type is
 *OpTypePointer*, _Pointer_ must point into an array and any *ArrayStride*
 decoration on _Pointer_ is ignored.
 ****
@@ -1220,95 +1207,91 @@ When the type of _Pointer_ is *OpTypeUntypedPointerKHR*, _Stride_ is specified
 in bytes.
 ****
 
-Modifications to SPV_EXT_shader_float_atomic_add
-------------------------------------------------
+== Modifications to SPV_EXT_shader_float_atomic_add
 
 In the description of *OpAtomicFAddEXT*, change:
 
 ****
-The type of 'Value' must be the same as 'Result Type'. The type of the value pointed to by 'Pointer' must be the same as 'Result Type'.
+The type of _Value_ must be the same as _Result Type_. The type of the value pointed to by _Pointer_ must be the same as _Result Type_.
 ****
 
 To:
 
 ****
-The type of 'Value' must be the same as 'Result Type'. If the type of 'Pointer' is *OpTypePointer*, then type of the value it points to must be the same as 'Result Type'.
+The type of _Value_ must be the same as _Result Type_. If the type of _Pointer_ is *OpTypePointer*, then type of the value it points to must be the same as _Result Type_.
 ****
 
-Modifications to SPV_EXT_shader_float_atomic_min_max
-----------------------------------------------------
+== Modifications to SPV_EXT_shader_float_atomic_min_max
 
 In the description of *OpAtomicFMaxEXT* and *OpAtomicFMinEXT*, change:
 
 ****
-The type of 'Value' must be the same as 'Result Type'. The type of the value pointed to by 'Pointer' must be the same as 'Result Type'.
+The type of _Value_ must be the same as _Result Type_. The type of the value pointed to by _Pointer_ must be the same as _Result Type_.
 ****
 
 To:
 
 ****
-The type of 'Value' must be the same as 'Result Type'. If the type of 'Pointer' is *OpTypePointer*, then type of the value it points to must be the same as 'Result Type'.
+The type of _Value_ must be the same as _Result Type_. If the type of _Pointer_ is *OpTypePointer*, then type of the value it points to must be the same as _Result Type_.
 ****
 
-Modifications to the OpenCL.std extended instruction set
---------------------------------------------------------
+== Modifications to the OpenCL.std extended instruction set
 
 Change the pointer naming conventions from:
 
 ****
-* 'pointer(storage)' denotes an *OpTypePointer* which points to the 'storage' *Storage Class*.
-** 'pointer(constant)' denotes an *OpTypePointer* which points to the *UniformConstant* *Storage Class*.
-** 'pointer(generic)' denotes an *OpTypePointer* which points to the *Generic* *Storage Class*.
-** 'pointer(global)' denotes an *OpTypePointer* which points to the *CrossWorkgroup* *Storage Class*.
-** 'pointer(local)' denotes an *OpTypePointer* which points to the *Workgroup* *Storage Class*.
-** 'pointer(private)' denotes an *OpTypePointer* which points to the *Function* *Storage Class*.
+* _pointer(storage)_ denotes an *OpTypePointer* which points to the _storage_ *Storage Class*.
+** _pointer(constant)_ denotes an *OpTypePointer* which points to the *UniformConstant* *Storage Class*.
+** _pointer(generic)_ denotes an *OpTypePointer* which points to the *Generic* *Storage Class*.
+** _pointer(global)_ denotes an *OpTypePointer* which points to the *CrossWorkgroup* *Storage Class*.
+** _pointer(local)_ denotes an *OpTypePointer* which points to the *Workgroup* *Storage Class*.
+** _pointer(private)_ denotes an *OpTypePointer* which points to the *Function* *Storage Class*.
 ****
 
 To:
 
 ****
-* 'pointer(storage)' denotes an *OpTypePointer* or *OpTypeUntypedPointerKHR* which points to the 'storage' *Storage Class*.
-** 'pointer(constant)' denotes an *OpTypePointer* or *OpTypeUntypedPointerKHR* which points to the *UniformConstant* *Storage Class*.
-** 'pointer(generic)' denotes an *OpTypePointer* or *OpTypeUntypedPointerKHR* which points to the *Generic* *Storage Class*.
-** 'pointer(global)' denotes an *OpTypePointer* or *OpTypeUntypedPointerKHR* which points to the *CrossWorkgroup* *Storage Class*.
-** 'pointer(local)' denotes an *OpTypePointer* or *OpTypeUntypedPointerKHR* which points to the *Workgroup* *Storage Class*.
-** 'pointer(private)' denotes an *OpTypePointer* or *OpTypeUntypedPointerKHR* which points to the *Function* *Storage Class*.
+* _pointer(storage)_ denotes an *OpTypePointer* or *OpTypeUntypedPointerKHR* which points to the _storage_ *Storage Class*.
+** _pointer(constant)_ denotes an *OpTypePointer* or *OpTypeUntypedPointerKHR* which points to the *UniformConstant* *Storage Class*.
+** _pointer(generic)_ denotes an *OpTypePointer* or *OpTypeUntypedPointerKHR* which points to the *Generic* *Storage Class*.
+** _pointer(global)_ denotes an *OpTypePointer* or *OpTypeUntypedPointerKHR* which points to the *CrossWorkgroup* *Storage Class*.
+** _pointer(local)_ denotes an *OpTypePointer* or *OpTypeUntypedPointerKHR* which points to the *Workgroup* *Storage Class*.
+** _pointer(private)_ denotes an *OpTypePointer* or *OpTypeUntypedPointerKHR* which points to the *Function* *Storage Class*.
 ****
 
-In the descriptions of the extended instructions, whenever a pointer operand is described as 'pointer(p1, p2, ...)' to 'data types', split the sentence into two as follows:
+In the descriptions of the extended instructions, whenever a pointer operand is described as _pointer(p1, p2, ...)_ to _data types_, split the sentence into two as follows:
 ****
-'operand' must be a 'pointer(p1, ...)'.
-If it is a typed pointer, it must point to 'data types'.
+_operand_ must be a _pointer(p1, ...)_.
+If it is a typed pointer, it must point to _data types_.
 ****
 
 This applies to the following instructions:
 
-* 'ptr' in *fract*
-* 'exp' in *frexp*
-* 'signp' in *lgamma_r*
-* 'iptr' in *modf*
-* 'quo' in *remquo*
-* 'cosval' in *sincos*
-* 'p' in *vloadn*
-* 'p' in *vstoren*
-* 'p' in *vload_half*
-* 'p' in *vload_halfn*
-* 'p' in *vstore_half*
-* 'p' in *vstore_half_r*
-* 'p' in *vstore_halfn*
-* 'p' in *vstore_halfn_r*
-* 'p' in *vloada_halfn*
-* 'p' in *vstorea_halfn*
-* 'p' in *vstorea_halfn_r*
-* 'format' in *printf*
+* _ptr_ in *fract*
+* _exp_ in *frexp*
+* _signp_ in *lgamma_r*
+* _iptr_ in *modf*
+* _quo_ in *remquo*
+* _cosval_ in *sincos*
+* _p_ in *vloadn*
+* _p_ in *vstoren*
+* _p_ in *vload_half*
+* _p_ in *vload_halfn*
+* _p_ in *vstore_half*
+* _p_ in *vstore_half_r*
+* _p_ in *vstore_halfn*
+* _p_ in *vstore_halfn_r*
+* _p_ in *vloada_halfn*
+* _p_ in *vstorea_halfn*
+* _p_ in *vstorea_halfn_r*
+* _format_ in *printf*
 
 In the above instructions any type matching rule that applies to a pointee type is only applied to typed pointers.
 For untyped pointers, the instructions as if the it were an appropriate typed pointer.
 
 Note: *prefetch* should be replaced with <<OpUntypedPrefetchKHR,*OpUntypedPrefetchKHR*>>.
 
-Issues
-------
+== Issues
 
 . Should this extension modify any other extensions? +
 +
@@ -1331,7 +1314,7 @@ This extension modifies:
 *OpUntypedPtrAccessChainKHR* and
 *OpUntypedInBoundsPtrAccessChainKHR* are not strictly necessary.
 *OpUntypedAccessChainKHR* (or *OpUntypedInBoundsAccessChainKHR*) could be used
-in place in all cases by changing the 'Base Type' to be an array instead of
+in place in all cases by changing the _Base Type_ to be an array instead of
 just the element type; however, to simplify implementation transitions these
 instructions are included.
 --
@@ -1347,8 +1330,7 @@ GLSL.std.450 is not modified as the interpolation instructions operate on the
 the version that utilize pointers.
 --
 
-Revision History
-----------------
+== Revision History
 
 [cols="4"]
 |===

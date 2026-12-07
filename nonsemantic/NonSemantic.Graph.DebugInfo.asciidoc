@@ -1,35 +1,29 @@
-SPIR-V Non-Semantic Graph DebugInfo Instructions
-================================================
+= SPIR-V Non-Semantic Graph DebugInfo Instructions
 
 Version 1
 
-Contact
--------
+== Contact
 
 To report problems with this extended instruction set, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
 - Kévin Petit, Arm Ltd.
 - Jan-Harald Fredriksen, Arm Ltd.
 - Derek Lamberti, Arm Ltd.
 - Davide Grohmann, Arm Ltd.
 
-Notice
-------
+== Notice
 
 Copyright (c) 2022-2026 Arm Ltd.
 
-Status
-------
+== Status
 
 Draft.
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -37,8 +31,7 @@ Version
 | Revision           | 1
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This instruction set requires SPIR-V 1.0.
 
@@ -46,8 +39,7 @@ This instruction set requires SPV_KHR_non_semantic_info.
 
 This instruction set requires SPV_ARM_graph.
 
-1. Introduction
----------------
+== 1. Introduction
 
 This document specifies the `NonSemantic.Graph.DebugInfo` extended instruction
 set. This instruction set can be used to record information about the
@@ -57,23 +49,20 @@ Import this extended instruction set using an *OpExtInstImport*
 `NonSemantic.Graph.DebugInfo.<ver>` instruction, where `<ver>` indicates the
 version.
 
-2. Version
-----------
+== 2. Version
 
 This extended instruction set is versioned. The version is specified via the
 import string. It must be an integer between 1 and the version specified at the
 beginning of this instruction set. Differences between the version are
 specified below.
 
-3. Binary Form
---------------
+== 3. Binary Form
 
 The return type for all instructions must be *OpTypeVoid*.
 
 None of the instructions support forward references in their operands.
 
-Instructions
-------------
+== Instructions
 
 [cols="2*1,3*2,1,2*2"]
 |=====
@@ -81,17 +70,17 @@ Instructions
  +
 Describe a graph. +
  +
-'Graph' must be an *OpGraphARM*. +
+_Graph_ must be an *OpGraphARM*. +
  +
-'Name' must be an *OpString* specifying the name of the graph as it appears in the source format. +
+_Name_ must be an *OpString* specifying the name of the graph as it appears in the source format. +
  +
-1+| 7 | 12 | '<id>' +
-'Result Type' | 'Result' +
-'<id>' | '<id>' +
-'Set' | 1 | '<id>' +
-'Graph' |
-'<id>' +
-'Name'
+1+| 7 | 12 | _<id>_ +
+_Result Type_ | _Result_ +
+_<id>_ | _<id>_ +
+_Set_ | 1 | _<id>_ +
+_Graph_ |
+_<id>_ +
+_Name_
 |=====
 
 [cols="2*1,3*2,1,3*2"]
@@ -100,21 +89,21 @@ Describe a graph. +
  +
 Describe an operation. +
  +
-'DebugGraph' must be an the 'Result Id' of a *DebugGraph* instruction specifying the
+_DebugGraph_ must be an the _Result Id_ of a *DebugGraph* instruction specifying the
 graph the operation is a part of. +
  +
-'Name' must be an *OpString* specifying the name of the operation. +
+_Name_ must be an *OpString* specifying the name of the operation. +
  +
-'Instructions' must be the 'Result Id' of instructions within the graph described by 'DebugGraph'. +
+_Instructions_ must be the _Result Id_ of instructions within the graph described by _DebugGraph_. +
  +
-1+| 8+ | 12 | '<id>' +
-'Result Type' | 'Result' +
-'<id>' | '<id>' +
-'Set' | 2 | '<id>' +
-'DebugGraph' | '<id'> +
-'Name' |
-'<id>, <id>, ...' +
-'Instructions'
+1+| 8+ | 12 | _<id>_ +
+_Result Type_ | _Result_ +
+_<id>_ | _<id>_ +
+_Set_ | 2 | _<id>_ +
+_DebugGraph_ | _<id>_ +
+_Name_ |
+_<id>, <id>, ..._ +
+_Instructions_
 |=====
 
 [cols="2*1,3*2,1,3*2"]
@@ -123,28 +112,27 @@ graph the operation is a part of. +
  +
 Describe a tensor. +
  +
-'Tensor' must be an _<id>_ of a value whose type is *OpTypeTensorARM* or a
+_Tensor_ must be an _<id>_ of a value whose type is *OpTypeTensorARM* or a
 composite type whose top-level constituents all are of *OpTypeTensorARM* type.
-If 'Tensor' is a composite, then 'Index' must be present. +
+If _Tensor_ is a composite, then _Index_ must be present. +
  +
-'Name' must be an *OpString* specifying the name of the tensor. +
+_Name_ must be an *OpString* specifying the name of the tensor. +
  +
-'Index' must be a 32-bit unsigned integer and must come from a constant
-instruction. When 'Index' is present, 'Tensor' must be a value of composite
-type and 'Index' specifies the individual constituent being described. +
+_Index_ must be a 32-bit unsigned integer and must come from a constant
+instruction. When _Index_ is present, _Tensor_ must be a value of composite
+type and _Index_ specifies the individual constituent being described. +
  +
-1+| 7+ | 12 | '<id>' +
-'Result Type' | 'Result' +
-'<id>' | '<id>' +
-'Set' | 3 | '<id>' +
-'Tensor' | '<id'> +
-'Name' |
-'Optional <id>' +
-'Index'
+1+| 7+ | 12 | _<id>_ +
+_Result Type_ | _Result_ +
+_<id>_ | _<id>_ +
+_Set_ | 3 | _<id>_ +
+_Tensor_ | _<id>_ +
+_Name_ |
+_Optional <id>_ +
+_Index_
 |=====
 
-Issues
-------
+== Issues
 
 1) Why is this a separate instruction set and not included in
 `NonSemantic.Shader.DebugInfo`? +
@@ -155,8 +143,7 @@ of exploration and makes it easier to deprecate and/or remove functionality
 in the future with a lower impact on the users of `NonSemantic.Shader.DebugInfo`.
  +
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

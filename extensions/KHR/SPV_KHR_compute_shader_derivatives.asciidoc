@@ -1,20 +1,16 @@
-SPV_KHR_compute_shader_derivatives
-==================================
+= SPV_KHR_compute_shader_derivatives
 
-Name Strings
-------------
+== Name Strings
 
 SPV_KHR_compute_shader_derivatives
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
 - Jean-Noe Morissette, Epic Games
 - Daniel Koch, Nvidia
@@ -24,14 +20,12 @@ Contributors
 - Stu Smith, AMD
 - Samuel (Sheng-Wen) Huang, MediaTek
 
-Status
-------
+== Status
 
 - Approved by the SPIR-V Working Group: 2024-06-26
 - Approved by the Khronos Board of Promoters: 2024-08-16
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -39,16 +33,14 @@ Version
 | Revision           | 2
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.3 Revision 2, Unified.
 
 This extension requires SPIR-V 1.0.
 
-Overview
---------
+== Overview
 
 This extension provides a capability to enable derivatives in any
 Execution Model that has defined workgroups. There are two new execution
@@ -62,8 +54,7 @@ and the *Derivative* instructions in Execution Models with defined workgroups
 This SPIR-V extension provides support for the GLSL
 *GL_KHR_compute_shader_derivatives* extension.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -72,8 +63,7 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_KHR_compute_shader_derivatives"
 ----
 
-Modifications to the SPIR-V Specification, Version 1.3
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.3
 
 (Modify Section 2.2.4, Control Flow) ::
 
@@ -192,8 +182,7 @@ execution mode that was specified for the entry point. For these instructions to
 used, one of the derivative group modes must be specified.
 --
 
-Validation Rules
-----------------
+== Validation Rules
 
 An OpExtension must be added to the SPIR-V for validation layers to check
 legal use of this extension:
@@ -207,13 +196,11 @@ OpExtension "SPV_KHR_compute_shader_derivatives"
  * The *DerivativeGroupQuadsKHR* and *DerivativeGroupLinearKHR* execution modes
    can be used on entry points with any Execution Model that has defined workgroups.
 
-Issues
-------
+== Issues
 
 None yet!
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

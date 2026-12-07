@@ -1,32 +1,26 @@
-SPV_NV_linear_swept_spheres
-===========================
+= SPV_NV_linear_swept_spheres
 
-Name Strings
-------------
+== Name Strings
 
 SPV_NV_linear_swept_spheres
 
-Contact
--------
+== Contact
 
 See *Issues* list in the Khronos SPIRV-Registry repository:
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Ashwin Lele, NVIDIA
 - Eric Werness, NVIDIA
 - Vikram Kushwaha, NVIDIA
 - Diego Novillo, NVIDIA
 
-Status
-------
+== Status
 
 - Complete
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -34,8 +28,7 @@ Version
 | Revision           | 2
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.6 Revision 1.
@@ -48,14 +41,12 @@ This extension interacts with SPV_KHR_ray_query.
 
 This extension interacts with SPV_NV_shader_invocation_reorder.
 
-Overview
---------
+== Overview
 
 This extension adds new functionality to support the Vulkan
 VK_NV_ray_tracing_linear_swept_spheres extension in SPIR-V.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -65,8 +56,7 @@ OpExtension "SPV_NV_linear_swept_spheres"
 ----
 
 
-New Capabilities
-----------------
+== New Capabilities
 
 This extension introduces new capabilities:
 
@@ -76,8 +66,7 @@ RayTracingLinearSweptSpheresGeometryNV
 ----
 
 
-New Builtins
-------------
+== New Builtins
 
 Builtins added under the *RayTracingLinearSweptSpheresGeometryNV* capability
 
@@ -95,8 +84,7 @@ HitSpherePositionNV
 HitSphereRadiusNV
 ----
 
-New Instructions
-----------------
+== New Instructions
 
 Instructions added under the *RayTracingSpheresGeometryNV* capability
 
@@ -117,12 +105,11 @@ OpHitObjectGetLSSRadiiNV
 OpHitObjectIsLSSHitNV
 OpRayQueryGetIntersectionLSSPositionsNV
 OpRayQueryGetIntersectionLSSRadiiNV
-OpRayQueryGetIntersectionLSSHitValueNV 
-OpRayQueryIsLSSHitNV 
+OpRayQueryGetIntersectionLSSHitValueNV
+OpRayQueryIsLSSHitNV
 ----
 
-Modifications to the SPIR-V Specification
------------------------------------------
+== Modifications to the SPIR-V Specification
 
 (Modify Section 3.21, Builtin, adding rows to the Builtin table) ::
 +
@@ -198,19 +185,19 @@ See the Ray Primitive Culling section in the Vulkan API specification.
  +
  Returns object space position of sphere primitive as encoded in the hit object. +
  +
- 'Result' is object space position of sphere primitive. +
+ _Result_ is object space position of sphere primitive. +
  +
- 'Result Type' must be a 32-bit 'floating-point type' 3-component vector. +
+ _Result Type_ must be a 32-bit _floating-point type_ 3-component vector. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
 1+|Capability: +
 *RayTracingSpheresGeometryNV*
 | 4 | 5432
-| '<id>' 'Result Type'
-| '<id>' 'Result' 
-| '<id>' 'Hit Object'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Hit Object_
 |======
 
 [cols="5*1"]
@@ -219,19 +206,19 @@ See the Ray Primitive Culling section in the Vulkan API specification.
  +
  Returns sphere radius of sphere primitive as encoded in the hit object. +
  +
- 'Result' is radius of sphere primitive. +
+ _Result_ is radius of sphere primitive. +
  +
- 'Result Type' must be a 32-bit 'floating-point type' scalar. +
+ _Result Type_ must be a 32-bit _floating-point type_ scalar. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
 1+|Capability: +
 *RayTracingSpheresGeometryNV*
 | 4 | 5433
-| '<id>' 'Result Type'
-| '<id>' 'Result' 
-| '<id>' 'Hit Object'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Hit Object_
 |======
 
 [cols="5*1"]
@@ -240,20 +227,20 @@ See the Ray Primitive Culling section in the Vulkan API specification.
  +
  Returns object space positions of endcaps of LSS primitive as encoded in the hit object. +
  +
- 'Result' is object space positions of LSS primitive. +
+ _Result_ is object space positions of LSS primitive. +
  +
- 'Result Type' must be an array with a Length of 2, and an Element Type that is a vector type with a Component Type that is a 
- '32-bit floating-point' type and a Component Count of 3. +
+ _Result Type_ must be an array with a Length of 2, and an Element Type that is a vector type with a Component Type that is a
+ _32-bit floating-point_ type and a Component Count of 3. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
 1+|Capability: +
 *RayTracingLinearSweptSpheresGeometryNV*
 | 4 | 5434
-| '<id>' 'Result Type'
-| '<id>' 'Result' 
-| '<id>' 'Hit Object'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Hit Object_
 |======
 
 [cols="5*1"]
@@ -262,19 +249,19 @@ See the Ray Primitive Culling section in the Vulkan API specification.
  +
  Returns radii of endcaps of LSS primitive as encoded in the hit object. +
  +
- 'Result' is radii of endcaps of LSS primitive. +
+ _Result_ is radii of endcaps of LSS primitive. +
  +
- 'Result Type' must be an array with a Length of 2, and an Element Type that is a '32-bit floating-point' type scalar. +
+ _Result Type_ must be an array with a Length of 2, and an Element Type that is a _32-bit floating-point_ type scalar. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
 1+|Capability: +
 *RayTracingLinearSweptSpheresGeometryNV*
 | 4 | 5435
-| '<id>' 'Result Type'
-| '<id>' 'Result' 
-| '<id>' 'Hit Object'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Hit Object_
 |======
 
 [cols="5*1"]
@@ -283,19 +270,19 @@ See the Ray Primitive Culling section in the Vulkan API specification.
  +
  Returns a boolean indicating if hit is with sphere primitive as encoded in the hit object. +
  +
- 'Result' is 'true' if hit is with sphere primitive, 'false' otherwise. +
+ _Result_ is _true_ if hit is with sphere primitive, _false_ otherwise. +
  +
- 'Result Type' must be a 'boolean' type scalar. +
+ _Result Type_ must be a _boolean_ type scalar. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
 1+|Capability: +
 *RayTracingSpheresGeometryNV*
 | 4 | 5436
-| '<id>' 'Result Type'
-| '<id>' 'Result' 
-| '<id>' 'Hit Object'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Hit Object_
 |======
 
 [cols="5*1"]
@@ -304,19 +291,19 @@ See the Ray Primitive Culling section in the Vulkan API specification.
  +
  Returns a boolean indicating if hit is with LSS primitive as encoded in the hit object. +
  +
- 'Result' is 'true' if hit is with LSS primitive, 'false' otherwise. +
+ _Result_ is _true_ if hit is with LSS primitive, _false_ otherwise. +
  +
- 'Result Type' must be a 'boolean' type scalar. +
+ _Result Type_ must be a _boolean_ type scalar. +
  +
- 'Hit Object' is a pointer to the hit object. +
+ _Hit Object_ is a pointer to the hit object. +
  +
  This instruction is allowed only in *RayGenerationKHR*, *ClosestHitKHR* and *MissKHR* execution models. +
 1+|Capability: +
 *RayTracingLinearSweptSpheresGeometryNV*
 | 4 | 5437
-| '<id>' 'Result Type'
-| '<id>' 'Result' 
-| '<id>' 'Hit Object'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Hit Object_
 |======
 
 :RayQueryUrl: https://github.com/KhronosGroup/SPIRV-Registry/blob/main/extensions/KHR/SPV_KHR_ray_query.asciidoc
@@ -330,30 +317,30 @@ See the Ray Primitive Culling section in the Vulkan API specification.
  +
  Returns the object space position of sphere primitive at the current intersection. +
  +
- 'Result' is the returned sphere position. +
+ _Result_ is the returned sphere position. +
  +
- 'Result Type' must be a 32-bit 'floating-point type' 3-component vector. +
+ _Result Type_ must be a 32-bit _floating-point type_ 3-component vector. +
  +
- 'Intersection' must be the <id> of a 'constant instruction' with a 32-bit scalar 'integer type'. +
+ _Intersection_ must be the <id> of a _constant instruction_ with a 32-bit scalar _integer type_. +
  +
- 'Intersection' identifies which intersection values should be returned for, either the current candidate or the
+ _Intersection_ identifies which intersection values should be returned for, either the current candidate or the
  closest recorded hit so far; see {RayQueryUrl}#ray_query_intersection[Ray Query Intersection]. +
  +
- 'Ray Query' is a pointer to the ray query object. +
+ _Ray Query_ is a pointer to the ray query object. +
  +
- If 'Intersection' is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
+ If _Intersection_ is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
  was not executed on the same ray query object, or if the last value returned by such an execution of *OpRayQueryProceedKHR* was not true.
  +
  +
- If 'Intersection' is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
+ If _Intersection_ is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
  intersection (see *OpRayQueryCommittedTypeKHR*).
 1+|Capability: +
 *RayTracingSpheresGeometryNV*
 | 5 | 5427
-| '<id>' 'Result Type'
-| '<id>' 'Result'
-| '<id>' 'Ray Query'
-| '<id>' 'Intersection'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Ray Query_
+| _<id>_ _Intersection_
 |======
 
 [cols="6*1"]
@@ -362,30 +349,30 @@ See the Ray Primitive Culling section in the Vulkan API specification.
  +
  Returns the radius of the sphere primitive at the current intersection. +
  +
- 'Result' is the returned sphere radius. +
+ _Result_ is the returned sphere radius. +
  +
- 'Result Type' must be a 32-bit 'floating-point type' scalar. +  
+ _Result Type_ must be a 32-bit _floating-point type_ scalar. +
  +
- 'Intersection' must be the <id> of a 'constant instruction' with a 32-bit scalar 'integer type'. +
+ _Intersection_ must be the <id> of a _constant instruction_ with a 32-bit scalar _integer type_. +
  +
- 'Intersection' identifies which intersection values should be returned for, either the current candidate or the
+ _Intersection_ identifies which intersection values should be returned for, either the current candidate or the
  closest recorded hit so far; see {RayQueryUrl}#ray_query_intersection[Ray Query Intersection]. +
  +
- 'Ray Query' is a pointer to the ray query object. +
+ _Ray Query_ is a pointer to the ray query object. +
  +
- If 'Intersection' is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
+ If _Intersection_ is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
  was not executed on the same ray query object, or if the last value returned by such an execution of *OpRayQueryProceedKHR* was not true.
  +
  +
- If 'Intersection' is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
+ If _Intersection_ is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
  intersection (see *OpRayQueryCommittedTypeKHR*).
 1+|Capability: +
 *RayTracingSpheresGeometryNV*
 | 5 | 5428
-| '<id>' 'Result Type'
-| '<id>' 'Result'
-| '<id>' 'Ray Query'
-| '<id>' 'Intersection'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Ray Query_
+| _<id>_ _Intersection_
 |======
 
 [cols="6*1"]
@@ -394,30 +381,30 @@ See the Ray Primitive Culling section in the Vulkan API specification.
  +
  Returns the positions of encaps of the LSS primitive at the current intersection. +
  +
- 'Result' is the returned LSS primitive endcap positions. +
+ _Result_ is the returned LSS primitive endcap positions. +
  +
- 'Result Type' must be an array with a 'Length' of 2, and an 'Element Type' that is a vector type with a 'Component Type' that is a 32-bit 'floating-point type' and a 'Component Count' of 3. +
+ _Result Type_ must be an array with a _Length_ of 2, and an _Element Type_ that is a vector type with a _Component Type_ that is a 32-bit _floating-point type_ and a _Component Count_ of 3. +
  +
- 'Intersection' must be the <id> of a 'constant instruction' with a 32-bit scalar 'integer type'. +
+ _Intersection_ must be the <id> of a _constant instruction_ with a 32-bit scalar _integer type_. +
  +
- 'Intersection' identifies which intersection values should be returned for, either the current candidate or the
+ _Intersection_ identifies which intersection values should be returned for, either the current candidate or the
  closest recorded hit so far; see {RayQueryUrl}#ray_query_intersection[Ray Query Intersection]. +
  +
- 'Ray Query' is a pointer to the ray query object. +
+ _Ray Query_ is a pointer to the ray query object. +
  +
- If 'Intersection' is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
+ If _Intersection_ is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
  was not executed on the same ray query object, or if the last value returned by such an execution of *OpRayQueryProceedKHR* was not true.
  +
  +
- If 'Intersection' is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
+ If _Intersection_ is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
  intersection (see *OpRayQueryCommittedTypeKHR*).
 1+|Capability: +
 *RayTracingLinearSweptSpheresGeometryNV*
 | 5 | 5429
-| '<id>' 'Result Type'
-| '<id>' 'Result'
-| '<id>' 'Ray Query'
-| '<id>' 'Intersection'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Ray Query_
+| _<id>_ _Intersection_
 |======
 
 [cols="6*1"]
@@ -426,30 +413,30 @@ See the Ray Primitive Culling section in the Vulkan API specification.
  +
  Returns the radii of endcaps of the LSS primitive at the current intersection. +
  +
- 'Result' is the returned LSS primitive endcap radii. +
+ _Result_ is the returned LSS primitive endcap radii. +
  +
- 'Result Type' must be an array with a 'Length' of 2, and an 'Element Type' that is a 32-bit 'floating-point type' scalar. +
+ _Result Type_ must be an array with a _Length_ of 2, and an _Element Type_ that is a 32-bit _floating-point type_ scalar. +
  +
- 'Intersection' must be the <id> of a 'constant instruction' with a 32-bit scalar 'integer type'. +
+ _Intersection_ must be the <id> of a _constant instruction_ with a 32-bit scalar _integer type_. +
  +
- 'Intersection' identifies which intersection values should be returned for, either the current candidate or the
+ _Intersection_ identifies which intersection values should be returned for, either the current candidate or the
  closest recorded hit so far; see {RayQueryUrl}#ray_query_intersection[Ray Query Intersection]. +
  +
- 'Ray Query' is a pointer to the ray query object. +
+ _Ray Query_ is a pointer to the ray query object. +
  +
- If 'Intersection' is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
+ If _Intersection_ is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
  was not executed on the same ray query object, or if the last value returned by such an execution of *OpRayQueryProceedKHR* was not true.
  +
  +
- If 'Intersection' is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
+ If _Intersection_ is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
  intersection (see *OpRayQueryCommittedTypeKHR*).
 1+|Capability: +
 *RayTracingLinearSweptSpheresGeometryNV*
 | 5 | 5430
-| '<id>' 'Result Type'
-| '<id>' 'Result'
-| '<id>' 'Ray Query'
-| '<id>' 'Intersection'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Ray Query_
+| _<id>_ _Intersection_
 |======
 
 [cols="6*1"]
@@ -458,30 +445,30 @@ See the Ray Primitive Culling section in the Vulkan API specification.
  +
  Returns the floating point parametric value at hit for LSS primitive at the current intersection. +
  +
- 'Result' is the returned floating point value.
+ _Result_ is the returned floating point value.
  +
- 'Result Type' must be a 32-bit 'floating-point type' scalar. +
+ _Result Type_ must be a 32-bit _floating-point type_ scalar. +
  +
- 'Intersection' must be the <id> of a 'constant instruction' with a 32-bit scalar 'integer type'. +
+ _Intersection_ must be the <id> of a _constant instruction_ with a 32-bit scalar _integer type_. +
  +
- 'Intersection' identifies which intersection values should be returned for, either the current candidate or the
+ _Intersection_ identifies which intersection values should be returned for, either the current candidate or the
  closest recorded hit so far; see {RayQueryUrl}#ray_query_intersection[Ray Query Intersection]. +
  +
- 'Ray Query' is a pointer to the ray query object. +
+ _Ray Query_ is a pointer to the ray query object. +
  +
- If 'Intersection' is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
+ If _Intersection_ is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
  was not executed on the same ray query object, or if the last value returned by such an execution of *OpRayQueryProceedKHR* was not true.
  +
  +
- If 'Intersection' is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
+ If _Intersection_ is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
  intersection (see *OpRayQueryCommittedTypeKHR*).
 1+|Capability: +
 *RayTracingLinearSweptSpheresGeometryNV*
 | 5 | 5431
-| '<id>' 'Result Type'
-| '<id>' 'Result'
-| '<id>' 'Ray Query'
-| '<id>' 'Intersection'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Ray Query_
+| _<id>_ _Intersection_
 |======
 
 [cols="6*1"]
@@ -490,30 +477,30 @@ See the Ray Primitive Culling section in the Vulkan API specification.
  +
  Returns a boolean indicating hit with a sphere primitive at the current intersection. +
  +
- 'Result' is the 'true' if hit is with sphere primitive, 'false' otherwise +
+ _Result_ is the _true_ if hit is with sphere primitive, _false_ otherwise +
  +
- 'Result Type' must be a 'boolean' type scalar. +
+ _Result Type_ must be a _boolean_ type scalar. +
  +
- 'Intersection' must be the <id> of a 'constant instruction' with a 32-bit scalar 'integer type'. +
+ _Intersection_ must be the <id> of a _constant instruction_ with a 32-bit scalar _integer type_. +
  +
- 'Intersection' identifies which intersection values should be returned for, either the current candidate or the
+ _Intersection_ identifies which intersection values should be returned for, either the current candidate or the
  closest recorded hit so far; see <<ray_query_intersection, Ray Query Intersection>>. +
  +
- 'Ray Query' is a pointer to the ray query object. +
+ _Ray Query_ is a pointer to the ray query object. +
  +
- If 'Intersection' is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
+ If _Intersection_ is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
  was not executed on the same ray query object, or if the last value returned by such an execution of *OpRayQueryProceedKHR* was not true.
  +
  +
- If 'Intersection' is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
+ If _Intersection_ is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
  intersection (see *OpRayQueryCommittedTypeKHR*).
 1+|Capability: +
 *RayTracingSpheresGeometryNV*
 | 5 | 5438
-| '<id>' 'Result Type'
-| '<id>' 'Result'
-| '<id>' 'Ray Query'
-| '<id>' 'Intersection'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Ray Query_
+| _<id>_ _Intersection_
 |======
 
 [cols="6*1"]
@@ -522,30 +509,30 @@ See the Ray Primitive Culling section in the Vulkan API specification.
  +
  Returns a boolean indicating hit with a LSS primitive at the current intersection. +
  +
- 'Result' is the 'true' if hit is with LSS primitive, 'false' otherwise. +
+ _Result_ is the _true_ if hit is with LSS primitive, _false_ otherwise. +
  +
- 'Result Type' must be a 'boolean' type scalar. +
+ _Result Type_ must be a _boolean_ type scalar. +
  +
- 'Intersection' must be the <id> of a 'constant instruction' with a 32-bit scalar 'integer type'. +
+ _Intersection_ must be the <id> of a _constant instruction_ with a 32-bit scalar _integer type_. +
  +
- 'Intersection' identifies which intersection values should be returned for, either the current candidate or the
+ _Intersection_ identifies which intersection values should be returned for, either the current candidate or the
  closest recorded hit so far; see {RayQueryUrl}#ray_query_intersection[Ray Query Intersection]. +
  +
- 'Ray Query' is a pointer to the ray query object. +
+ _Ray Query_ is a pointer to the ray query object. +
  +
- If 'Intersection' is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
+ If _Intersection_ is *RayQueryCandidateIntersectionKHR*, behavior is undefined if *OpRayQueryProceedKHR*
  was not executed on the same ray query object, or if the last value returned by such an execution of *OpRayQueryProceedKHR* was not true.
  +
  +
- If 'Intersection' is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
+ If _Intersection_ is *RayQueryCommittedIntersectionKHR*, behavior is undefined if there is no current committed
  intersection (see *OpRayQueryCommittedTypeKHR*).
 1+|Capability: +
 *RayTracingLinearSweptSpheresGeometryNV*
 | 5 | 5439
-| '<id>' 'Result Type'
-| '<id>' 'Result'
-| '<id>' 'Ray Query'
-| '<id>' 'Intersection'
+| _<id>_ _Result Type_
+| _<id>_ _Result_
+| _<id>_ _Ray Query_
+| _<id>_ _Intersection_
 |======
 
 (Modify Section 2.16.1, Universal Validation Rules) ::
@@ -574,8 +561,7 @@ to include:
 * <<OpRayQueryIsSphereHitNV,*OpRayQueryIsSphereHitNV*>>
 ====
 
-Validation Rules
-----------------
+== Validation Rules
 
 An OpExtension must be added to the SPIR-V for validation layers to check
 legal use of this extension:
@@ -584,15 +570,13 @@ legal use of this extension:
 OpExtension "SPV_NV_linear_swept_spheres"
 ----
 
-Interactions with SPV_KHR_ray_tracing
--------------------------------------
+== Interactions with SPV_KHR_ray_tracing
 
 Builtins *HitIsSphereNV*, *HitIsLSSNV*, *HitSpherePositionNV*
 *HitSphereRadiusNV*, *HitLSSPositionsNV*,
 *HitLSSRadiiNV* are supported only if SPV_KHR_ray_tracing is supported.
 
-Interactions with SPV_KHR_ray_query
------------------------------------
+== Interactions with SPV_KHR_ray_query
 
 *OpRayQueryGetIntersectionSpherePositionNV*, *OpRayQueryGetIntersectionSphereRadiusNV*,
 *OpRayQueryGetIntersectionLSSPositionsNV*, *OpRayQueryGetIntersectionLSSRadiiNV*,
@@ -600,21 +584,18 @@ Interactions with SPV_KHR_ray_query
 *OpRayQueryIsLSSHitNV* are supported only if SPV_KHR_ray_query is supported.
 
 
-Interactions with SPV_NV_shader_invocation_reorder
---------------------------------------------------
+== Interactions with SPV_NV_shader_invocation_reorder
 
 *OpHitObjectGetSpherePositionNV*, *OpHitObjectGetSphereRadiusNV*,*OpHitObjectGetLSSPositionsNV*,
 *OpHitObjectGetLSSRadiiNV*, *OpHitObjectIsSphereHitNV*,
 *OpHitObjectIsLSSHitNV* are supported only if SPV_NV_shader_invocation_reorder is supported.
 
 
-Issues
-------
+== Issues
 
 None
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,20"]
 [grid="rows"]

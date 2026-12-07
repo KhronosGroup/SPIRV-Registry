@@ -1,32 +1,26 @@
-Arm Experimental ML Operations Instructions
-===========================================
+= Arm Experimental ML Operations Instructions
 
 Revision 1
 
-Contact
--------
+== Contact
 
 To report problems with this extended instruction set, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
 - Kévin Petit, Arm Ltd.
 
-Notice
-------
+== Notice
 
 Copyright (c) 2025 Arm Ltd.
 
-Status
-------
+== Status
 
 Unratified extended instruction set.
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -34,13 +28,11 @@ Version
 | Revision           | 1
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This instruction set requires SPIR-V 1.0.
 
-1. Introduction
----------------
+== 1. Introduction
 
 This specifies the Arm.ExperimentalMLOperations extended instruction set. It
 provides a mechanism to encode experimental ML operations in SPIR-V modules.
@@ -49,16 +41,14 @@ Import this extended instruction set using an *OpExtInstImport*
 `Arm.ExperimentalMLOperations.<ver>` instruction, where `<ver>` indicates the
 version.
 
-2. Version
-----------
+== 2. Version
 
 This extended instruction set is versioned. The version is specified via the
 import string. It must be an integer between 1 and the version specified at the
 beginning of this instruction set. Differences between the version are
 specified below.
 
-3. Binary Form
---------------
+== 3. Binary Form
 
 [cols="3"]
 |=====
@@ -66,24 +56,22 @@ specified below.
  +
 Call an experimental ML operation. +
  +
-'Opcode' is a literal integer that specifies the operation being called. +
+_Opcode_ is a literal integer that specifies the operation being called. +
  +
-'Parameters' provides zero or more '<id>' operands, as required by the
+_Parameters_ provides zero or more _<id>_ operands, as required by the
 operation being called. +
  +
-1+| 0 | 'Literal' +
-'Opcode' |
-Optional '<id>', '<id>', ... +
-'Parameters'
+1+| 0 | _Literal_ +
+_Opcode_ |
+Optional _<id>_, _<id>_, ... +
+_Parameters_
 |=====
 
-Issues
-------
+== Issues
 
 None.
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

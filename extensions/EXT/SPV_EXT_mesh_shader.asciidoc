@@ -1,19 +1,15 @@
-SPV_EXT_mesh_shader
-===================
+= SPV_EXT_mesh_shader
 
-Name Strings
-------------
+== Name Strings
 
 SPV_EXT_mesh_shader
 
-Contact
--------
+== Contact
 
 See *Issues* list in the Khronos SPIRV-Registry repository:
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Daniel Koch, NVIDIA
 - Christoph Kubisch, NVIDIA
@@ -26,15 +22,13 @@ Contributors
 - Pankaj Mistry, NVIDIA
 - Alan Baker, Google
 
-Status
-------
+== Status
 
 - Complete
 - Approved by the SPIR-V Working Group: 2025-03-12
 - Approved by the Khronos Board of Promoters: 2025-04-25
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -42,8 +36,7 @@ Version
 | Revision           | 8
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.5 Revision 5.
@@ -63,8 +56,7 @@ This extension interacts with SPIR-V 1.2 (LocalSizeId).
 This extension interacts with SPIR-V 1.3 and
 SPV_KHR_shader_draw_parameters (DrawIndex).
 
-Overview
---------
+== Overview
 
 This extension adds new functionality to support the Vulkan
 VK_EXT_mesh_shader extension in SPIR-V. It adds two new programmable shader
@@ -72,8 +64,7 @@ types, task and mesh shaders, which are used instead of the standard
 programmable vertex processing pipeline. Both new shader types have execution
 environments similar to that of compute shaders.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -82,8 +73,7 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_EXT_mesh_shader"
 ----
 
-New Execution Models
---------------------
+== New Execution Models
 
 This extension introduces new execution models:
 
@@ -92,8 +82,7 @@ TaskEXT
 MeshEXT
 ----
 
-New Capabilities
-----------------
+== New Capabilities
 
 This extension introduces a new capability:
 
@@ -101,8 +90,7 @@ This extension introduces a new capability:
 MeshShadingEXT
 ----
 
-New Execution Modes
--------------------
+== New Execution Modes
 
 Execution Modes added under the *MeshShadingEXT* capability:
 
@@ -112,8 +100,7 @@ OutputTrianglesEXT
 OutputPrimitivesEXT
 ----
 
-New Storage Classes
--------------------
+== New Storage Classes
 
 Storage Classes added under the *MeshShadingEXT* capability:
 
@@ -121,8 +108,7 @@ Storage Classes added under the *MeshShadingEXT* capability:
 TaskPayloadWorkgroupEXT
 ----
 
-New Decorations
----------------
+== New Decorations
 
 Decorations added under the *MeshShadingEXT* capability:
 
@@ -130,8 +116,7 @@ Decorations added under the *MeshShadingEXT* capability:
 PerPrimitiveEXT
 ----
 
-New BuiltIns
-------------
+== New BuiltIns
 
 BuiltIns added under the *MeshShadingEXT* capability:
 
@@ -143,8 +128,7 @@ CullPrimitiveEXT
 ----
 
 
-New Instructions
-----------------
+== New Instructions
 
 Instructions added under the *MeshShadingEXT* capability:
 
@@ -153,8 +137,7 @@ OpEmitMeshTasksEXT
 OpSetMeshOutputsEXT
 ----
 
-Modifications to the SPIR-V Specification
------------------------------------------
+== Modifications to the SPIR-V Specification
 (Modify Section 2.2.5, Control Flow)::
 Add *OpEmitMeshTasksEXT* to the list of Termination Instructions.
 
@@ -242,8 +225,8 @@ Only valid with the *MeshEXT* Execution Model.
 For the mesh stage, the maximum number of primitives the shader will ever emit
 for the invocation group.
 Only valid with the *MeshEXT* Execution Model.
-| *MeshShadingEXT* | <<Literal_Number,'Literal Number'>> +
-'Primitive count'
+| *MeshShadingEXT* | <<Literal_Number,_Literal Number_>> +
+_Primitive count_
 |====
 --
 
@@ -254,18 +237,18 @@ Only valid with the *MeshEXT* Execution Model.
 |====
 2+^.^| Execution Mode | Enabling Capabilities 3+<.^| Extra Operands
 | 17 | *LocalSize* +
-Indicates the workgroup size in the 'x', 'y', and 'z' dimensions.
+Indicates the workgroup size in the _x_, _y_, and _z_ dimensions.
 Only valid with the *GLCompute*, *TaskEXT*, *MeshEXT* or *Kernel* Execution
 Models.
-| | <<Literal_Number,'Literal Number'>> +
-'x size' | <<Literal_Number,'Literal Number'>> +
-'y size' | <<Literal_Number,'Literal Number'>> +
-'z size'
+| | <<Literal_Number,_Literal Number_>> +
+_x size_ | <<Literal_Number,_Literal Number_>> +
+_y size_ | <<Literal_Number,_Literal Number_>> +
+_z size_
 .4+| 26 | *OutputVertices* +
 Only valid with the *Geometry*, *TessellationControl*,
 *TessellationEvaluation*, or *MeshEXT* Execution Models. | 3+|
-<<Literal_Number,'Literal Number'>> +
-'Vertex count'
+<<Literal_Number,_Literal Number_>> +
+_Vertex count_
 | For a geometry stage, the maximum number of vertices the shader will
 ever emit in a single <<Invocation,invocation>>.
 | *Geometry* 3+|
@@ -277,17 +260,17 @@ the number of times the tessellation control shader is invoked.
 for the invocation group.
 | *MeshShadingEXT* 3+|
 | 27 | *OutputPoints* +
-Stage output primitive is 'points'.
+Stage output primitive is _points_.
 Only valid with the *Geometry* and *MeshEXT* Execution Models.
 | *Geometry*, *MeshShadingEXT* 3+|
 | 38 | *LocalSizeId* +
 Same as *LocalSize*, but using <id> operands instead of literals.
 Only valid with the *GLCompute*, *TaskEXT*, *MeshEXT* or *Kernel* Execution
 Models.
-| <<Unified, Missing before>> *version 1.2*. | '<id>' +
-'x size' | '<id>' +
-'y size' | '<id>' +
-'z size'
+| <<Unified, Missing before>> *version 1.2*. | _<id>_ +
+_x size_ | _<id>_ +
+_y size_ | _<id>_ +
+_z size_
 |====
 --
 
@@ -498,12 +481,12 @@ Uses the *TaskEXT* or *MeshEXT* Execution Models.
 Defines the grid size of subsequent mesh shader workgroups to generate
 upon completion of the task shader workgroup. +
  +
-'Group Count X Y Z' must each be a 32-bit unsigned integer value.
+_Group Count X Y Z_ must each be a 32-bit unsigned integer value.
 They configure the number of local workgroups in each respective dimensions
 for the launch of child mesh tasks. See Vulkan API specification for more detail. +
  +
-'Payload' is an optional pointer to the payload structure to pass to the generated mesh shader invocations.
-'Payload' must be the result of an *OpVariable* with a storage class of *TaskPayloadWorkgroupEXT*. +
+_Payload_ is an optional pointer to the payload structure to pass to the generated mesh shader invocations.
+_Payload_ must be the result of an *OpVariable* with a storage class of *TaskPayloadWorkgroupEXT*. +
  +
 The arguments are taken from the first invocation in each workgroup.
 Behaviour is undefined if any invocation terminates without executing this instruction,
@@ -512,8 +495,8 @@ or if any invocation executes this instruction in non-uniform control flow.
 
 This instruction also serves as an *OpControlBarrier* instruction, and also
 performs and adheres to the description and semantics of an *OpControlBarrier*
-instruction with the 'Execution' and 'Memory' operands set to *Workgroup* and
-the 'Semantics' operand set to a combination of *WorkgroupMemory* and
+instruction with the _Execution_ and _Memory_ operands set to *Workgroup* and
+the _Semantics_ operand set to a combination of *WorkgroupMemory* and
 *AcquireRelease*.
 
 
@@ -525,12 +508,12 @@ This instruction must be the last instruction in a block. +
 This instruction is only valid in the *TaskEXT* Execution Model.
 |<<Capability,Capability>>: +
 *MeshShadingEXT*
-| 4 + variable | 5294 | '<id>' +
-'Group Count X' | '<id>' +
-'Group Count Y' | '<id>' +
-'Group Count Z' | Optional +
-'<id>' +
-'Payload'
+| 4 + variable | 5294 | _<id>_ +
+_Group Count X_ | _<id>_ +
+_Group Count Y_ | _<id>_ +
+_Group Count Z_ | Optional +
+_<id>_ +
+_Payload_
 |=====
 
 [cols="1,1,2*3",width="100%"]
@@ -540,10 +523,10 @@ This instruction is only valid in the *TaskEXT* Execution Model.
 Sets the actual output size of the primitives and vertices that the mesh shader
 workgroup will emit upon completion. +
  +
-'Vertex Count' must be a 32-bit unsigned integer value.
+_Vertex Count_ must be a 32-bit unsigned integer value.
 It defines the array size of per-vertex outputs. +
  +
-'Primitive Count' must a 32-bit unsigned integer value.
+_Primitive Count_ must a 32-bit unsigned integer value.
 It defines the array size of per-primitive outputs. +
  +
 The arguments are taken from the first invocation in each workgroup.
@@ -555,14 +538,13 @@ by this instruction. +
 This instruction is only valid in the *MeshEXT* Execution Model.
 |<<Capability,Capability>>: +
 *MeshShadingEXT*
-| 3 | 5295 | '<id>' +
-'Vertex Count' | '<id>' +
-'Primitive Count'
+| 3 | 5295 | _<id>_ +
+_Vertex Count_ | _<id>_ +
+_Primitive Count_
 |=====
 --
 
-Validation Rules
-----------------
+== Validation Rules
 
 An OpExtension must be added to the SPIR-V for validation layers to check
 legal use of this extension:
@@ -571,8 +553,7 @@ legal use of this extension:
 OpExtension "SPV_EXT_mesh_shader"
 ----
 
-Issues
-------
+== Issues
 1) Can there be more then one OpVariable with storage class TaskPayloadWorkgroupEXT?
 
 *Answer*: OpEmitMeshTasksEXT has a optional operand "payload". There can be at most
@@ -591,8 +572,7 @@ is allowed as part of interface of a OpEntryPoint.
 To support this requirement in OpEntryPoint, SPIR-V version has to 1.4 or above.
 
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

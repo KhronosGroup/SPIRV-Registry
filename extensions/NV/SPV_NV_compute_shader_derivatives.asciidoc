@@ -1,31 +1,25 @@
-SPV_NV_compute_shader_derivatives
-=================================
+= SPV_NV_compute_shader_derivatives
 
-Name Strings
-------------
+== Name Strings
 
 SPV_NV_compute_shader_derivatives
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Daniel Koch, NVIDIA
 - John Kessenich, Google
 
-Status
-------
+== Status
 
 - Complete
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -33,16 +27,14 @@ Version
 | Revision           | 1
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.3 Revision 2, Unified.
 
 This extension requires SPIR-V 1.0.
 
-Overview
---------
+== Overview
 
 This extension provides a capability to enable derivatives in the *GLCompute*
 Execution Model. There are two new execution modes added which specify
@@ -55,8 +47,7 @@ and the *Derivative* instructions in the *GLCompute* Execution Model.
 This SPIR-V extension provides support for the GLSL
 *GL_NV_compute_shader_derivatives* extension.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -65,8 +56,7 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_NV_compute_shader_derivatives"
 ----
 
-Modifications to the SPIR-V Specification, Version 1.3
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.3
 
 (Modify Section 2.2.4, Control Flow) ::
 
@@ -181,8 +171,7 @@ execution mode that was specified for the entry point. If neither derivative gro
 mode was specified, the derivatives return zero.
 --
 
-Validation Rules
-----------------
+== Validation Rules
 
 An OpExtension must be added to the SPIR-V for validation layers to check
 legal use of this extension:
@@ -196,13 +185,11 @@ OpExtension "SPV_NV_compute_shader_derivatives"
  * The *DerivativeGroupQuadsNV* and *DerivativeGroupLinearNV* execution modes
    can only be used on entry points with an execution model of *GLCompute*
 
-Issues
-------
+== Issues
 
 None yet!
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

@@ -1,31 +1,25 @@
-SPV_EXT_shader_subgroup_partitioned
-===================================
+= SPV_EXT_shader_subgroup_partitioned
 
-Name Strings
-------------
+== Name Strings
 
 SPV_EXT_shader_subgroup_partitioned
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Jeff Bolz, NVIDIA
 
-Status
-------
+== Status
 
 - Approved by the SPIR-V Working Group: 2025-12-03
 - Approved by the Khronos Board of Promoters: 2025-01-16
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -33,8 +27,7 @@ Version
 | Revision           | 1
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.6 Revision 6.
@@ -44,8 +37,7 @@ This extension requires SPIR-V 1.3.
 This extension provides SPIR-V support for the GL_NV_shader_subgroup_partitioned
 GLSL extension.
 
-Overview
---------
+== Overview
 
 This extension adds new subgroup functionality to support the Vulkan
 GL_NV_shader_subgroup_partitioned GLSL extension.
@@ -61,8 +53,7 @@ select the partitioned reduce/scan functionality.
 *GroupNonUniformPartitionedEXT* is a capability that indicates a module
 uses these new features.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, at least one of the following
 *OpExtension* strings must must be present in the module:
@@ -72,8 +63,7 @@ OpExtension "SPV_EXT_shader_subgroup_partitioned"
 OpExtension "SPV_NV_shader_subgroup_partitioned"
 ----
 
-New Capabilities
-----------------
+== New Capabilities
 
 This extension introduces the following new capabilities:
 
@@ -81,25 +71,21 @@ This extension introduces the following new capabilities:
 GroupNonUniformPartitionedEXT
 ----
 
-New Decorations
----------------
+== New Decorations
 
 None
 
-New Builtins
-------------
+== New Builtins
 
 None.
 
-New Instructions
-----------------
+== New Instructions
 
 ----
 OpGroupNonUniformPartitionEXT
 ----
 
-Token Number Assignments
-------------------------
+== Token Number Assignments
 
 [options="header",width="75%"]
 [cols="50%,20%,30%"]
@@ -113,8 +99,7 @@ Token Number Assignments
 | *PartitionedExclusiveScanEXT*                   |  8    | GroupOperation
 |====
 
-Modifications to the SPIR-V Specification, Version 1.3
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.3
 
 (Add to the table in 3.28, Group Operation):
 
@@ -166,17 +151,17 @@ the partition have the same value of _value_. For any two invocations in
 different subsets of the partition, either their values of _value_ must not be
 equal or one must be a floating point NaN. +
  +
-'Value' must be a scalar or vector type. +
+_Value_ must be a scalar or vector type. +
  +
-'Result Type' must be a 4 component vector of 32 bit integer types. +
+_Result Type_ must be a 4 component vector of 32 bit integer types. +
  +
-'Result' is a set of bitfields where the first invocation is represented
+_Result_ is a set of bitfields where the first invocation is represented
 in bit 0 of the first vector component and the last (up to *SubgroupSize*)
 is the higher bit number of the last bitmask needed to represent all
 bits of the subgroup invocations.
 1+|Capability: +
 *GroupNonUniformPartitionedEXT*
-| 4 | 5296 | '<id>' 'Result Type' | '<id>' 'Result' |  '<id>' 'Value'
+| 4 | 5296 | _<id>_ _Result Type_ | _<id>_ _Result_ |  _<id>_ _Value_
 |=====
 --
 
@@ -203,8 +188,7 @@ Uses partitioned subgroup operations.
 |====
 --
 
-Validation Rules
-----------------
+== Validation Rules
 
 An OpExtension must be added to the SPIR-V for validation layers to check
 legal use of this extension:
@@ -225,8 +209,7 @@ The Partitioned Group Operations can only be used with the
 *OpGroupNonUniformLogicalAnd*, *OpGroupNonUniformLogicalOr*, and *OpGroupNonUniformLogicalXor*
 instructions.
 
-Issues
-------
+== Issues
 
 (1) Why are there two OpExtension strings?
 
@@ -235,8 +218,7 @@ and there is an existing GLSL extension and Vulkan conformance tests using it
 that all generate SPIR-V modules with the "NV" string. It's desirable to continue
 to accept those shaders unchanged.
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

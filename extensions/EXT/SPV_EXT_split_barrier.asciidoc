@@ -1,30 +1,24 @@
-SPV_EXT_split_barrier
-=====================
+= SPV_EXT_split_barrier
 
-Name Strings
-------------
+== Name Strings
 
 SPV_EXT_split_barrier
 
-Contact
--------
+== Contact
 
 See *Issues* list in the Khronos SPIRV-Headers repository:
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
 - Ben Ashbaugh, Intel
 
-Status
-------
+== Status
 
 - Approved by the SPIR-V Working Group: 2026-05-13
 - Approved by the Khronos Board of Promoters: 2026-06-26
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -32,8 +26,7 @@ Version
 | Revision           | 1
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.6 Revision 6.
@@ -42,8 +35,7 @@ This extension requires SPIR-V 1.0.
 
 This is a promotion of SPV_INTEL_split_barrier.
 
-Overview
---------
+== Overview
 
 This extension adds SPIR-V instructions to split a control barrier (*OpControlBarrier*) into two separate operations:
 the first indicates that an invocation has "arrived" at the barrier but should continue executing,
@@ -51,8 +43,7 @@ and the second indicates that an invocation should "wait" for other invocations 
 
 Splitting a barrier operation may improve performance and may provide a closer match to "latch" or "barrier" operations in other parallel languages such as C++ 20.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the appropriate *OpExtension* must
 be present in the module:
@@ -62,8 +53,7 @@ be present in the module:
 OpExtension "SPV_EXT_split_barrier"
 ----
 
-New Capabilities
-----------------
+== New Capabilities
 
 This extension introduces the new capability:
 
@@ -134,8 +124,7 @@ _Memory_
 _Semantics_
 |=====
 
-Issues
-------
+== Issues
 
 // . first issue
 // +
@@ -144,8 +133,7 @@ Issues
 // --
 None.
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

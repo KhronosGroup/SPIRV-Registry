@@ -1,32 +1,26 @@
-SPV_KHR_device_group
-====================
+= SPV_KHR_device_group
 
-Name Strings
-------------
+== Name Strings
 
 SPV_KHR_device_group
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Ashwin Kolhe, NVIDIA
 
-Status
-------
+== Status
 
 - Complete
 - Approved by the SPIR Working Group: 2017-01-11
 - Approved by the Khronos Board of Promoters: 2017-02-24
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -34,16 +28,14 @@ Version
 | Revision           | 1
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.1 Revision 4.
 
 This extension requires SPIR-V 1.0.
 
-Overview
---------
+== Overview
 
 This extension adds a new capability to support the Vulkan
 VK_KHX_device_group and the VK_KHX_device_group_creation extensions
@@ -55,8 +47,7 @@ The new *DeviceGroup* capability allows the *DeviceIndex* builtin
 variable to be exported from all shaders stages, which represents
 the index of the logical device.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -65,8 +56,7 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_KHR_device_group"
 ----
 
-New Capabilities
-----------------
+== New Capabilities
 
 This extension introduces a new capability:
 
@@ -74,8 +64,7 @@ This extension introduces a new capability:
 DeviceGroup
 ----
 
-New Builtins
-------------
+== New Builtins
 
 A new builtin is added as an input for all shader stages.
 
@@ -86,13 +75,11 @@ DeviceIndex
 Input device index of the logical device consisting of multiple
 physical devices.
 
-New Instructions
-----------------
+== New Instructions
 
 None.
 
-Token Number Assignments
-------------------------
+== Token Number Assignments
 
 [width="40%"]
 [cols="70%,30%"]
@@ -129,8 +116,7 @@ Input device index of the logical device. See VK_KHX_device_group for more detai
 --
 
 
-Validation Rules
-----------------
+== Validation Rules
 
 An OpExtension must be added to the SPIR-V for validation layers to check
 legal use of this extension:
@@ -139,8 +125,7 @@ legal use of this extension:
 OpExtension "SPV_KHR_device_group"
 ----
 
-Issues
-------
+== Issues
 
 . Should the DeviceGroup have a dependency on Shader?
 +
@@ -153,8 +138,7 @@ should be no conflicts.
 --
 
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

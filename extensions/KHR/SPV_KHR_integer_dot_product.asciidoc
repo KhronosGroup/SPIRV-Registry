@@ -1,20 +1,16 @@
-SPV_KHR_integer_dot_product
-===========================
+= SPV_KHR_integer_dot_product
 
-Name Strings
-------------
+== Name Strings
 
 SPV_KHR_integer_dot_product
 
-Contact
--------
+== Contact
 
 To report problems with this extension, please open a new issue at:
 
 https://github.com/KhronosGroup/SPIRV-Headers
 
-Contributors
-------------
+== Contributors
 
 - Kévin Petit, Arm Ltd.
 - Ben Ashbaugh, Intel
@@ -30,20 +26,17 @@ Contributors
 - Stuart Brady, Arm Ltd.
 - Alan Baker, Google
 
-Notice
-------
+== Notice
 
 Copyright (c) 2019 The Khronos Group Inc. Copyright terms at
 http://www.khronos.org/registry/speccopyright.html
 
-Status
-------
+== Status
 
 - Approved by the SPIR-V Working Group: 2020-05-20
 - Approved by the Khronos Board of Promoters: 2020-07-17
 
-Version
--------
+== Version
 
 [width="40%",cols="25,25"]
 |========================================
@@ -51,16 +44,14 @@ Version
 | Revision           | 3
 |========================================
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against the SPIR-V Specification,
 Version 1.5 Revision 2.
 
 This extension requires SPIR-V 1.0.
 
-Overview
---------
+== Overview
 
 This extension introduces support for dot product operations on integer vectors
 with optional accumulation. The specific types accepted as inputs are
@@ -80,8 +71,7 @@ signed, unsigned or mixed-signedness (one signed, one unsigned) components.
 Instructions of the other group also perform a saturating addition of the
 dot product result with an accumulator they accept as an operand.
 
-Extension Name
---------------
+== Extension Name
 
 To use this extension within a SPIR-V module, the following
 *OpExtension* must be present in the module:
@@ -90,11 +80,9 @@ To use this extension within a SPIR-V module, the following
 OpExtension "SPV_KHR_integer_dot_product"
 ----
 
-Modifications to the SPIR-V Specification, Version 1.5
-------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.5
 
-Capabilities
-~~~~~~~~~~~~
+=== Capabilities
 
 Modify Section 3.31, "Capability", adding these rows to the Capability table
 (these capabilities enable specific input types):
@@ -114,8 +102,7 @@ Uses 32-bit integer scalars packing 4-component vectors of 8-bit integers as inp
 |====
 --
 
-Packed Vector Format
-~~~~~~~~~~~~~~~~~~~~
+=== Packed Vector Format
 
 New section under 3. Binary Form.
 
@@ -130,8 +117,7 @@ Interpret 32-bit scalar integer operands as vectors of four 8-bit components. Ve
 |====
 --
 
-Instructions
-~~~~~~~~~~~~
+=== Instructions
 
 Add the following new instructions:
 
@@ -162,7 +148,7 @@ precision to avoid overflow and underflow.
 
 1+|<<Capability,Capability>>: +
 *DotProductKHR*
-| 5+ | 4450 | <id> _Result Type_ | <<ResultId,'Result <id>' >> | <id> _Vector 1_ | <id> _Vector 2_ | Optional +
+| 5+ | 4450 | <id> _Result Type_ | <<ResultId,_Result <id>_ >> | <id> _Vector 1_ | <id> _Vector 2_ | Optional +
 _Packed Vector Format_
 |====
 
@@ -194,7 +180,7 @@ with enough precision to avoid overflow and underflow.
 
 1+|<<Capability,Capability>>: +
 *DotProductKHR*
-| 5+ | 4451 | <id> _Result Type_ | <<ResultId,'Result <id>' >> | <id> _Vector 1_ | <id> _Vector 2_ | Optional +
+| 5+ | 4451 | <id> _Result Type_ | <<ResultId,_Result <id>_ >> | <id> _Vector 1_ | <id> _Vector 2_ | Optional +
 _Packed Vector Format_
 |====
 
@@ -226,7 +212,7 @@ avoid overflow and underflow.
 
 1+|<<Capability,Capability>>: +
 *DotProductKHR*
-| 5+ | 4452 | <id> _Result Type_ | <<ResultId,'Result <id>' >> | <id> _Vector 1_ | <id> _Vector 2_ | Optional +
+| 5+ | 4452 | <id> _Result Type_ | <<ResultId,_Result <id>_ >> | <id> _Vector 1_ | <id> _Vector 2_ | Optional +
 _Packed Vector Format_
 |====
 
@@ -261,7 +247,7 @@ accumulation, overflow or underflow, the result of the instruction is undefined.
 
 1+|<<Capability,Capability>>: +
 *DotProductKHR*
-| 6+ | 4453 | <id> _Result Type_ | <<ResultId,'Result <id>' >> | <id> _Vector 1_ | <id> _Vector 2_ | <id> _Accumulator_ | Optional +
+| 6+ | 4453 | <id> _Result Type_ | <<ResultId,_Result <id>_ >> | <id> _Vector 1_ | <id> _Vector 2_ | <id> _Accumulator_ | Optional +
 _Packed Vector Format_
 |====
 
@@ -297,7 +283,7 @@ accumulation, overflow or underflow, the result of the instruction is undefined.
 
 1+|<<Capability,Capability>>: +
 *DotProductKHR*
-| 6+ | 4454 | <id> _Result Type_ | <<ResultId,'Result <id>' >> | <id> _Vector 1_ | <id> _Vector 2_ | <id> _Accumulator_ | Optional +
+| 6+ | 4454 | <id> _Result Type_ | <<ResultId,_Result <id>_ >> | <id> _Vector 1_ | <id> _Vector 2_ | <id> _Accumulator_ | Optional +
 _Packed Vector Format_
 |====
 
@@ -333,12 +319,11 @@ accumulation, overflow or underflow, the result of the instruction is undefined.
 
 1+|<<Capability,Capability>>: +
 *DotProductKHR*
-| 6+ | 4455 | <id> _Result Type_ | <<ResultId,'Result <id>' >> | <id> _Vector 1_ | <id> _Vector 2_ | <id> _Accumulator_ | Optional +
+| 6+ | 4455 | <id> _Result Type_ | <<ResultId,_Result <id>_ >> | <id> _Vector 1_ | <id> _Vector 2_ | <id> _Accumulator_ | Optional +
 _Packed Vector Format_
 |====
 
-Interactions with type capabilities
------------------------------------
+== Interactions with type capabilities
 
 Support for specific input types is enabled by various capabilities as
 follows.
@@ -357,8 +342,7 @@ capabilities:
 - 32-bit components require no additional capabilities
 - 64-bit components require *Int64*
 
-Issues
-------
+== Issues
 
 . How should the signedness of operations be determined?
 +
@@ -402,8 +386,7 @@ should choose a result type that satisfies the following constraint:
 
 --
 
-Revision History
-----------------
+== Revision History
 
 [cols="5,15,15,70"]
 [grid="rows"]

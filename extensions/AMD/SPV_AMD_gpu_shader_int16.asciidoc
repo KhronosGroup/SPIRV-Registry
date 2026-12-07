@@ -1,19 +1,15 @@
-SPIR-V Extension SPV_AMD_gpu_shader_int16
-=========================================
+= SPIR-V Extension SPV_AMD_gpu_shader_int16
 
-Name Strings
-------------
+== Name Strings
 
 SPV_AMD_gpu_shader_int16
 
-Contact
--------
+== Contact
 
 See *Issues* list in the Khronos SPIRV-Registry repository:
 https://github.com/KhronosGroup/SPIRV-Registry
 
-Contributors
-------------
+== Contributors
 
 - Daniel Rakos, AMD
 - Dominik Witczak, AMD
@@ -24,25 +20,21 @@ Contributors
 - Zhi Cai, AMD 
 
 
-Notice
-------
+== Notice
 
 Copyright (c) 2017 The Khronos Group Inc. Copyright terms at
 http://www.khronos.org/registry/speccopyright.html
 
-Status
-------
+== Status
 
 Shipping.
 
-Version
--------
+== Version
 
 Modified Date: 06/08/2017
 Revision:      1
 
-Dependencies
-------------
+== Dependencies
 
 This extension is written against Revision 1 of the version 1.1 of the
 SPIR-V Specification.
@@ -50,8 +42,7 @@ SPIR-V Specification.
 The extension is written against Revision 1 of the OpenGL extension
 AMD_gpu_shader_int16.
 
-Overview
---------
+== Overview
 
 This extension is written to provide the functionality of the
 AMD_gpu_shader_int16, OpenGL Shading Language Specification extension,
@@ -61,15 +52,13 @@ This extension introduces 16-bit signed and unsigned integer support to extended
 instructions described in the GLSL.std.450 extended instruction set.
 
 
-Extension Name
---------------
+== Extension Name
 
 To enable SPV_AMD_gpu_shader_int16 extension in SPIR-V, use
 
   OpExtension "SPV_AMD_gpu_shader_int16"
 
-Summary
--------
+== Summary
 
 This extension adds support for 16-bit signed and unsigned integer component types
 for the following instructions described in the GLSL.std.450 extended instruction set:
@@ -80,20 +69,18 @@ Frexp
 ----
 
 
-Modifications to the SPIR-V Specification, Version 1.00, Revision 10
---------------------------------------------------------------------
+== Modifications to the SPIR-V Specification, Version 1.00, Revision 10
 
 Modify OpSpecConstantOp definition:
 
 (Append OpUConvert to the list of permitted ..Convert Opcodes):
 
-Opcode must be one of the following opcodes. This literal operand is limited to a single 'word'.
+Opcode must be one of the following opcodes. This literal operand is limited to a single _word_.
 
-'OpSConvert', 'OpFConvert', 'OpUConvert',  (..)
+_OpSConvert_, _OpFConvert_, _OpUConvert_,  (..)
 
 
-Modifications to the OpenGL Shading Language 4.50 Extended Instruction Set Specification, Version 1.00
-------------------------------------------------------------------------------------------------------
+== Modifications to the OpenGL Shading Language 4.50 Extended Instruction Set Specification, Version 1.00
 
 Modify Section 2, Binary Form
 
@@ -102,15 +89,14 @@ Frexp
 
 (Replace the following sentence:) +
  +
-The 'exp' operand must be a pointer to a scalar or vector with integer component type, with 32-bit component width. +
+The _exp_ operand must be a pointer to a scalar or vector with integer component type, with 32-bit component width. +
  +
 (with:) +
  +
-The 'exp' operand must be a pointer to a scalar or vector with integer component type, with 16- or 32-bit component width. +
+The _exp_ operand must be a pointer to a scalar or vector with integer component type, with 16- or 32-bit component width. +
 
 
-FrexpStruct
-~~~~~~~~~~~
+=== FrexpStruct
 
 (Replace the following sentence:) +
  +
@@ -121,18 +107,15 @@ Member 1 must be a scalar or vector with integer component type, with 32-bit com
 Member 1 must be a scalar or vector with integer component type, with 16- or 32-bit component width. +
 
 
-Validation Rules
-----------------
+== Validation Rules
 
 None.
 
-Issues
-------
+== Issues
 
 None
 
-Revision History
-----------------
+== Revision History
 
 [cols="5%,10%,15%,70%"]
 [grid="rows"]
