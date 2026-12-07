@@ -1,5 +1,7 @@
 = SPV_KHR_ray_tracing
 
+ifndef::spvraycommon[:spvraycommon: ./ray_common]
+
 == Name Strings
 
 SPV_KHR_ray_tracing
@@ -185,7 +187,7 @@ storage classes:
 ====
 +
 to include *ShaderRecordBufferKHR*.
-include::ray_common/acceleration_structure_universal_val.txt[]
+include::{spvraycommon}/acceleration_structure_universal_val.adoc[]
 +
 Modify the item under "Memory model":
 +
@@ -427,7 +429,7 @@ Execution Model. Set the client API specification for details.
 
 :capability: RayTracingKHR
 :instruction: OpTraceRayKHR
-include::ray_common/ray_flags_section.txt[]
+include::{spvraycommon}/ray_flags_section.adoc[]
 
 
 (Add a new sub-section 3.HK, Hit Kinds, adding a new table) ::
@@ -464,7 +466,7 @@ The intersection was with back-facing geometry.
 Uses the *RayGenerationKHR*, *IntersectionKHR*, *AnyHitKHR*, *ClosestHitKHR*,
 *MissKHR*, or *CallableKHR* Execution Models
 | *Shader*
-include::ray_common/rt_primitive_culling_capability.txt[]
+include::{spvraycommon}/rt_primitive_culling_capability.adoc[]
 |====
 --
 +
@@ -486,7 +488,7 @@ to include *ShaderRecordBufferKHR*.
 +
 --
 :capability: RayTracingKHR
-include::ray_common/optypeaccelerationstructure_table.txt[]
+include::{spvraycommon}/optypeaccelerationstructure_table.adoc[]
 --
 
 (Modify Section 3.36.8, Memory Instructions) ::
@@ -506,7 +508,7 @@ to include *ShaderRecordBufferKHR*.
 +
 --
 :capability: RayTracingKHR
-include::ray_common/opconvertutoaccelerationstructure_table.txt[]
+include::{spvraycommon}/opconvertutoaccelerationstructure_table.adoc[]
 --
 
 (Add a new sub section 3.36.RT, Ray Tracing Instructions, adding to end of list of instructions) ::

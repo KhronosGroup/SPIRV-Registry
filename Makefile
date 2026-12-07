@@ -33,8 +33,8 @@ ASCIIDOC_HTML_OPTIONS = --trace --failure-level ERROR \
   -a toc2 \
   -a toclevels=1
 
-SRC_ASCIIDOC = $(wildcard extensions/*/[A-Za-z]*.asciidoc) $(wildcard nonsemantic/[A-Za-z]*.asciidoc) $(wildcard extended/[A-Za-z]*.asciidoc)
-DST_HTML = $(SRC_ASCIIDOC:.asciidoc=.html)
+SRC_ASCIIDOC = $(wildcard extensions/*/[A-Za-z]*.adoc) $(wildcard nonsemantic/[A-Za-z]*.adoc) $(wildcard extended/[A-Za-z]*.adoc)
+DST_HTML = $(SRC_ASCIIDOC:.adoc=.html)
 
 all: $(DST_HTML)
 
@@ -47,7 +47,7 @@ endef
 
 $(foreach file, $(DST_HTML), $(eval $(call SHORTHAND_RULE,$(notdir $(file)),$(file))))
 
-%.html: %.asciidoc
+%.html: %.adoc
 	$(ASCIIDOC) $(ASCIIDOC_HTML_OPTIONS) -o $@ $<
 	$(DOS2UNIX) $@
 

@@ -1,5 +1,7 @@
 = SPV_KHR_ray_query
 
+ifndef::spvraycommon[:spvraycommon: ./ray_common]
+
 == Name Strings
 
 SPV_KHR_ray_query
@@ -154,12 +156,12 @@ to include:
 * <<OpRayQueryGetIntersectionWorldToObjectKHR,*OpRayQueryGetIntersectionWorldToObjectKHR*>>
 ====
 +
-include::ray_common/acceleration_structure_universal_val.txt[]
+include::{spvraycommon}/acceleration_structure_universal_val.adoc[]
 
 
 :capability: RayQueryKHR
 :instruction: OpRayQueryInitializeKHR
-include::ray_common/ray_flags_section.txt[]
+include::{spvraycommon}/ray_flags_section.adoc[]
 
 
 [[ray_query_intersection]]
@@ -232,7 +234,7 @@ A potential intersection with an axis-aligned bounding box is being considered.
 | 4472 | *RayQueryKHR* +
 Uses <<ray-query, Ray Query>>
 | *Shader*
-include::ray_common/rt_primitive_culling_capability.txt[]
+include::{spvraycommon}/rt_primitive_culling_capability.adoc[]
 |====
 --
 
@@ -240,7 +242,7 @@ include::ray_common/rt_primitive_culling_capability.txt[]
 +
 --
 :capability: RayQueryKHR
-include::ray_common/optypeaccelerationstructure_table.txt[]
+include::{spvraycommon}/optypeaccelerationstructure_table.adoc[]
 
 [cols="5,1,1*3",width="100%"]
 |=====
@@ -280,7 +282,7 @@ The _Type_ operand to the *OpTypePointer* used for _Target_ or _Source_ must not
 +
 --
 :capability: RayQueryKHR
-include::ray_common/opconvertutoaccelerationstructure_table.txt[]
+include::{spvraycommon}/opconvertutoaccelerationstructure_table.adoc[]
 --
 
 (Add a new sub section 3.36.RQInstructions, Ray Query Instructions) ::
@@ -393,7 +395,7 @@ executed on the same ray query object.
  +
  Behavior is undefined if a previous call to _OpRayQueryProceedKHR_ with the same ray query object returned false.
  +
- _Result Type_ must be a Boolean type. 
+ _Result Type_ must be a Boolean type.
 1+|Capability: +
 *RayQueryKHR*
 | 4 | 4477
