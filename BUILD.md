@@ -19,13 +19,18 @@ Please refer to the online documentation to install the Asciidoctor toolchain.
 Khronos maintains and publishes docker containers with the toolchain installed.
 The `khronosgroup/docker-images:asciidoctor-spec` image provides the minimal tooling to convert to HTML using asciidoctor.
 
+Specifications in this repo have been updated to modern asciidoc markup
+as supported by `asciidoctor`.
+There is no longer any need for the old `asciidoc.py` (aka "`Asciidoc`")
+toolchain.
+
 Most specifications in this repo were built with the older Asciidoc toolchain rather than Asciidoctor.
 Please refer to the online documentation to install the Asciidoc toolchain if need be.
 
 A recommended command line to build an HTML specification from Asciidoc source is:
 
 ```sh
-$ asciidoctor --trace --safe-mode safe -b html5 -a icons=font -a data-uri -a toc2 -a toclevels=1 -o SPV_my_extension.html SPV_my_extension.asciidoc
+$ asciidoctor --trace --safe-mode safe -b html5 -a icons=font -a data-uri -a toc2 -a toclevels=1 -o SPV_my_extension.html SPV_my_extension.adoc
 ```
 
 The included Makefile in this repo can also be used to generate an HTML specification from Asciidoc source.
