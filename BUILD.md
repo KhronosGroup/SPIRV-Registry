@@ -24,9 +24,6 @@ as supported by `asciidoctor`.
 There is no longer any need for the old `asciidoc.py` (aka "`Asciidoc`")
 toolchain.
 
-Most specifications in this repo were built with the older Asciidoc toolchain rather than Asciidoctor.
-Please refer to the online documentation to install the Asciidoc toolchain if need be.
-
 A recommended command line to build an HTML specification from Asciidoc source is:
 
 ```sh
