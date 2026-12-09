@@ -33,8 +33,8 @@ ASCIIDOC_HTML_OPTIONS = --trace --failure-level ERROR \
   -a toc2 \
   -a toclevels=1
 
-SRC_ASCIIDOC = $(wildcard extensions/*/*.asciidoc) $(wildcard nonsemantic/*.asciidoc) $(wildcard extended/*.asciidoc)
-DST_HTML = $(SRC_ASCIIDOC:.asciidoc=.html)
+SRC_ASCIIDOC = $(wildcard extensions/*/[A-Za-z]*.adoc) $(wildcard nonsemantic/[A-Za-z]*.adoc) $(wildcard extended/[A-Za-z]*.adoc)
+DST_HTML = $(SRC_ASCIIDOC:.adoc=.html)
 
 all: $(DST_HTML)
 
@@ -47,7 +47,7 @@ endef
 
 $(foreach file, $(DST_HTML), $(eval $(call SHORTHAND_RULE,$(notdir $(file)),$(file))))
 
-%.html: %.asciidoc
+%.html: %.adoc
 	$(ASCIIDOC) $(ASCIIDOC_HTML_OPTIONS) -o $@ $<
 	$(DOS2UNIX) $@
 
@@ -67,3 +67,6 @@ docker-%:
 	  --interactive --tty --rm \
 	  --volume $(SPIRV_DIR):/spirv khronosgroup/docker-images:asciidoctor-spec \
 	  $(MAKE) MAKEFLAGS="$(MAKEFLAGS)" --directory=/spirv $*
+
+clean:
+	-rm -f $(DST_HTML)

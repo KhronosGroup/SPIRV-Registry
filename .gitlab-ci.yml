@@ -17,7 +17,7 @@ default:
 spec-generate:
   stage: build
   script:
-    - find . -name "*.asciidoc" -exec touch {} \;
+    - find . -name "*.adoc" -exec touch {} \;
     - make all
     - find . -path ./_site -prune -o -type d -exec mkdir -p _site/{} \;
     - find . -path ./_site -prune -o -name "*.html" -exec cp {} _site/{} \;

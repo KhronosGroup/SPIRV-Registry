@@ -16,14 +16,14 @@ Khronos SPIR-V Registry](https://www.khronos.org/registry/spir-v/).
 To publish a new extension, please create a pull request which includes:
 
 - The extension document in the asciidoc format named following
-  the `SPV_<vendor>_<name>.asciidoc` pattern. The document should be placed
+  the `SPV_<vendor>_<name>.adoc` pattern. The document should be placed
   in the `extensions/<vendor>` folder.
 - README.md update with the link to the new extension once published
 
 To publish a non-semantic extended instruction set,
 
 - The instruction set in the asciidoc format named following
-  the `NonSemantic.<name>.asciidoc` pattern. The document should be placed
+  the `NonSemantic.<name>.adoc` pattern. The document should be placed
   in the `nonsemantic` folder.
 - README.md update with the link to the new extension once published
 

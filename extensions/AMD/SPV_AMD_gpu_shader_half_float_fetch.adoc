@@ -1,0 +1,542 @@
+= SPIR-V Extension SPV_AMD_gpu_shader_half_float_fetch
+
+== Name Strings
+
+SPV_AMD_gpu_shader_half_float_fetch
+
+== Contact
+
+See *Issues* list in the Khronos SPIRV-Registry repository:
+https://github.com/KhronosGroup/SPIRV-Registry
+
+== Contributors
+
+- Daniel Rakos, AMD
+- Dominik Witczak, AMD
+- Graham Sellers, AMD
+- Qun Lin, AMD
+- Rex Xu, AMD
+
+== Notice
+
+Copyright (c) 2018 The Khronos Group Inc. Copyright terms at
+http://www.khronos.org/registry/speccopyright.html
+
+== Status
+
+Shipping.
+
+== Version
+
+Modified Date: February 2, 2018
+Revision:      1
+
+== Dependencies
+
+This extension is written against Revision 2 of the version 1.2 of the
+SPIR-V Specification.
+
+The extension is written against Revision 5 of the OpenGL extension
+AMD_gpu_shader_half_float_fetch.
+
+== Overview
+
+This extension is written to provide the functionality of the
+AMD_gpu_shader_half_float_fetch, OpenGL Shading Language Specification extension,
+for SPIR-V.
+
+This extension introduces 16-bit sampled type support to image instructions.
+
+This extension introduces support for 16-bit floating-poing type which can now
+be used as a coordinate and a result texel type.
+
+== Extension Name
+
+To enable SPV_AMD_gpu_shader_half_float_fetch extension in SPIR-V, use
+
+  OpExtension "SPV_AMD_gpu_shader_half_float_fetch"
+
+== Summary
+
+This extension adds a new *Float16ImageAMD* capability.
+
+This extension adds support for 16-bit float _Result Type_ which can now be used by the following image instructions:
+
+----
+OpImageDrefGather
+OpImageFetch
+OpImageGather
+OpImageRead
+OpImageSampleDrefExplicitLod
+OpImageSampleDrefImplicitLod
+OpImageSampleExplicitLod
+OpImageSampleImplicitLod
+OpImageSampleProjDrefExplicitLod
+OpImageSampleProjDrefImplicitLod
+OpImageSampleProjExplicitLod
+OpImageSampleProjImplicitLod
+OpImageSparseDrefGather
+OpImageSparseFetch
+OpImageSparseGather
+OpImageSparseRead
+OpImageSparseSampleDrefExplicitLod
+OpImageSparseSampleDrefImplicitLod
+OpImageSparseSampleExplicitLod
+OpImageSparseSampleImplicitLod
+----
+
+This extension adds support for 16-bit float type used as a coordinate type for the following image instructions:
+
+----
+OpImageDrefGather
+OpImageGather
+OpImageSampleDrefExplicitLod
+OpImageSampleDrefImplicitLod
+OpImageSampleExplicitLod
+OpImageSampleImplicitLod
+OpImageSampleProjDrefExplicitLod
+OpImageSampleProjDrefImplicitLod
+OpImageSampleProjExplicitLod
+OpImageSampleProjImplicitLod
+OpImageSparseDrefGather
+OpImageSparseGather
+OpImageSparseSampleDrefExplicitLod
+OpImageSparseSampleDrefImplicitLod
+OpImageSparseSampleExplicitLod
+OpImageSparseSampleImplicitLod
+----
+
+== Token Number Assignments
+|==============================
+|*Float16ImageAMD*|5008
+|==============================
+
+
+
+== Modifications to the SPIR-V Specification, Version 1.2
+
+=== Modify Section 3.31, Capability:
+
+Append the following Capability to the table:
+
+[options="header"]
+|========================================
+|Capability|Implicitly Declares|Enabled by Extension
+|*Float16ImageAMD*
+
+Expands image type declaration instruction and image instructions to allow them to use 16-bit type in image declaration/sampling/read/write/sparse read operations.|*Shader*|SPV_AMD_gpu_shader_half_float_fetch
+|========================================
+
+
+=== Modify Section 3.14, Image Operands:
+
+(For *Bias* Image Operand's description, replace the following sentence:) +
+It must be a _floating-point_ type scalar. +
+(with:) +
+It must be a _floating-point_ type (incl. 16-bit *OpTypeFloat*) scalar. +
+
+(For *Lod* Image Operand's description, replace the following sentence:) +
+For sampling operations, it must be a _floating-point_ type scalar. +
+(with:) +
+For sampling operations, it must be a _floating-point_ type (incl. 16-bit *OpTypeFloat*) scalar. +
+
+(For *Grad* Image Operand's description, replace the following sentence:) +
+They must be a scalar or vector of _floating-point_ type. +
+(with:) +
+They must be a scalar or vector of _floating-point_ type (incl. 16-bit *OpTypeFloat*). +
+
+(For *MinLod* Image Operand's description, replace the following sentence:) +
+It must be a _floating-point_ type scalar. +
+(with:) +
+It must be a _floating-point_ type (incl. 16-bit *OpTypeFloat*) scalar. +
+
+
+
+=== Modify Section 3.32.6, Type-Declaration Instructions:
+
+Update language for the following types:
+
+=== *OpTypeImage*
+
+(Replace the following sentence:) +
+ +
+_Sampled Type_ is the type of the components that result from sampling or reading from this image type. Must be a _scalar numerical type_ or *OpTypeVoid*. +
+ +
+(with:) +
+ +
+_Sampled Type_ is the type of the components that result from sampling or reading from this image type. Must be a _scalar numerical type_ (incl. 16-bit *OpTypeFloat*) or *OpTypeVoid*. +
+
+
+=== Modify Section 3.32.10, Image Instructions:
+
+Update language for the following image instructions:
+
+=== *OpImageDrefGather*
+
+(Replace the following sentence:) +
+ +
+_Result Type_ must be a vector of four components of _floating-point_ type or _integer_ type. +
+ +
+(with:) +
+ +
+_Result Type_ must be a vector of four components of _floating-point_ type (incl. 16-bit *OpTypeFloat*) or _integer_ type. +
+ +
+(Replace the following sentence:) +
+ +
+_Coordinate_ must be a scalar or vector of _floating-point_ type. +
+ +
+(with:) +
+ +
+_Coordinate_ must be a scalar or vector of _floating-point_ (incl. 16-bit *OpTypeFloat*) type. +
+
+
+=== *OpImageFetch*
+
+(Replace the following sentence:) +
+ +
+_Result Type_ must be a vector of four components of _floating-point_ type or _integer_ type. +
+ +
+(with:) +
+ +
+_Result Type_ must be a vector of four components of _floating-point_ type (incl. 16-bit *OpTypeFloat*) or _integer_ type. +
+
+
+=== *OpImageGather*
+
+(Replace the following sentence:) +
+ +
+_Result Type_ must be a vector of four components of _floating-point_ type or _integer_ type. +
+ +
+(with:) +
+ +
+_Result Type_ must be a vector of four components of _floating-point_ type (incl. 16-bit *OpTypeFloat*) or _integer_ type. +
+ +
+(Replace the following sentence:) +
+ +
+_Coordinate_ must be a scalar or vector of _floating-point_ type. +
+ +
+(with:) +
+ +
+_Coordinate_ must be a scalar or vector of _floating-point_ (incl. 16-bit *OpTypeFloat*) type. +
+
+
+=== *OpImageRead*
+
+(Replace the following sentence:) +
+ +
+_Result Type_ must be a vector of four components of _floating-point_ type or _integer_ type. +
+ +
+(with:) +
+ +
+_Result Type_ must be a vector of four components of _floating-point_ type (incl. 16-bit *OpTypeFloat*) or _integer_ type. +
+
+
+=== *OpImageSampleDrefExplicitLod*
+
+(Replace the following sentence:) +
+ +
+_Result Type_ must be a scalar of _integer_ type or _floating-point_ type. +
+ +
+(with:) +
+ +
+_Result Type_ must be a scalar of _integer_ type or _floating-point_ (incl. 16-bit *OpTypeFloat*) type. +
+ +
+(Replace the following sentence:) +
+ +
+_Coordinate_ must be a scalar or vector of _floating-point_ type. +
+ +
+(with:) +
+ +
+_Coordinate_ must be a scalar or vector of _floating-point_ (incl. 16-bit *OpTypeFloat*) type. +
+
+
+=== *OpImageSampleDrefImplicitLod*
+
+(Replace the following sentence:) +
+ +
+_Result Type_ must be a scalar of _integer_ type or _floating-point_ type. +
+ +
+(with:) +
+ +
+_Result Type_ must be a scalar of _integer_ type or _floating-point_ (incl. 16-bit *OpTypeFloat*) type. +
+ +
+(Replace the following sentence:) +
+ +
+_Coordinate_ must be a scalar or vector of _floating-point_ type. +
+ +
+(with:) +
+ +
+_Coordinate_ must be a scalar or vector of _floating-point_ (incl. 16-bit *OpTypeFloat*) type. +
+
+
+=== *OpImageSampleExplicitLod*
+
+(Replace the following sentence:) +
+ +
+_Result Type_ must be a vector of four components of _floating-point_ type or _integer_ type. +
+ +
+(with:) +
+ +
+_Result Type_ must be a vector of four components of _floating-point_ type (incl. 16-bit *OpTypeFloat*) or _integer_ type. +
+ +
+(Replace the following sentence:) +
+ +
+_Coordinate_ must be a scalar or vector of _floating-point_ type or _integer_ type. +
+ +
+(with:) +
+ +
+_Coordinate_ must be a scalar or vector of _floating-point_ (incl. 16-bit *OpTypeFloat*) type or _integer_ type. +
+
+
+=== *OpImageSampleImplicitLod*
+
+(Replace the following sentence:) +
+ +
+_Result Type_ must be a vector of four components of _floating-point_ type or _integer_ type. +
+ +
+(with:) +
+ +
+_Result Type_ must be a vector of four components of _floating-point_ type (incl. 16-bit *OpTypeFloat*) or _integer_ type. +
+ +
+(Replace the following sentence:) +
+ +
+_Coordinate_ must be a scalar or vector of _floating-point_ type or _integer_ type. +
+ +
+(with:) +
+ +
+_Coordinate_ must be a scalar or vector of _floating-point_ (incl. 16-bit *OpTypeFloat*) type or _integer_ type. +
+
+
+=== *OpImageSampleProjDrefExplicitLod*
+
+(Replace the following sentence:) +
+ +
+_Result Type_ must be a scalar of _integer_ type or _floating-point_ type. +
+ +
+(with:) +
+ +
+_Result Type_ must be a scalar of _integer_ type or _floating-point_ (incl. 16-bit *OpTypeFloat*) type. +
+ +
+(Replace the following part of the sentence:) +
+ +
+_Coordinate_ is a _floating-point_ vector containing (..) +
+ +
+(with:) +
+ +
+_Coordinate_ is a _floating-point_ (incl. 16-bit) vector containing (..) +
+
+
+=== *OpImageSampleProjDrefImplicitLod*
+
+(Replace the following sentence:) +
+ +
+_Result Type_ must be a scalar of _integer_ type or _floating-point_ type. +
+ +
+(with:) +
+ +
+_Result Type_ must be a scalar of _integer_ type or _floating-point_ (incl. 16-bit *OpTypeFloat*) type. +
+ +
+(Replace the following part of the sentence:) +
+ +
+_Coordinate_ is a _floating-point_ vector containing (..) +
+ +
+(with:) +
+ +
+_Coordinate_ is a _floating-point_ (incl. 16-bit) vector containing (..) +
+
+
+
+=== *OpImageSampleProjExplicitLod*
+
+(Replace the following sentence:) +
+ +
+_Result Type_ must be a vector of four components of _floating-point_ type or _integer_ type. +
+ +
+(with:) +
+ +
+_Result Type_ must be a vector of four components of _floating-point_ type (incl. 16-bit *OpTypeFloat*) or _integer_ type. +
+ +
+(Replace the following part of the sentence:) +
+ +
+_Coordinate_ is a _floating-point_ vector containing (..) +
+ +
+(with:) +
+ +
+_Coordinate_ is a _floating-point_ (incl. 16-bit) vector containing (..) +
+
+
+=== *OpImageSampleProjImplicitLod*
+
+(Replace the following sentence:) +
+ +
+_Result Type_ must be a vector of four components of _floating-point_ type or _integer_ type. +
+ +
+(with:) +
+ +
+_Result Type_ must be a vector of four components of _floating-point_ type (incl. 16-bit *OpTypeFloat*) or _integer_ type. +
+ +
+(Replace the following part of the sentence:) +
+ +
+_Coordinate_ is a _floating-point_ vector containing (..) +
+ +
+(with:) +
+ +
+_Coordinate_ is a _floating-point_ (incl. 16-bit) vector containing (..) +
+
+
+=== *OpImageSparseDrefGather*
+
+(Replace the following sentence:) +
+ +
+_Result Type_ must be an _OpTypeStruct_ with two members. (..) The second member must be a vector of four components of _floating-point_ type or _integer_ type. +
+ +
+(with:) +
+ +
+_Result Type_ must be an _OpTypeStruct_ with two members. (..) The second member must be a vector of four components of _floating-point_ type (incl. 16-bit *OpTypeFloat*) or _integer_ type. +
+ +
+(Replace the following sentence:) +
+ +
+_Coordinate_ must be a scalar or vector of _floating-point_ type. +
+ +
+(with:) +
+ +
+_Coordinate_ must be a scalar or vector of _floating-point_ (incl. 16-bit *OpTypeFloat*) type. +
+
+
+=== *OpImageSparseFetch*
+
+(Replace the following sentence:) +
+ +
+_Result Type_ must be an _OpTypeStruct_ with two members. (..) The second member must be a vector of four components of _floating-point_ type or _integer_ type. +
+ +
+(with:) +
+ +
+_Result Type_ must be an _OpTypeStruct_ with two members. (..) The second member must be a vector of four components of _floating-point_ type (incl. 16-bit *OpTypeFloat*) or _integer_ type. +
+
+
+=== *OpImageSparseGather*
+
+(Replace the following sentence:) +
+ +
+_Result Type_ must be an _OpTypeStruct_ with two members. (..) The second member must be a vector of four components of _floating-point_ type or _integer_ type. +
+ +
+(with:) +
+ +
+_Result Type_ must be an _OpTypeStruct_ with two members. (..) The second member must be a vector of four components of _floating-point_ type (incl. 16-bit *OpTypeFloat*) or _integer_ type. +
+
+(Replace the following sentence:) +
+ +
+_Coordinate_ must be a scalar or vector of _floating-point_ type. +
+ +
+(with:) +
+ +
+_Coordinate_ must be a scalar or vector of _floating-point_ (incl. 16-bit *OpTypeFloat*) type. +
+
+
+=== *OpImageSparseRead*
+
+(Replace the following sentence:) +
+ +
+_Result Type_ must be an _OpTypeStruct_ with two members. (..) The second member must be a scalar or vector of _floating-point_ type or _integer_ type. +
+ +
+(with:) +
+ +
+_Result Type_ must be an _OpTypeStruct_ with two members. (..) The second member must be a scalar or vector of _floating-point_ (incl. 16-bit *OpTypeFloat*) type or _integer_ type. +
+
+
+=== *OpImageSparseSampleDrefExplicitLod*
+
+(Replace the following sentence:) +
+ +
+_Result Type_ must be an _OpTypeStruct_ with two members. (..) The second member must be a scalar of _integer_ type or _floating-point_ type. +
+ +
+(with:) +
+ +
+_Result Type_ must be an _OpTypeStruct_ with two members. (..) The second member must be a scalar of _integer_ type or _floating-point_ (incl. 16-bit *OpTypeFloat*) type. +
+ +
+(Replace the following sentence:) +
+ +
+_Coordinate_ must be a scalar or vector of _floating-point_ type. +
+ +
+(with:) +
+ +
+_Coordinate_ must be a scalar or vector of _floating-point_ (incl. 16-bit *OpTypeFloat*) type. +
+
+
+=== *OpImageSparseSampleDrefImplicitLod*
+
+(Replace the following sentence:) +
+ +
+_Result Type_ must be an _OpTypeStruct_ with two members. (..) The second member must be a scalar of _integer_ type or _floating-point_ type. +
+ +
+(with:) +
+ +
+_Result Type_ must be an _OpTypeStruct_ with two members. (..) The second member must be a scalar of _integer_ type or _floating-point_ (incl. 16-bit *OpTypeFloat*) type. +
+ +
+(Replace the following sentence:) +
+ +
+_Coordinate_ must be a scalar or vector of _floating-point_ type. +
+ +
+(with:) +
+ +
+_Coordinate_ must be a scalar or vector of _floating-point_ (incl. 16-bit *OpTypeFloat*) type. +
+
+
+
+=== *OpImageSparseSampleExplicitLod*
+
+(Replace the following sentence:) +
+ +
+_Result Type_ must be an _OpTypeStruct_ with two members. (..) The second member must be a vector of four components of _floating-point_ type or _integer_ type. +
+ +
+(with:) +
+ +
+_Result Type_ must be an _OpTypeStruct_ with two members. (..) The second member must be a vector of four components of _floating-point_ type (incl. 16-bit *OpTypeFloat*) or _integer_ type. +
+ +
+(Replace the following sentence:) +
+ +
+_Coordinate_ must be a scalar or vector of _floating-point_ type or _integer_ type. +
+ +
+(with:) +
+ +
+_Coordinate_ must be a scalar or vector of _floating-point_ (incl. 16-bit *OpTypeFloat*) type or _integer_ type. +
+
+
+
+=== *OpImageSparseSampleImplicitLod*
+
+(Replace the following sentence:) +
+ +
+_Result Type_ must be an _OpTypeStruct_ with two members. (..) The second member must be a vector of four components of _floating-point_ type or _integer_ type. +
+ +
+(with:) +
+ +
+_Result Type_ must be an _OpTypeStruct_ with two members. (..) The second member must be a vector of four components of _floating-point_ type (incl. 16-bit *OpTypeFloat*) or _integer_ type. +
+ +
+(Replace the following sentence:) +
+ +
+_Coordinate_ must be a scalar or vector of _floating-point_ type or _integer_ type. +
+ +
+(with:) +
+ +
+_Coordinate_ must be a scalar or vector of _floating-point_ (incl. 16-bit *OpTypeFloat*) type or _integer_ type. +
+
+
+
+== Validation Rules
+
+None.
+
+== Issues
+
+None
+
+== Revision History
+
+[cols="5%,10%,15%,70%"]
+[grid="rows"]
+[options="header"]
+|========================================
+|Rev|Date|Author|Changes
+|1|February 2, 2018|Dominik Witczak|Initial revision based on AMD_gpu_shader_half_float_fetch.
+|========================================

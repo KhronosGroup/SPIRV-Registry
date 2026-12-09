@@ -1,0 +1,1998 @@
+= SPIR-V NonSemantic Shader DebugInfo Instructions
+
+Version 102
+
+:result_type: pass:normal[_Result Type_ must be *OpTypeVoid*.]
+:source:      pass:normal[_Source_ is a *DebugSource* instruction representing the text of the source program]
+:flags:       pass:normal[_Flags_ is the _<id>_ of a 32-bit integer *OpConstant* formed by the bitwise-OR of values from the <<DebugFlags,*Debug Info Flags*>> table.]
+
+== Contact
+
+To report problems with this extension, please open a new issue at:
+
+https://github.com/KhronosGroup/SPIRV-Headers
+
+=== Contributors and Acknowledgments
+
+ - Baldur Karlsson, Valve
+
+Contributors to *DebugInfo.101* extension.
+
+ - Jeff Bolz, NVIDIA
+ - Chao Chen, NVIDIA
+ - Thomas Klein, NVIDIA
+ - Sajjad Mirza, NVIDIA
+ - Diego Novillo, NVIDIA
+ - Pradyuman Singh, NVIDIA
+ - Vikram Tarikere, Imagination Technologies
+
+Author of original *OpenCL.DebugInfo.100* specification.
+
+ - Alexey Sotkin, Intel
+
+Contributors to original *OpenCL.DebugInfo.100* specification.
+
+ - Yaxun Liu, AMD
+ - Brian Sumner, AMD
+ - Ben Ashbaugh, Intel
+ - Alexey Bader, Intel
+ - Raun Krisch, Intel
+ - Pratik Ashar, Intel
+ - John Kessenich, Google
+ - David Neto, Google
+ - Neil Henning, Codeplay
+ - Kerch Holt, Nvidia
+ - Jaebaek Seo, Google
+ - Spencer Fricke, LunarG
+
+== Notice
+
+Copyright (c) 2019-2026 The Khronos Group Inc. Copyright terms at
+http://www.khronos.org/registry/speccopyright.html
+
+
+== Status
+
+- Last Ratified Version: 100
+- Approved by the SPIR Working Group: 2021-02-05
+- Ratified by the Khronos Group: 2021-03-19
+- Current Version: 102
+
+== Version
+
+[width="40%",cols="25,25"]
+|========================================
+| Last Modified Date | 2026-08-28
+| Revision           | 102 Rev 1
+|========================================
+
+== Versioning
+
+This extended instruction set is versioned. The version is specified via the
+import string using an *OpExtInstImport*
+"NonSemantic.Shader.DebugInfo._<ver>_" instruction, where _<ver>_ indicates
+the version number starting at 100.
+
+For compatibility with existing modules and to reflect the instruction numbering
+scheme (new instructions begin at number 100), versioning starts at 100.
+
+=== Version Compatibility
+
+Later versions are supersets of earlier versions in the following sense:
+
+* New instructions may be added.
+* Existing instructions maintain their instruction numbers and operand structure
+  within the version they were defined.
+* Adding operands to existing instructions, even as optional trailing operands,
+  constitutes a breaking change and requires a new version. Any added operands
+  must be optional trailing operands.
+* Validation rules may become stricter for newly generated code.
+
+However, later versions are NOT required to be semantically compatible:
+
+* The meaning of an instruction and its operands will not change unless an
+operand, added after the instruction's initial version, is used. Clarifications
+to the specification text do not constitute semantic changes.
+* Tools consuming debug info at version N should use the semantics defined in version N.
+* Tools may choose to support multiple versions or drop support for older versions.
+
+This allows the specification to evolve and fix problematic patterns without
+being constrained by full backward compatibility.
+
+== Dependencies
+
+This extension is written against the SPIR-V Specification,
+Version 1.4 Revision 1.
+
+This instruction set requires SPIR-V 1.0.
+
+== Version 101 Extension
+
+Version 101 of this extended instruction set adds support for debugging cooperative types
+and specialized floating-point encodings.
+
+New instructions in version 101:
+
+* <<DebugTypeVectorIdEXT,*DebugTypeVectorIdEXT*>> (instruction 109)
+* <<DebugTypeCooperativeMatrixKHR,*DebugTypeCooperativeMatrixKHR*>> (instruction 110)
+
+Extended instructions in version 101:
+
+* <<DebugTypeBasic,*DebugTypeBasic*>> now accepts an optional _FPEncoding_ parameter for
+  specifying specialized floating-point formats (bfloat16, fp8 e4m3, fp8 e5m2).
+
+To use version 101 features, import this extended instruction set using:
+
+`OpExtInstImport "NonSemantic.Shader.DebugInfo.101"`
+
+== Version 102 Extension
+
+Version 102 of this extended instruction set adds the current working
+directory to <<DebugEntryPoint,*DebugEntryPoint*>>, so that recompiling
+the source files into an equivalent module no longer depends on out-of-band
+knowledge of the directory the compiler ran from.
+
+Extended instructions in version 102:
+
+* <<DebugEntryPoint,*DebugEntryPoint*>> now accepts an optional _Current
+  Working Directory_ parameter giving the compiler's working directory at
+  compilation time. Compiler flags recorded in _Command-line Arguments_
+  (for example `-I../include`) can be relative to this directory, so
+  without it the recorded command line alone is not enough to reproduce
+  the module.
+
+To use version 102 features, import this extended instruction set using:
+
+`OpExtInstImport "NonSemantic.Shader.DebugInfo.102"`
+
+== Introduction
+
+This is the specification of the *NonSemantic.Shader.DebugInfo* extended instruction
+set.
+
+This extended instruction set is imported into a SPIR-V module in the following
+manner:
+
+[[OpExtInstImport]]`<extinst-id> OpExtInstImport "NonSemantic.Shader.DebugInfo.<ver>"`
+
+Where _<ver>_ is the version number. For compatibility with existing modules,
+versioning starts at 100. Example:
+
+----
+%debug = OpExtInstImport "NonSemantic.Shader.DebugInfo.100"
+----
+
+The instructions below are capable of conveying debug information about the
+source program.
+
+The design guidelines for these instructions are:
+
+* Similarity with OpenCL.DebugInfo.100, to re-use its tooling and benefit from its design
+  work. To aid in future compatibility, new extended instructions in this extension begin
+  at number 100.
+* Compatibility with rules regarding non-semantic instruction sets
+* Expansion to handle cases needed for Vulkan SPIR-V modules
+
+This is a non-normative list of changes to the OpenCL.DebugInfo.100 specification:
+
+* *OpExtInst* instructions can no longer appear in any place in function bodies, but only
+  within the valid locations inside a block (i.e. after OpPhi, before merge/branch
+  instructions).
+* Forward references in any instruction are disallowed.
+* As the result of the above:
+  - <<DebugTypeMember,*DebugTypeMember*>> no longer has a parent `Parent <id>`, this is
+    implicit from which <<DebugTypeComposite,*DebugTypeComposite*>> lists it as a member.
+  - <<DebugTypeInheritance,*DebugTypeInheritance*>> has no `Child <id>`. This is also
+    implicit based on which <<DebugTypeComposite,*DebugTypeComposite*>> lists it as a
+     member.
+  - <<DebugFunction,*DebugFunction*>> doesn't contain a reference to the *OpFunction*
+    _Function <id>_.  Instead a new <<DebugFunctionDefinition,*DebugFunctionDefinition*>>
+    instruction appears in the entry block of the *OpFunction* to indicate the corresponding
+    <<DebugFunction,*DebugFunction*>>.
+* <<DebugDeclare,*DebugDeclare*>> has an *Indices* parameter with the same meaning as
+  <<DebugValue,*DebugValue*>>. This parameter is optional and so tools can treat it as
+  if it were present in OpenCL.DebugInfo.100 too but with no values.
+* As literal parameters cannot be used with non-semantic instructions, static parameters must be passed as constant instructions.
+* New instructions: <<DebugSourceContinued,*DebugSourceContinued*>>,
+  <<DebugLine,*DebugLine*>>, <<DebugNoLine,*DebugNoLine*>>,
+  <<DebugBuildIdentifier,*DebugBuildIdentifier*>>,
+  <<DebugStoragePath,*DebugStoragePath*>>, <<DebugEntryPoint,*DebugEntryPoint*>>,
+  <<DebugTypeMatrix,*DebugTypeMatrix*>>.
+* New flag *FlagUnknownPhysicalLayout* to indicate that implementations may have a different
+  physical layout for composite types than specified.
+* <<DebugTypeBasic,*DebugTypeBasic*>> now takes a *Flags* operand to allow specifying
+  *FlagUnknownPhysicalLayout*.
+
+Terms
+~~~~~
+
+[[LexicalScope]]
+_Lexical scope:_ One of
+<<DebugCompilationUnit,*DebugCompilationUnit*>>,
+<<DebugFunction,*DebugFunction*>>, <<DebugLexicalBlock,*DebugLexicalBlock*>>, or
+<<DebugTypeComposite,*DebugTypeComposite*>>.
+
+[[LocalVariable]]
+_Local variable:_ A variable that is invisible in some
+<<LexicalScope,_lexical scopes_>>. It depends on the definition of a local
+variable in the high-level language.
+
+[[DWARF]]
+_DWARF:_ The http://www.dwarfstd.org[DWARF Debugging Standard],
+which is a debugging file format used by many compilers and debuggers to
+support source level debugging.
+
+== Binary Form
+
+This section contains the semantics of the debug info extended instructions
+using the *OpExtInst* instruction. +
+
+All _Name_ operands are the _<id>_ of *OpString* instructions, which represents
+the name of the entry (type, variable, function, etc.) as it appears in the
+source program. +
+ +
+_Result Type_ of all instructions below is the _<id>_ of *OpTypeVoid*. +
+ +
+_Set_ operand in all instructions below is the result of an *OpExtInstImport*
+ instruction. +
+ +
+<<DebugScope,*DebugScope*>>, <<DebugNoScope,*DebugNoScope*>>,
+<<DebugDeclare,*DebugDeclare*>>, <<DebugValue,*DebugValue*>>,
+<<DebugLine,*DebugLine*>>, <<DebugNoLine,*DebugNoLine*>>, and
+<<DebugFunctionDefinition,*DebugFunctionDefinition*>>
+instructions can interleave with the instructions within a function, but must appear
+within valid locations in a block as required by *SPV_KHR_non_semantic_info*. In
+particular this means they cannot come before any *OpPhi* or function-level variable
+declarations in a block, and they cannot come after a _Merge Instruction_. +
+
+<<DebugLine,*DebugLine*>> and <<DebugNoLine,*DebugNoLine*>> cannot appear outside
+of a block. Line number information for global objects such as variable declarations
+should be specified using the line and column values within those declarations. +
+
+All other instructions from this extended instruction set should be located
+after the logical layout section 9 "All type declarations (OpTypeXXX instructions),
+all constant instructions, and all global variable declarations ..." and before
+section 10 "All function declaration" in section 2.4
+link:https://www.khronos.org/registry/spir-v/specs/unified1/SPIRV.html#LogicalLayout[Logical Layout of a Module]
+of the core SPIR-V specification. +
+ +
+Debug info for source language opaque types is represented by
+<<DebugTypeComposite,*DebugTypeComposite*>> without _Members_ operands.
+_Size_ of the composite must be <<DebugInfoNone,*DebugInfoNone*>> and _Name_
+should be mangled in an implementation-defined manner to avoid clashes with
+user-defined names.
+
+=== Removing Instructions
+
+All instructions in this extended set have no semantic impact and can be
+safely removed. This is easily done if all debug instructions are removed
+together, at once.  However, when removing a subset, for example, inlining
+a function, there may be dangling references to _<id>_ that have been removed.
+These can be replaced with the _Result <id>_ of the
+<<DebugInfoNone,*DebugInfoNone*>> instruction.
+
+All _<id>_ referred to must be defined (dangling references are not allowed).
+
+=== Forward references
+
+Forward references are not allowed, to be compliant with *SPV_KHR_non_semantic_info*.
+
+=== Line and Columns index
+
+The _Line_ is an unsigned integer indicating a source line number.
+_Lines_ are numbered beginning at 1.
+The value of 0 may be emitted in cases where an instruction cannot be attributed to any source line.
+
+The _Column_ is an unsigned integer indicating a column number within a source line.
+Columns are numbered beginning at 1.
+The value 0 is reserved to indicate that a statement begins at the "`left edge`" of the line.
+
+== Enumerations
+
+[[InstEnum]]
+=== Instruction Enumeration
+
+[cols="^1,7",options="header", width="50%"]
+|======
+| Instruction +
+  number .^| Instruction name
+|   0 | <<DebugInfoNone,*DebugInfoNone*>>
+|   1 | <<DebugCompilationUnit,*DebugCompilationUnit*>>
+|   2 | <<DebugTypeBasic,*DebugTypeBasic*>>
+|   3 | <<DebugTypePointer,*DebugTypePointer*>>
+|   4 | <<DebugTypeQualifier,*DebugTypeQualifier*>>
+|   5 | <<DebugTypeArray,*DebugTypeArray*>>
+|   6 | <<DebugTypeVector,*DebugTypeVector*>>
+|   7 | <<DebugTypedef,*DebugTypedef*>>
+|   8 | <<DebugTypeFunction,*DebugTypeFunction*>>
+|   9 | <<DebugTypeEnum,*DebugTypeEnum*>>
+|  10 | <<DebugTypeComposite,*DebugTypeComposite*>>
+|  11 | <<DebugTypeMember,*DebugTypeMember*>>
+|  12 | <<DebugTypeInheritance,*DebugTypeInheritance*>>
+|  13 | <<DebugTypePtrToMember,*DebugTypePtrToMember*>>
+|  14 | <<DebugTypeTemplate,*DebugTypeTemplate*>>
+|  15 | <<DebugTypeTemplateParameter,*DebugTypeTemplateParameter*>>
+|  16 | <<DebugTypeTemplateTemplateParameter,*DebugTypeTemplateTemplateParameter*>>
+|  17 | <<DebugTypeTemplateParameterPack,*DebugTypeTemplateParameterPack*>>
+|  18 | <<DebugGlobalVariable,*DebugGlobalVariable*>>
+|  19 | <<DebugFunctionDeclaration,*DebugFunctionDeclaration*>>
+|  20 | <<DebugFunction,*DebugFunction*>>
+|  21 | <<DebugLexicalBlock,*DebugLexicalBlock*>>
+|  22 | <<DebugLexicalBlockDiscriminator,*DebugLexicalBlockDiscriminator*>>
+|  23 | <<DebugScope,*DebugScope*>>
+|  24 | <<DebugNoScope,*DebugNoScope*>>
+|  25 | <<DebugInlinedAt,*DebugInlinedAt*>>
+|  26 | <<DebugLocalVariable,*DebugLocalVariable*>>
+|  27 | <<DebugInlinedVariable,*DebugInlinedVariable*>>
+|  28 | <<DebugDeclare,*DebugDeclare*>>
+|  29 | <<DebugValue,*DebugValue*>>
+|  30 | <<DebugOperation,*DebugOperation*>>
+|  31 | <<DebugExpression,*DebugExpression*>>
+|  32 | <<DebugMacroDef,*DebugMacroDef*>>
+|  33 | <<DebugMacroUndef,*DebugMacroUndef*>>
+|  34 | <<DebugImportedEntity,*DebugImportedEntity*>>
+|  35 | <<DebugSource,*DebugSource*>>
+| 101 | <<DebugFunctionDefinition,*DebugFunctionDefinition*>>
+| 102 | <<DebugSourceContinued,*DebugSourceContinued*>>
+| 103 | <<DebugLine,*DebugLine*>>
+| 104 | <<DebugNoLine,*DebugNoLine*>>
+| 105 | <<DebugBuildIdentifier,*DebugBuildIdentifier*>>
+| 106 | <<DebugStoragePath,*DebugStoragePath*>>
+| 107 | <<DebugEntryPoint,*DebugEntryPoint*>>
+| 108 | <<DebugTypeMatrix,*DebugTypeMatrix*>>
+| 109 | <<DebugTypeVectorIdEXT,*DebugTypeVectorIdEXT*>>
+| 110 | <<DebugTypeCooperativeMatrixKHR,*DebugTypeCooperativeMatrixKHR*>>
+|======
+
+
+[[DebugFlags]]
+=== Debug Info Flags
+
+[cols="^4,8",options="header", width="50%"]
+|======
+| Value .^| Flag Name
+| 1 << 0  | *FlagIsProtected*
+| 1 << 1  | *FlagIsPrivate*
+| 1<<0 \| 1<<1 | *FlagIsPublic*
+| 1 << 2  | *FlagIsLocal*
+| 1 << 3  | *FlagIsDefinition*
+| 1 << 4  | *FlagFwdDecl*
+| 1 << 5  | *FlagArtificial*
+| 1 << 6  | *FlagExplicit*
+| 1 << 7  | *FlagPrototyped*
+| 1 << 8  | *FlagObjectPointer*
+| 1 << 9  | *FlagStaticMember*
+| 1 << 10 | *FlagIndirectVariable*
+| 1 << 11 | *FlagLValueReference*
+| 1 << 12 | *FlagRValueReference*
+| 1 << 13 | *FlagIsOptimized*
+| 1 << 14 | *FlagIsEnumClass*
+| 1 << 15 | *FlagTypePassByValue*
+| 1 << 16 | *FlagTypePassByReference*
+| 1 << 17 | *FlagUnknownPhysicalLayout*
+|======
+
+[[BuildIdentifierFlags]]
+=== Build Identifier Flags
+
+Used by <<DebugBuildIdentifier,*DebugBuildIdentifier*>> +
+
+[cols="^2,3,8",options="header",width = "75%"]
+|======
+| Value .^| Flag Name                      | Description
+| 1 << 0  | *IdentifierPossibleDuplicates* | The same identifier may be generated for
+                                             different input sources that compile to
+                                             the same result, and so is not fully
+                                             unique. This could be e.g. multiple
+                                             different source code variations which
+                                             compile to the exact same SPIR-V binary.
+|======
+
+
+[[BaseTypeAttributeEncoding]]
+=== Base Type Attribute Encodings
+
+Used by <<DebugTypeBasic,*DebugTypeBasic*>> +
+
+[cols="^1,10",options="header",width = "50%"]
+|======
+2+^| Encoding code name
+| 0 | *Unspecified*
+| 1 | *Address*
+| 2 | *Boolean*
+| 3 | *Float*
+| 4 | *Signed*
+| 5 | *SignedChar*
+| 6 | *Unsigned*
+| 7 | *UnsignedChar*
+|======
+
+
+[[CompositeTypes]]
+=== Composite Types
+
+Used by <<DebugTypeComposite,*DebugTypeComposite*>> +
+
+[cols="^1,10",options="header",width = "50%"]
+|======
+2+^| Tag code name
+| 0 | *Class*
+| 1 | *Structure*
+| 2 | *Union*
+|======
+
+
+[[TypeQualifiers]]
+=== Type Qualifiers
+
+Used by <<DebugTypeQualifier,*DebugTypeQualifier*>> +
+
+[cols="^1,10",options="header",width = "50%"]
+|======
+2+^| Qualifier tag code name
+| 0 | *ConstType*
+| 1 | *VolatileType*
+| 2 | *RestrictType*
+| 3 | *AtomicType*
+|======
+
+
+[[Operation]]
+=== Debug Operations
+
+These operations are used to form a DWARF expression.
+Such expressions provide information about the current location
+(described by <<DebugDeclare,*DebugDeclare*>>) or value
+(described by <<DebugValue,*DebugValue*>>) of a variable.
+Operations in an expression are to be applied on a stack.
+Initially, the stack contains one element: the address or value of the source variable. +
+Used by <<DebugOperation,*DebugOperation*>> +
+
+[cols="^1,3,1,6",options="header",width = "50%"]
+|======
+2+^| Operation encodings | No. of Operands | Description
+| 0 | *Deref*            | 0               | Pops the top stack entry, treats it as an address, pushes the value retrieved from that address.
+| 1 | *Plus*             | 0               | Pops the top two entries from the stack, adds them together and push the result.
+| 2 | *Minus*            | 0               | Pops the top two entries from the stack, subtracts the former top entry from the former second to top entry and push the result.
+| 3 | *PlusUconst*       | 1               | Pops the top stack entry, adds the _addend_ operand to it, and pushes the result.
+                                             The operand must be a single 32-bit integer constant instruction.
+| 4 | *BitPiece*         | 2               | Describes an object or value that may be contained in part of a register or stored in more than one location.
+                                             The first operand is _offset_ in bit from the location defined by the preceding operation.
+                                             The second operand is _size_ of the piece in bits.
+                                             The operands must each be a single 32-bit integer constant instruction.
+| 5 | *Swap*             | 0               | Swaps the top two stack values.
+| 6 | *Xderef*           | 0               | Pops the top two entries from the stack.
+                                             Treats the former top entry as an address and the former second to top entry as an address space.
+                                             The value retrieved from the address in the given address space is pushed.
+| 7 | *StackValue*       | 0               | Describes an object that doesn't exist in memory but it's value is known and is at the top of the DWARF expression stack.
+| 8 | *Constu*           | 1               | Pushes a constant _value_ onto the stack. The _value_ operand must be a single 32-bit integer constant instruction.
+| 9 | *Fragment*         | 2               | Has the same semantics as *BitPiece*, but the _offset_ operand defines location within the source variable.
+|======
+
+[[ImportedEntities]]
+=== Imported Entities
+
+Used by <<DebugImportedEntity,*DebugImportedEntity*>> +
+
+[cols="^1,10",options="header",width = "50%"]
+|======
+2+^| Tag code name
+| 0 | *ImportedModule*
+| 1 | *ImportedDeclaration*
+|======
+
+== Instructions
+
+=== Missing Debugging Information
+
+[cols="1"]
+|======
+1+|[[DebugInfoNone]]*DebugInfoNone* +
+ +
+Other instructions can refer to this one in case the debugging information is
+unknown, not available, or not applicable. +
+ +
+{result_type} +
+
+| 0
+|======
+
+=== Debug Info Metadata
+
+[cols="1,2*3"]
+|======
+3+|[[DebugBuildIdentifier]]*DebugBuildIdentifier* +
+ +
+ A build identifier for the shader that can be used to tie debug information to a
+ SPIR-V module even if the two are separated, as long as the identifier is present in
+ both. +
+ +
+ When removing debug information from a module tools should preserve this instruction and
+ any <<DebugStoragePath,*DebugStoragePath*>>, to allow users to locate the correct debug
+ information again. +
+ +
+ The identifier must be a lowercase hexadecimal string - digits and the characters _[a-f]_
+ - with at least 32 characters. +
+ +
+ {result_type} +
+ +
+ _Identifier_ is an *OpString* holding the hexadecimal representation of a GUID for this
+ build. +
+ +
+ _Flags_ is a 32-bit integer constant containing a value from the
+  <<BuildIdentifierFlags,*BuildIdentifierFlags*>> table. +
+
+| 105
+| _<id>_ _Identifier_
+| _<id>_ _Flags_
+|======
+
+
+[cols="1,3"]
+|======
+2+|[[DebugStoragePath]]*DebugStoragePath* +
+ +
+ A hint for consumers as to where to store this shader's debug information. If the debug
+ information has been split apart and is identified with
+ <<DebugBuildIdentifier,*DebugBuildIdentifier*>>, this path can provide a hint as to where
+ the debug information has been stored. +
+ +
+ It is optional, and may be automatically generated based on a common prefix and the
+ identifier itself. +
+ +
+ Interpretation of the path and the storage method are not specified here, but commonly
+ the path will be a relative path on disk, which is searched relative to externally agreed
+ search paths. +
+ +
+ {result_type} +
+ +
+ _Identifier_ is an *OpString* holding the absolute or relative path to the stored SPIR-V
+ module. +
+
+| 106
+| _<id>_ _Path_
+|======
+
+=== Compilation Unit
+
+[cols="1,4*3"]
+|======
+5+|[[DebugCompilationUnit]]*DebugCompilationUnit* +
+ +
+ Describe a source compilation unit. A compilation unit is the single source input to a
+ SPIR-V front-end after any preprocessing has occurred. Multiple compilation units can
+ be linked together to produce a SPIR-V module, and the same source file can be used for
+ multiple compilation units if different compilation settings are used each time. +
+ +
+ The _Result <id>_ of this instruction represents a <<LexicalScope,lexical scope>>. +
+ +
+ {result_type} +
+ +
+ _Version_ is version of the SPIRV debug information format, stored in a 32-bit integer
+ *OpConstant*. +
+ +
+ _DWARF Version_ is version of the DWARF standard this specification is compatible
+ with, stored in a 32-bit integer *OpConstant*. +
+ +
+ _Source_ is a *DebugSource* instruction representing the text of the initial input
+ file before pre-processing. +
+ +
+ _Language_ is a 32-bit integer *OpConstant*. The value is the source programming language
+ of this particular compilation unit. Possible values of this operand are described in the
+ _Source Language_ section of the core SPIR-V specification. +
+
+| 1
+| _<id>_ _Version_
+| _<id>_ _DWARF version_
+| _<id>_ _Source_
+| _<id> Language_
+|======
+
+[cols="1,2*3"]
+|======
+3+|[[DebugSource]]*DebugSource* +
+ +
+ Describe the source program. It can be either the primary source file or a
+ file added via a `#include` directive. +
+ +
+ {result_type} +
+ +
+ _File_ is an *OpString* holding the name of the source file including its full
+ path. +
+ +
+ _Text_ is an *OpString* that contains text of the source program the SPIR-V
+  module is derived from. +
+
+| 35
+| _<id>_ _File_
+| Optional +
+  _<id>_ _Text_
+|======
+
+
+[cols="1,3"]
+|======
+2+|[[DebugSourceContinued]]*DebugSourceContinued* +
+ +
+ Continue specifying source text from the previous instruction. +
+ +
+ The previous instruction must be a *DebugSource* or *DebugSourceContinued* instruction.
+ The previous instruction must use the same extended instruction set _<id>_ as this one,
+ and it must contain some text string id. +
+ +
+ The text strings specified in both instructions are nul terminated, and the contents of
+ the string in this instruction is appended immediately after before the nul in the
+ previous instruction's string to form the joined text. +
+ +
+{result_type} +
+ +
+ _Text_ is an *OpString* that contains text to append. +
+
+| 102
+| _<id> Text_
+|======
+
+
+[cols="1,5*3"]
+|======
+6+|[[DebugEntryPoint]]*DebugEntryPoint* +
+ +
+ Describe the compilation environment for an *OpEntryPoint*. +
+ +
+ {result_type} +
+ +
+ _Entry Point_ is the _<id>_ of the <<DebugFunction,*DebugFunction*>> corresponding
+  to the *OpFunction* referenced in the *OpEntryPoint*. This function must also have
+  a <<DebugFunctionDefinition,*DebugFunctionDefinition*>> in the first basic block
+  of that *OpFunction*. +
+ +
+ _Compilation Unit_ is the _<id>_ of the <<DebugCompilationUnit,*DebugCompilationUnit*>>
+  that produced the entry point. +
+ +
+ _Compiler Signature_ is an *OpString* describing the compiler and version used for
+ compilation. +
+ +
+ _Command-line Arguments_ is an *OpString* containing the command line arguments passed to
+ the compiler. +
+ +
+ _Current Working Directory_ (*version 102*) is an optional *OpString* containing the
+ compiler's current working directory at compilation time. Compiler flags in
+ _Command-line Arguments_ that are relative paths are relative to this directory. +
+
+| 107
+| _<id>_ _Entry Point_
+| _<id>_ _Compilation Unit_
+| _<id>_ _Compiler Signature_
+| _<id> Command-line Arguments_
+| Optional _<id> Current Working Directory_
+|======
+
+
+=== Type instructions
+
+[cols="1,5*3"]
+|======
+6+|[[DebugTypeBasic]]*DebugTypeBasic*
+
+Describe a basic data type.
+
+{result_type}
+
+_Name_ is an *OpString* representing the name of the type as it appears in the
+ source program. May be empty.
+
+_Size_ is an *OpConstant* with 32-bit or 64-bit integer type and its value is
+ the number of bits required to hold an instance of the type.
+
+<<BaseTypeAttributeEncoding,_Encoding_>> is a 32-bit integer *OpConstant* describing how the base type is
+encoded.
+
+{flags}
+
+_FPEncoding_ (*version 101*) is an optional 32-bit integer *OpConstant* specifying the
+floating-point encoding from the SPIR-V *FP Encoding* enumeration. This parameter is only
+valid when the _Encoding_ operand indicates a floating-point type.
+
+*Note:* If _flags_ contains the *FlagUnknownPhysicalLayout* flag, the _Size_
+is a placeholder value based on an assumed memory layout and may not correspond
+to the exact size of the composite by the implementation.
+
+| 2
+| _<id>_ _Name_
+| _<id>_ _Size_
+| _<id>_ <<BaseTypeAttributeEncoding,_Encoding_>>
+| _<id> Flags_
+| Optional _<id> FPEncoding_
+|======
+
+
+[cols="1,3*3"]
+|======
+4+|[[DebugTypePointer]]*DebugTypePointer*
+
+Describe a pointer or reference data type.
+
+{result_type}
+
+_Base Type_ is the _<id>_ of a debugging instruction that represents the pointee
+type.
+
+_Storage Class_ is a 32-bit integer *OpConstant* containing the class of the memory where
+the object pointed to is allocated.  Possible values of this operand are described in the
+_Storage Class_ section of the core SPIR-V specification.
+
+{flags}
+
+| 3
+| _<id> Base Type_
+| _<id> Storage Class_
+| _<id> Flags_
+|======
+
+
+[cols="1,2*3"]
+|======
+3+|[[DebugTypeQualifier]]*DebugTypeQualifier*
+
+Describe a _const_, _volatile_, or _restrict_ qualified data type.
+A type with multiple qualifiers are represented as a sequence of
+<<DebugTypeQualifier,*DebugTypeQualifier*>> instructions.
+
+{result_type}
+
+_Base Type_ is debug instruction that represents the type being qualified.
+
+_Type Qualifier_ is a 32-bit integer constant containing a value from the
+<<TypeQualifiers,*TypeQualifiers*>> table.
+
+| 4
+| _<id> Base Type_
+| _<id>_ <<TypeQualifiers,_Type Qualifier_>>
+|======
+
+
+[cols="1,2*3"]
+|======
+3+|[[DebugTypeArray]]*DebugTypeArray*
+
+Describe a array data type.
+
+{result_type}
+
+_Base Type_ is a debugging instruction that describes the element type of the
+array.
+
+_Component Count_ is the number of elements in the corresponding dimension of
+the array. The number and order of _Component Count_ operands must match with
+the number and order of array dimensions as they appear in the source program.
+_Component Count_ must be a _Result <id>_ of a constant instruction,
+<<DebugGlobalVariable,*DebugGlobalVariable*>>, or
+<<DebugLocalVariable,*DebugLocalVariable*>>. If it is a constant instruction, its type
+must be a 32-bit or 64-bit integer type. Otherwise its type must be
+a <<DebugTypeBasic,*DebugTypeBasic*>> whose _Size_ is 32 or 64 and whose
+_Encoding_ is *Unsigned*. If the constant instruction's value is set to 0, this indicates
+an array with an unknown size at compile time which is sized at runtime,
+corresponding to the SPIR-V *OpTypeRuntimeArray* type.
+
+| 5
+| _<id> Base Type_
+| _<id> Component Count_, ...
+|======
+
+
+[cols="1,2*3"]
+|======
+3+|[[DebugTypeVector]]*DebugTypeVector*
+
+Describe a vector data type.
+
+{result_type}
+
+_Base Type_ is the _<id>_ of a debugging instruction that describes the type of
+element of the vector.
+
+_Component Count_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the number of
+elements in the vector.
+
+| 6
+| _<id> Base Type_
+| _<id>_ +
+  _Component Count_
+|======
+
+
+[cols="1,3*3"]
+|======
+4+|[[DebugTypeMatrix]]*DebugTypeMatrix*
+
+Describe a matrix data type.
+
+{result_type}
+
+_Vector Type_ is the _<id>_ of a debugging instruction that describes the type of
+vector in the matrix.
+
+_Vector Count_ is the _<id>_ of a 32-bit integer constant instruction denoting the number of
+vectors in the matrix.
+
+_Column Major_ is the _<id>_ of a boolean *OpConstant* denoting whether the matrix is
+column major. If it is _True_ then the matrix is column major with each _Vector Type_
+representing a column and _Vector Count_ giving the number of columns. If it is _False_
+then correspondingly the matrix is row major with each vector being a row.
+
+| 108
+| _<id> Vector Type_
+| _<id>_ +
+  _Vector Count_
+| _<id>_ +
+  _Column Major_
+|======
+
+
+[cols="1,2*3"]
+|======
+3+|[[DebugTypeVectorIdEXT]]*DebugTypeVectorIdEXT*
+
+(*version 101*)
+
+Describe a variable-length vector type declared by *OpTypeVectorIdEXT* or
+*OpTypeCooperativeVectorNV*. Both instructions share the same opcode and operand
+structure; generators must emit this debug instruction for either.
+
+{result_type}
+
+_Component Type_ is the _<id>_ of a debugging instruction that describes the type of
+element of the vector.
+
+_Component Count_ is the _<id>_ of a constant instruction with scalar integer type denoting the number of
+elements in the vector. This includes *OpSpecConstant*, which must be used when the corresponding
+SPIR-V type uses a specialization constant for its component count.
+
+| 109
+| _<id>_ _Component Type_
+| _<id>_ _Component Count_
+|======
+
+
+[cols="1,4*3,1"]
+|======
+6+|[[DebugTypeCooperativeMatrixKHR]]*DebugTypeCooperativeMatrixKHR*
+
+(*version 101*)
+
+Describe a cooperative matrix data type *OpTypeCooperativeMatrixKHR*.
+
+{result_type}
+
+_Component Type_ is the _<id>_ of a debugging instruction that describes the type of
+element in the matrix.
+
+_Scope_ is the _<id>_ of a constant instruction with scalar integer type denoting the scope of
+cooperative operations. This includes *OpSpecConstant*.
+
+_Rows_ is the _<id>_ of a constant instruction with scalar integer type denoting the number of
+rows in the matrix. This includes *OpSpecConstant*, which must be used when the corresponding
+*OpTypeCooperativeMatrixKHR* uses a specialization constant for its row count.
+
+_Columns_ is the _<id>_ of a constant instruction with scalar integer type denoting the number of
+columns in the matrix. This includes *OpSpecConstant*, which must be used when the corresponding
+*OpTypeCooperativeMatrixKHR* uses a specialization constant for its column count.
+
+_Use_ is the _<id>_ of a constant instruction with scalar integer type denoting the use
+(_MatrixAKHR_, _MatrixBKHR_ or _MatrixAccumulatorKHR_). This includes *OpSpecConstant*.
+
+| 110
+| _<id>_ _Component Type_
+| _<id>_ _Scope_
+| _<id>_ _Rows_
+| _<id>_ _Columns_
+| _<id>_ _Use_
+|======
+
+
+[cols="1,6*3"]
+|======
+7+|[[DebugTypedef]]*DebugTypedef*
+
+Describe a C/C++ _typedef declaration_.
+
+{result_type}
+
+_Name_ is an *OpString* that represents a new name for the _Base Type_.
+
+_Base Type_ is a debugging instruction representing the type for which a new
+name is being declared.
+
+{source} containing the typedef declaration.
+
+_Line_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the source line number at
+which the declaration appears in the _Source_.
+
+_Column_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the column number at
+which the first character of the declaration appears.
+
+_Parent_ is the _<id>_ of a debug instruction that represents the
+<<LexicalScope,lexical scope>> that contains the typedef declaration.
+
+| 7
+| _<id> Name_
+| _<id> Base Type_
+| _<id> Source_
+| _<id> Line_
+| _<id> Column_
+| _<id> Parent_
+|======
+
+
+[cols="1,3*3"]
+|======
+4+|[[DebugTypeFunction]]*DebugTypeFunction*
+
+Describe a function type.
+
+{result_type}
+
+{flags}
+
+_Return Type_ is a debug instruction that represents the type of return value of
+the function. If the function has no return value, this operand is
+*OpTypeVoid*.
+
+_Parameter Types_ are debug instructions that describe the type of parameters of
+the function.
+
+| 8
+| _<id> Flags_
+| _<id> Return Type_
+| Optional _<id>, <id>, ... Parameter Types_
+|======
+
+
+[cols="9*1,3"]
+|======
+10+|[[DebugTypeEnum]]*DebugTypeEnum*
+
+Describe an enumeration type.
+
+{result_type}
+
+_Name_ is an *OpString* holding the name of the enumeration as it appears in the
+source program.
+
+_Underlying Type_ is a debugging instruction that describes the underlying type
+of the enum in the source program. If the underlying type is not specified in
+the source program, this operand must refer to
+<<DebugInfoNone,*DebugInfoNone*>>.
+
+{source} containing the _enum_ declaration.
+
+_Line_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the source line number at
+which the enumeration declaration appears in the _Source_.
+
+_Column_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the column number at
+which the first character of the enumeration declaration appears.
+
+_Parent_ is the _<id>_ of a debug instruction that represents the
+<<LexicalScope,lexical scope>> that contains the enumeration type.
+
+_Size_ is an *OpConstant* with 32-bit or 64-bit integer type and its value is
+the number of bits required to hold an instance of the enumeration type.
+
+{flags}
+
+Enumerators are encoded as trailing pairs of _Value_ and corresponding _Name_.
+_Values_ must be the _<id>_ of *OpConstant* instructions, with a 32-bit integer result
+type. _Name_ must be the _<id>_ of an *OpString* instruction.
+
+| 9
+| _<id> Name_
+| _<id> Underlying Type_
+| _<id> Source_
+| _<id> Line_
+| _<id> Column_
+| _<id> Parent_
+| _<id>_ _Size_
+| _<id>_ _Flags_
+| _<id>_ _Value_, +
+  _<id>_ _Name_, +
+  _<id>_ _Value_, +
+  _<id>_ _Name_, ...
+|======
+
+
+[cols="1,10*3"]
+|======
+11+|[[DebugTypeComposite]]*DebugTypeComposite*
+
+Describe a _structure_, _class_, or _union_ data type. The _Result <id>_ of this
+instruction represents a <<LexicalScope,lexical scope>>.
+
+{result_type}
+
+_Tag_ is the _<id>_ of a 32-bit integer *OpConstant* with a value from the
+<<CompositeTypes,Composite Types>> table that specifies the kind of the composite type.
+
+_Name_ is an *OpString* holding the name of the type as it appears in the source
+program.
+
+{source} containing the type declaration.
+
+_Line_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the source line number at
+which the type declaration appears in the _Source_.
+
+_Column_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the column number at
+which the first character of the type declaration appears.
+
+_Parent_ is the _<id>_ of a debug instruction that represents the
+<<LexicalScope,lexical scope>> that contains the composite type. It must be
+one of the following: <<DebugCompilationUnit,*DebugCompilationUnit*>>,
+<<DebugFunction,*DebugFunction*>>,
+<<DebugLexicalBlock,*DebugLexicalBlock*>>, or
+<<DebugTypeComposite,*DebugTypeComposite*>>.
+
+_Linkage Name_ is an *OpString*, holding the linkage name or mangled name of the
+composite.
+
+_Size_ is a constant instruction with 32-bit or 64-bit integer type and its value is
+the number of bits required to hold an instance of the composite type.
+
+{flags}
+
+_Members_ must be the __<id>__s of <<DebugTypeMember,*DebugTypeMember*>>,
+<<DebugFunction,*DebugFunction*>>,
+or <<DebugTypeInheritance,*DebugTypeInheritance*>>. This could be a forward
+reference.
+
+*Note:* If _flags_ contains the *FlagUnknownPhysicalLayout* flag, the _Size_
+is a placeholder value based on an assumed memory layout and may not correspond
+to the exact size of the composite by the implementation. _Size_ will be at
+least greater than or equal to the highest _Offset_ of any element in _Members_
+plus that members _Size_. The order of members in memory can be determined by
+the order of their _Offset_ parameter.
+
+*Note:* To represent a source language opaque type, this instruction must have no
+_Members_ operands, _Size_ operand must be <<DebugInfoNone,*DebugInfoNone*>>,
+and _Name_ should be mangled in an implementation-defined manner to avoid
+clashes with user-defined names.
+
+| 10
+| _<id> Name_
+| <<CompositeTypes,_Tag_>>
+| _<id> Source_
+| _<id> Line_
+| _<id> Column_
+| _<id> Parent_
+| _<id> Linkage Name_
+| _<id> Size_
+| _<id> Flags_
+| _<id>, <id>, ... Members_
+|======
+
+
+[cols="1,9*3"]
+|======
+10+|[[DebugTypeMember]]*DebugTypeMember*
+
+Describe a data member of a _structure_, _class_, or _union_.
+
+{result_type}
+
+_Name_ is an *OpString* holding the name of the member as it appears in the
+source program.
+
+_Type_ is a debug type instruction that represents the type of the member.
+
+{source} containing the member declaration.
+
+_Line_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the source line number at
+which the member declaration appears in the _Source_.
+
+_Column_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the column number at
+which the first character of the member declaration appears.
+
+_Offset_ is a constant instruction with integral type, and its value is the memory
+offset in bits from the beginning of the _Scope_ type.
+
+_Size_ is a constant instruction with 32-bit or 64-bit integer type and its value is
+the number of bits the member occupies within the _Scope_ type.
+
+{flags}
+
+_Value_ is a constant instruction representing initialization value in case of
+_const static_ qualified member in _C++_.
+
+*Note:* If _flags_ contains the *FlagUnknownPhysicalLayout* flag, the _Size_
+and _Offset_ are placeholder values based on an assumed memory layout and may
+not correspond to the exact size of the composite by the implementation. _Size_
+will be greater than zero.
+
+| 11
+| _<id> Name_
+| _<id> Type_
+| _<id> Source_
+| _<id> Line_
+| _<id> Column_
+| _<id>_ _Offset_
+| _<id>_ _Size_
+| _<id>_ <<DebugFlags,_Flags_>>
+| Optional _<id> Value_
+|======
+
+
+[cols="1,1*2,2*3,1"]
+|======
+5+|[[DebugTypeInheritance]]*DebugTypeInheritance*
+
+Describe the inheritance relationship with a parent _class_ or _structure_.
+The Result of this instruction can be used as a member of a composite type.
+
+{result_type}
+
+_Parent_ is a debug instruction representing a class or structure the
+ _Child Type_ is derived from.
+
+_Offset_ is a constant instruction with integral type and its value is the offset of the
+ _Parent Type_ in bits in layout of the _Child Type_.
+
+_Size_ is a constant instruction with 32-bit or 64-bit integer type and its value is
+ the number of bits the _Parent type_ occupies within the _Child Type_.
+
+{flags}
+
+| 12
+| _<id> Parent_
+| _<id>_ _Offset_
+| _<id>_ _Size_
+| _<id>_ <<DebugFlags,_Flags_>>
+|======
+
+
+[cols="1,2*3"]
+|======
+3+|[[DebugTypePtrToMember]]*DebugTypePtrToMember*
+
+Describe the type of an object that is a pointer to a structure or class member.
+
+{result_type}
+
+_Member Type_ is a debug instruction representing the type of the member.
+
+_Parent_ is a debug instruction, representing a structure or class type.
+
+| 13
+| _<id> Member Type_
+| _<id> Parent_
+|======
+
+
+=== Templates
+
+[cols="1,2*3"]
+|======
+3+|[[DebugTypeTemplate]]*DebugTypeTemplate*
+
+Describe an instantiated template of _class_, _struct_, or _function_ in C++.
+
+{result_type}
+
+_Target_ is a debug instruction representing the class, struct, or function that has
+ template parameter(s).
+
+_Parameters_ are debug instructions representing the template parameters for
+ this particular instantiation.
+
+
+| 14
+| _<id>_ _Target_
+| _<id>..._ _Parameters_
+|======
+
+
+[cols="1,6*3"]
+|======
+7+|[[DebugTypeTemplateParameter]]*DebugTypeTemplateParameter*
+
+Describe a formal parameter of a C++ template instantiation.
+
+{result_type}
+
+_Name_ is an *OpString* holding the name of the template parameter.
+
+_Actual Type_ is a debug instruction representing the actual type of the formal
+ parameter for this particular instantiation.
+
+ If this instruction describes a template value parameter, the _Value_ is
+ represented by a constant instruction with an integer result type. For a template type
+ parameter, the _Value_ operand must be the _Result <id>_ of
+ <<DebugInfoNone,*DebugInfoNone*>>.
+
+{source} containing the template instantiation.
+
+_Line_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the source line number at
+ which the template parameter declaration appears in the _Source_.
+
+_Column_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the column number at
+ which the first character of the template parameter declaration appears.
+
+| 15
+| _<id>_ _Name_
+| _<id>_ _Actual Type_
+| _<id>_ _Value_
+| _<id> Source_
+| _<id> Line_
+| _<id> Column_
+|======
+
+
+[cols="1,5*3"]
+|======
+6+|[[DebugTypeTemplateTemplateParameter]]*DebugTypeTemplateTemplateParameter*
+
+ Describe a template template parameter of a C++ template instantiation.
+
+{result_type}
+
+_Name_ is an *OpString* holding the name of the template template parameter
+
+_Template Name_ is an *OpString* holding the name of the template used as
+ template parameter in this particular instantiation.
+
+{source} containing the template instantiation.
+
+_Line_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the source line number at
+ which the template template parameter declaration appears in the _Source_.
+
+_Column_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the column number at
+ which the first character of the template template parameter declaration appears.
+
+| 16
+| _<id>_ _Name_
+| _<id>_ _Template Name_
+| _<id> Source_
+| _<id> Line_
+| _<id> Column_
+|======
+
+
+[cols="1,5*3"]
+|======
+6+|[[DebugTypeTemplateParameterPack]]*DebugTypeTemplateParameterPack*
+
+Describe the expanded template parameter pack in a variadic template instantiation
+ in C++.
+
+{result_type}
+
+_Name_ is an *OpString* holding the name of the template parameter pack.
+
+{source} containing the template instantiation.
+
+_Line_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the source line number at
+ which the template parameter pack declaration appears in the _Source_.
+
+_Column_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the column number at
+ which the first character of the template parameter pack declaration appears.
+
+_Template parameters_ are
+ <<DebugTypeTemplateParameter,*DebugTypeTemplateParameter*>>s describing the
+ expanded parameter pack in the variadic template instantiation.
+
+| 17
+| _<id>_ _Name_
+| _<id> Source_
+| _<id> Line_
+| _<id> Column_
+| _<id>..._ _Template parameters_
+|======
+
+
+=== Global Variables
+
+[cols="1,10*3"]
+|======
+11+|[[DebugGlobalVariable]]*DebugGlobalVariable*
+
+ Describe a source global variable.
+
+{result_type}
+
+_Name_ is an *OpString*, holding the name of the variable as it appears in the
+ source program.
+
+_Type_ is a debug instruction that represents the type of the variable.
+
+{source} containing the source global variable declaration.
+
+_Line_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the source line number at
+ which the source global variable declaration appears in the _Source_.
+
+_Column_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the column number at
+ which the first character of the source global variable declaration appears.
+
+_Parent_ is the _<id>_ of a debug instruction that represents the
+ <<LexicalScope,lexical scope>> that contains the source global variable
+ declaration. It must be one of the following:
+ <<DebugCompilationUnit,*DebugCompilationUnit*>>,
+ <<DebugFunction,*DebugFunction*>>,
+ <<DebugLexicalBlock,*DebugLexicalBlock*>>, or
+ <<DebugTypeComposite,*DebugTypeComposite*>>.
+
+_Linkage Name_ is an *OpString*, holding the linkage name of the variable.
+
+_Variable_ can hold two kinds of values.  First it can hold the _<id>_ of the
+ source global variable or constant that is described by this instruction. If
+ the variable is optimized out, this operand can be the _<id>_ of a
+ <<DebugExpression,*DebugExpression*>> instruction that contains the constant
+ value of the variable that was optimized out. Otherwise this operand must be
+ <<DebugInfoNone,*DebugInfoNone*>>.
+
+{flags}
+
+If the source global variable represents a defining declaration
+ for a C++ static data member of a structure, class, or union, the optional
+ _Static Member Declaration_ operand refers to the debugging type of the
+ previously declared variable, i.e.  <<DebugTypeMember,*DebugTypeMember*>>.
+
+| 18
+| _<id> Name_
+| _<id> Type_
+| _<id> Source_
+| _<id> Line_
+| _<id> Column_
+| _<id> Parent_
+| _<id> Linkage Name_
+| _<id> Variable_
+| _<id>_ <<DebugFlags,_Flags_>> +
+| Optional _<id> Static Member Declaration_
+|======
+
+=== Functions
+
+[cols="1,8*3"]
+|======
+9+|[[DebugFunctionDeclaration]]*DebugFunctionDeclaration*
+
+Describe a function or method declaration.
+
+{result_type}
+
+_Name_ is an *OpString*, holding the name of the function as it appears in the
+ source program.
+
+_Type_ is an <<DebugTypeFunction,*DebugTypeFunction*>> instruction that
+ represents the type of the function.
+
+{source} containing the function declaration.
+
+_Line_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the source line number at
+ which the function declaration appears in the _Source_.
+
+_Column_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the column number at
+ which the first character of the function declaration appears.
+
+_Parent_ is the _<id>_ of a debug instruction that represents the
+ <<LexicalScope,lexical scope>> that contains the function declaration.
+
+_Linkage Name_ is an *OpString*, holding the linkage name of the function.
+
+ {flags}
+
+
+| 19
+| _<id> Name_
+| _<id> Type_
+| _<id> Source_
+| _<id> Line_
+| _<id> Column_
+| _<id> Parent_
+| _<id> Linkage Name_
+| _<id>_ <<DebugFlags,_Flags_>>
+|======
+
+
+[cols="1,10*3"]
+|======
+11+|[[DebugFunction]]*DebugFunction*
+
+Describe a function or method definition. The _Result <id>_ of this instruction
+ represents a <<LexicalScope,lexical scope>>.
+
+{result_type}
+
+_Name_ is an *OpString*, holding the name of the function as it appears in the
+ source program.
+
+_Type_ is an <<DebugTypeFunction,*DebugTypeFunction*>> instruction that
+ represents the type of the function.
+
+{source} containing the function definition.
+
+_Line_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the source line number at
+ which the function declaration appears in the _Source_.
+
+_Column_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the column number at
+ which the first character of the function declaration appears.
+
+_Parent_ is the _<id>_ of a debug instruction that represents the
+ <<LexicalScope,lexical scope>> that contains the function definition.
+
+_Linkage Name_ is an *OpString*, holding the linkage name of the function.
+
+ {flags}
+
+_Scope Line_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the line number in
+ the source program at which the function lexical scope begins.
+
+_Declaration_ is <<DebugFunctionDeclaration,*DebugFunctionDeclaration*>>
+ that represents non-defining declaration of the function.
+
+| 20
+| _<id> Name_
+| _<id> Type_
+| _<id> Source_
+| _<id> Line_
+| _<id> Column_
+| _<id> Parent_
+| _<id> Linkage Name_
+| _<id>_ <<DebugFlags,_Flags_>> +
+| _<id> Scope Line_
+| Optional _<id> Declaration_
+|======
+
+
+[cols="1,2*3"]
+|======
+3+|[[DebugFunctionDefinition]]*DebugFunctionDefinition*
+
+Describe a function definition. This instruction must appear in the entry basic block of
+an *OpFunction* and there must be at most one such instruction.
+
+ The referenced *DebugFunction* must not be referenced by any other
+ *DebugFunctionDefinition*.
+
+{result_type}
+
+_Function_ is the _<id>_ of a *DebugFunction* instruction that describes this function.
+
+_Definition_ is the _<id>_ of the *OpFunction* that this instruction is inside.
+
+| 101
+| _<id> Function_
+| _<id> Definition_
+|======
+
+
+=== Location Information
+
+[cols="1,5*3"]
+|======
+6+|[[DebugLexicalBlock]]*DebugLexicalBlock*
+
+Describe a lexical block in the source program. The _Result <id>_ of this
+ instruction represents a <<LexicalScope,lexical scope>>.
+
+{result_type}
+
+{source} containing the lexical block.
+
+_Line_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the source line number at
+ which the lexical block begins in the _Source_.
+
+_Column_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the column number at
+ which the lexical block begins.
+
+_Parent_ is the _<id>_ of a debug instruction that represents the
+ <<LexicalScope,lexical scope>> containing the lexical block. Entities
+ in the global lexical scope should have _Parent_ referring to a
+ <<DebugCompilationUnit,*DebugCompilationUnit*>>.
+
+ The presence of the _Name_ operand indicates that this instruction represents a
+ C\++ namespace. This operand refers to an *OpString* holding the name of the
+ namespace. For anonymous C++ namespaces, the name must be an empty string.
+
+| 21
+| _<id>_ _Source_
+| _<id> Line_
+| _<id> Column_
+| _<id>_ _Parent_
+| Optional _<id>_ _Name_
+|======
+
+
+[cols="1,3*3"]
+|======
+4+|[[DebugLexicalBlockDiscriminator]]*DebugLexicalBlockDiscriminator*
+
+Distinguish lexical blocks on a single line in the source program.
+
+{result_type}
+
+{source} containing the lexical block.
+
+_Parent_ is the _<id>_ of a debug instruction that represents the
+ <<LexicalScope,lexical scope>> containing the lexical block.
+
+_Discriminator_ is the _<id>_ of a 32-bit integer *OpConstant* denoting a DWARF
+ discriminator value for instructions in the lexical block.
+
+| 22
+| _<id>_ _Source_
+| _<id>_ _Discriminator_
+| _<id>_ _Parent_
+|======
+
+
+[cols="1,2*3"]
+|======
+3+|[[DebugScope]]*DebugScope*
+
+Provide information about a previously declared
+ <<LexicalScope,lexical scope>>. This instruction delimits the start of a
+ contiguous group of instructions, to be ended by any of the following: the next
+ end of block, the next *DebugScope* instruction, or the next *DebugNoScope*
+ instruction.
+
+ This instruction must only appear within a block.
+
+{result_type}
+
+ _Scope_ is a previously declared <<LexicalScope,lexical scope>>.
+
+ _Inlined_ is a <<DebugInlinedAt,*DebugInlinedAt*>> instruction that represents
+ the <<LexicalScope,lexical scope>> and location to where _Scope_ instructions
+ were inlined.
+
+| 23
+| _<id> Scope_
+| Optional +
+  _<id> Inlined_
+|======
+
+
+[cols="1"]
+|======
+1+|[[DebugNoScope]]*DebugNoScope*
+
+Delimit the end of a contiguous group of instructions started by the
+ previous *DebugScope*.
+
+ This instruction must only appear within a block.
+
+ {result_type} +
+
+| 24
+|======
+
+
+[cols="1,3*3"]
+|======
+4+|[[DebugInlinedAt]]*DebugInlinedAt* +
+ +
+Declare to where instructions grouped together by a <<DebugScope,*DebugScope*>>
+ instruction are inlined. When a function is inlined, a
+ <<DebugScope,*DebugScope*>> for the function or a part of the function can have
+ an _Inlined_ operand i.e., <<DebugInlinedAt,*DebugInlinedAt*>>, which means the
+ set of instructions grouped by the <<DebugScope,*DebugScope*>> was inlined to
+ the _Line_ operand of the <<DebugInlinedAt,*DebugInlinedAt*>> of the _Scope_
+ operand of the <<DebugInlinedAt,*DebugInlinedAt*>>. +
+ +
+{result_type} +
+ +
+_Line_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the source line number
+ where the range of instructions were inlined. +
+ +
+_Scope_ is a <<LexicalScope,lexical scope>> that contains _Line_. +
+ +
+_Inlined_ is a debug instruction representing the next level of inlining in case
+ of recursive inlining. +
+
+| 25
+| _<id> Line_
+| _<id> Scope_
+| Optional _<id> Inlined_
+|======
+
+
+[cols="1,5*3"]
+|======
+6+|[[DebugLine]]*DebugLine*
+
+Specify source-level line and column information. This information applies to all
+following instructions, up to the first occurrence of any of the following: the
+next end of block, the next *DebugLine* instruction, or the next *DebugNoLine*
+instruction.
+
+ This instruction must only appear within a block.
+
+{result_type}
+
+ _Source_ is a previously declared <<DebugSource,*DebugSource*>> indicating the file
+ containing the location.
+
+ _Line Start_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the source
+ line number where the location begins.
+
+ _Line End_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the source
+ line number where the location ends. This must be greater than or equal to _Line End_.
+
+ _Column Start_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the source
+ column number where the location begins.
+
+ _Column End_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the source
+ column number where the location ends. This must be greater than or equal to _Column Start_
+ if _Line Start_ equals _Line End_.
+
+| 103
+| _<id> Source_
+| _<id> Line Start_
+| _<id> Line End_
+| _<id> Column Start_
+| _<id> Column End_
+|======
+
+
+[cols="1"]
+|======
+1+|[[DebugNoLine]]*DebugNoLine*
+
+Discontinue any source-level line and column information specified by any previous
+*DebugLine* instruction.
+
+ This instruction must only appear within a block.
+
+ {result_type}
+
+| 104
+|======
+
+
+=== Local Variables
+
+[cols="1,8*3"]
+|======
+9+|[[DebugLocalVariable]]*DebugLocalVariable*
+
+ Describe a <<LocalVariable,local variable>>.
+
+{result_type}
+
+_Name_ is an *OpString*, holding the name of the variable as it appears in the
+ source program.
+
+_Type_ is a debugging instruction that represents the type of the
+ <<LocalVariable,local variable>>.
+
+{source} containing the <<LocalVariable,local variable>> declaration.
+
+_Line_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the source line number at
+ which the <<LocalVariable,local variable>> declaration appears in the _Source_.
+
+_Column_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the column number at
+ which the first character of the <<LocalVariable,local variable>> declaration appears.
+
+_Parent_ is the _<id>_ of a debug instruction that represents the
+ <<LexicalScope,lexical scope>> that contains the the
+ <<LocalVariable,local variable>> declaration.
+
+ {flags}
+
+If _ArgNumber_ operand is present, this instruction represents a function formal
+ parameter. The argument is the _<id>_ of a 32-bit integer *OpConstant*.
+
+| 26
+| _<id> Name_
+| _<id> Type_
+| _<id> Source_
+| _<id> Line_
+| _<id> Column_
+| _<id> Parent_
+| _<id> Flags_
+| Optional +
+  _<id> ArgNumber_
+|======
+
+
+[cols="1,2*3"]
+|======
+3+|[[DebugInlinedVariable]]*DebugInlinedVariable*
+
+ Describe an inlined <<LocalVariable,local variable>>.
+
+{result_type}
+
+_Variable_ is a debug instruction representing a
+ <<LocalVariable,local variable>> that is inlined.
+
+_Inlined_ is an <<DebugInlinedAt,*DebugInlinedAt*>> instruction representing
+ the inline location.
+
+| 27
+| _<id> Variable_
+| _<id> Inlined_
+|======
+
+
+[cols="1,4*3"]
+|======
+5+|[[DebugDeclare]]*DebugDeclare*
+
+Define point of declaration of a <<LocalVariable,local variable>>.
+
+{result_type}
+
+_Local Variable_ must be an _<id>_ of <<DebugLocalVariable,*DebugLocalVariable*>>.
+
+_Variable_ must be the _<id>_ of an *OpVariable* instruction that defines the local
+ variable.
+
+_Expression_ must be an _<id>_ of a <<DebugExpression,*DebugExpression*>>
+ instruction.
+
+_Indexes_ have the same semantics as the corresponding operand(s) of
+ *OpAccessChain*, applied to the _Local Variable_.
+
+| 28
+| _<id> Local Variable_
+| _<id> Variable_
+| _<id> Expression_
+| _<id>, <id>, ... Indexes_
+|======
+
+
+[cols="1,4*3"]
+|======
+5+|[[DebugValue]]*DebugValue*
+
+Represent a changing of value of a <<LocalVariable,local variable>>.
+
+{result_type}
+
+_Local Variable_ must be an _<id>_ of a
+ <<DebugLocalVariable,*DebugLocalVariable*>>.
+
+_Value_ is a _Result <id>_ of a non-debug instruction. The new value of
+ _Local Variable_ is the result of the evaluation of _Expression_ to _Value_.
+
+_Expression_ is the _<id>_ of a <<DebugExpression,*DebugExpression*>>
+ instruction.
+
+_Indexes_ have the same semantics as the corresponding operand(s) of
+ *OpAccessChain*, applied to the _Local Variable_.
+
+| 29
+| _<id> Local Variable_
+| _<id> Value_
+| _<id> Expression_
+| _<id>, <id>, ... Indexes_
+|======
+
+
+[cols="1,2*3"]
+|======
+3+|[[DebugOperation]]*DebugOperation*
+
+Represent a DWARF operation that operates on a stack of values.
+
+{result_type}
+
+_Operation_ is a 32-bit *OpConstant* specifying the DWARF operation from the
+ <<Operation,Debug Operations>> table.
+
+_Operands_ are zero or more 32-bit integer constant instruction __<id>__s.
+
+| 30
+| _<id>_ <<Operation,_Operation_>>
+| Optional _<id>_ +
+  _Operands ..._
+|======
+
+
+[cols="1,1*3"]
+|======
+2+|[[DebugExpression]]*DebugExpression*
+
+ Represent a DWARF expression, which describe how to compute a value or name
+ location during debugging of a program. This is expressed in terms of DWARF
+ operations that operate on a stack of values.
+
+{result_type}
+
+_Operation_ is zero or more ids of <<DebugOperation,*DebugOperation*>>.
+
+| 31
+| Optional _<id>..._ _Operation_
+|======
+
+=== Macros
+
+[cols="1,4*3"]
+|======
+5+|[[DebugMacroDef]]*DebugMacroDef*
+
+ Represents a macro definition.
+
+{result_type}
+
+ _Source_ is the _<id>_ of an *OpString*, which contains the name of the file that
+ contains definition of the macro.
+
+ _Line_ is _<id>_ of a 32-bit integer *OpConstant* denoting the line number in the source
+ file at which the macro is defined. If _Line_ is zero, the macro definition is provided
+ by compiler's command line argument.
+
+ _Name_ is the _<id>_ of an *OpString*, which contains the name of the macro as it appears
+ in the source program. In the case of a function-like macro definition, no
+ whitespace characters appear between the name of the defined macro and the
+ following left parenthesis. Formal parameters are separated by a comma without
+ any whitespace. A right parenthesis terminates the formal parameter list.
+
+_Value_ is the _<id>_ of an *OpString*, which contains text with definition of the macro.
+
+| 32
+| _<id> Source_
+| _<id> Line_
+| _<id> Name_
+| Optional _<id> Value_
+|======
+
+
+[cols="1,3*3"]
+|======
+4+|[[DebugMacroUndef]]*DebugMacroUndef*
+
+ Discontinue previous macro definition.
+
+{result_type}
+
+_Source_ is the _<id>_ of an *OpString*, which contains the name of the file in which the
+ macro is undefined.
+
+_Line_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the line number in the
+ source program at which the macro is rendered as undefined.
+
+_Macro_ is the _<id>_ of <<DebugMacroDef,*DebugMacroDef*>> which represent the macro
+ to be undefined.
+
+| 33
+| _<id> Source_
+| _<id> Line_
+| _<id> Macro_
+|======
+
+=== Imported Entities
+
+[cols="1,7*3"]
+|======
+8+|[[DebugImportedEntity]]*DebugImportedEntity*
+
+ Represents a C++ namespace _using-directive_, namespace alias, or
+ _using-declaration_.
+
+ _Name_ is an *OpString*, holding the name or alias for the imported entity.
+
+ _Tag_ is the _<id>_ of a 32-bit integer *OpConstant* with a value from the
+ <<ImportedEntity,*Imported Entities*>> table which specifies the kind of the imported
+ entity.
+
+ {Source} the _Entity_ is being imported from.
+
+ _Entity_ is a debug instruction representing a namespace or declaration that is
+  being imported.
+
+ _Line_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the source line number at
+ which the _using_ declaration appears in the _Source_.
+
+ _Column_ is the _<id>_ of a 32-bit integer *OpConstant* denoting the column number at
+ which the first character of the _using_ declaration appears.
+
+ _Parent_ is the _<id>_ of a debug instruction that represents the
+ <<LexicalScope,lexical scope>> that contains the namespace or declaration.
+
+| 34
+| _<id> Name_
+| _<id> Tag_
+| _<id> Source_
+| _<id> Entity_
+| _<id> Line_
+| _<id> Column_
+| _<id> Parent_
+|======
+
+
+== Validation Rules
+
+*Version 101*
+
+- The *FPEncoding* parameter in <<DebugTypeBasic,*DebugTypeBasic*>> is only valid when the *Encoding* parameter
+  indicates a floating-point type (e.g., *Float*).
+
+- When *FPEncoding* is *BFloat16KHR* (0), the *Size* parameter must be 16.
+
+- When *FPEncoding* is *Float8E4M3EXT* (4214) or *Float8E5M2EXT* (4215), the *Size* parameter must be 8.
+
+- If *FPEncoding* is not specified (omitted), the floating-point format defaults to
+  the standard IEEE 754 format for the given width.
+
+- The dimension operands of *DebugTypeVectorIdEXT* and *DebugTypeCooperativeMatrixKHR*
+  (_Component Count_, _Scope_, _Rows_, _Columns_, _Use_)
+  must be the result id of a constant instruction with a 32-bit unsigned integer type.
+  Both *OpConstant* and *OpSpecConstant* are valid. When the corresponding SPIR-V cooperative
+  type uses a specialization constant for a dimension, the debug type instruction must use the
+  same *OpSpecConstant* result id for the matching operand.
+
+
+== Issues
+
+. Should this specification only contain references to the OpenCL.DebugInfo.100
+  specification with changes, or duplicate it in its entirety?
++
+--
+*RESOLVED*:
+        The spec is duplicated. The number of changes is significant enough that having to read
+        two specifications to understand this one is not desirable. It's also not guaranteed
+        that changes to OpenCL.DebugInfo.100 should be automatically reflected in this
+        extension.
+--
+
+. Should *DebugSourceContinued* exist or should *DebugSource* take an optional list of
+  __<id>__s instead of just a single optional _<id>_?
++
+--
+*RESOLVED*:
+        We mirror *OpSource* and *OpSourceContinued* both because it is an existing
+        pattern for specifying overflowing strings longer than a 16-bit length allows, as
+        well as for compatibility with OpenCL.DebugInfo.100 which only allows a single
+        _<id>_ for its *DebugSource*.
+--
+
+. Should we add a *DebugNoLine* or use *OpNoLine*?
++
+--
+*RESOLVED*:
+        We have added *DebugNoLine* for symmetry and to clearly separate from *OpLine* and
+        *OpNoLine*.
+--
+
+
+== Revision History
+[cols="14%,12%,10%,64%"]
+[grid="rows"]
+[options="header"]
+|========================================================
+|Rev         |Date      |Author             |Changes
+|100 Rev 1   |2020-11-02|Baldur Karlsson    |*Initial revision*
+|100 Rev 2   |2020-11-02|Baldur Karlsson    |Changed to comply with non-semantic restrictions. +
+                                             Removed forward references. +
+                                             Converted literal operands to OpConstant ids. +
+|100 Rev 3   |2020-11-17|Baldur Karlsson    |Added *DebugSourceContinued*, *DebugLine*/*DebugNoLine*,
+                                             *DebugBuildIdentifier*, *DebugStoragePath*,
+                                             *DebugEntryPoint*, *DebugTypeMatrix*.
+|100 Rev 4   |2020-12-08|Baldur Karlsson    |Grammar fixes, added *FlagUnknownPhysicalLayout* and
+                                             *Indexes* parameter in *DebugValue*. Limited where
+                                             *DebugLine* type instructions can appear.
+|100 Rev 5   |2020-01-04|Baldur Karlsson    |Add *Flags* parameter to *DebugTypeBasic*.
+|100 Rev 6   |2020-01-22|Baldur Karlsson    |Rename extended instruction set.
+|100 Rev 7   |2021-07-01|Baldur Karlsson    |Clarify runtime array sizing.
+|100 Rev 8   |2021-07-27|Baldur Karlsson    |Clarify that *DebugFunctionDefinition* can be in +
+                                             basic blocks.
+|100 Rev 9   |2022-02-28|Baldur Karlsson    |Clarify that *DebugEntryPoint* refers to a
+                                             *DebugFunction*, not an *OpEntryPoint*.
+|100 Rev 10  |2024-08-07|Victor Lomüller    |Fix that in *DebugLine* the _Column end_ operand
+                                             can be equal to _Column start_ operand.
+|100 Rev 11  |2024-10-08|Spencer Fricke     |Fix using _Scope_ instead of _Parent_ operand name.
+|100 Rev 12  |2025-02-04|Spencer Fricke     |Clarify Line and Column operand should start at 1.
+|100 Rev 13  |2025-11-19|Diego Novillo      |Loosen name mangling rules to make them implementation-defined.
+|100 Rev 14  |2025-11-20|Diego Novillo      |Allow constant instructions for size, count, offset,
+                                             and value operands.
+|100 Rev 15  |2026-01-30|Diego Novillo      |Unify specification into single versioned document.
+|101 Rev 1   |2025-09-09|Chao Chen          |*Version 101 extension:* Add support for cooperative +
+                         Diego Novillo      types (*DebugTypeVectorIdEXT*, +
+                                             *DebugTypeCooperativeMatrixKHR*). Extend +
+                                             *DebugTypeBasic* with optional *FPEncoding* +
+                                             parameter for specialized floating-point formats.
+|101 Rev 2  |2026-04-13|Spencer Fricke     |Fix binary form view
+|102 Rev 1  |2026-08-28|Diego Novillo      |*Version 102 extension:* Add optional +
+                                            _Current Working Directory_ operand to +
+                                            *DebugEntryPoint* (issue #951).
+|========================================================
+
