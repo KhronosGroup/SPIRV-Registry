@@ -1,0 +1,678 @@
+= SPV_EXT_cooperative_vector
+
+== Name Strings
+
+SPV_EXT_cooperative_vector
+
+== Contact
+
+To report problems with this extension, please open a new issue at:
+
+https://github.com/KhronosGroup/SPIRV-Headers
+
+== Contributors
+
+- Jeff Bolz, NVIDIA
+- Matthew Netsch, Qualcomm
+- Vikram Tarikere, Imagination Technologies
+- Alan Baker, Google
+- Russell Liu, AMD
+- Alexander Galazin, Qualcomm
+- Tobias Hector, AMD
+
+== Notice
+
+Copyright (c) 2026 The Khronos Group Inc. Copyright terms at
+http://www.khronos.org/registry/speccopyright.html
+
+== Status
+
+- Approved by the SPIR-V Working Group: 2026-10-07
+- Approved by the Khronos Board of Promoters: 2026-11-20
+
+== Version
+
+[width="40%",cols="25,25"]
+|========================================
+| Last Modified Date | 2026-10-02
+| Revision           | 1
+|========================================
+
+== Dependencies
+
+This extension is written against the SPIR-V Specification,
+Version 1.6, Revision 7, Unified.
+
+This extension requires SPIR-V 1.3.
+
+This extension interacts with SPV_EXT_long_vector.
+
+This extension interacts with SPV_KHR_physical_storage_buffer.
+
+This extension interacts with SPV_KHR_untyped_pointers by accepting untyped
+pointers as pointer operands.
+
+This extension reuses the _Cooperative Matrix Use_ and
+_Cooperative Matrix Operand_ operand kinds but does not require
+SPV_KHR_cooperative_matrix.
+
+== Overview
+
+This extension adds instructions for per-invocation matrix-vector
+multiplication and outer-product accumulation. These operations are intended
+to accelerate the evaluation and training of small neural networks.
+
+SPV_NV_cooperative_vector introduced a dedicated cooperative vector type and
+instructions for arithmetic, conversion, load, store, matrix-vector
+multiplication, outer-product accumulation, and component-wise atomic
+accumulation.
+
+This extension uses ordinary vector types instead. SPV_EXT_long_vector
+provides equivalent vector types with arbitrary or specialization-constant
+component counts. Ordinary vector instructions provide arithmetic,
+conversion, load, and store operations. Component-wise atomic accumulation is
+provided separately by extensions that allow vector operands for atomic add.
+Consequently, this extension only provides the matrix-vector multiplication
+and outer-product functionality.
+
+The matrix-vector and outer-product operations are each split into a pair of
+instructions. *OpCooperativeVectorMatrixLoadEXT* produces an abstract matrix
+value that is consumed by *OpCooperativeVectorMatrixMulEXT* or
+*OpCooperativeVectorMatrixMulAddEXT*. *OpCooperativeVectorOuterProductEXT*
+produces an abstract matrix-accumulator value that is consumed by
+*OpCooperativeVectorMatrixAccumulateEXT*.
+
+The loaded-matrix and matrix-accumulator parameterizations of the abstract type
+are intentionally distinct. A loaded matrix cannot be accumulated to memory
+and an outer product's result cannot be used for a matrix-vector
+multiplication. The abstract values also allow an implementation to preserve
+the producer operands and re-fuse each producer/consumer pair when lowering to
+hardware.
+
+This extension introduces the types and instructions, but does not specify
+rules about what types are supported. This is left to the client API
+specifications, and it is expected that different implementations may
+support different types.
+
+== Extension Name
+
+To use this extension within a SPIR-V module, the following
+*OpExtension* must be present in the module:
+
+----
+OpExtension "SPV_EXT_cooperative_vector"
+----
+
+== Modifications to the SPIR-V Specification, Version 1.6
+
+=== 2.2 Terms
+
+Add the following type to the definition of _Abstract Type_:
+
+* *OpTypeCooperativeVectorMatrixEXT*
+
+=== 2.16 Validation Rules
+
+==== Modify section 2.16.1. Universal Validation Rules:
+
+* Add *OpCooperativeVectorMatrixLoadEXT* and
+*OpCooperativeVectorMatrixAccumulateEXT* to the list of instructions under
+"It is invalid for a pointer to be an operand to any instruction other than:",
+when the *Logical* addressing model is selected and neither the
+*VariablePointers* nor *VariablePointersStorageBuffer* capability are declared.
+
+* *OpTypeCooperativeVectorMatrixEXT* types (or types containing them) can only be
+allocated in *Function* or *Private* storage classes.
+
+=== 3.31 Capabilities
+
+Modify Section 3.31, "Capability", adding these rows to the Capability table:
+
+--
+[options="header"]
+|====
+2+^| Capability ^| Implicitly Declares
+| 5454 | *CooperativeVectorEXT* +
+Enables abstract *OpTypeCooperativeVectorMatrixEXT* types and matrix-vector
+multiplication instructions.
+|
+| 5455 | *CooperativeVectorTrainingEXT* +
+Enables abstract *OpTypeCooperativeVectorMatrixEXT* types with
+*MatrixAccumulatorKHR* _Use_, outer products, and accumulation of outer
+products to memory.
+| *CooperativeVectorEXT*
+|====
+--
+
+=== 3.X Cooperative Vector Matrix Layout
+
+New section in 3 "Binary Form".
+
+--
+[options="header"]
+|====
+2+^| Cooperative Vector Matrix Layout | Enabling Capabilities
+| 0 | *RowMajorEXT* +
+Contiguous elements in memory form the rows of the matrix. |
+| 1 | *ColumnMajorEXT* +
+Contiguous elements in memory form the columns of the matrix. |
+| 2 | *InferencingOptimalEXT* +
+Optimized for inferencing operations. |
+| 3 | *TrainingOptimalEXT* +
+Optimized for training operations. |
+|====
+--
+
+The corresponding *NV* enumerants introduced by SPV_NV_cooperative_vector are
+aliases of these enumerants.
+
+=== 3.X Cooperative Vector Matrix Component Type
+
+Modify the _Cooperative Vector Matrix Component Type_ table, making the *EXT*
+enumerants primary and the corresponding *NV* enumerants aliases:
+
+--
+[options="header"]
+|====
+2+^| Cooperative Vector Matrix Component Type | Enabling Capabilities
+| 0 | *Float16EXT* |
+| 1 | *Float32EXT* |
+| 2 | *Float64EXT* |
+| 3 | *SignedInt8EXT* |
+| 4 | *SignedInt16EXT* |
+| 5 | *SignedInt32EXT* |
+| 6 | *SignedInt64EXT* |
+| 7 | *UnsignedInt8EXT* |
+| 8 | *UnsignedInt16EXT* |
+| 9 | *UnsignedInt32EXT* |
+| 10| *UnsignedInt64EXT* |
+| 1000491000| *SignedInt8PackedEXT* |
+| 1000491001| *UnsignedInt8PackedEXT* |
+| 1000491002| *FloatE4M3EXT* |
+| 1000491003| *FloatE5M2EXT* |
+|====
+--
+
+=== 3.XX.6 Type-Declaration Instructions
+
+[cols="1,1,5*3",width="100%"]
+|=====
+6+|[[OpTypeCooperativeVectorMatrixEXT]]*OpTypeCooperativeVectorMatrixEXT* +
+ +
+Declare an abstract matrix type for per-invocation cooperative-vector
+operations. The matrix is logically owned by the invocation that creates it.
+Values of this type have no defined physical size or bit pattern. +
+ +
+_Component Type_ specifies the component type of the matrix in memory or the
+component type used for accumulation. It must be a 32-bit integer _constant
+instruction_ whose value corresponds to a
+_Cooperative Vector Matrix Component Type_. +
+ +
+_Rows_ and _Columns_ specify the logical dimensions of the matrix. They must
+be 32-bit integer _constant instructions_. They are treated as unsigned and
+must be greater than zero. +
+ +
+_Use_ distinguishes a matrix loaded for matrix-vector multiplication from a
+matrix accumulator produced by an outer product.
+It must be a 32-bit integer _constant instruction_ whose value corresponds to
+a _Cooperative Matrix Use_. It must be *MatrixAKHR* or
+*MatrixAccumulatorKHR*. If it is *MatrixAKHR*, the *CooperativeVectorEXT*
+capability must be declared. If it is *MatrixAccumulatorKHR*, the
+*CooperativeVectorTrainingEXT* capability must be declared. +
+ +
+1+|Capability: +
+*CooperativeVectorEXT* or *CooperativeVectorTrainingEXT*
+1+| 6 | 5387 | _Result <id>_ | _<id>_ +
+_Component Type_ | _<id>_ +
+_Rows_ | _<id>_ +
+_Columns_ | _<id>_ +
+_Use_
+|=====
+
+=== 3.XX.15 Logical Instructions
+
+Modify *OpSelect* to allow _Result Type_ to additionally be
+*OpTypeCooperativeVectorMatrixEXT*. When _Result Type_ is
+*OpTypeCooperativeVectorMatrixEXT*, _Condition_ must be a scalar Boolean.
+
+=== 3.XX.X Cooperative Vector Instructions
+
+[cols="1,1,6*3",width="100%"]
+|=====
+7+|[[OpCooperativeVectorMatrixLoadEXT]]*OpCooperativeVectorMatrixLoadEXT* +
+ +
+Load a matrix from memory into an abstract value for subsequent matrix-vector
+multiplication. +
+ +
+_Result Type_ must be an *OpTypeCooperativeVectorMatrixEXT* whose _Use_ is
+*MatrixAKHR*. Its _Rows_ and _Columns_ operands specify M and K, the logical
+dimensions of the matrix after applying _Transpose_. +
+ +
+_Pointer_ is a pointer value. Its type must be an *OpTypePointer* or
+*OpTypeUntypedPointerKHR*. If its type is *OpTypePointer*, its _Type_ operand
+must be a scalar or vector type. If the *Shader* capability was declared and
+_Pointer_'s type is *OpTypePointer*, _Pointer_ must point into an array and any
+*ArrayStride* decoration on _Pointer_ is ignored. The storage class of
+_Pointer_ must be *CrossWorkgroup*, *StorageBuffer* or *PhysicalStorageBuffer*.
+_Pointer_ points to the first element of the matrix. +
+ +
+If the type of _Pointer_ is *OpTypePointer*, its pointed-to type can be any
+scalar or vector type and is otherwise ignored. Raw data is loaded according
+to the _Component Type_ of _Result Type_. No conversion is performed. +
+ +
+The _Memory Layout_ operand specifies how matrix elements are laid out in
+memory. It must come from a 32-bit integer _constant instruction_ whose value
+corresponds to a _Cooperative Vector Matrix Layout_. See the
+_Cooperative Vector Matrix Layout_ table for a description of the layouts and
+detailed layout-specific rules. +
+ +
+_Transpose_ indicates that the matrix loaded from memory is transposed before
+performing a multiply. It must come from a scalar Boolean _constant
+instruction_. If _Memory Layout_ is *RowMajorEXT* or *ColumnMajorEXT*,
+_Transpose_ must be false. +
+ +
+Not all component types support transposing. It is left to the client API to
+define which types support transposing. If _Transpose_ is false, the matrix in
+memory is MxK. If _Transpose_ is true, the matrix in memory is KxM before
+transposing. +
+ +
+_Matrix Stride_ further qualifies how matrix elements are laid out in memory.
+It must be a scalar 32-bit integer and its exact semantics depend on _Memory
+Layout_. When the type of _Pointer_ is *OpTypePointer*, _Matrix Stride_ is
+specified in number of elements based on the _Type_ operand of the pointer
+type. When the type of _Pointer_ is *OpTypeUntypedPointerKHR*, _Matrix Stride_
+is specified in bytes. If _Memory Layout_ is *RowMajorEXT* or
+*ColumnMajorEXT*, _Matrix Stride_ is the distance in those units from one row
+or column to the next. For optimal layouts, _Matrix Stride_ is ignored unless
+otherwise specified by the client API. +
+ +
+This instruction does not have a _Memory Operands_ operand. The memory load
+has the semantics that apply when the optional _Memory Operands_ operand of
+*OpLoad* is omitted; equivalently, its effective _Memory Operands_ mask is
+*None*. The memory object is also treated as if it were *NonWritable*
+and *Restrict*. If this instruction executes, the memory locations containing
+the matrix must not be modified by any invocation during the entire execution
+of the shader. Behavior is undefined if this requirement is violated. +
+ +
+Whether and how the matrix access is bounds checked is defined by the client
+API. +
+ +
+The client API advertises supported combinations of the _Component Type_ of
+_Result Type_, dimensions, _Memory Layout_, and _Transpose_. +
+ +
+1+|Capability: +
+*CooperativeVectorEXT*
+1+| 7 | 5450 | _<id>_ +
+_Result Type_ | _Result <id>_ | _<id>_ +
+_Pointer_ | _<id>_ +
+_Memory Layout_ | _<id>_ +
+_Transpose_ | _<id>_ +
+_Matrix Stride_
+|=====
+
+[cols="1,1,6*3",width="100%"]
+|=====
+7+|[[OpCooperativeVectorMatrixMulEXT]]*OpCooperativeVectorMatrixMulEXT* +
+ +
+Linear-algebraic matrix-vector multiply of _Input_ by the matrix represented
+by _Matrix_. _Input_ is treated as a column vector and is left-multiplied by
+the MxK matrix. +
+ +
+_Result Type_ is the actual type of the result (no reinterpretation), and must
+be a vector type whose _Component Type_ is a numerical type. The number of
+components of _Result Type_ must equal _M_ from the type of _Matrix_. If the
+component type of _Result Type_ is an integer type, then its components are
+treated as signed if the *MatrixResultSignedComponentsKHR*
+_Cooperative Matrix Operand_ is present and are treated as unsigned
+otherwise. +
+ +
+_Matrix_ must have type *OpTypeCooperativeVectorMatrixEXT* whose _Use_ is
+*MatrixAKHR*. +
+ +
+_Input_ must have a vector type with a numerical _Component Type_. +
+ +
+_Input_ is converted to the type indicated by _Input Interpretation_.
+This conversion step allows the input type to be converted to a smaller type
+that the shading language may not natively support. Non-"Packed" types are
+used to request arithmetic conversions. "Packed" types are used to request
+a bitcast conversion, e.g. if the shader wants to convert to the smaller
+type manually. +
+ +
+_Input Interpretation_ must come from a 32-bit integer _constant instruction_
+whose value corresponds to a _Cooperative Vector Matrix Component Type_. +
+ +
+If _Input Interpretation_ is not a Packed enum value, then the conversion is
+an arithmetic conversion, and _Input_ must have K components. The supported
+conversions are specified by the client API. Integer to integer conversion
+saturates. Float to float conversion is implementation-dependent but
+preserves the value as accurately as reasonably possible. Float to integer
+conversion rounds to the nearest integer and saturates to the range of the
+destination type. The tie-breaking rule is implementation-dependent.
+Integer to float conversion is round-to-nearest-even. If the component type
+of _Input_ is an integer type, then its components are treated as signed if
+the *MatrixBSignedComponentsKHR* _Cooperative Matrix Operand_ is present and
+are treated as unsigned otherwise. +
+ +
+If _Input Interpretation_ is a Packed enum value, then the conversion is a
+bitcast where element(s) of _Input_ are bitcast to element(s) of the type
+described by the enum. The component type of _Input_ must be a 32-bit unsigned
+integer type. The input vector must have enough components to hold K values of
+the packed type. If the packed type is not a power of two number of bits, then
+the extension that introduces the enum defines how bits are packed. Packed
+types with a power of two number of bits are tightly packed with lower
+numbered components stored in lower bits. +
+ +
+The client API advertises supported combinations of types,
+_Input Interpretation_, the _Component Type_ of _Matrix_, and dimensions. +
+ +
+The order of the arithmetic operations is implementation-dependent. The
+internal precision of floating-point operations is defined by the client
+API. Integer operations used in the multiplication are performed at the
+precision of the component type of _Result Type_ and are exact (with the
+usual wrapping rules). +
+ +
+_Cooperative Matrix Operands_ is an optional _Cooperative Matrix Operand_
+literal. If not present, it is the same as specifying the
+_Cooperative Matrix Operand_ *NoneKHR*. +
+ +
+Only *MatrixBSignedComponentsKHR* and *MatrixResultSignedComponentsKHR* can
+be set. *MatrixBSignedComponentsKHR* can be set only if the component type of
+_Input_ is an integer type. *MatrixResultSignedComponentsKHR* can be set only
+if the component type of _Result Type_ is an integer type. +
+ +
+1+|Capability: +
+*CooperativeVectorEXT*
+1+| 6+variable | 5451 | _<id>_ +
+_Result Type_ | _Result <id>_ | _<id>_ +
+_Matrix_ | _<id>_ +
+_Input_ | _<id>_ +
+_Input Interpretation_ | Optional +
+_Cooperative Matrix Operands_
+|=====
+
+[cols="1,1,7*3",width="100%"]
+|=====
+8+|[[OpCooperativeVectorMatrixMulAddEXT]]*OpCooperativeVectorMatrixMulAddEXT* +
+ +
+Linear-algebraic matrix-vector multiply of _Input_ by _Matrix_, with _Bias_
+added to the result. _Input_ is treated as a column vector and is
+left-multiplied by the matrix. +
+ +
+_Result Type_, _Matrix_, _Input_, and _Input Interpretation_ have the same
+requirements and semantics as for *OpCooperativeVectorMatrixMulEXT*. +
+ +
+_Bias_ must have a vector type whose _Component Type_ is a numerical type.
+The number of components of _Bias_ must equal _M_ from the type of _Matrix_.
+Before it is added to the matrix-vector product, each component of _Bias_ is
+converted to the component type of _Result Type_. The supported conversions
+and conversion semantics are the same as for the arithmetic conversion of
+_Input_ described above. If the component type of _Bias_ is an integer type,
+then its components are treated as signed if the
+*MatrixCSignedComponentsKHR* _Cooperative Matrix Operand_ is present and are
+treated as unsigned otherwise. +
+ +
+The client API advertises supported combinations of types,
+_Input Interpretation_, the _Component Type_ of _Matrix_, the component type
+of _Bias_, and dimensions. +
+ +
+_Cooperative Matrix Operands_ has the same requirements and semantics as for
+*OpCooperativeVectorMatrixMulEXT*, except that
+*MatrixCSignedComponentsKHR* can also be set.
+*MatrixCSignedComponentsKHR* can be set only if the component type of _Bias_
+is an integer type. +
+ +
+1+|Capability: +
+*CooperativeVectorEXT*
+1+| 7+variable | 5452 | _<id>_ +
+_Result Type_ | _Result <id>_ | _<id>_ +
+_Matrix_ | _<id>_ +
+_Input_ | _<id>_ +
+_Input Interpretation_ | _<id>_ +
+_Bias_ | Optional +
+_Cooperative Matrix Operands_
+|=====
+
+[cols="1,1,4*3",width="100%"]
+|=====
+5+|[[OpCooperativeVectorOuterProductEXT]]*OpCooperativeVectorOuterProductEXT* +
+ +
+Linear-algebraic outer product of two vectors. +
+ +
+Let M be the number of components in the vector _A_ and let N be the number
+of components in the vector _B_. This instruction computes the outer product
+of _A_ and _B_ and returns the resulting MxN matrix as an abstract matrix
+accumulator for subsequent accumulation by
+*OpCooperativeVectorMatrixAccumulateEXT*. +
+ +
+_Result Type_ must be an *OpTypeCooperativeVectorMatrixEXT* whose _Use_ is
+*MatrixAccumulatorKHR* and whose dimensions are MxN. +
+ +
+_A_ and _B_ must have vector types with the same numerical _Component Type_.
+The component count of _A_ must equal M and the component count of _B_ must
+equal N. +
+ +
+The internal precision of floating-point operations is defined by the
+client API. Valid combinations of the component type of _A_ and _B_ and the
+_Component Type_ of _Result Type_ are determined by the client API. +
+ +
+1+|Capability: +
+*CooperativeVectorTrainingEXT*
+1+| 5 | 5453 | _<id>_ +
+_Result Type_ | _Result <id>_ | _<id>_ +
+_A_ | _<id>_ +
+_B_
+|=====
+
+[cols="1,1,4*3",width="100%"]
+|=====
+5+|[[OpCooperativeVectorMatrixAccumulateEXT]]*OpCooperativeVectorMatrixAccumulateEXT* +
+ +
+Component-wise atomic accumulation of a matrix into memory. +
+ +
+Let M and N be the _Rows_ and _Columns_ of the type of _Accumulator_. This
+instruction atomically adds each component of _Accumulator_ to the
+corresponding component of the MxN matrix in memory starting at _Pointer_.
+The destination matrix component type is selected by the _Component Type_
+of _Accumulator_, and its memory layout is determined by _Memory Layout_
+and optionally _Matrix Stride_. The accumulation into memory behaves as if
+it were a *Relaxed* atomic add with *Device* _scope_. Atomicity is only
+guaranteed for each component independently. +
+ +
+The internal precision of floating-point operations is defined by the
+client API. +
+ +
+_Pointer_ is a pointer value. Its type must be an *OpTypePointer* or
+*OpTypeUntypedPointerKHR*. If its type is *OpTypePointer*, its _Type_ operand
+must be a scalar or vector type. If the *Shader* capability was declared and
+_Pointer_'s type is *OpTypePointer*, _Pointer_ must point into an array and any
+*ArrayStride* decoration on _Pointer_ is ignored. The storage class of
+_Pointer_ must be *Workgroup*, *CrossWorkgroup*, *StorageBuffer* or
+*PhysicalStorageBuffer*. _Pointer_ points to the first element of the matrix.
+If the type of _Pointer_ is *OpTypePointer*, its pointed-to type is otherwise
+ignored. +
+ +
+_Accumulator_ must have type *OpTypeCooperativeVectorMatrixEXT* whose _Use_
+is *MatrixAccumulatorKHR*. Its _Rows_, _Columns_, and _Component Type_
+operands select the dimensions and component type of the destination matrix.
+ +
+_Memory Layout_ specifies how the destination matrix elements are laid out in
+memory. It must come from a 32-bit integer _constant instruction_ whose value
+corresponds to a _Cooperative Vector Matrix Layout_. See the
+_Cooperative Vector Matrix Layout_ table for a description of the layouts and
+detailed layout-specific rules. The client API defines which layouts are
+supported. +
+ +
+_Matrix Stride_ further qualifies how matrix elements are laid out in memory.
+It must be a scalar 32-bit integer and its exact semantics depend on
+the _Memory Layout_. When the type of _Pointer_ is
+*OpTypePointer*, _Matrix Stride_ is specified in number of elements based on
+the _Type_ operand of the pointer type. When the type of _Pointer_ is
+*OpTypeUntypedPointerKHR*, _Matrix Stride_ is specified in bytes. If _Memory
+Layout_ is *RowMajorEXT* or *ColumnMajorEXT*, _Matrix Stride_ is the distance
+in those units from one row or column to the next, and must be present. For
+optimal layouts, _Matrix Stride_ is ignored unless otherwise specified by the
+client API. +
+ +
+Whether and how the destination access is bounds checked is defined by the
+client API. +
+ +
+1+|Capability: +
+*CooperativeVectorTrainingEXT*
+1+| 4+variable | 5454 | _<id>_ +
+_Pointer_ | _<id>_ +
+_Accumulator_ | _<id>_ +
+_Memory Layout_ | Optional _<id>_ +
+_Matrix Stride_
+|=====
+
+== Issues
+
+. Why does this extension use ordinary vector types rather than introduce an
+EXT cooperative vector type?
++
+--
+*RESOLVED*: SPV_EXT_long_vector provides equivalent types, including vectors
+whose component count is a specialization constant. Reusing ordinary vectors
+also makes the existing arithmetic, conversion, load, and store instructions
+available without extending each of them.
+--
+
+. Why are matrix load and matrix-vector multiply separate instructions?
++
+--
+*RESOLVED*: To more closely match dx::linalg.
+--
+
+. Should this extension reuse *OpTypeCooperativeMatrixKHR*?
++
+--
+*RESOLVED*: No. This extension defines a dedicated abstract type with similar
+parameters. Cooperative matrix values have broader value semantics and a
+different set of supported instructions.
+--
+
+. How are loaded matrices kept distinct from outer-product accumulators?
++
+--
+*RESOLVED*: They use distinct *MatrixAKHR* and *MatrixAccumulatorKHR*
+parameterizations of *OpTypeCooperativeVectorMatrixEXT*, reusing the existing
+_Cooperative Matrix Use_ operand kind. This prevents a loaded matrix from
+being passed to *OpCooperativeVectorMatrixAccumulateEXT* and prevents an
+outer product from being passed to *OpCooperativeVectorMatrixMulEXT* or
+*OpCooperativeVectorMatrixMulAddEXT*.
+--
+
+. Why is _Component Type_ a parameter of
+*OpTypeCooperativeVectorMatrixEXT*?
++
+--
+*RESOLVED*: It determines the format loaded from memory for *MatrixAKHR* and
+the arithmetic and memory format used for *MatrixAccumulatorKHR*. Making it
+a type parameter also makes incompatible matrix formats distinct SPIR-V
+types. It uses the _Cooperative Vector Matrix Component Type_ enum rather than
+a SPIR-V scalar type so that matrix formats without a corresponding scalar
+type, including the FP8 formats introduced by SPV_NV_cooperative_vector, can
+be represented.
+--
+
+. Why are _Memory Layout_ and _Transpose_ operands of the memory instructions
+rather than parameters of *OpTypeCooperativeVectorMatrixEXT*?
++
+--
+*RESOLVED*: They describe how a memory instruction accesses a matrix and do
+not need to be part of the identity of the abstract matrix type. Once loaded,
+the matrix has the logical dimensions specified by its type regardless of its
+source layout or whether it was transposed. Keeping them on the memory
+instructions also more closely matches dx::linalg and permits matrix values
+loaded in different ways to have the same type.
+--
+
+. Why does *OpTypeCooperativeVectorMatrixEXT* not have a _Scope_ operand like
+*OpTypeCooperativeMatrixKHR*?
++
+--
+*RESOLVED*: Cooperative-vector matrices and accumulators are always logically
+owned by a single invocation. A _Scope_ operand would be fixed to *Invocation*
+and carry no additional information.
+--
+
+. Should the abstract intermediate values be storable, copyable, selectable,
+or usable as function parameters and return values?
++
+--
+*RESOLVED*: Yes. They may flow through ordinary SPIR-V value operations.
+There are no other type-specific operations on them. The _Use_ parameter
+prevents loaded matrices and outer-product accumulators from being
+interchanged.
+--
+
+. How are out-of-bounds accesses handled?
++
+--
+*RESOLVED*: Bounds checking is a property of the client API and does not
+require a SPIR-V operand. A client API may provide modes in which these
+operations are bounds checked and modes in which they are not.
+--
+
+. How are offsets and strides represented for memory accesses?
++
+--
+*RESOLVED*: As with cooperative matrix loads and stores, the pointer operand
+points to the first element accessed, so any offset is folded into the
+access-chain instruction used to form the pointer. When the pointer has an
+*OpTypePointer* type, stride is measured in elements of its pointed-to type.
+When the pointer has an *OpTypeUntypedPointerKHR* type, stride is measured in
+bytes. This differs from *SPV_NV_cooperative_vector*, whose matrix and bias
+instructions have explicit byte-offset operands and whose matrix strides are
+always measured in bytes.
+--
+
+. Why does *OpCooperativeVectorMatrixMulAddEXT* take a vector value for _Bias_
+rather than load it from memory?
++
+--
+*RESOLVED*: The shader can load an ordinary vector before the instruction,
+giving it explicit control over the address, memory semantics, bounds
+checking, and the bias's source type. The type of the vector supplies the bias
+type without a separate interpretation operand, and the client API advertises
+which bias and result type combinations are supported.
+--
+
+. May the component type of _A_ and _B_ differ from the _Component Type_ of
+the result of *OpCooperativeVectorOuterProductEXT*?
++
+--
+*RESOLVED*: Yes. As in SPV_NV_cooperative_vector, _A_ and _B_ must have the
+same component type, but the accumulator component type is selected
+independently. The client API defines the supported combinations and the
+precision of the operations.
+--
+
+. Can the training instruction support only *TrainingOptimalEXT* layout? If
+so, can the _Memory Layout_ and _Matrix Stride_ instruction operands be
+removed?
++
+--
+*RESOLVED*: There is no restriction on layout at the universal SPIR-V level.
+The current client API may support only *TrainingOptimalEXT* layout and ignore
+_Matrix Stride_, but future client APIs may relax this.
+--
+
+. Why is there no replacement for
+*OpCooperativeVectorReduceSumAccumulateNV*?
++
+--
+*RESOLVED*: Despite its name, that instruction performs component-wise
+atomic adds rather than a reduction. Extensions that allow vector operands
+for atomic add provide the same operation more generally.
+--
+
+== Revision History
+
+[cols="5,15,15,70"]
+[grid="rows"]
+[options="header"]
+|========================================
+|Rev|Date|Author|Changes
+|1|2026-07-27|Jeff Bolz|Initial revision
+|========================================

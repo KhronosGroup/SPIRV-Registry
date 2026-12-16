@@ -1,0 +1,143 @@
+= SPV_KHR_subgroup_rotate
+
+== Name Strings
+
+SPV_KHR_subgroup_rotate
+
+== Contact
+
+To report problems with this extension, please open a new issue at:
+
+https://github.com/KhronosGroup/SPIRV-Headers
+
+== Contributors
+
+- Kevin Petit, Arm Ltd. +
+- Ruihao Zhang, Qualcomm +
+- Faith Ekstrand, Collabora +
+- Graeme Leese, Broadcom +
+- Alan Baker, Google +
+- Caio Oliveira, Intel +
+- Jeff Bolz, NVIDIA +
+
+
+== Notice
+
+Copyright (c) 2022 The Khronos Group Inc. Copyright terms at
+http://www.khronos.org/registry/speccopyright.html
+
+== Status
+
+- Approved by the SPIR-V Working Group: 2022-03-02
+- Approved by the Khronos Board of Promoters: 2022-04-15
+
+== Version
+
+[width="40%",cols="25,25"]
+|========================================
+| Last Modified Date | 2022-03-02
+| Revision           | 1
+|========================================
+
+== Dependencies
+
+This extension is written against the SPIR-V Specification Version 1.5 Revision 5.
+
+This extension requires SPIR-V 1.3.
+
+== Overview
+
+This extension adds a new instruction that enables rotating values across invocations
+within a subgroup. Taking the example of a subgroup of size 16, a rotation by an
+amount of 2 would, when executed by the invocation identified by id 0, return the value
+from the invocation identified by the id 2. The same rotation instruction, when
+executed by the invocation identified by id 14, would return the value from the
+invocation identified by id 0.
+
+A rotation by an amount of N rotates values "down" N invocations within the subgroup.
+
+A rotation by an amount of (SubgroupSize - N) rotates values "up" N invocations
+within the subgroup.
+
+== Extension Name
+
+To use this extension within a SPIR-V module, the following
+*OpExtension* must be present in the module:
+
+----
+OpExtension "SPV_KHR_subgroup_rotate"
+----
+
+== Modifications to the SPIR-V Specification, Version 1.5
+
+=== Capabilities
+
+Modify Section 3.31, "Capability", adding these rows to the Capability table:
+
+--
+[options="header"]
+|====
+2+^| Capability ^| Implicitly declares
+| 6026 | *GroupNonUniformRotateKHR* +
+Use *OpGroupNonUniformRotateKHR* instruction | *GroupNonUniform*
+|====
+--
+
+=== Instructions
+
+Add the new instruction:
+
+[cols="1,1,6*3",width="100%"]
+|=====
+6+|[[OpGroupNonUniformRotateKHR]]*OpGroupNonUniformRotateKHR* +
+ +
+Return the _Value_ of the <<Invocation,invocation>> whose id within the group is
+calculated as follows: +
+ +
+LocalId = *SubgroupLocalInvocationId* if _Execution_ is *Subgroup* or *LocalInvocationId* if _Execution_ is *Workgroup* +
+RotationGroupSize = _ClusterSize_ when _ClusterSize_ is present, otherwise +
+RotationGroupSize = *SubgroupMaxSize* if the *Kernel* capability is declared and *SubgroupSize* if not. +
+Invocation ID = ( (LocalId + _Delta_) & (RotationGroupSize - 1) ) + (LocalId & ~(RotationGroupSize - 1)) +
+ +
+_Result Type_  must be a scalar or vector of <<Floating,_floating-point type_>>,
+<<Integer,_integer type_>>, or <<Boolean,_Boolean type_>>.  +
+ +
+_Execution_ is a <<Scope_-id-, _Scope_>>. It must be either *Workgroup* or *Subgroup*. +
+ +
+ The type of _Value_ must be the same as _Result Type_.  +
+ +
+_Delta_  must be a scalar of <<Integer,_integer type_>>, whose _Signedness_ operand is 0.  +
+_Delta_ must be _dynamically uniform_ within _Execution_. +
+ +
+_Delta_ is treated as unsigned and the resulting value is undefined if the selected lane is inactive. +
+ +
+_ClusterSize_ is the size of cluster to use. _ClusterSize_ must be a scalar
+of integer type, whose _Signedness_ operand is 0. _ClusterSize_ must
+come from a constant instruction. Behavior is undefined unless
+_ClusterSize_ is at least 1 and a power of 2. If _ClusterSize_ is greater
+than the declared *SubGroupSize*, executing this instruction results
+in undefined behavior.
+2+|<<Capability,Capability>>: +
+*GroupNonUniformRotateKHR*
+ +
+| 6 + variable | 4431
+ | _<id>_ +
+_Result Type_ | <<ResultId,_Result <id>_ >> | <<Scope_-id-,_Scope <id>_>> +
+_Execution_ | _<id>_ +
+_Value_ | _<id>_ +
+_Delta_ | Optional _<id>_ _ClusterSize_
+|=====
+
+== Issues
+
+None.
+
+== Revision History
+
+[cols="5,15,15,70"]
+[grid="rows"]
+[options="header"]
+|========================================
+|Rev|Date|Author|Changes
+|1|2022-03-02|Kevin Petit|Initial revision
+|========================================

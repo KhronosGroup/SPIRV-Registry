@@ -1,0 +1,342 @@
+= SPV_KHR_maximal_reconvergence
+
+== Name Strings
+
+SPV_KHR_maximal_reconvergence
+
+== Contact
+
+To report a problem with this extension, please open a new issue at:
+
+https://github.com/KhronosGroup/SPIRV-Registry
+
+== Contributors
+
+- Alan Baker, Google LLC
+- David Neto, Google LLC
+- Jeff Bolz, NVIDIA Corporation
+- Graeme Leese, Broadcom
+- Nicolai Hahnle, AMD
+- Ruihao Zhang, Qualcomm
+- Tobias Hector, AMD
+
+== Notice
+
+Copyright (c) 2024 The Khronos Group Inc. Copyright terms at
+http://www.khronos.org/registry/speccopyright.html
+
+== Status
+
+- Complete
+- Approved by the SPIR Working Group: 2023-12-06
+- Approved by the Khronos Board of Promoters: 2024-01-19
+
+== Version
+
+[width="40%",cols="25,25"]
+|========================================
+| Last Modified Date | 2024-04-18
+| Revision           | 2
+|========================================
+
+== Dependencies
+
+This extension is written against the SPIR-V Specification,
+Version 1.6 Revision 1.
+
+This extension requires SPIR-V 1.0.
+
+== Overview
+
+This extension adds a new execution mode
+<<MaximallyReconvergesKHR,*MaximallyReconvergesKHR*>> which changes the
+behavior of divergence and reconvergence of invocations executing affected
+entry points. Under maximal reconvergence, invocations that diverge must
+reconverge as soon as possible such that as many invocations as possible
+execute the same dynamic instruction instances.
+
+Maximal reconvergence provides guarantees that match shader author intuition
+concerning divergence and reconvergence. Divergence and reconvergence is
+understandable from the control flow graph of the IR.
+
+== Extension Name
+
+To use this extension within a SPIR-V module, the following
+*OpExtension* must be present in the module:
+
+----
+OpExtension "SPV_KHR_maximal_reconvergence"
+----
+
+== Modifications to the SPIR-V Specification, Version 1.6
+
+Add the following new terms:
+
+[[Tangle]]_Tangle_: The set of invocations that execute the same dynamic instance of an
+instruction. The rules describing the behavior of tangles are
+<<MaximalReconvergence,Maximal Reconvergence>>.
+
+[[Converged]]_Converged_: If all invocations in a particular scope instance are part of the
+tangle, the tangle is said to be converged for that scope instance.
+
+[[DynamicSuccessor]]_Dynamic Successor_: Given a dynamic instance, _A_, of an instruction _a_, and
+a dynamic instance, _B_, of instruction _b_, where _a_ differs from _b_, _B_ is
+a dynamic successor of _A_ if _B_ is executed immediately after _A_ for a given
+invocation. Similarly, if _B_ is a dynamic successor of _A_, then _A_ is
+[[DynamicPredecessor]]_dynamic predecessor_ of _B_.
+
+Changes to Section *2.11 Structured Control Flow*
+
+Add the following to the end of the section:
+
+Any function in the static call tree of an entry point annotated with the
+<<MaximallyReconvergesKHR,*MaximallyReconvergesKHR*>> execution mode must
+satisfy the following requirements:
+
+* The only *Basic Blocks* that may have multiple unique predecessors are:
+
+** Any *Basic Block* containing an *OpLoopMerge* instruction
+
+** Any declared *Merge Block*
+
+** Any declared _Continue Target_
+
+** Any _Target_ or _Default_ of an *OpSwitch* instruction
+
+Changes to Section *3 Binary Form*
+
+Add the following row to the table in Section *3.6 Execution Mode*:
+--
+[cols="^2,22,3*3,22",options="header",width = "100%"]
+|====
+2+^.^| Execution Mode 3+<.^| Extra Operands | Enabling Capabilities
+| 6023 | [[MaximallyReconvergesKHR]]*MaximallyReconvergesKHR* +
+Invocations in the entry point will obey the rules in <<MaximalReconvergence,*Maximal Reconvergence*>>. 3+||*Shader*
+|====
+--
+
+Modify the description of *OpBranchConditional*:
+
+Change:
+****
+Starting with *version 1.6*, _True Label_ and _False Label_ *must not* be the same _<id>_.
+****
+
+To:
+****
+Starting with *version 1.6*, or in any function reachable from an entry
+point with the execution mode
+<<MaximallyReconvergesKHR,*MaximallyReconvergesKHR*>>, _True Label_ and _False
+Label_ *must not* be the same _<id>_.
+****
+
+Add a new section to the end of Section *2 Specification* titled
+
+[[MaximalReconvergence]]
+== Maximal Reconvergence
+
+=== Notation
+
+If _I_ is a dynamic instance of an instruction, let the tangle that executes _I_ be _T(I)_.
+
+=== Initial State
+
+Let _F_ be the first dynamically executed instruction in an entry point. _T(F)_
+will be <<Converged,converged>>.
+
+Note: This is a restatement of the initial conditions in *Uniform Control Flow*.
+
+=== Divergence
+
+A [[Divergence]]_divergence_ occurs when executing _I_ if the invocations in
+_T(I)_ do not all have the same <<DynamicSuccessor,dynamic successor>>.
+
+The <<Tangle,tangles>> that execute the dynamic successors of a dynamic
+instruction instance _I_ form a partition of those invocations in _T(I)_ that
+have a dynamic successor. The tangles of the dynamic successors may include
+invocations not in _T(I)_ if that dynamic successor <<Reconverge,reconverges>>.
+
+The only instructions that can produce a divergence are:
+
+* An *OpBranchConditional*.
+
+  ** _T(I)_ is partitioned into up to two tangles.
+     All the invocations in _T(I)_ for whom _Condition_ evaluates to *true* are
+     members of the tangle that executes _True Label_ and the rest are in the
+     tangle that executes _False Label_.
+
+* An *OpSwitch*.
+
+  ** _T(I)_ is partitioned into at least one tangle per _case construct_,
+     and at most one tangle per unique _Selector_ value. Invocations in _T(I)_
+     with the same _Selector_ value will be partitioned into the same tangle,
+     executing the associated _case construct_. Invocations with different
+     _Selector_ values executing the same _case construct_ *may* be partitioned
+     into the same tangle. This behavior is deterministic for a given
+     compilation of a shader.
+
+* An *OpDemoteToHelperInvocation* or *OpKill* instruction executed for the
+  last non-demoted invocations in a quad. The newly demoted invocations may be
+  in a different tangle causing a divergence to appear to occur for any
+  instruction.
+
+Note: This means that invocations cannot spontaneously diverge, although demoting
+an invocation to a helper invocation may look like spontaneous divergence.
+
+Note: All invocations in a tangle that are not terminated during the execution
+of an *OpFunctionCall* will remain tangled in the next dynamic instance
+executed in calling function. That is, function call return acts as
+reconvergence point.
+
+Note: When the last invocation in a quad is demoted to a helper invocation, the
+whole quad may be terminated. Since the invocations in the quad may be
+diverged, the termination of a quad may give the appearance of spontaneous
+divergence of some tangles. The invocations that were already helper
+invocations might be in vastly different points in the program execution.
+
+[[Reconvergence]]
+=== Reconvergence
+
+Invocations that diverged from each other are said to [[Reconverge]]*reconverge*
+when they rejoin a common tangle. Reconvergence occurs at certain _related dynamic instances_.
+A dynamic instruction instance, _L_, is [[Related]]*related* to another
+dynamic instruction instance, _I_, if _I_ executed before _L_ and the
+invocations in _T(I)_ are candiates for inclusion in _T(L)_. The subset of
+_T(I)_ required to reconverge depends on the instructions executed as detailed
+below.
+
+With _L_ related to _I_ as above, an invocation [[EscapeReconvergence]]*escapes
+reconvergence* when that invocation is in _T(I)_, but not in _T(L)_. This only
+occurs when:
+
+* The invocation executes *OpTerminateInvocation* or *OpKill*.
+
+* The last non-demoted, non-terminated invocation in the invocation's quad
+  executes *OpDemoteToHelperInvocation*, *OpTerminateInvocation*, or
+  *OpKill*.
+
+* The invocation executes *OpReturn* or *OpReturnValue*. Escaping in this manner only
+  affects <<Related,relations>> in the current function.
+
+* Executing *OpBranch* or *OpBranchConditional* causes an invocation
+  to branch to the *Merge Block* or _Continue Target_ for a merge instruction
+  instance that strictly dominates _I_.
+
+Note: The common cases an invocation would escape reconvergence are breaking
+from a switch or loop, or continuing in a loop.
+
+Note: *OpKill* will behave the same as either *OpTerminateInvocation* or
+*OpDemoteToHelperInvocation* depending on the implementation. It is
+recommended that shader authors use *OpTerminateInvocation* or
+*OpDemoteToHelperInvocation* instead of *OpKill* whenever possible to
+produce more predictable behavior.
+
+The only related instances introduced during execution are the following:
+
+* Given dynamic instances _L_ of an *OpLabel* and _M_ of an *OpSelectionMerge*, where:
+  ** The *OpLabel* is the declared *Merge Block* of the *OpSelectionMerge*, and
+  ** An invocation _i_ executes both _L_ and _M_, and
+  ** _M_ is the last execution of the *OpSelectionMerge* before executing _L_ for _i_, then
+  ** _L_ is related to _M_, and
+  ** _T(L)_ will include all non-escaping invocations in _T(M)_
+
+* Given dynamic instances _L_ of an *OpLabel* and _S_ of an *OpSwitch*, where:
+  ** The *OpLabel* is a declared _Target_ or _Default_ of the *OpSwitch*, and
+  ** An invocation _i_ executes both _L_ and _S_, and
+  ** _S_ is the last execution of the *OpSwitch* before executing _L_ for _i_, then
+  ** _L_ is related to _S_, and
+  ** _T(L)_ *may* include a subset of non-escaping invocations in _T(S)_
+
+* Given dynamic instances _L_ of an *OpLabel* and _M_ of an *OpLoopMerge*, where:
+  ** The *OpLabel* is the declared *Merge Block* of the *OpLoopMerge*, and
+  ** An invocation _i_ executes both _L_ and _M_, and
+  ** _M_ is the last execution of the *OpLoopMerge* where _i_ did not enter the basic block
+     via the loop backedge before executing _L_ for _i_, then
+  ** _L_ is related to _M_, and
+  ** _T(L)_ will include all non-escaping invocations in _T(M)_
+
+* Given dynamic instances _L_ of an *OpLabel* and _M_ of an *OpLoopMerge*, where:
+  ** The *OpLabel* is the declared _Continue Target_ of the *OpLoopMerge*, and
+  ** An invocation _i_ executes both _L_ and _M_, and
+  ** _M_ is the last execution of the *OpLoopMerge* before executing _L_ for _i_, then
+  ** _L_ is related to _M_, and
+  ** _T(L)_ will include all non-escaping invocations in _T(M)_
+  ** Note: this requires that invocations reconverge at the _Continue Target_ of a loop.
+     Therefore, at the beginning of each iteration of the loop, invocations that entered
+     the loop together and are continuing to the execute the loop will be converged.
+
+* Given dynamic instances _I_ of an instruction and _FC_ of an *OpFunctionCall*, where:
+  ** The instruction of _I_ immediately succeeds the *OpFunctionCall* in binary order, and
+  ** An invocation _i_ executes both _I_ and _FC_, and
+  ** _FC_ is the last execution of the *OpFunctionCall* before executing _I_ for _i_, then
+  ** _I_ is related to _FC_, and
+  ** _T(I)_ will include all non-escaping invocations in _T(FC)_
+
+=== Non-reconvergence
+
+Invocations will not <<Reconvergence,reconverge>> except at *Merge Blocks*,
+_Continue Targets_, and _case constructs_ or after *OpFunctionCall* is
+executed.
+
+A <<Tangle,tangle>> that executes an instance of a merge instruction, _M_,
+represents the maximal tangle for all of the invocations in _T(M)_. That is,
+implementations will not merge tangles during execution except through
+reconvergence.
+
+Note: This means that the instructions in a *break block* will execute as if
+they were still diverged according to the loop iteration.  This restricts
+potential transformations an implementation may perform on the IR to match
+shader author expectations. Similarly, instructions in the loop construct
+cannot be moved into the continue construct unless it can be proven that
+invocations are always <<Converged,converged>>.
+
+== Issues
+
+. What should be the behavior of an *OpSwitch* with multiple labels for a single case construct?
++
+--
+*Resolved*
+
+This behavior is implementation-defined. An implementation will guarantee that
+at least all invocations that have the same selector value remain tangled, but
+may further include invocations up to all of those invocations that reach the
+same case construct.
+--
+
+. Should any structured control flow rules be tightened for this extension?
++
+--
+*Resolved*
+
+Yes, see the modifications to *2.11 Structured Control Flow*.
+--
+
+. Should this extension make any mention of forward progress?
++
+--
+*Resolved*
+
+No, similar to memory model synchronization, if the invocations do not
+reconverge, the the program may hang. Behaviour is undefined if invocations
+don't make progress.
+--
+
+. Is enough said about helper invocations?
++
+--
+*Resolved*
+
+Yes, the extension describes the behavior as specifically as it can. Quads
+being terminated may look like unexpected divergence, but the behavior is
+reasonable when viewed as a whole.
+--
+
+== Revision History
+
+[cols="4"]
+|===
+|Rev|Date|Author|Changes
+|1|2022-01-22|Alan Baker|Initial Revision
+|2|2024-04-18|Alan Baker|Fix typo and resolve issue
+|===
+
