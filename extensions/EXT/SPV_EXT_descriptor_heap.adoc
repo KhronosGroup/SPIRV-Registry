@@ -38,8 +38,8 @@ https://github.com/KhronosGroup/SPIRV-Headers
 
 [width="40%",cols="25,25"]
 |========================================
-| Last Modified Date | 2026-11-19
-| Revision           | 3
+| Last Modified Date | 2026-12-16
+| Revision           | 4
 |========================================
 
 == Dependencies
@@ -142,7 +142,7 @@ Must only be applied to members of structs where the struct contains at least on
 Add the following allowed declaration types *NonReadable*:
 
  - The result of *OpBufferPointerEXT*.
- 
+
 Add the following allowed declaration types *NonWritable*:
 
  - The result of *OpBufferPointerEXT* with the *StorageBuffer* storage class.
@@ -313,6 +313,10 @@ to:
 >  * the same as an element of one of the above when the data type is an array of structures
 >  * the same as a variable in the PhysicalStorageBuffer storage class
 
+Add the following sentence to the description of _Result Type_ in *OpLoad*:
+
+> It must not be *OpTypeBufferEXT*.
+
 Modify Section 2.16.1, "Universal Validation Rules":
 
 Under:
@@ -395,4 +399,5 @@ Also note that at the time of writing, there is no way to tag this kind of alias
 |1 |2025-09-08 |Tobias Hector|Internal revisions
 |2 |2026-10-21 |Spencer Fricke|Remove ArrayStrideIdEXT from OpMemberDecorateIdEXT
 |3 |2026-11-19 |Spencer Fricke|Clarify ArrayStrideIdEXT from OpMemberDecorateIdEXT use 32-bit integer interpreted as unsigned
+|4 |2026-12-16 |Spencer Fricke|Clarify you can't load a OpTypeBufferEXT directly
 |========================================
