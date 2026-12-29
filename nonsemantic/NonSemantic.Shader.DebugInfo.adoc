@@ -62,8 +62,8 @@ http://www.khronos.org/registry/speccopyright.html
 
 [width="40%",cols="25,25"]
 |========================================
-| Last Modified Date | 2026-12-04
-| Revision           | 102 Rev 2
+| Last Modified Date | 2026-12-29
+| Revision           | 102 Rev 3
 |========================================
 
 == Versioning
@@ -1724,6 +1724,8 @@ _Local Variable_ must be an _<id>_ of <<DebugLocalVariable,*DebugLocalVariable*>
 
 _Variable_ must be the _<id>_ of an *OpVariable*, *OpUntypedVariableKHR*, or
 *OpFunctionParameter* instruction that defines the local variable.
+If _Variable_ is an *OpFunctionParameter*, its type must be *OpTypePointer* or
+*OpTypeUntypedPointerKHR*.
 
 _Expression_ must be an _<id>_ of a <<DebugExpression,*DebugExpression*>>
  instruction.
@@ -1997,5 +1999,7 @@ _Macro_ is the _<id>_ of <<DebugMacroDef,*DebugMacroDef*>> which represent the m
 |102 Rev 2  |2026-12-04|Manuel Carrasco    |Allow *OpUntypedVariableKHR* and *OpFunctionParameter* +
                                             as the _Variable_ operand of *DebugDeclare* +
                                             (issue #480).
+|102 Rev 3  |2026-12-29|Spencer Fricke     |Require *OpFunctionParameter* to have a pointer type +
+                                            when used as the _Variable_ operand of *DebugDeclare*.
 |========================================================
 
